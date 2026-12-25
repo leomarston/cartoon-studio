@@ -89,7 +89,7 @@ def a2(t):
 def a3(t):
     if 92<=t<106: from acts2 import a3_marble;return a3_marble(t-92)  # from the floor, where marbles live
     """what else could be a button? A cork. A thimble. A marble"""
-    cam=cuts(t,[(0,(1120,786,2.05),(1116,786,2.12)),(48,(1104,784,1.92),(1100,784,1.98)),(92,(1092,790,2.0),(1088,790,2.08))]);fr,c,PL=home(t,cam,sl=-140.,lc='#CC7644',fc=('#D88F50','#B46C40'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;trail(c,13,X-190,X+200,9);homecookie(c)
+    cam=cuts(t,[(0,(1112,800,2.80),(1112,800,2.80)),(48,(1104,784,1.92),(1100,784,1.98)),(92,(1092,790,2.0),(1088,790,2.08))]);fr,c,PL=home(t,cam,sl=-140.,lc='#CC7644',fc=('#D88F50','#B46C40'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;trail(c,13,X-190,X+200,9);homecookie(c)
     ck=(-34,-104);W2=lambda q:(X-q[0]*s_,FY+q[1]*s_);b=dict(LOOSE,sx=.92,sy=.90,hN=(-80,-30,'rest',.2),hF=(104,-34,'rest',-.1),look=(-.1,.8),eye=(.9,.88),earN=(-.80,.9,1.),earF=(.66,.9,.98),mouth='flat',eN=.8,eF=-.8,turn=1.);cork=thim=mar=None
     a=t if t<48 else t-48 if t<92 else None
     if a is not None:                                            # out of the lint, breathe in, press it on, let go. Yes?
