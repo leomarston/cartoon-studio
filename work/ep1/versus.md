@@ -80,3 +80,46 @@ And the marks of the strict reader who only looked at how it moves (`judge-motio
 4. then one more strict reading from beginning to end, by somebody who hasn't seen it, against the shows
 
 The next film does not start before that reading says yes.
+
+---
+
+# The last count, 25 December, 18:10 (cut 15 + m6)
+
+This time not one picture every two seconds but all **303 setups, weighted by their frames**. A stretch counts when it is NOT the plain view from the side at eye height.
+
+| | this morning | noon | now | bar |
+|---|---|---|---|---|
+| morning | | | 43 % | 45 |
+| chase | 20 % | 47 % | 52 % | 45 |
+| apart | | | 44 % | 45 |
+| fishing | 30 % | 53 % | 44 % | 45 |
+| inside | | | 38 % | 45 |
+| escape | | | 53 % | 45 |
+| light | 15 % | 40 % | 49 % | 45 |
+| dawn | 15 % | 40 % | 45 % | 45 |
+| **the whole film** | **18 %** | **34 %** | **45.3 %** | **45** |
+
+(Noon was an estimate from samples, so fishing did not get worse; it was counted too kindly.) Without the plain faces from the front it is **39.0 %**. The longest single setup is the title, 5.5 s; in the story 4.3 s.
+
+| | Regular Show | Uncle Grandpa | Ben 10 | The Button |
+|---|---|---|---|---|
+| angles that are not plain | about 45 % | about 10 % | about 80 % | **45.3 %** |
+| setups per minute | about 22 | about 22 | more | 46 |
+| creeping pictures | not measured | not measured | not measured | 3.6 % (this morning 8.8 %) |
+| strict readers, how it moves (8 = could be broadcast) | – | – | – | 8 8 7 8 7–8 7 |
+
+## What this says
+
+* **Staging:** level with Regular Show, above Uncle Grandpa. **Not level with Ben 10.** The action shows put the camera somewhere daring in four of five pictures; we do in not quite half.
+* **Movement:** two readers who had not seen it before said yes, one per half, with weight and gags at 7. The list they gave is drawn.
+
+## What this does not say
+
+* **The shows never moved for us.** YouTube does not play in our browsers. We have seen one still every two seconds of them, and what we know. So the staging is compared, the movement is only judged.
+* **We cannot hear.** The sound is measured, never listened to.
+* The numbers for the shows are samples from single clips, counted by eye. Ours are counted by the one who drew them. Give both a few per cent either way.
+* The readers are Claudes too, and they read the film **before** the last fifteen stretches were drawn.
+
+**So:** by everything we can measure, level with two of the three. Whether it feels level, somebody has to see and hear who can.
+
+The Cord starts from here, and it takes the open point with it: Ben 10's camera, from the first sketch on instead of afterwards.
