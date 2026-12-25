@@ -122,6 +122,7 @@ def l5(t):
     return nend(fr,cam,t,1.,60)
 # ------------------------------------------------------------------ 6: once more, with feeling; and a click
 def l6(t):
+    if 28<=t<48: from looks import l6_wind;return l6_wind(t-28)
     cam=KF(t,[(0,(1130,640,1.03)),(200,(1140,642,1.08))]);fr,c=nbegin(cam,1.);w=5.0;CL=50;on=t>=CL;mx=1330;ro=6<=t<20;j=sin(t*1.44);u=ez('io',(t-22)/14.);wind=22<=t<CL
     with nlayer(c):
         things(c);ja=.10+1.0*u if not on else 1.05;k=dict(hd='34',hx=205+20*u,hy=-196-40*u,hr=.12-.10*u,jaw=ja,snarl=u,lid=(.10,.10) if t<22 else (.26,.26),lida=(0,0) if t<22 else (.4,.4),look=(.7,.8),pup=.8,bag=-.05+.9*u,lean=.06+.05*u,sx=1+.04*u)

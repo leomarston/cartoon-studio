@@ -84,6 +84,7 @@ def rider(c,x,y,s,w,t,up,ea,eb,el,at_,**q):
     for i in range(5): X+=cos(an)*st;Y+=sin(an)*st;an+=eb*(.25+1.7*i/8.)/8*1.35
     mote(c,x+(X-8)*s,y-up*s+(Y-6)*s,s*1.02,w,1,seed=2,**q)
 def d5(t):
+    if 13<=t<37: from looks import d5_front;return d5_front(t-13)
     B=1900+44.*t;V=B-KF(t,[(0,1900.),(24,1330.,'io'),(60,1190.,'io'),(90,1260.,'io'),(120,1120.)]);hop_=max(0,sin((t-58)/13.*pi))*190 if 58<=t<71 else 0
     k_=shk(t,3);cam=(B-430+k_[0],640+k_[1],KF(t,[(0,.92),(60,.98,'io'),(120,.96)]));fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);mxw=V+690;edge=lambda o:topath(np.array([(mxw+o+60*(y-900)/300.+26*sin(y*.035+t*.8)+16*sin(y*.09-t*1.3),y) for y in range(-700,1500,14)]+[(99999,1500),(99999,-700)],float))
     c.save();c.clipPath(edge(0),doAntiAlias=True);snowfloor(c,cam,1.);c.restore();Pen(c,3.6).stroke(np.array([(mxw+60*(y-900)/300.+26*sin(y*.035+t*.8)+16*sin(y*.09-t*1.3),y) for y in range(650,1130,14)]),3.6,False,col=NI_LINE)                                # behind it the floor is clean
@@ -102,6 +103,7 @@ def d5(t):
 # ------------------------------------------------------------------ 6: under the sofa. It could go round. It doesn't
 SOFA=3150.
 def d6(t):
+    if 26<=t<56: from looks import d6_two;return d6_two(t-26)
     cam=KF(t,[(0,(2960,650,.98)),(16,(3100,650,1.0),'io'),(70,(3080,650,1.04))]);k_=shk(t,16*math.exp(-abs(t-17)*.4) if t>=17 else 0);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr=Frame('#000000');fr.world(cam);c=fr.c;w=4.8
     HX=SOFA+520.;fx=cam[0]+(SOFA-cam[0])*dk(716)                                       # where the sofa stands in this picture
     NH.back(c,cam);bmp=max(0,1-abs(t-18)/5.)

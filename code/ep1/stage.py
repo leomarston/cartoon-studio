@@ -36,7 +36,7 @@ def blot(c,cam,X,Z,rx,rz,col='#241318',a=.45,rot=0.):
     with plane(c,floorp(cam)): c.save();c.translate(X,-Z);c.rotate(rot);c.drawPath(topath(np.array([(rx*cos(t),rz*sin(t)) for t in np.linspace(0,2*pi,40,endpoint=False)])),fillp(col,a));c.restore()
 TN=_LT_('#7E88B4','#0A0A16')
 def room(c,cam,z=WARM,snow=False,x0=-1500.,x1=14000.,z0=-3400.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.),('sofa',3150,-280,1.05)),lights=((1020,1920),(-500,60)),H=2600.,rad=True,rug=True,left=None):
-    q=z;night=int(z.fl[1:3],16)<int('70',16);tint=TN if night else None;P=lambda w=3.:Pen(c,w)
+    c.drawColor(C(mix(z.wall2,z.deep,.55)));q=z;night=int(z.fl[1:3],16)<int('70',16);tint=TN if night else None;P=lambda w=3.:Pen(c,w)
     def wall(xa,xb,side=False):
         c.drawRect(skia.Rect(xa,-H*2.5,xb,0),fillp(q.wall))
         for k in range(int(xa//170),int(xb//170)+1):
@@ -82,7 +82,15 @@ def room(c,cam,z=WARM,snow=False,x0=-1500.,x1=14000.,z0=-3400.,things=(('lamp',1
         with plane(c,cam.m((X,0 if not snow else 40,Z),(sc,0,0),(0,-sc,0)),tint): c.drawImage(im,ix,iy,S2.SO,None)
 def drifts(c,cam,rows=(-160,-420,-700,-980,-1250,-1540,-1850,-2200),amp=70.,k=1.,near=60.,wave=130.):
     """the night's snow of lint, in rows from the wall to the lens"""
-    with plane(c,floorp(cam)): c.drawRect(skia.Rect(-3000,0,8000,3400),fillp(SNC))
+    with plane(c,floorp(cam)): c.drawRect(skia.Rect(-3000,0,16000,9000),fillp(SNC))
+    fh=_n(np.array([cam.f[0],0,cam.f[2]]))
+    if fh[2]<.8:                                                 # looking along the room: rows across the view, fixed to the floor
+        st=430.;o_=cam.o@fh;k0=int(math.ceil((o_+170)/st))
+        for kk in range(k0+9,k0-1,-1):
+            q=kk*st-o_;hw=q*1.0+500;ss=np.linspace(-hw,hw,100);X=cam.o[0]+fh[0]*q+cam.rh[0]*ss;Z=cam.o[2]+fh[2]*q+cam.rh[2]*ss;h=amp*k*(.62+.38*np.sin(ss*.0031+kk*1.7)+.30*np.sin(ss*.0083+kk*2.9)+.16*np.sin(ss*.019+kk*3.3));ok=Z<-12
+            if ok.sum()<4: continue
+            T=np.array([cam.p(x,y,z) for x,y,z in zip(X[ok],h[ok],Z[ok])]);dn=np.array([-cam.r[1],cam.u[1]]);dn=dn/np.hypot(*dn);S=topath(np.vstack([T,(T+dn*2400)[::-1]]));c.drawPath(S,fillp(mix(SNC,SNL,.10+.22*((kk*2)%3))));c.save();c.clipPath(S,doAntiAlias=True);d=13*cam.F/max(260.,q);c.drawPath(topath(np.vstack([T,(T+dn*d+np.array([-6,0]))[::-1]])),fillp(SNL));c.restore();Pen(c,3.6).stroke(T,3.8,False,col=NIGHT.line)
+        return
     for i,Z in enumerate(rows):
         dep=(np.array([cam.o[0],0,Z])-cam.o)@cam.f
         if dep<near: continue

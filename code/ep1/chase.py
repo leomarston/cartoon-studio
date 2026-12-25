@@ -62,6 +62,7 @@ def lint(c,x,y,s,w=LW,u=1.,cook=True,capx=-176,earup=0.,peek=0.,look=(0,0),t=0):
 # ------------------------------------------------------------------ 1: caught
 def c1(t):
     """he stands with one foot in the air. The closet opens. He tips his cap"""
+    if 8<=t<34: from looks import c1_door;return c1_door(t-8)
     cam=cuts(t,[(0,(1040,590,.86),(1060,594,.90)),(38,(1300,660,1.40),(1310,662,1.46)),(66,(1180,600,1.00),(1200,600,1.02))]);cam=shake(cam,t,9*math.exp(-(t-66)*.12) if t>=66 else 0);CR_=48
     dip=max(0.,math.exp(-(t-CR_)*.35)*cos((t-CR_)*1.1)) if t>=CR_ else 0.;fr,c=dbeg(cam,dip,HGAP if t<6 else HGAP2 if t<9 else HD);x,y=1490.,BY
     if t<8: MO.gaplamps(c,cam,(1,1),(.85,.05),lid=(.18,.18))
