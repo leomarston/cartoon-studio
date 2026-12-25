@@ -73,7 +73,9 @@ def face(P,c,p,B):
     # eyes: two tall ovals leaning on each other
     E=[]
     for i,(ex,ey,rx,ry) in enumerate(((14,-147,28.,38),(62,-150,18.5,31))):
-        o=p['eye'][i];k=es*(1. if o<=1 else o);ry2=ry*(o if o<1 else 1.)*es*(o if o>1 else 1.);rx2=rx*(1+.18*(es-1))*(1+.10*max(0,1-o));E.append((ex+(-3 if i==0 else 3)*(es-1)*3,ey-(es-1)*20-max(0,o-1)*20,rx2,ry2,o,i))
+        o=p['eye'][i]
+        if .14<=o<.66: p['lid']=tuple(max(p['lid'][j],1-o) if j==i else p['lid'][j] for j in(0,1));o=1.                # half shut is a lid, not a squeezed eye
+        k=es*(1. if o<=1 else o);ry2=ry*(o if o<1 else 1.)*es*(o if o>1 else 1.);rx2=rx*(1+.18*(es-1))*(1+.10*max(0,1-o));E.append((ex+(-3 if i==0 else 3)*(es-1)*3,ey-(es-1)*20-max(0,o-1)*20,rx2,ry2,o,i))
     for ex,ey,rx,ry,o,i in E[::-1]:
         if o<.14: P.line([(ex-rx*.95,ey+8),(ex-rx*.3,ey-3),(ex+rx*.35,ey-3),(ex+rx*.95,ey+7)],P.w*1.25,(.25,.25));P.line([(ex-rx*.5,ey+16),(ex,ey+13),(ex+rx*.5,ey+16)],P.w*.6,(.5,.5));continue
         O=[(ex+rx*cos(a)*(1+(.07 if i==0 else -.10)*sin(a)),ey+ry*sin(a)*(1+(.0 if i==0 else .06)*cos(a))) for a in np.linspace(0,2*pi,14,endpoint=False)];X=P.shape(O,WH,P.w*.85);lk=p['look'];pr=(10.2 if i==0 else 8.2)*p['pup'];px,py=ex+lk[0]*(rx-pr*.75),ey+lk[1]*(ry-pr*1.2)
