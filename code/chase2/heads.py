@@ -23,6 +23,18 @@ def head34(P,p,x,y,a):
     j=p['jaw'];op=-.62*j;hz=lambda L:[(q[0]*HS,q[1]*HS,*q[2:]) for q in L];U=lambda L:rot(hz(L),a+op*.62,x,y);D=lambda L:rot(hz(L),a-op*.55,x,y);sn=p['snarl'];o=min(1,j*2.2)
     Un=[(-8,14),(58,16),(128,30),(184,42)];Uf=[(184,42),(232,34),(268,8),(284,-28)]                      # upper rim: near side, then round the front
     Dn=[(-8,22),(60,34),(130,54),(186,68)];Df=[(186,68),(236,58),(272,30),(288,-10)]                       # lower lip, the same way round
+    # lips=(kind, how much 0..1): 'clench' teeth on teeth, chin pushed forward; 'sag' the rubber hangs; 'puff' cheeks full of something
+    lk_,la_=p.get('lips') or (None,0.)
+    def S_(L,low):
+        if not lk_ or la_<=0: return L
+        R_=[]
+        for q in L:
+            u=min(1.,max(0.,(q[0]+20)/330.));b_=sin(pi*u)
+            dx,dy=dict(sag=(4*u,(30*b_**1.3+16*u*u) if low else 7*b_),clench=(20*u*u,-15*u*u+5*b_) if low else (0.,-3*b_),puff=(-10*u*u,-9*b_) if low else (-6*u*u,5*b_))[lk_];R_.append((q[0]+dx*la_,q[1]+dy*la_,*q[2:]))
+        return R_
+    Un,Uf,Dn,Df=S_(Un,0),S_(Uf,0),S_(Dn,1),S_(Df,1)
+    if lk_=='clench': o=max(o,.85*la_)
+    if lk_=='puff': o*=1-la_
     Ub,Db=[(284,-28),(214,-44),(120,-34)],[(288,-10),(220,-20),(120,-8)]                                  # far side, seen through the open mouth
     cu=lambda L,T:[tuple(q) for q in T([tuple(v) for v in cr(L,False,6)])]
     fr_=p.get('front')                                          # 'up' / 'low': only what stands in front of somebody who is in the mouth
@@ -45,6 +57,8 @@ def head34(P,p,x,y,a):
     for i in range(0 if fr_=='up' else 4): t=.14+i*.23;tooth(P,D,gf,t,(33-4*abs(i-1))*(.30+.70*o),(25,25,20,13)[i],up=-1.)
     # rubber lip: one fat band from the hinge round to the far corner
     lip=[(-22,8),(-24,40),(56,56),(128,78),(184,96),(240,88),(286,58),(308,10),(300,-18),(284,-14),(270,26),(234,54),(186,64),(130,50),(60,30),(-4,16)]
+    lip=S_(lip,1)
+    puffed=lk_=='puff' and la_>.25
     if fr_!='up': P.shape(D(lip),RU);P.line(D([(20,42),(120,66),(182,82),(236,75),(276,46)]),P.w*.8,(.2,.3),RUL);P.line(D([(196,69),(203,92)]),P.w*.8,(.2,.3),RUL)
     if fr_=='low': return U,D
     # hood
@@ -57,6 +71,11 @@ def head34(P,p,x,y,a):
     light2(P.c,P.pts(U(hood),True),END,ENL,.50,.75,(20,-26),(-3,8))
     P.line(U([(262,-10),(251,-54),(226,-92)]),P.w*.9,(.05,.5))                                                                      # the corner of the snout
     P.stroke(P.pts(U(hood),True),P.w,True)
+    if puffed:                                                   # a cheek like a ball, and lips that keep it in
+        ck=[(96+(88+22*la_)*cos(t)*(1+.05*cos(t)),4+(40+30*la_)*sin(t)) for t in np.linspace(0,2*pi,16,endpoint=False)];X=P.shape(U(ck),EN,line=False);light2(P.c,P.pts(U(ck),True),END,ENL,.55,.8,(16,-22),(-4,9));P.stroke(P.pts(U(ck),True),P.w,True);P.line(U([(60,-34),(84,-44),(108,-42)]),P.w*.8,(.4,.5),ENL)
+        for q in([(196,30),(214,38),(222,54)],[(212,20),(232,30),(238,46)]): P.line(U(q),P.w*.8,(.3,.4))
+    if lk_=='clench' and la_>.3: [P.line(U(q),P.w*.95,(.35,.45)) for q in([(8,2),(26,-12),(30,-32)],[(28,8),(48,-6),(54,-28)],[(236,-34),(252,-28),(262,-14)])]
+    if lk_=='sag' and la_>.3: [P.line(D(S_(q,1)),P.w*.8,(.3,.5),RUL) for q in([(92,58),(98,72),(96,84)],[(150,78),(156,90),(152,102)])]
     # creases: behind the lamps where it folds, and on the snout
     for L in ([(-20,-86),(2,-66),(4,-38)],[(4,-104),(26,-84),(30,-58)],[(150,-74),(186,-62),(212,-40)],[(136,-56),(172,-44),(198,-22)]): P.line(U(L),P.w*.9,(.35,.45))
     if sn:

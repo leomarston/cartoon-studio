@@ -97,7 +97,7 @@ def dead(t):
     # the crocodile, chin on the floor, nose to nose with him. From here it is a hill
     lo=KF(t,[(10,1.),(13,.74,'out'),(23,.74),(25,1.,'in'),(99,1.)]);lk=KF(t,[(12,(-.2,-.6)),(16,(.3,-.75),'io'),(18,(.3,-.75)),(20,(.85,.55),'io'),(99,(.85,.55))])
     c.drawPath(topath(cr([(1500+640*cos(a),1012+30*sin(a)) for a in np.linspace(0,2*pi,24,endpoint=False)],True)),fillp('#2A1512',.46))
-    vac(c,1830,1016-h*.6,2.55,9.,-1,seed=1,**{**VB,'hd':'34','hx':78.,'hy':-60.,'hr':.0,'jaw':.0,'lamp':1. if lo<.99 else 0.,'lid':(lo,1.) if lo<.99 else (0,0),'lida':(0,0),'look':lk,'pup':.85,'bag':.32,'pole':0.,'tail':None,'plug':False,'snarl':0.})
+    vac(c,1830,1016-h*.6,2.55,9.,-1,seed=1,**{**VB,'hd':'34','hx':78.,'hy':-60.,'hr':.0,'jaw':.0,'lamp':1. if lo<.99 else 0.,'lid':(lo,1.) if lo<.99 else (0,0),'lida':(0,0),'look':lk,'pup':.85,'bag':.32,'pole':0.,'tail':None,'plug':False,'snarl':0.,'lips':('sag',1.)})
     # he. And the cookie, that has come down on top of him
     o=KF(t,[(14,0.),(17,.42,'out'),(22,.62,'io'),(23,.62),(25,0.,'in'),(99,0.)]);lkb=KF(t,[(14,(-.4,-.7)),(18,(-.2,-.8)),(20,(.95,.1),'io'),(99,(.95,.1))])
     flatface(c,560,1000,o,lkb,h,t);cookie(c,330,700-h*1.7+6*sin(pi*min(1.,max(0.,t-7)/10.)),150,-.42+.05*sin(pi*min(1,max(0,(t-7)/8.))),7.)

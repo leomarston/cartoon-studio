@@ -67,6 +67,7 @@ def c1(t):
     if t>=8:
         if t>=32:
             z=math.exp(-(t-32)*.28);H=KF(t,[(32,(290,-190,.05)),(36,(176,-262,.10),'out'),(66,(182,-268,.12)),(68,(150,-300,-.06),'out'),(70,(250,-262,.10),'in'),(90,(256,-262,.10))]);k=dict(hd='34',hx=H[0],hy=H[1]+3*sin(t*.4),hr=H[2],jaw=KF(t,[(32,.8),(37,.20),(66,.14),(68,.05),(70,1.1,'in'),(90,1.0)]),lid=(.22,.22),lida=(.28,.28),look=(.75,.10),snarl=1.,bag=1.05+.1*sin(t*.4),pole=-.25*z+.1,lean=.10*z+.04,tail=TAILR,roll=t*.12,wheel=2.);hop=0
+            if 36<=t<66: k.update(jaw=.08,lips=('clench',KF(t,[(36,0.),(42,1.,'io'),(48,1.),(50,0.,'io'),(66,0.)])) if t<50 else ('sag',KF(t,[(50,0.),(54,.8,'out'),(63,.8),(66,0.,'in')])))
             if 48<=t<56: k.update(look=(.62,.9),lid=(.30,.30),lida=(.05,.05))                                  # both look at the plank
             if 56<=t<66: k.update(look=(.75,.05),lid=(.20,.20),lida=(-.10,-.10) if t<63 else (.1,.1),jaw=.06)    # it doesn't know that one: a greeting
         mon(c,X,yg if t<34 else VY,VS*(q if t<34 else 1.),1,t,up=hop*q,w=LW*max(.8,q),**k)
@@ -179,7 +180,7 @@ def c4_(t,ho=-1):
     if t>=62: k.update(look=(.6,.1),lid=(.0,.0) if t>=68 else (.3,.3),pup=.4 if t>=68 else 1.,lida=(-.15,-.15) if t>=68 else (0,0))
     if t>=72:
         fl=1 if t>=74 else -1;z=KF(t,[(72,0.),(74,1.),(77,0.)]);k.update(sx=1-.35*z,look=(.8,.1),lid=(.02,.02),pup=.4,tail=TAILR)
-        if ho>=0: v=ez('io',(ho-7)/7.);k.update(lid=(.02+.24*v,)*2,lida=(-.1+.40*v,)*2,pup=.4+.4*v,bag=1.15+.05*sin(ho*.5),look=(.8,.1),hy=k['hy']+3*sin(ho*.4),jaw=.04+.05*v,snarl=1. if v>.6 else 0.)      # it remembers what it was about
+        if ho>=0: v=ez('io',(ho-7)/7.);k.update(lid=(.02+.24*v,)*2,lida=(-.1+.40*v,)*2,pup=.4+.4*v,bag=1.15+.05*sin(ho*.5),look=(.8,.1),hy=k['hy']+3*sin(ho*.4),jaw=.05+.03*v,lips=('clench',v),snarl=1. if v>.6 else 0.)      # it remembers what it was about
         if t>=80: H=KF(t,[(80,(110,-330,-.06)),(83,(270,-250,.10),'in'),(90,(276,-240,.08))]);k.update(hx=H[0],hy=H[1],hr=H[2],jaw=KF(t,[(80,.05),(83,1.15,'in')]),snarl=1.,lid=(.24,.24),lida=(.32,.32),pup=.8,bag=1.3)
     hop=0;Xm=X
     if t>=88: k,hop=gallop(t);Xm=X+2.2*(t-88)**2+10*(t-88)
@@ -502,7 +503,7 @@ def c11(t):
     """one swallow. It goes down the neck, through the machine, and drops into the bag. Plop. There it sits"""
     PL=36;cam=KF(t,[(0,(2640,590,1.55)),(10,(2620,560,1.55),'io'),(24,(2450,670,1.95),'io'),(PL-2,(2235,640,2.75),'io'),(80,(2228,640,2.95))]);cam=shake(cam,t,6*math.exp(-(t-PL)*.4) if t>=PL else 1.5 if 24<=t<PL else 0);fr,c=dbeg(cam);w=LW*.9
     H=KF(t,[(0,(176,-226,.0)),(5,(150,-318,-.34),'io'),(9,(146,-326,-.38)),(13,(176,-262,.10),'in'),(17,(170,-272,.05),'out'),(90,(170,-272,.05))]);bl=KF(t,[(8,1.06),(12,.86,'in'),(24,-.05,'lin')]) if 6<=t<25 else None
-    k=dict(hd='34',hx=H[0],hy=H[1],hr=H[2],look=(.3,-.6) if t<10 else (.6,.2),lid=(.42,.42) if t<8 else (.96,.96) if t<16 else (.40,.40),lida=(0,0),jaw=.0,bag=.62,pole=.05,tail=TAILR,snarl=0.,bulge=bl)
+    k=dict(hd='34',hx=H[0],hy=H[1],hr=H[2],lips=('puff',KF(t,[(0,0.),(3,1.,'out'),(9,1.05),(12,0.,'in'),(60,0.)])) if t<12 else ('sag',KF(t,[(12,.9),(20,.0,'io'),(60,0.)])),look=(.3,-.6) if t<10 else (.6,.2),lid=(.42,.42) if t<8 else (.96,.96) if t<16 else (.40,.40),lida=(0,0),jaw=.0,bag=.62,pole=.05,tail=TAILR,snarl=0.,bulge=bl)
     if 23<=t<PL-2: j=1 if t%2 else -1;k.update(sx=1+.05*j,sy=1-.05*j,lean=.02*j)                 # rattle, rattle
     if t>=PL-7: k['pole']=.05+.12*sin((t-PL+7)*1.2)*math.exp(-(t-PL+7)*.10)
     if t>=PL-4:
