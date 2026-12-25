@@ -54,6 +54,7 @@ def head34(P,p,x,y,a):
         P.fill(U([(-70,-12),(56,0),(128,12),(184,22),(230,14),(262,-10),(276,-46),(330,-60,0),(330,90,0),(-70,90,0)]),END)      # the rim is a band of its own
         P.fill(U([(150,-150),(214,-104),(250,-58),(262,-10),(300,-20,0),(300,-160,0)]),END)                                      # far cheek, turned away
     P.clip(H,lambda:(sh(),P.stroke(P.pts(U([(-60,-12),(56,0),(128,12),(184,22),(230,14),(262,-10),(282,-50)]),False),P.w*.85,False,(0,0))))
+    light2(P.c,P.pts(U(hood),True),END,ENL,.50,.75,(20,-26),(-3,8))
     P.line(U([(262,-10),(251,-54),(226,-92)]),P.w*.9,(.05,.5))                                                                      # the corner of the snout
     P.stroke(P.pts(U(hood),True),P.w,True)
     # creases: behind the lamps where it folds, and on the snout
