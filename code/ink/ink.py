@@ -53,7 +53,7 @@ class Pen:
     def tube(s,P,w,col,lw=None,ends=(True,True),n=6):
         """arm or leg: colour and two side lines, open at the ends (ends = close it there)"""
         X=s.pts(P,False,n);Y,L=even(X,5.,False);m=len(Y);t=np.linspace(0,1,m);W=np.interp(t,np.linspace(0,1,len(w)),w)*.5 if hasattr(w,'__len__') else np.full(m,w*.5);d=np.gradient(Y,axis=0);l=np.hypot(d[:,0],d[:,1])+1e-9;nx,ny=d[:,1]/l,-d[:,0]/l;A=np.c_[Y[:,0]+nx*W,Y[:,1]+ny*W];B=np.c_[Y[:,0]-nx*W,Y[:,1]-ny*W];s.c.drawPath(topath(np.vstack([A,B[::-1]])),fillp(col));[s.c.drawCircle(float(Y[i][0]),float(Y[i][1]),float(W[i]),fillp(col)) for i in(0,-1)]
-        s.stroke(A,lw or s.w*.9,False,(0. if ends[0] else .12,0.));s.stroke(B,lw or s.w*.9,False,(0. if ends[0] else .12,0.));return A,B
+        s.stroke(A,lw or s.w*.9,False,(0. if ends[0] else .05,0.));s.stroke(B,lw or s.w*.9,False,(0. if ends[0] else .05,0.));return A,B
 def s_(p): return 1.
 def bender(k,h=200.,y0=0.,sx=1.,sy=1.,taper=0.,lean=0.,x0=0.):
     """squash around the ground, then bend the upright axis into an arc: k = angle at height h; taper>0 = heavier below"""
