@@ -21,7 +21,7 @@ def lampclose(t):
                 P.fill([(cx+pl[0]*R+pr*.62*cos(a),cy+pl[1]*R+pr*sin(a)) for a in np.linspace(0,2*pi,18)[:-1]],INK)
                 if near:
                     # what the lamp sees, small and bent: him, against the window
-                    c.save();c.translate(cx+R*.56,cy+R*.60);c.rotate(7);c.scale(1.12,1.12);p=skia.Paint(Alphaf=.80);p.setColorFilter(skia.ColorFilters.Blend(C('#7A5A20'),skia.BlendMode.kSrcIn));c.saveLayer(None,p);k=KF(t,[(0,0.),(24,0.),(26,1.18,'out'),(29,.94),(31,1.),(52,1.),(57,0.,'io'),(90,0.)]);j=1.2*sin(t*2.2)*(31<=t<50)
+                    c.save();c.translate(cx+R*.56,cy+R*.60);c.rotate(7);c.scale(1.12,1.12);p=skia.Paint(Alphaf=.80);p.setColorFilter(skia.ColorFilters.Blend(C('#7A5A20'),skia.BlendMode.kSrcIn));c.saveLayer(None,p);k=KF(t,[(0,0.),(24,0.),(26,1.18,'out'),(29,.94),(31,1.),(52,1.),(57,0.,'io'),(90,0.)]);j=1.2*sin(t*1.45)*(31<=t<50)
                     fluff(c,0,0,.86,4.4,-1,seed=1,btn=0,hide='ck',turn=.2,sx=.60+.03*k,sy=.94+.12*k,stance=0.,fN=(-34*(1-.5*k),0,0.),fF=(34*(1-.5*k),0,0.),eye=(1.,1.),earN=(-.35-.55*k,.4+.8*k,1.),earF=(.26+.6*k,.35+.8*k,1.),hN=(-84-46*k+j,-46-150*k,'rest' if k<.4 else 'open',.2-1.0*k),hF=(96+34*k+j,-46-164*k,'rest' if k<.4 else 'open',-.1+1.0*k),eN=.8-1.5*k,eF=-.8+1.5*k,thread=0.);c.restore();c.restore()
                 # the window lies on the glass, bent
                 for a0,a1 in((-2.62,-2.32),(-2.24,-1.98)): c.drawPath(topath(np.array([(cx+cos(a)*R*r,cy+sin(a)*R*r) for r,A in((.92,np.linspace(a0,a1,7)),(.58,np.linspace(a1-.05,a0+.05,7))) for a in A])),fillp('#FFF6DC',.55))
@@ -39,7 +39,7 @@ def fluff_top(c,x,y,w,rx=98.,ry=88.,earsd=0.,rot=0.,arms=True,s=1.,sw=0.):
     for sg,a in((-1,-2.45-e+sw),(1,-.62+e+sw)):
         q=lambda r,o:(rx*.31*sg+cos(a)*r-sin(a)*o,-22+sin(a)*r+cos(a)*o);P.shape([q(0,-22),q(52,-34),q(118,-24),(*q(166,0),0),q(118,22),q(52,30),q(0,20)],FU);P.fill([q(28,-14),q(66,-20),q(112,-13),(*q(146,0),0),q(112,12),q(66,16),q(28,10)],FUD)
     [P.line(L,4.,(.4,.5)) for L in([(-36,30),(-26,38),(-24,50)],[(14,38),(24,42),(28,52)],[(-12,-46),(-2,-42),(2,-32)])];c.restore()
-def together(t):
+def together(t,go=False):
     """from the ceiling: how big it is, and how big he is"""
     z=KF(t,[(0,1.22),(48,1.06,'io')]);fr=Frame('#403D4B');c=fr.c;c.save();c.translate(960,560);c.scale(z,z);c.rotate(-7);c.translate(-960,-560)
     for i in range(-3,14): x=i*176-60;c.drawRect(skia.Rect(x,-500,x+176,1700),fillp(('#494553','#403D4B','#524D5C')[i%3]));Pen(c,4.).stroke(np.array([(x,-500),(x,1700)],float),4.,False,col='#24212F');[c.drawRect(skia.Rect(x,y-2,x+176,y+2),fillp('#24212F')) for y in(140+431*(i%3),980+97*(i%4))]
@@ -48,7 +48,7 @@ def together(t):
     br=sin(t*.10);sw=.10*sin(t*.10+.8);HX,HY=560.,600.;SD='#17151F'
     def hood(P,k=1.):
         T=lambda L:[(HX+q[0]*1.24*(1+.012*br),HY+q[1]*1.24*(1+.02*br),*q[2:]) for q in L];return T,[(-250,-96),(-210,-168),(-60,-206),(130,-196),(270,-140),(338,-50),(338,50),(270,140),(130,196),(-60,206),(-210,168),(-250,96)]
-    FX_=1290.;x=FX_+KF(t,[(0,0.),(28,0.),(36,-46.,'io'),(80,-46.)]);y=606.;lk=KF(t,[(0,0.),(8,0.),(13,-.55,'io'),(20,-.55),(25,.55,'io'),(29,.55),(33,0.,'io')])
+    FX_=1290.;x=FX_+(KF(t,[(0,0.),(28,0.),(36,-46.,'io'),(80,-46.)]) if not go else 40-5.6*max(0,t-3));y=606.+(5*sin(t*.9) if go else 0);lk=KF(t,[(0,0.),(8,0.),(13,-.55,'io'),(20,-.55),(25,.55,'io'),(29,.55),(33,0.,'io')]) if not go else .22*sin(t*.9)
     # shadows, away from the window
     c.save();c.translate(64,86);T,H=hood(None);c.drawPath(topath(cr(T(H),True,8)),fillp(SD,.55));c.drawRect(skia.Rect(-600,HY-120,HX-250,HY+120),fillp(SD,.55));c.restore()
     with shade_(c,x+16,y+34,-1.75,.42,SD,.60): fluff(c,0,0,1.02,5.,-1,seed=1,btn=0,hide='ck',sx=.58,turn=1.,earN=(-.55-3*sw,.6,1.),earF=(.36-3*sw,.5,1.),hN=(-76,-40,'rest',.2),hF=(90,-42,'rest',-.1),eN=.8,eF=-.8)
@@ -76,6 +76,6 @@ def waiting(t):
         c.drawPath(topath(np.array([(560,880),(1990,850),(1990,1240),(560,1240)])),fillp('#5F6E8B'));b=dict(sx=.72,sy=.96,stance=0.,turn=KF(t,[(0,.15),(5,.15),(9,-.55,'io'),(14,-.55),(18,.0,'io')]),nod=-.12 if t<17 else .1,look=KF(t,[(0,(0.,.1)),(5,(.2,.1)),(9,(-.7,-.1)),(14,(-.7,-.1)),(18,(0.,.35)),(60,(0.,.35))]),eye=(1.,1.) if t<17 else (1.2,1.2),lid=(.34,.34) if t<16 else (0,0),mouth='flat' if t<17 else 'o' if t<21 else 'grit',m=.5,fN=(-42,0,0.),fF=(42,-2,-.42*tap*(t<16)),earN=(-.5,.7,1.) if t<17 else (-.12,-.1,1.12),earF=(.4,.6,1.) if t<17 else (.12,.1,1.12),hN=(H[0],H[1],'fist',.3),hF=(H[0]+64,H[1]+34-10*p,'fist',2.6),eN=.9,eF=-.7,over='F',lean=.0)
         c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#A6AFCE','#05060E')));shadow(c,FX_,FY_+2,110,12,'#0C0B14',.4);fluff(c,FX_,FY_,S_,5.4,1,seed=1,**{**dict(btn=0,hide='ck',thread=t*.09),**b});c.restore()
     behindteeth(c,t,0,1.02+.05*sin(t*.1),(0.,0.),out);from escape import tongueduck;tongueduck(c)
-    bx=830+150*max(0,p) if got else 830.;c.drawPath(topath(cr(ellp(bx+30,ty(bx)+20,190,15),True)),fillp('#5E1826',.55));brushy(c,bx+190,ty(bx+100)-2-24*p,-1.62+.04*sin(t*2.1)*(got),1.25,5.)
+    bx=830+150*max(0,p) if got else 830.;c.drawPath(topath(cr(ellp(bx+30,ty(bx)+20,190,15),True)),fillp('#5E1826',.55));brushy(c,bx+190,ty(bx+100)-2-24*p,-1.62+.04*sin(t*1.46)*(got),1.25,5.)
     h=(FX_+H[0]*S_,FY_+H[1]*S_);sag=90*(1-p) if got else 96;line_(c,[h,((h[0]+hx)/2,(h[1]+hy)/2+sag),(hx+4,hy-20)],4.2);hook(c,hx,hy+4,.25,1.6,5.);vigh(c,.72);return fr.arr()
 SHOTS=[('lampclose',64),('together',48),('waiting',26)]
