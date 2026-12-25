@@ -265,6 +265,7 @@ def m7(t):
     return dayend(fr,cam,t)
 # ---------------------------------------------------------------- 8: the plank
 def m8(t):
+    if 88<=t<146: from looks_b import m8_foot;return m8_foot(t-88)   # from the near end of the plank
     if 54<=t<88:
         cam=(GAPCAM[0]-60,GAPCAM[1]+30,1.52);on=(t>=66,t>=74);fr,c=gappic(t,cam,on,KF(t,[(66,(0.,0.)),(78,(0.,0.)),(81,(.85,.05),'io'),(90,(.85,.05))]),lid=(.0,.0) if t<77 else (.18,.18));return dayend(fr,cam,t)
     s_=1.15;cam=cuts(t,[(0,(1635,799,1.8),(1635,799,1.8)),(88,(1470,800,1.80),(1464,804,1.95))]);fr,c=day(cam);w=lwz(cam);dip=KF(t,[(37,0.),(39,1.,'out'),(98,1.),(128,0.,'io')]);plankd(c,cam,dip)

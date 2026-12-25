@@ -181,6 +181,7 @@ def a6(t):
     c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#6E6E9C','#04040C')));c.save();c.translate(1500,1270);c.rotate(math.degrees(tw*.30));c.scale(2.3*.86,2.3*(1+br*.4));P=Pen(c,3.4,None,3);ear(P,-40,-196,*e,1.0);ear(P,30,-198,*f,1.0);c.save();c.scale(-1,1);P=Pen(c,3.4,None,1);P.shape(body(0,1),FU);[P.line([(q*1.1-10,r) for q,r in L[0]],2.6,(.45,.55)) for L in FUZZ];c.restore();botcap(c,-4,-214,.05+tw*.2,1.05,3.2);c.restore();c.restore()
     flakes(c,[(30,1350,700,-.6,17),(64,1660,720,.7,15)],t,'#7672A0',60);return fr.arr()
 def a7(t):
+    if 30<=t<87: from looks_b import a7_wall;return a7_wall(t-30)    # the cap goes back to its place. That's us
     if t<87: return a7_(int(round(float(np.interp(t,(0,14,34,44,62,86),(4,26,50,62,82,116))))))
     if t<135: return hookshot(t-87)
     from acts import a7_out;return a7_out(t-135)
