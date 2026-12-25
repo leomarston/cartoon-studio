@@ -131,7 +131,7 @@ def f3_(t):
     zz(c,tt) if t<T[1] else None
     return nend(fr,cam,t)
 def f4in(t):
-    fr=Frame('#000000');c=fr.c;w=5.;z=1.04+.0012*t;c.translate(960,540);c.scale(z,z);c.translate(-950,-560);hx,hy=KF(t,[(0,(1360.,330.)),(9,(720.,600.),'in'),(11,(690.,690.)),(13,(640.,672.),'io'),(15,(612.,690.),'in')]) if t<15 else KF(t,[(15,(612.,690.)),(17,(612.,690.)),(20,(700.,676.),'out'),(22,(700.,680.)),(29,(1420.,300.),'in'),(40,(1500.,240.))]);got=t>=15;ro=(6*sin(t*1.46)*(17<=t<22),0)
+    fr=Frame('#000000');c=fr.c;w=5.;z=1.06;c.translate(960,540);c.scale(z,z);c.translate(-950,-560);hx,hy=KF(t,[(0,(1360.,330.)),(9,(720.,600.),'in'),(11,(690.,690.)),(13,(640.,672.),'io'),(15,(612.,690.),'in')]) if t<15 else KF(t,[(15,(612.,690.)),(17,(612.,690.)),(20,(700.,676.),'out'),(22,(700.,680.)),(29,(1420.,300.),'in'),(40,(1500.,240.))]);got=t>=15;ro=(6*sin(t*1.46)*(17<=t<22),0)
     FX_,FY_,S_=1500.,905.,.94
     def out():
         c.drawPath(topath(np.array([(560,880),(1990,850),(1990,1240),(560,1240)])),fillp('#5F6E8B'));b=angler(t,sx=.66,look=(.75,.35),mouth='flat' if t<17 else 'grit',thread=t*.09)
@@ -139,7 +139,7 @@ def f4in(t):
         elif t>=17: p=ez('io',(t-17)/8.);k=t*.9;b.update(hF=(110-40*p+18*sin(k),-90,'fist',.1),hN=(40-60*p-18*sin(k),-84,'fist',-.2),lean=-.24*p,bend=-.12*p,earN=(.25*p,.4,1.05),earF=(.3+.4*p,.4,1.05))
         else: b.update(look=(.85,.2),eye=(1.08,1.08))
         c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#9AA4C8','#05060E')));shadow(c,FX_,FY_+2,90,10,'#0C0B14',.4);fluff(c,FX_,FY_,S_,w,-1,seed=1,**{**dict(btn=0,hide='ck'),**b});c.restore();h=(FX_-b['hF'][0]*S_,FY_+b['hF'][1]*S_);line_(c,[h,((h[0]+hx)/2,(h[1]+hy)/2+(70 if t<17 else 0)),(hx,hy-26)],4.)
-    behindteeth(c,t,0,1.02+.05*sin(t*.1),(0.,0.),out);tongueduck(c)
+    behindteeth(c,t,0,1.04,(0.,0.),out);tongueduck(c)
     sp=1.55 if t<22 else 1.55-.5*(t-22)/8.;q=(600.,ty(600)-26.) if not got else (hx-12,hy+26+3*sin(t*1.47));shad=ty(min(1000,q[0]));got and t>=22 or c.drawPath(topath(cr(ellp(q[0],shad+16,150,14),True)),fillp('#5E1826',.6));specs(c,q[0],q[1],-.10 if not got else .12*sin(t*1.3)+(.5*(t-22)/8. if t>=22 else 0),sp,w,.30);line_(c,[(hx+4,hy-26),(hx+120,hy-26-60*(t<17)-(26 if t>=17 else 0))],4.);hook(c,hx,hy,.2,1.5,w)
     if 22<=t: [dash(c,hx-160-60*i,hy+60+26*i,hx-60-40*i,hy+30+18*i,8,'#D9C6CE',.5) for i in range(3)]
     vigh(c,.72);return fr.arr()
@@ -178,7 +178,7 @@ def f5(t):
     return f5_(88+(t-136)*35/34.)
 def f5_(t):
     """third try: something big, and it is still attached"""
-    X=1190.;cam=cuts(t,[(0,(1000,770,1.40),(1004,768,1.50)),(74,(1010,790,1.75),(1014,790,1.80))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);m=mouthp(t,0);b=angler(t,sx=.60);hk=None;tt=t+20;X2=X;up=0.
+    X=1190.;cam=cuts(t,[(0,(1200,740,2.5),(1200,740,2.5)),(16,(1000,770,1.45),(1000,770,1.45)),(74,(1010,790,1.75),(1014,790,1.80))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);m=mouthp(t,0);b=angler(t,sx=.60);hk=None;tt=t+20;X2=X;up=0.
     if t<8: hk=cast(t,0,X);b.update(hF=(150,-150,'open',-.1),eF=.4,lean=.12)
     elif t<18: hk=(m[0]+20,m[1])
     elif t<58:
@@ -215,7 +215,7 @@ def f6(t):
 def bump_(t):
     """in the cloth, with every breath: his button"""
     import vrumm2 as V
-    cam=KF(t,[(0,(140,700,2.3)),(34,(132,704,2.55))]);w=LW*.9;fr,c=nbegin(cam);tt=t+42
+    cam=(136,702,2.42);w=LW*.9;fr,c=nbegin(cam);tt=t+42
     with nlayer(c): sleeper(c,tt,w);q=V.LASTIN[0]
     if q:
         x,y=MX0+q[0]*S0,905+q[1]*S0;tw=max(0,sin(pi*(t-9)/12.)) if 9<=t<21 else 0
