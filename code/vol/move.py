@@ -10,6 +10,7 @@ SP=dict(cut=[1.],
  pop=[-.14,-.18,.60,1.16,1.06,.97,1.0],
  even=[.25,.5,.75,1.])
 def mix_(a,b,u,k=None):
+    if a is None or b is None: return b if u>=.5 else a
     if isinstance(a,dict): return {q:mix_(a[q],b[q],u,q) for q in a}
     if isinstance(a,(tuple,list,np.ndarray)):
         if any(isinstance(z,str) for z in a) or any(isinstance(z,str) for z in b): return tuple((y if u>=.5 else x) if isinstance(x,str) else mix_(x,y,u) if not(k=='mouth') else mix_(x,y,min(1.,max(0,u))) for x,y in zip(a,b))
