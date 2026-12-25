@@ -434,4 +434,32 @@ def d1_tail(t):
     with stand(c,cam,fx-270,fz-60,k=.4,tint=NT): mote(c,0,0,1.6,4.8,-1,seed=2,look=(-.85,-.55),eye=(1.05,1.05),tuft=(.1+.35*w_,.4,1.05),hN=(-30,-22),hF=(30,-22),sy=1+.05*abs(w_))
     monster_away(c,cam,1360.,-1480.,t,1.08,NT,wag=w_,hd=(70-8*w_,-318+6*abs(w_),.92,5.,.55,.10-.05*w_))
     falling(c,t,24,81,.6);lens(c,fr,NIGHT,.6);return dw(fr.arr())
-SHOTS=[('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def heap(c,x,y,n,r,w=12.,k=.20,seed=0):
+    """a heap of thread, lying right in front of us. n turns, each a little askew"""
+    for i in range(n):
+        q=1-.5*(i/18.)**1.4;a=np.linspace(0,2*pi,34);cx=x+9*sin(i*2.3+seed);cy=y-i*w*1.02+4*cos(i*1.7);rr=r*q*(1+.05*sin(i*1.3))
+        L=[(cx+rr*cos(v),cy+rr*k*sin(v)+5*sin(2*v+i)) for v in a];P=Pen(c,w)
+        c.drawPath(topath(np.array(L)),fillp('#8A6A32'));P.stroke(cr(L[:-1],True,6),w+6,True,col=INK);P.stroke(cr(L[:-1],True,6),w-1,True,col='#D9AE57' if i%3 else '#C99A45')
+def f2_heap(t):
+    """t: 0..49. From the floor beside the hook. A thread that is longer than one thinks: at the fourth pull it stands before him like a wall"""
+    from shots3 import front
+    from fluff2 import hand
+    cam=Cam((1900,70,-2150),(1010,330,-1230),1180,3);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,left=-1500.);T=(7,17,28,38);n=sum(t>=q for q in T);u=t-T[n-1] if n else 0;nx=T[n]-t if n<4 else 99
+    e=0. if not n else (.30,.80,1.14,1.05,.98)[u] if u<5 else 1.;e=e if nx>3 or not n else (.06,.22,.62)[nx-1]
+    X,Z=690.,-1060.;blot(c,cam,X-60,Z,430,190,'#0C0B14',.55);br=.5+.5*sin(t*.12);op=.34+.04*br;s_=1.05;h=70+250*op;y=-(h+142)*s_
+    with stand(c,cam,X-420,Z+170,k=.3,tint=NT): vac(c,0,0,1.45,4.6,1,nohead=True,bag=.7+.4*br,pole=.1,plug=False,tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)])
+    with stand(c,cam,X,Z,k=.45,tint=NT): front(c,0,y,s_,op=op,sw=0.,lid=1.02,look=(0,0),pup=1.,snarl=0.,roll=t*.004)
+    HX,HZ=1330.,-1420.;blot(c,cam,HX,HZ,170,70,'#0C0B14',.5);jolt=n and u<4;sx=.86-.05*n+(.05*(u<2) if n else 0)
+    with stand(c,cam,HX,HZ,k=.4,tint=NT): fluff(c,0,0,1.5,5.,1,seed=1,**dict(btn=0,hide='ckn',turn=.25,sx=sx,sy=1.+(.05 if jolt and u<2 else -.03 if jolt else 0),lean=-.10*e,mouth='flat' if n<1 else 'o' if u<4 else 'grit' if u<8 else 'flat',m=.45,look=(.45,.62) if n<3 else (.30,.35),eye=(1.22,1.22) if jolt or n>3 else (1.,1.) if t not in(3,4) else (.05,.05),pup=.62 if jolt or n>3 else 1.,browa=(-.3*e,.3*e),brow=(.03,.03),earN=(-.38-.25*e,.3,1.02),earF=(.32+.25*e,.4,1.02),hF=(-96,-46,'fist',.1),fN=(-46,0,0.),fF=(46,0,0.),thread=t*.09))
+    F=cam.p(HX+70,120,HZ-50);S_=cam.p(HX+92,168,HZ-40);B=(F[0]+40+(1530-F[0])*e,F[1]+(560-F[1])*e-90*sin(pi*min(1,max(0,e))));k=1.05+1.35*max(0,e)
+    hx,hy=760.,1000.
+    def th(L,w=10.): L=cr(L,False,8);P=Pen(c,w);P.stroke(L,w+6,False,col=INK);P.stroke(L,w-1,False,col='#D9AE57')
+    N=(0,3,7,12,18)[n] if u>=2 or not n else (0,3,7,12,18)[n-1]
+    hk=Pen(c,9.);H=cr([(300,1010),(250,930),(330,868),(430,900),(440,968),(404,1000)],False,8);hk.stroke(H+np.array([10,16]),22,False,col='#0C0B14');hk.stroke(H,32.,False);hk.stroke(H,19.,False,col='#D8D2C4')
+    if N: heap(c,hx,hy,N,300+16*n,24.,.21)
+    top=hy-max(0,N-1)*24.5
+    if n: th([B,((B[0]+hx+150)/2,(B[1]+top)/2+60*(1-e)),(hx+60,top-8),(hx-70,top+20)],16.)
+    th([F,((F[0]+B[0])/2,(F[1]+B[1])/2+26*(1-min(1,e))),B],8.+6*max(0,e))
+    c.saveLayer(None,skia.Paint(ColorFilter=NT));P=Pen(c,6.2);P.tube([S_,((S_[0]+B[0])/2+26,(S_[1]+B[1])/2-34),B],(40,54+10*e,40*k),FU,ends=(True,False));hand(P,B[0],B[1],.15+.5*e,'fist',1,1.55*k,FU);c.restore()
+    lens(c,fr,NIGHT,.7);return fr.arr()
+SHOTS=[('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

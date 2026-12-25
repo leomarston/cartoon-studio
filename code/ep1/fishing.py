@@ -83,6 +83,10 @@ def f2(t):
     if t<62:                                                     # one sees the wind
         for i in range(9): u=((hs(i,1)+t*.05*(1 if v>0 else -1))%1);y=800+190*hs(i,3);x=880+620*u;a=.5*abs(v)*sin(pi*u);dash(c,x,y,x+90,y-4,5,'#C9D3EA',a)
     return nend(fr,cam,t)
+f2_=f2
+def f2(t):
+    if t<45: return f2_(t)
+    from looks import f2_heap;return f2_heap(t-45)                # from the floor: the heap
 def mouthp(t,j): return MX0+(150+205)*S0,905-(78-52)*S0-10
 def angler(t,**k): return {**dict(sx=.72,mouth='flat',look=(.8,.05),eye=(bl(t,40),)*2,earN=(-.36,.3,1.),earF=(.26,.25,1.),hN=(-4,-62,'fist',-.3),hF=(96,-70,'fist',.1),eN=.9,eF=-.8,over='F',sy=.94),**k}
 def cast(t,t0,X,s=1.15):
