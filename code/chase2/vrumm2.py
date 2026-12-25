@@ -6,6 +6,7 @@ EN,ENL,END='#5F9E95','#8CC4B8','#3F756E';GU,GUL,GUD='#55515F','#7C7889','#37333F
 VB=dict(hx=70.,hy=-62.,hr=0.,jaw=.06,look=(.4,.2),pup=1.,lid=(.36,.36),lida=(.30,.30),low=0.,lamp=1.,bag=1.,bagx=0.,bagsway=0.,pole=0.,wheel=0.,sx=1.,sy=1.,lean=0.,tail=None,plug=True,spin=0.,dizzy=0.,roll=0.,inside=(),nk=1.,nd=0.,tongue=0.,snarl=0.,rear=0.)
 HS=1.16                                                      # the head is the biggest thing about him
 BSC=.84
+LASTIN=[None]                                                # where the last thing in the bag was drawn (own coordinates)
 def rot(L,a,ox=0,oy=0,s=1.): ca,sa=cos(a),sin(a);return [(ox+(q[0]*ca-q[1]*sa)*s,oy+(q[0]*sa+q[1]*ca)*s,*q[2:]) for q in L]
 def ell(x,y,rx,ry=None,n=12,a=0.): ry=rx if ry is None else ry;return rot([(rx*cos(t),ry*sin(t)) for t in np.linspace(0,2*pi,n,endpoint=False)],a,x,y)
 def wheel(P,x,y,r,a):
@@ -76,7 +77,9 @@ def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
     X=P.shape(bag,BA)
     def ins():
         for o in(.30,.62): P.stroke(cr([G(-.02,8),G(.25,b(84)*o),G(.55,b(136)*o),G(.85,b(130)*o),G(1.08,b(30)*o)],False),P.w*.8,False,(.1,.1),BAD)
-        for kind,t,o,r in p['inside']: q=G(t,b(o));P.shape(ell(q[0],q[1],r,r*.86,a=ta),BAL,P.w*.7,line=False);P.stroke(cr(ell(q[0],q[1],r,r*.86,a=ta),True),P.w*.7,True)
+        for kind,t,o,r in p['inside']:
+            q=G(t,b(o));LASTIN[0]=q;P.shape(ell(q[0],q[1],r,r*.86,a=ta),BAL,P.w*.7,line=False);P.stroke(cr(ell(q[0],q[1],r,r*.86,a=ta),True),P.w*.7,True)
+            if kind=='btn': P.stroke(cr(ell(q[0],q[1],r*.70,r*.60,a=ta),True),P.w*.6,True,col=BAD);[P.fill(ell(q[0]+sg*r*.22,q[1]+sg*r*.16,r*.12,r*.12,8),BAD) for sg in(-1,1)];P.line([(q[0]-r*1.1,q[1]+r*.3),(q[0]-r*1.7,q[1]+r*1.0)],P.w*.7,(.2,.6),BAD);P.line([(q[0]+r*1.0,q[1]+r*.5),(q[0]+r*1.5,q[1]+r*1.2)],P.w*.7,(.2,.6),BAD)
     P.clip(X,ins);P.shape(rot([(-13,-13),(3,-13),(7,-2),(7,9),(-13,11)],0,*G(.50,b(76))),BAL,P.w*.7);[P.line([(G(.50,b(76))[0]+q,G(.50,b(76))[1]-13),(G(.50,b(76))[0]+q-1,G(.50,b(76))[1]-19)],P.w*.6,(0,0)) for q in(-9,-2,4)]
     q=S[6];P.tube([(q[0]-nx*14,q[1]-ny*14),(q[0]+nx*20,q[1]+ny*20)],(13,13),GU);P.tube([S[7],top,(top[0]+cos(ta)*34,top[1]+sin(ta)*34),(top[0]+cos(ta-.5)*72,top[1]+sin(ta-.5)*72)],(22,26,26,22),RU)
     # motor
