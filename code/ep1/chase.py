@@ -217,6 +217,7 @@ def c5(t):
         xx=KF(t,[(11,e-120),(15,e+34,'out'),(18,e+16),(23,e-6,'io'),(30,e+12),(38,e-14),(46,e+4),(54,e-20),(62,e-12)])+(1.6*sin(t*3.1) if t>20 else 0);yy=KF(t,[(11,634.),(13,622.),(15,650.,'in'),(200,650.)]);a=KF(t,[(11,.45),(15,1.36,'out'),(200,1.36)])+(.05*sin(t*.9) if t>18 else 0);kk=t*1.45;st=1 if t>=20 else 0
         # feet: two of them, very busy, his back end round and in the way
         b=dict(mouth='grit',eye=(1.1,1.1),look=(.8,.0),pup=.6,earN=(.25,.2,1.05),earF=(.35,.2,1.05),hN=(-60+20*sin(t*.8),-226,'flat',.2),hF=(104-20*sin(t*.8),-232,'flat',-.2),eN=-.6,eF=.6,fN=(-40-16*cos(kk),14+18*sin(kk),.5*sin(kk)),fF=(40+16*cos(kk),14-18*sin(kk),-.5*sin(kk)),sway=-1.6*st+.6*sin(t*2.),thread=t*.9,sy=1+(.10+.02*sin(t*2.6))*st,sx=1-.05*st)
+        cq=KF(t,[(11,(e-40,560.,-.2)),(14,(e+70,690.,1.4),'in'),(19,(e+196,686.,3.6),'out'),(200,(e+196,686.,3.6))]);crumbck(c,cq[0],cq[1],64*fs(714)/BS*1.15,cq[2])       # the cookie goes first
         stuck(c,xx,yy,Q,t,a,w,**b)
     shadow(c,e-20,720,120,12,a=.4) if t>=13 else None
     if t>=9: fringe(c,cam,SX0,wd,t,he if t>=11 else None)
@@ -287,11 +288,11 @@ def rollx(t): return 2260-19.5*t+.055*t*t
 def c8(t):
     """through the whole room, on its edge"""
     if t>=88: return watch(t-88)
-    bx_=rollx(t);cam=(bx_+KF(t,[(0,-150.),(88,60.,'io')]),842,2.35);on=1360<bx_<1530;T0=next(i for i in range(200) if rollx(i)<1530);T1=next(i for i in range(200) if rollx(i)<1360);dip=KF(t,[(T0,0.),(T0+3,.55,'out'),(T1,.55),(T1+4,0.)]);hopb=5*sin(pi*(t-T0)/5.) if T0<=t<T0+5 else 0;fr,c=dbeg(cam,dip);y=946.
+    bx_=rollx(t);cam=(bx_+KF(t,[(0,-96.),(88,34.,'io')]),905,3.9);on=1360<bx_<1530;T0=next(i for i in range(200) if rollx(i)<1530);T1=next(i for i in range(200) if rollx(i)<1360);dip=KF(t,[(T0,0.),(T0+3,.55,'out'),(T1,.55),(T1+4,0.)]);hopb=5*sin(pi*(t-T0)/5.) if T0<=t<T0+5 else 0;fr,c=dbeg(cam,dip);y=946.
     bshadow(c,bx_,y,BR_);[dash(c,bx_+34+30*i,y-14-13*i,bx_+90+48*i,y-14-13*i,3.6,'#FFE9A8',.5) for i in range(3)];lean=.10*sin(t*.16);button3(c,bx_,y,BR_*1.12,pi/2-lean,1.28+.12*sin(t*.11),(2260-bx_)/BR_,3.4,hopb)
     if T0<=t<T0+8: [Pen(c,3.).stroke(np.array([(bx_+sg*cos(a)*r*1.5,y+4+sin(a)*r*.32) for a in np.linspace(-.5,.5,7)]),3.*(1-(t-T0)/8.)+.5,False,(.4,.4),col='#FFF4DC') for sg in(-1,1) for r in(34+4*(t-T0),52+4*(t-T0))]
     lit=1020<bx_-(-200)<2100 and hs(int(t/9),3)>.45
-    if lit and t%9<5: twinkle(c,bx_+10,y-BR_*2.1,[8,15,18,13,6][t%9],t*.1,'#FFF1C0',2.6)
+    if lit and t%9<5: twinkle(c,bx_+9,y-BR_*1.9,[4,8,10,7,3][t%9],t*.1,'#FFF1C0',1.2)
     return dend(fr,cam,t)
 def watch(t):
     """both of them. Nobody breathes"""
@@ -306,7 +307,7 @@ def spin(t,T=30,E=78):
     if t<T: return pi/2-.10,1.25
     u=(t-T)/float(E-T);u=min(1.,u);th=(pi/2-.10)*(1-u)**.62;ph=1.25+ (9*u+16*u**3.2+0*u)*1.6;return th if u<1 else 0.,ph
 def c9(t):
-    cam=KF(t,[(0,(2880,650,1.22)),(22,(2880,652,1.22)),(46,(2925,842,2.5),'io'),(110,(2928,846,2.62))]);fr,c=dbeg(cam);w_=LW*min(1.,2./cam[2])
+    cam=KF(t,[(0,(2880,650,1.22)),(22,(2880,652,1.22)),(48,(2930,932,4.1),'io'),(110,(2932,934,4.3))]);fr,c=dbeg(cam);w_=LW*min(1.,2./cam[2])
     x=KF(t,[(0,2230.),(30,BP[0],'out')]);y=KF(t,[(0,1006.),(30,BP[1],'io')]);L=((x-3180)/760.,.7)
     fringe(c,cam,SX0,0.,t,peeker(c,cam,t,1.,(min(.9,max(.45,-L[0]*1.2)),.75)),1.)
     k=dict(hd='34',hx=120,hy=-256,hr=.14,look=(KF(t,[(0,(-.5,.9)),(30,(.65,.85))])),lid=(.0,.0),lida=(-.1,-.1),pup=.75,jaw=.08,bag=.62,pole=.05,tail=TAILR,snarl=0.);mon(c,MX5,MY5,ms(MY5),1,0,w=4.6,**k)
