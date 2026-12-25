@@ -2,7 +2,7 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ink'))
 from ink import *
 FU,FUD='#A596C4','#7F6FA3';LI='#E6DDEE';PK,PKD='#7B689D','#5A4368';CA,CAL,CAD='#3F86B5','#7DB9DC','#27587E';MO,TO='#5A1628','#D8596B';WH='#FBF7EE'
-BASE=dict(bend=0.,sx=1.,sy=1.,taper=.10,lean=0.,up=0.,rot=0.,earN=(-.30,.45,1.),earF=(.16,.35,.96),eye=(1.,1.),es=1.,look=(.15,.1),pup=1.,lid=(0.,0.),lida=(0.,0.),low=(0.,0.),brow=(0.,0.),browa=(0.,0.),browk=0.,mouth='smile',m=1.,puff=0.,chew=0.,hN=(-86,-26,'rest',0.),hF=(112,-34,'rest',0.),eN=1.,eF=-1.,fN=(-26,0,0.),fF=(44,-3,0.),legs=True,cap=(0,0,0.),thread=0.,sway=0.,hide='',shad=False,over='',btn=11.,turn=None,nod=None,stance=1.)
+BASE=dict(bend=0.,sx=1.,sy=1.,taper=.10,lean=0.,up=0.,rot=0.,earN=(-.30,.45,1.),earF=(.16,.35,.96),eye=(1.,1.),es=1.,look=(.15,.1),pup=1.,lid=(0.,0.),lida=(0.,0.),low=(0.,0.),brow=(0.,0.),browa=(0.,0.),browk=0.,mouth='smile',m=1.,puff=0.,chew=0.,hN=(-86,-26,'rest',0.),hF=(112,-34,'rest',0.),eN=1.,eF=-1.,fN=(-26,0,0.),fF=(44,-3,0.),legs=True,cap=(0,0,0.),thread=0.,sway=0.,hide='',shad=False,over='',btn=11.,form=1.,turn=None,nod=None,stance=1.)
 HANDS=dict(
  open=([(0,-9),(9,-13),(13,-26),(18,-37),(27,-37),(28,-26),(27,-17,0),(40,-24),(55,-29),(62,-23),(56,-15),(41,-9,0),(58,-8),(69,-1),(60,7),(41,5,0),(53,12),(58,21),(49,26),(33,19),(16,15),(0,10)],[[(12,-6),(18,2),(17,10)]]),
  fist=([(0,-9),(9,-17),(24,-20),(37,-13),(42,0),(38,13),(24,19),(9,15),(0,10)],[[(41,-3),(33,-4),(26,-3)],[(41,6),(33,6),(27,6)],[(14,-15),(24,-9),(28,-1),(20,2)]]),
@@ -32,6 +32,12 @@ def body(sway=0.,seed=0):
         if i in WI: O[-1:]=[(*q(b-3+9+s_w,1+h+WI[i]),0),(*q(b-2,1+h*.42),0)]
     return O
 FUZZ=[([(-78,-120),(-68,-112),(-66,-100)],),([(-70,-86),(-58,-80),(-54,-68)],),([(-46,-150),(-38,-142),(-38,-130)],),([(-56,-48),(-44,-46),(-36,-36)],),([(-20,-34),(-10,-32),(-4,-24)],),([(-14,-196),(-8,-188),(-10,-178)],),([(-84,-92),(-74,-90),(-70,-80)],)]
+LIGHT=[1.,-1.]                                               # where the light comes from: right, above
+def formshade(c,B,flip,k=1.,dx=30.,dy=26.,rim=True,rr=7.):
+    """what is turned away from the light, in one flat tone with the edge of his own lobes; and a thin bright rim on the other side"""
+    if not isinstance(B,skia.Path): B=topath(np.asarray(B)[:,:2])
+    lx,ly=LIGHT[0]*(1 if flip>0 else -1),LIGHT[1];A=skia.Path();A.addPath(B);A.offset(lx*dx,ly*dy);q=skia.Op(B,A,skia.PathOp.kDifference_PathOp);q and c.drawPath(q,skia.Paint(AntiAlias=True,Color=C('#6B5796',.42*k)))
+    if rim: A=skia.Path();A.addPath(B);A.offset(-lx*rr,-ly*rr*1.15);q=skia.Op(B,A,skia.PathOp.kDifference_PathOp);q and c.drawPath(q,skia.Paint(AntiAlias=True,Color=C('#CDBFE6',.62*k)))
 def clip_(P,x,y,a,s=1.):
     """a paper clip that has been in there for years"""
     ca,sa=cos(a),sin(a);X=cr([(x+(q[0]*ca-q[1]*sa)*s,y+(q[0]*sa+q[1]*ca)*s) for q in((-6,14),(-8,-14),(0,-22),(9,-14),(9,18),(2,26),(-5,20),(-4,-8),(1,-12),(4,-8),(4,12))],False,6);P.stroke(X,3.2+P.w*1.3,False);P.stroke(X,3.2,False,col='#C9C3B4')
@@ -56,11 +62,16 @@ def head(p,flip):
     lx,ly=p['look'];free=p['turn'] is None and not p['over'];T=(_i(lx,(-1,-.45),(-.5,.32),(0,.88),(.35,1.),(1,1.45)) if free else 1. if p['turn'] is None else p['turn']);N=(_i(ly,(-1,.42),(0,0),(.35,-.08),(1,-.5)) if free else 0.) if p['nod'] is None else p['nod']
     key=CLK[2];CLK[2]+=1;o=_ST.get(key);v=0.
     if CLK[0] is not None:
-        if o and o[0]==CLK[0] and o[1]==CLK[1]-1:
+        if o and o[0]==CLK[0] and o[1]==CLK[1]:                  # the same drawing again, for a second frame
+            p['turn'],p['nod']=o[2],o[3]
+            if free: p['look']=(max(-1,min(1,lx-.30*(o[2]-1))),max(-1,min(1,ly+.35*o[3])))
+            return o[5]
+        if o and o[0]==CLK[0] and 1<=CLK[1]-o[1]<=2:
+            dt=CLK[1]-o[1]
             t0,n0=o[2],o[3]
             if o[4]!=flip: t0=-t0                                # he has turned round: the head comes after, past us
-            a=.36 if free else .5;v=(T-t0)*a;T=t0+v;N=n0+(N-n0)*.34
-        _ST[key]=(CLK[0],CLK[1],T,N,flip)
+            a=1-(1-(.36 if free else .5))**dt;v=(T-t0)*a;T=t0+v;N=n0+(N-n0)*(1-.66**dt);v/=dt
+        _ST[key]=(CLK[0],CLK[1],T,N,flip,v)
     if abs(T-1)<.012: T=1.
     if abs(N)<.012: N=0.
     p['turn'],p['nod']=T,N
@@ -80,7 +91,9 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     if 'n' in back: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
     'e' in p['hide'] or ear(P,eb_[0],-198+6*nd,*p['earN'])
     # the ball
-    B=P.shape(body(p['sway'],seed),FU);tp_=0. if tn==1 else 86*(sin(math.radians(YAW*tn))-sin(math.radians(YAW)));P.fill([(q[0]+tp_,q[1]-16*nd,*q[2:]) for q in[(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)]],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;ck=onball(tn,-70.);bk=onball(tn,-34.);'k' in p['hide'] or ck[2]<-1.35 or clip_(P,*at(ck[0],-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(bk[0],-104-12*nd);bw_=1. if tn==1 else max(.0,min(1.06,bk[1]))
+    B=P.shape(body(p['sway'],seed),FU);tp_=0. if tn==1 else 86*(sin(math.radians(YAW*tn))-sin(math.radians(YAW)));P.fill([(q[0]+tp_,q[1]-16*nd,*q[2:]) for q in[(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)]],LI,1.,B)
+    if p['form']>0: formshade(c,B,flip,p['form']);P.stroke(B,None,True)
+    [P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;ck=onball(tn,-70.);bk=onball(tn,-34.);'k' in p['hide'] or ck[2]<-1.35 or clip_(P,*at(ck[0],-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(bk[0],-104-12*nd);bw_=1. if tn==1 else max(.0,min(1.06,bk[1]))
     if bk[2]<-1.38: pass                                         # round the corner
     elif p['btn']>0:
         r_=p['btn'];P.shape([(bx_+r_*bw_*cos(a),by_+r_*sin(a)) for a in np.linspace(0,2*pi,10 if r_<12 else 16,endpoint=False)],'#C9A24A',P.w*.7)
