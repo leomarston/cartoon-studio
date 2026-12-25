@@ -21,6 +21,7 @@ def mbig(c,t,x=560,y=960,s=1.62,**k): shadow(c,x+50,y+2,300,20,'#4A4460',.5);ret
 # ------------------------------------------------------------------ 1: hrrm
 def d1(t):
     if t<24: f=d1_(0,t);return f
+    if t>=84: from looks import d1_tail;return d1_tail(t-84)
     return d1_(t-24)
 def d1_(t,z0=24.):
     """that's how they slept. Then the back end goes home, behind his own head, before he wakes up properly. By B: 0-24"""

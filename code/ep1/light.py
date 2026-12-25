@@ -249,6 +249,7 @@ def l10_(t):
 ROT_=[-24.]
 PT=[(0,0.),(6,0.),(15,1.,'in'),(17,1.),(23,.52,'out'),(29,1.,'in'),(60,1.),(74,.0,'io'),(90,-.6)]
 def l11(t):
+    if t>=15: from looks import l11_front;return l11_front(t-15)
     cam=KF(t,[(0,(850,700,1.36)),(84,(850,696,1.42))]);fr,c=nbegin(cam,1.);u=KF(t,PT);hit=sum(math.exp(-(t-T)*.42)*cos((t-T)*.9) for T in(15,29) if t>=T);pr=.012 if u>.95 else 0.
     with nlayer(c): things(c,False);parked(c,t,hy=-66+(7*hit+4*(u>.95)),hr=.03*hit+pr,pole=.05*hit,bagsway=.08*hit);[puff(c,1010+q_,650+6*k_,46,(t-T)/13.,3+k_,4.,col='#E4DEEA',sh=SNC) for T in(15,29) for k_,q_ in enumerate((-70,96)) if 0<=t-T<13]
     f=door(nend(fr,cam,t,1.,34),cam);px,py=1004,664+10*hit*1.0+(4 if u>.95 else 0)

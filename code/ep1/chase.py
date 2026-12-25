@@ -141,6 +141,7 @@ CAM3=(1600,600,.88)
 ML,MX3=1440.,2210.
 def c3(t):
     """in full flight onto the plank that talks. Half a second. Then slippers"""
+    if t<20: from looks import c3_run;return c3_run(t)
     if 82<=t<120: return dead(t-82)                          # from the floor: two who aren't there
     T=20;P_=32;S0=46;cam=CAM3;dip=math.exp(-(t-T)*.22)*cos((t-T)*.9) if t>=T else 0.
     v=33.;sx_=120+v*(t-S0);st=(t-S0)*v/(HU.STRIDE*1.12)+.42;TS=S0+26;dip=dip if t<TS else math.exp(-(t-TS)*.2)*cos((t-TS)*.8);cam=shake(cam,t,10*math.exp(-(t-T)*.4) if T<=t<T+8 else 0);fr,c=dbeg(cam,max(0.,dip))
