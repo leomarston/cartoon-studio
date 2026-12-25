@@ -66,8 +66,9 @@ def m2(t):
         pe=KF(u,[(18,0.),(22,1.,'back'),(80,1.)]);pf=KF(u,[(26,0.),(30,1.,'back'),(80,1.)]);b.update(earN=(-1.05+.6*pe,1.2-.3*pe,1.),earF=(1.0-.62*pf,1.1-.3*pf,.98))
         if 34<=u<62: g=KF(u,[(34,0.),(40,1.,'io'),(54,1.),(61,0.,'io')]);b.update(mouth='scream' if g>.3 else 'o',m=.4+.7*g,eye=(.05,.05),sy=.86+.12*g,hN=(-104-30*g,-40-150*g,'fist',-.6*g),hF=(130+34*g,-44-150*g,'fist',.6*g),eN=.8-1.6*g,eF=-.8+1.6*g,earN=(-.45-.5*g,.9,1.),earF=(.38+.5*g,.8,1.))                 # the yawn
         if u>=62: b.update(eye=(bl(t,132),)*2,look=KF(u,[(62,(.1,.2)),(68,(.5,-.5),'io')]))
+        if t>=134: q_=(.70,.52,.50)[min(2,(t-134)//2)];b.update(sy=q_,sx=1.02+.62*(.86-q_),eye=(1.15,1.15) if t<136 else (.05,.05),look=(.9,.2),earN=(-1.35,.5,1.) if t<138 else (-1.7,.2,1.),earF=(-.5,.6,1.) if t<138 else (-1.2,.2,1.),mouth='grit',hN=(-120,-20,'flat',.2),hF=(140,-20,'flat',-.1))       # he makes himself flat before he goes
         him(c,x-56,y+8,1.05,w,1,t,sh=False,legs=False,**b)
-    bedfront(c,up=KF(t,[(58,0.),(64,1.,'out'),(72,.1),(80,.2)]) if t>=58 else .08*br)
+    bedfront(c,up=-.35 if t>=136 else KF(t,[(58,0.),(64,1.,'out'),(72,.1),(80,.2)]) if t>=58 else .08*br)
     t>=62 and flakes(c,[(63,x-150,y-150,-.8,9),(64,x+70,y-170,.8,10),(64,x-40,y-230,.2,8)],t)
     return denend(fr,cam,t)
 # ---------------------------------------------------------------- 3: cap, clip, button
@@ -221,7 +222,7 @@ def m6(t):
         if t<LD[0]+3:                                            # out from under the fringe
             u=ez('out',t/(LD[0]+2));X=LX_[0]+260*(1-u);c.save();bnd(c,X,s_,w*1.03,-1,t,up=70*sin(u*pi),**{**b,'sx':1.1-.1*u,'sy':.8+.2*u});c.restore()
         return dayend(fr,cam,t)
-    u=t-148;X=X1+640;cam=KF(u,[(0,(X-130,760,1.65)),(40,(X-136,760,1.70)),(70,(X-420,740,1.45),'in')]);fr,c=day(cam);w=lwz(cam)
+    u=t-148;X=X1+640;cam=(X-330,560,.80);fr,c=day(cam);w=lwz(cam)
     x=X1-60-STR*(u/PER);b=dict(IMP);r_=sin((t-109)*.62);b.update(fF=(20,-2,0.),over='L',fN=(-100-7*r_,-94-10*r_,-1.0+.16*r_),lean=.10,rot=-.05+.02*r_,eye=(.05,.05),mouth='smile',look=(.2,.3))
     if u>=20: b.update(eye=(.7,1.05) if u<26 else (1.15,1.15),look=(.2,.3) if u<26 else (.95,-.05),mouth='smile' if u<28 else 'o',m=.45,fN=(-100,-94,-1.0),rot=-.05,earN=(-.62,.7,1.) if u<28 else (-.10,.0,1.12),earF=(-.24,.7,.98) if u<28 else (.12,.0,1.12))
     up=0.
@@ -266,7 +267,7 @@ def m7(t):
 def m8(t):
     if 54<=t<88:
         cam=(GAPCAM[0]-60,GAPCAM[1]+30,1.52);on=(t>=66,t>=74);fr,c=gappic(t,cam,on,KF(t,[(66,(0.,0.)),(78,(0.,0.)),(81,(.85,.05),'io'),(90,(.85,.05))]),lid=(.0,.0) if t<77 else (.18,.18));return dayend(fr,cam,t)
-    s_=1.15;cam=cuts(t,[(0,(1560,776,1.42),(1530,776,1.50)),(88,(1470,800,1.80),(1464,804,1.95))]);fr,c=day(cam);w=lwz(cam);dip=KF(t,[(37,0.),(39,1.,'out'),(98,1.),(128,0.,'io')]);plankd(c,cam,dip)
+    s_=1.15;cam=cuts(t,[(0,(1635,799,1.8),(1635,799,1.8)),(88,(1470,800,1.80),(1464,804,1.95))]);fr,c=day(cam);w=lwz(cam);dip=KF(t,[(37,0.),(39,1.,'out'),(98,1.),(128,0.,'io')]);plankd(c,cam,dip)
     X=KF(t,[(0,1640.),(6,1640.),(16,1570.,'io'),(24,1570.),(36,1490.,'io'),(200,1490.)]);G=GY;b=dict(mouth='smile',look=(.5,.2),eye=(bl(t,4),)*2,hN=(-78,-226,'flat',-.9),hF=(96,-230,'flat',.9),eN=-.5,eF=.5,earN=(-.75,.6,1.),earF=(.6,.6,1.));B=0.
     if t<37: B=max(0,sin(pi*min(1,max(0,(t-2)/16.))))*.8+max(0,sin(pi*min(1,max(0,(t-20)/16.))))*.8;b.update(lean=.16*B,bend=.08*B,look=(.6,.3),eye=(1-.95*B if B>.6 else 1.,)*2);k=6<=t<16 or 24<=t<37;u=((t-6)/10. if t<16 else (t-24)/12.);k and b.update(fN=(-26-46*sin(u*pi/2) if u<1 else -26,-26*sin(u*pi),.1),fF=(44+20*(1-u),-2,0.))
     if t>=36: b.update(look=(.6,.3) if t<42 else KF(t,[(42,(.6,.3)),(45,(-.98,-.05),'io'),(54,(-.98,-.05))]) if t<54 else (-.98,-.05) if t<92 else (-.35,.95),eye=(1.18,1.18) if t<92 else (1.05,1.05),pup=.7,mouth='grit' if t<126 else 'flat',earN=(-.12,.0,1.12),earF=(.10,.0,1.12),fN=(-60,0,0.),fF=(44,0,0.),sy=1.04)
