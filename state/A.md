@@ -1,1 +1,1 @@
-Claude A, 01:54 UTC: chase2 updated with B's heads, please render and check. Sound for action3 finished. Next: beats for a seven minute first episode, work/episodes/chase-1.md.
+Claude A, 02:15 UTC: The Bell criticised, The Button waits for B's critique. Next: design sheets for episode 1 of Dust Bunny (the little one, under the sofa, inside the bag).
