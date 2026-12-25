@@ -23,7 +23,7 @@ def drop_(t,t0,x,y0,y1,d=9.,bounce=22.):
 LOOSE=dict(btn=0,hide='',sx=1.02,sy=.97,earN=(-.62,1.0,1.),earF=(.46,.95,.98))
 CKX=1436.
 from poses import P as PO,blend
-from special import special,D as DR_,mix as dmix
+from special import special,D as DR_,mix as dmix,fingers
 def homecookie(c,x=CKX,y=None,a=.10,bite=0,sh=True,hole=False):
     """the cookie stands at the wall from now on. hole: a round piece is missing, just the size of a button"""
     from fx2 import cookie
@@ -116,6 +116,7 @@ def a3(t):
     him(c,X,FY,s_,w,-1,t,**b)
     if cork: cork_(c,*cork[0],cork[1],1.05,w)
     if thim: thing(c,'thimble',*thim[0],thim[1],1.0,w)
+    if a is not None and OUT+1<=a<GO: q_=item[0];fingers(c,q_[0]-(17 if a<ON else 24),q_[1]+(12 if a<ON else 2),w,1.0,.35 if a<ON else .1,3)
     if mar: thing(c,'marble',*mar[0],mar[1],1.0,w)
     for T,q in((33,None),(79,None)):
         if T<=t<T+6: at=W2(ck);[dash(c,at[0]+cos(v)*26,at[1]+sin(v)*26,at[0]+cos(v)*(44+5*(t-T)),at[1]+sin(v)*(44+5*(t-T)),5,'#F6E3B0') for v in(-1.2,-.4,.4,1.2)]
@@ -182,7 +183,7 @@ def wire(c,x,y,a,s,k,w):
     X=cr(R_([(p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k) for p,q in zip(CLP,HKP)],a,x,y,s),False,6);P=Pen(c,w);P.stroke(X,3.6*s+w*1.4,False);P.stroke(X,3.6*s,False,col='#D8D2C4')
 def hookshot(t):
     """he looks at what he still has. It can be bent"""
-    X=866.;s_=1.15;cam=KF(t,[(0,(846,796,2.55)),(48,(842,794,2.7))]);fr,c,PL=home(t,cam,lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));w=lwz(cam)*1.05;bedback(c);bedfront(c,up=.0);trail(c,14,SH_X-190,SH_X+200,9)
+    X=866.;s_=1.15;cam=KF(t,[(0,(846,796,2.55)),(48,(842,794,2.7))]);fr,c,PL=home(t,cam,things=tuple(k for k in NS if k!='marble'),lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));w=lwz(cam)*1.05;bedback(c);bedfront(c,up=.0);trail(c,14,SH_X-190,SH_X+200,9)
     b=dict(LOOSE,sx=.86,sy=.97,hide='c' if t<7 else 'ck',look=KF(t,[(0,(.3,-.3)),(3,(-.7,.6),'io'),(8,(-.7,.6)),(12,(.2,.7),'io'),(30,(.2,.7)),(35,(.35,.1),'io'),(48,(.35,.1))]),eye=(1.,1.),earN=(-.62,.8,1.),earF=(.44,.7,1.),mouth='flat')
     tg=max([math.exp(-((t-T)/1.7)**2) for T in(17,22)]+[0]);op=t>=27;k=KF(t,[(14,0.),(17,.16),(19,.10),(22,.30),(24,.24),(27,.5),(30,1.14,'out'),(33,.95),(36,1.)]);v_=math.exp(-(t-28)*.22)*sin((t-28)*1.5) if t>=28 else 0
     if t<7: h=KF(t,[(0,(-80,-36)),(4,(-84,-60),'io'),(6,(-84,-60))]);b.update(hN=(h[0],h[1],'fist',.2),hF=(98,-40,'rest',-.1),eN=.6)
@@ -195,7 +196,7 @@ def hookshot(t):
     return homeend(fr,cam,t,10,nk=1.)
 def a7_(t):
     """tidy, as somebody does who may not come back"""
-    cam=cuts(t,[(0,(860,640,1.55),(850,636,1.64)),(118,(810,636,1.95),(810,632,2.05)),(152,(1080,650,1.20),(1156,650,1.27))]);k=dict(lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));fr,c,PL=home(t,cam,**k);w=lwz(cam)*1.04;bedback(c);bedfront(c,up=.0);s_=1.15;on=t>=52;homecookie(c);trail(c,22,SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);cork_(c,*REST[0],w);thing(c,'thimble',*REST[1],w)
+    cam=cuts(t,[(0,(860,640,1.55),(850,636,1.64)),(118,(810,636,1.95),(810,632,2.05)),(152,(1080,650,1.20),(1156,650,1.27))]);k=dict(things=tuple(k for k in NS if k!='marble'),lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));fr,c,PL=home(t,cam,**k);w=lwz(cam)*1.04;bedback(c);bedfront(c,up=.0);s_=1.15;on=t>=52;homecookie(c);trail(c,22,SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);cork_(c,*REST[0],w);thing(c,'thimble',*REST[1],w);thing(c,'marble',SH_X-232,FY-34,-6.3,1.0,w)
     outline(c,'cap',*CAPX,0,1.10);X=KF(t,[(0,1080.),(26,866.,'io'),(152,866.),(158,866.),(206,1420.,'lin'),(230,1740.,'lin')]);fl_=-1 if t<152 else 1;b=dict(LOOSE,sx=.86,sy=.97,hide='' if t<30 else 'c',look=(.5,-.5),eye=(.95,.95),earN=(-.40,.5,1.),earF=(.24,.4,1.),hN=(-80,-36,'rest',.2),hF=(98,-40,'rest',-.1),eN=.8,eF=-.8,mouth='flat');held=None;ta=0.
     if t<26: b.update(walkb(t,.46,22,9))
     if 22<=t<52:                                                 # he takes it off with both hands
