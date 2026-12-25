@@ -156,47 +156,55 @@ def roll(p, a):
         p.shape("M 10,-70 L 60,-96 L 92,-70 L 84,-30 L 40,-24 Z", C['hair'])
 
 # ------------------------------------------------------------------ the twister
-def twister(p, a, k=1.0, eyes=True, v=0.0, tick=0):
-    """Gale as a storm: a bent funnel, ribbons of coat and cloud climb it in a spiral. a = angle in degrees"""
-    A=math.radians(a); H=690
-    def w(u): return 12+92*k*u+236*k*u**2.1                                             # half width at height u
-    def sw(u): return (46*math.sin(A*.37+u*3.4)*u*(1.15-u)+26*v*math.sin(A*.5)*u)       # the funnel bends
-    def pt(u,th): return (sw(u)+w(u)*math.sin(th), -56-H*u+math.cos(th)*w(u)*.17)
-    r=random.Random(tick); U=np.linspace(0,1,15)
-    # far side of the spiral, seen over the rim
-    rim=[pt(1.0,th) for th in np.linspace(-math.pi,math.pi,25)]
-    L=[(sw(u)-w(u)-(r.uniform(0,20)*u if i%2 else -6*u), -56-H*u) for i,u in enumerate(U)]; R=[(sw(u)+w(u)+(r.uniform(0,20)*u if i%2==0 else -6*u), -56-H*u) for i,u in enumerate(U)]
-    front=[pt(1.0,th) for th in np.linspace(-math.pi/2,math.pi/2,13)]; back_=[pt(1.0,th) for th in np.linspace(math.pi/2,3*math.pi/2,13)]
-    p.fill([(np.array(front+back_+[front[0]]),True)], C['storm_s'])
-    body=[(np.array(L+front+R[::-1]+[L[0]]),True)]
-    p.fill(body, C['storm']); p.fill([(np.array([(x-30,y) for x,y in L]+[(sw(u)-w(u)*.35,-56-H*u) for u in U[::-1]]+[(L[0][0]-30,L[0][1])]),True)], C['storm_s'], clip=body)
-    def band(u0, thick, c, cs, pitch=.30, ink=.85):
-        T=np.linspace(-math.pi/2-.15, math.pi/2+.15, 19); up,dn=[],[]
-        for th in T:
-            u=u0+pitch*(th/math.pi); z=max(0,math.cos(th))**.45; h=thick*(.30+.70*u)*z
-            if u<-.02 or u>1.03: continue
-            x,y=pt(min(max(u,0),1.03),th); up.append((x*1.0,y-h*H*.5)); dn.append((x,y+h*H*.5))
-        if len(up)<4: return
-        q=[(np.array(up+dn[::-1]+[up[0]]),True)]; p.fill(q,c)
-        n=len(up)*4//10; p.fill([(np.array(up[:n]+dn[:n][::-1]+[up[0]]),True)],cs); p.line(q,ink)
-    s=(A/(2*math.pi))*.30
-    B=[(.00,.10,C['sail'],C['sail_s']),(.13,.035,C['wind'],C['wind_s']),(.20,.075,C['red'],C['red_s'])]
-    for n in range(-2,6):
-        for off,th,c,cs in B:
-            u=(n*.30+off+(s%.30)); band(u,th,c,cs)
-    for i in range(6):                                                                       # thin light threads
-        u=(i*.17+s*1.7)%1.0; band(u,.010,C['wind_l'],C['wind_l'],.24,0.01)
-    p.line([(np.array(front),False)],1.2); p.line([(np.array(back_),False)],.9); p.line([(np.array(L),False)],1.0); p.line([(np.array(R),False)],1.0)
-    # torn ends of the coat fly off the rim, bent back by the speed
-    for j_ in range(4):
-        B_=A*1.0+j_*math.pi/2+.4; x,z=math.sin(B_),math.cos(B_)
-        if z<-.35 and v>.3: pass
-        bx,by=pt(.985,B_); l=(150+70*(j_%2))*(1+.5*v)
-        tx,ty=x*l+z*70, -36+z*22
-        p.shape(f"M {bx-10*z},{by-26} Q {bx+tx*.6},{by+ty-34} {bx+tx},{by+ty+10} L {bx+tx*.66},{by+ty+22} L {bx+tx*.80},{by+ty+54} L {bx+10*z},{by+30} Z", C['sail'] if z>-.1 else C['sail_s'], w=.9)
-    if eyes and math.cos(A)>-.1:                                                         # the face comes round once per turn
-        x,y=pt(.70,A if abs(A)<1 else math.asin(max(-1,min(1,math.sin(A))))); 
-        with p.push(x*.92,y,.86*max(.30,math.cos(A)),.86,skew=-.25*math.sin(A)): face(p, 1, 1, 2)
+def twister(p, a, v=0.0, t=0):
+    """a storm like a peeled apple: three wide ribbons of cloth and cloud climb from the boot to the rim,
+    the night shows between the coils. a = angle in degrees, the edge is torn anew every two frames"""
+    A=math.radians(a); H=700
+    def w(u): return 14+120*u+250*u**2.1
+    def sw(u): return (58*math.sin(A*.29+u*3.0)*u*(1.2-u)+30*v*math.sin(A*.5)*u)
+    R=[('storm','storm_s',0.0,1.55,.150),('sail','sail_s',2.1,1.75,.115),('red','red_s',4.15,1.65,.070)]
+    parts=[]
+    for m,(c,cs,ph,turns,th) in enumerate(R):
+        n=int(turns*30); r=random.Random(m*31+t//2); up,dn,zz=[],[],None
+        def flush():
+            if len(up)>2: parts.append((zz,sum(y for _,y in up)/len(up),c,cs,list(up),list(dn)))
+        for i in range(n+1):
+            s=i/n; ang=-A+ph+s*turns*2*math.pi; z=math.cos(ang); u=s*1.02; e=min(1,s*7)*min(1,(1-s)*5+.12)
+            W=w(u); x=sw(u)+W*math.sin(ang); y=-58-H*u+z*W*.17; h=H*th*(.22+.95*u)*e*.5; j=r.uniform(-.16,.22)*h
+            q=((x,y-h-j),(x+(6 if z>0 else -6)*u,y+h+j*.6))
+            side=z>=0
+            if zz is None: zz=side
+            if side!=zz:
+                up.append(q[0]); dn.append(q[1]); flush(); up,dn=[q[0]],[q[1]]; zz=side
+            else: up.append(q[0]); dn.append(q[1])
+        flush()
+    for front in (False,True):
+        for zz,_,c,cs,up,dn in sorted([q for q in parts if q[0]==front],key=lambda q:q[1]):
+            o=[(np.array(up+dn[::-1]+[up[0]]),True)]; p.fill(o,C[c] if front else C[cs])
+            if front:                                   # one hard shadow along the lower edge
+                m_=[((a_[0]*.32+b_[0]*.68),(a_[1]*.32+b_[1]*.68)) for a_,b_ in zip(up,dn)]; p.fill([(np.array(m_+dn[::-1]+[m_[0]]),True)],C[cs],clip=o)
+            p.line(o,.95)
+    # torn ends whip off the rim
+    for j_ in range(3):
+        B=-A*1.0+j_*2.1; x,z=math.sin(B),math.cos(B); W=w(1.0); bx,by=sw(1.0)+W*x*.92,-58-H+z*W*.16; l=(190+60*j_)*(1+.4*v)
+        q=f"M {bx},{by-34} Q {bx+x*l*.6},{by-64} {bx+x*l},{by-20+z*20} L {bx+x*l*.62},{by-8+z*16} L {bx+x*l*.84},{by+34+z*20} Q {bx+x*l*.4},{by+20} {bx-x*20},{by+30} Z"; p.shape(q,C['sail'] if z>-.1 else C['sail_s'],w=.9)
+    for i in range(6):                                  # threads of air
+        u=.12+.16*i; th=A*1.3+i*1.7; W=w(u)*1.3; x=sw(u); y=-60-H*u; p.line(f"M {x-W},{y+18} Q {x},{y-16+34*math.cos(th)} {x+W},{y-12}",1.1,c=C['wind_l'],taper=.04)
+
+def patch_pass(p, s):
+    """the face shoots across the storm, stretched. s 0..1 from left to right"""
+    x=lerp_(-330,330,s); q=math.sin(math.pi*s)
+    with p.push(x,-560,.80*(1+2.0*q),.80*(1-.22*q),skew=-.3): face(p,1,1,2)
+def lerp_(a,b,t): return a+(b-a)*t
+
+def hat(p):
+    p.shape("M -44,4 L -30,-34 L 26,-38 L 42,0 Z",'#3a4a57'); p.shape("M -74,8 L -44,-2 L 44,-6 L 78,2 L 40,14 L -44,18 Z",'#3a4a57',"M -80,8 L 80,4 L 60,20 L -60,24 Z",'#263440'); p.fill("M -40,-6 L -36,-16 L 34,-20 L 40,-8 Z",C['must_l'])
+def lantern(p):
+    p.line("M -14,-52 Q 0,-76 14,-52",1.4,taper=.8); p.shape("M -20,-52 L 20,-54 L 26,-40 L -26,-38 Z",C['iron']); p.shape("M -22,-38 L 22,-40 L 26,14 L -26,16 Z",C['lamp']); p.line("M -2,-38 L 0,14",.9); p.shape("M -28,14 L 28,12 L 24,28 L -24,30 Z",C['iron'])
+def net(p):
+    o="M -90,-20 L -30,-60 L 40,-50 L 96,-6 L 60,40 L 0,60 L -64,36 Z"; p.line(o,1.6,c=C['rope'],taper=.8)
+    for q in ("M -60,-40 L 30,50","M -10,-58 L 78,18","M -84,0 L 0,58","M 30,-52 L -64,34","M 80,-20 L 0,58","M -30,-60 L -86,-10"): p.line(q,1.0,c=C['rope'],taper=.8)
+    p.shape("M -100,-26 L -84,-34 L -76,-16 L -92,-10 Z",C['red'],w=.8); p.shape("M 90,-14 L 106,-10 L 100,8 L 86,2 Z",C['red'],w=.8)
 
 # ------------------------------------------------------------------ what is left of the monster
 def can(p, lid=0):

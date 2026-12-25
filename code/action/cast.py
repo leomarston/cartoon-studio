@@ -3,7 +3,7 @@ from ink import *
 
 C = dict(sail='#dcd3bd', sail_s='#a59c8b', red='#b23a2e', red_s='#7f2824', skin='#c48963', skin_s='#985f45', hair='#231f2b',
          boot='#3d6a5e', boot_s='#284742', boot2='#7c5238', boot2_s='#543626', white='#ece9dc', inner='#5d5142', rope='#8a7350',
-         storm='#2b3b48', storm_s='#1a252e', storm_l='#4a6573', wind='#86aeb0', wind_s='#5d8488', wind_l='#cfe0da',
+         storm='#2b3b48', storm_s='#1a252e', storm_l='#4a6573', wind='#86aeb0', wind_s='#5d8488', hand='#b5d3cb', hand_s='#7fa5a3', wind_l='#cfe0da',
          must='#b8922f', must_s='#7d6223', must_l='#d2b04e', iron='#2f3236', iron_s='#1d1f23', iron_l='#565a5c', lamp='#f3e6b4', barn='#8f8f7c', barn_s='#64665a')
 
 def piv(p, x, y, rot=0, dx=0, dy=0, sx=1, sy=None):
@@ -90,10 +90,10 @@ def head(p, dx=0, brow=0, mouth=0, mood=0, dy=0):
 def slab(p, open_=0):
     """a hand made of wind: flat plate, four cut fingers. Wrist at 0,0, fingers go right."""
     q="M -26,-44 L 40,-84 L 150,-96 L 176,-70 L 150,-58 L 196,-52 L 208,-22 L 162,-14 L 200,-4 L 202,26 L 154,28 L 180,42 L 170,68 L 110,74 L 36,60 L -24,42 Z"
-    p.shape(q, C['wind'], "M -30,20 L 60,24 L 130,44 L 210,40 L 200,90 L -40,90 Z", C['wind_s'])
+    p.shape(q, C['hand'], "M -30,20 L 60,24 L 130,44 L 210,40 L 200,90 L -40,90 Z", C['hand_s'])
     p.line("M 150,-58 L 92,-50", .8); p.line("M 162,-14 L 96,-12", .8); p.line("M 154,28 L 100,24", .8)
     th="M 20,-66 L 34,-112 L 78,-138 L 104,-122 L 84,-100 L 74,-70 Z"
-    p.shape(th, C['wind'])
+    p.shape(th, C['hand'])
 
 def gale_far(p, fa=0, ff=0, fh=0, fs=1.0, part=3):
     """part 1: upper arm, behind the body; 2: forearm and hand, in front of the claw; 3: both"""
@@ -175,6 +175,8 @@ def face(p, eye=1.0, brow=0.0, mouth=0):
     if eye>.12:
         p.fill(f"M -62,{-30-h*.55-b*.2} L -10,{-30-h*.30+b*.5} L -14,{-30+h*.6} L -52,{-30+h*.7} Z", p.ink_col); p.fill(f"M 18,{-30-h*.30+b*.5} L 70,{-30-h*.55-b*.2} L 62,{-30+h*.7} L 24,{-30+h*.6} Z", p.ink_col)
         p.fill(f"M -40,{-30-h*.30+b*.3} L -20,{-30-h*.2+b*.4} L -22,{-30+h*.42} L -38,{-30+h*.45} Z", C['wind_l']); p.fill(f"M 38,{-30-h*.2+b*.3} L 58,{-30-h*.32+b*.1} L 54,{-30+h*.45} L 40,{-30+h*.42} Z", C['wind_l'])
+    elif eye<0:       # squeezed shut with the effort
+        p.line("M -64,-44 L -18,-24 L -62,-10", 1.7, corner=60); p.line("M 72,-44 L 26,-24 L 70,-10", 1.7, corner=60)
     else:
         p.line("M -62,-28 L -10,-24", 1.5); p.line("M 18,-24 L 68,-28", 1.5)
     # brows: two rows of stitches
