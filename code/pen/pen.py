@@ -32,6 +32,7 @@ def even(Q,s=3.,closed=False):
     if closed: Q=np.vstack([Q,Q[:1]])
     d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))];n=max(2,int(d[-1]/s)+1);t=np.linspace(0,d[-1],n);return np.c_[np.interp(t,d,Q[:,0]),np.interp(t,d,Q[:,1])],d[-1]
 INK='#17131A'
+ZOOM=[1.]                                                      # near pictures don't get fatter lines
 class Pen:
     def __init__(s,c,w=4.,seed=1,k=1.): s.c=c;s.w=w;s.R=np.random.RandomState(seed);s.k=k
     def noise(s,L,step=70.):
@@ -40,7 +41,7 @@ class Pen:
         Q=P if raw else spl(P,True);s.c.drawPath(path(Q),skia.Paint(AntiAlias=True,Color=col(c_,a)));return Q
     def line(s,P,w=None,ends=(.25,.25),c_=INK,closed=False,raw=False,a=1.,wob=.5,var=.13):
         """ends: how thin it is at its beginning and its end. 1 = cut off, 0 = to nothing"""
-        w=(w or s.w);Q=np.asarray(P,float) if raw else spl(P,closed);Q,L=even(Q,2.6,closed)
+        w=(w or s.w)/ZOOM[0]**.72;Q=np.asarray(P,float) if raw else spl(P,closed);Q,L=even(Q,2.6,closed)
         if len(Q)<3: return
         t=np.linspace(0,1,len(Q));d=np.gradient(Q,axis=0);d/=np.hypot(*d.T)[:,None]+1e-6;N=np.c_[-d[:,1],d[:,0]]
         o=s.noise(L)(t)*wob;hw=w/2*(1+var*s.noise(L,46.)(t))
