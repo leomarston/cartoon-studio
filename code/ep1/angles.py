@@ -21,7 +21,7 @@ def lampclose(t):
                 P.fill([(cx+pl[0]*R+pr*.62*cos(a),cy+pl[1]*R+pr*sin(a)) for a in np.linspace(0,2*pi,18)[:-1]],INK)
                 if near:
                     # what the lamp sees, small and bent: him, against the window
-                    c.save();c.translate(cx+R*.56,cy+R*.60);c.rotate(7);c.scale(1.12,1.12);p=skia.Paint(Alphaf=.80);p.setColorFilter(skia.ColorFilters.Blend(C('#7A5A20'),skia.BlendMode.kSrcIn));c.saveLayer(None,p);k=KF(t,[(0,0.),(24,0.),(26,1.18,'out'),(29,.94),(31,1.),(52,1.),(57,0.,'io'),(90,0.)]);j=1.2*sin(t*1.45)*(31<=t<50)
+                    c.save();c.translate(cx+R*.54,cy+R*.68);c.rotate(7);c.scale(.84,.84);p=skia.Paint(Alphaf=.80);p.setColorFilter(skia.ColorFilters.Blend(C('#7A5A20'),skia.BlendMode.kSrcIn));c.saveLayer(None,p);k=KF(t,[(0,0.),(24,0.),(26,1.18,'out'),(29,.94),(31,1.),(52,1.),(57,0.,'io'),(90,0.)]);j=1.2*sin(t*1.45)*(31<=t<50)
                     fluff(c,0,0,.86,4.4,-1,seed=1,btn=0,hide='ck',turn=.2,sx=.60+.03*k,sy=.94+.12*k,stance=0.,fN=(-34*(1-.5*k),0,0.),fF=(34*(1-.5*k),0,0.),eye=(1.,1.),earN=(-.35-.55*k,.4+.8*k,1.),earF=(.26+.6*k,.35+.8*k,1.),hN=(-84-46*k+j,-46-150*k,'rest' if k<.4 else 'open',.2-1.0*k),hF=(96+34*k+j,-46-164*k,'rest' if k<.4 else 'open',-.1+1.0*k),eN=.8-1.5*k,eF=-.8+1.5*k,thread=0.);c.restore();c.restore()
                 # the window lies on the glass, bent
                 for a0,a1 in((-2.62,-2.32),(-2.24,-1.98)): c.drawPath(topath(np.array([(cx+cos(a)*R*r,cy+sin(a)*R*r) for r,A in((.92,np.linspace(a0,a1,7)),(.58,np.linspace(a1-.05,a0+.05,7))) for a in A])),fillp('#FFF6DC',.55))
