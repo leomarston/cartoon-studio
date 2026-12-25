@@ -35,6 +35,7 @@ def lit_(f,polys,holes=(),k=1.,again=()):
 scr=lambda cam,L:[((q[0]-cam[0])*cam[2]+960,(q[1]-cam[1])*cam[2]+540) for q in L]
 # ------------------------------------------------------------------ 1: something falls over them
 def l1(t):
+    if t>=54: from acts3 import l1_rescue;return l1_rescue(t-54)     # one eye, both eyes, and then his arm doesn't wait for him
     cam=cuts(t,[(0,(1330,788,1.56),(1330,786,1.60)),(64,(1300,850,2.5),(1296,846,2.62))]);w=LW*min(1.12,1.95/cam[2])*1.05;fr,c=nbegin(cam,1.);X=1420.;s=1.12;mx=X-196
     with nlayer(c):
         things(c);sx_=KF(t,[(0,560.),(10,560.),(40,1330.,'io'),(63,1370.),(64,1420.),(200,1440.)])
