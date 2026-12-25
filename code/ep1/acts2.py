@@ -107,10 +107,9 @@ def m7_top(v):
     if up: [P.tube([(BX+sg*88,BY+30),(BX+sg*130,BY-60),(BX+sg*96,BY-130)],(30,27,25),FU) for sg in(-1,1)]
     # and the shoes: each stands for a while, then it is somewhere else
     for q,(a,x,y) in enumerate(LD):
-        n=LD[q+2][0]-6 if q+2<len(LD) else 99;f=0.
-        if v<a-6 or v>=n+4: continue
-        if v<a: f=(260.,190.,90.)[(v-a+6)//2];xx=x+(420,220,70)[(v-a+6)//2]
-        elif v>=n: f=(80.,220.)[(v-n)//2];xx=x-(60,300)[(v-n)//2]
+        n=LD[q+2][0]-6 if q+2<len(LD) else 999;f=0.
+        if v<a-6 or v>=n: continue                             # two feet: what lands on the left is the one that stood on the right
+        if v<a: f=(260.,230.,110.)[(v-a+6)//2];xx=x+((420,220,70) if q<2 else (1010,560,170))[(v-a+6)//2]
         else: xx=x;f=0.
         yy=y-560;X_=xx-960;c.drawPath(shift(topath(np.array(ell_(X_,yy,330,160))),40+f*.4,60+f*.6),fillp('#3A1F14',.42 if f<20 else .28));sliptop(c,X_,yy,(-3,2,-2)[q],1.12,f)
         if 0<=v-a<4: [P.line([(X_+cos(b)*400,yy+sin(b)*230),(X_+cos(b)*(450+20*(v-a)),yy+sin(b)*(270+14*(v-a)))],9.,(.1,.4),'#FFF0C8') for b in(.5,1.1,2.0,2.7,3.5,5.8)]
