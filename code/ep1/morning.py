@@ -54,6 +54,7 @@ def bedfront(c,x=BED[0],y=BED[1],s=1.12,bl_=1.,up=0.):
     if bl_>0: P.shape(T([(10-20*up,-118-50*up),(96,-140-40*up),(190,-108),(224,-40),(228,0,0),(60,10),(40,-40)]),'#7E8FA3');[P.line(T([(50+i*44,-116+i*6-30*up),(76+i*42,-56),(86+i*42,2)]),3.2,(.1,.2),'#56657A') for i in range(4)]
     P.shape(T([(-190,-62,0),(-160,-24,0),(-160,44,0),(-190,4,0)]),'#7D5A3B');F=P.shape(T([(-160,-24,0),(214,-34,0),(214,36,0),(-160,46,0)]),'#A97C4C');P.clip(F,lambda:(P.fill(T([(-130,-16,0),(120,-22,0),(120,30,0),(-130,38,0)]),'#8E3E3A'),P.fill(T([(54,-6),(20,-14),(-20,10),(0,24),(44,20)]),'#D9A63E')))
 def m2(t):
+    if 64<=t<100: from looks_a import m2_eye;return m2_eye(t-64)
     """first an arm, then an ear, then the rest"""
     cam=KF(t,[(0,(600,700,1.95)),(60,(600,690,2.0)),(74,(600,650,1.80),'io'),(140,(600,648,1.84))]);w=lwz(cam)*1.05;fr,c,PL=den(t,cam,things=FULL);x,y=BED[0]+20,BED[1]-86;bedback(c);br=sin(t*.105+15)
     if t<62:
@@ -76,7 +77,9 @@ def star4(c,x,y,r,a=0.,col='#FFF3CF'): c.drawPath(topath(np.array([(x+(r if i%2=
 def walkb(t,sp=.75,st=26.,h=16.): a=t*sp;return dict(fN=(-26+st*cos(a),-3-h*max(0,sin(a)),-.3*max(0,sin(a))),fF=(44-st*cos(a),-3-h*max(0,-sin(a)),-.3*max(0,-sin(a))),up=5*abs(sin(a)))
 FY=900.
 def loc(X,s,wx_,wy,flip=-1,y=FY): return ((wx_-X)/s*flip,(wy-y)/s)
-def m3(t): return m3_(float(np.interp(t,(0,56,86,208),(0,56,78,200))))
+def m3(t):
+    if 20<=t<46: from looks_a import m3_wall;return m3_wall(t-20)
+    return m3_(float(np.interp(t,(0,56,86,208),(0,56,78,200))))
 def m3_(t):
     cam=cuts(t,[(0,(810,668,1.52),(812,668,1.60)),(78,(866,800,3.0),(866,798,3.2)),(136,(860,730,2.2),(860,728,2.3)),(154,(880,738,1.75),(880,734,1.85))]);w=lwz(cam)*1.04;s_=1.15;X=KF(t,[(0,600.),(20,870.,'io'),(300,870.)]);gone=t>=32
     fr,c,PL=den(t,cam,things=ALL+(('clip',) if t<60.5 else ())+(('button',) if t<71 else ()),cap_=not gone);bedback(c);bedfront(c,up=.1);held=None;b=dict(SAG,mouth='flat',eye=(.75,.7) if t<44 else (1.,1.),look=(.5,-.7),hN=(-100,-40,'rest',.2),hF=(120,-44,'rest',-.1),eN=.8,eF=-.8,hide='ck' if t<44 else 'k' if t<68 else '',earN=(-.45,.9,1.),earF=(.38,.8,.98));br_=None
@@ -115,6 +118,7 @@ def m3_(t):
 def cork_(c,x,y,a=0.,s=1.,w=4.): P=Pen(c,w);T=lambda L:R_(L,a,x,y,s);P.shape(T([(-24,-34,0),(24,-34,0),(19,30,0),(-19,30,0)]),'#C39A66');[P.fill(T([(u+4*cos(v),v0+3*sin(v)) for v in np.linspace(0,2*pi,7,endpoint=False)]),'#8E6A40') for u,v0 in((-8,-12),(7,-2),(-4,12),(9,-22))]
 MAPN,MAPO=[92,100,108,114,118,124,131,136,142,158,166,178,184,214],[92,102,118,130,138,146,158,166,178,196,202,216,222,252]          # his search for what might fit, forty frames shorter
 def m4(t):
+    if t>=184: from looks_a import m4_out;return m4_out(t-184)
     if t>92: t=int(round(float(np.interp(t,MAPN,MAPO))))
     cam=cuts(t,[(0,(850,620,1.36),(850,620,1.42)),(92,(1060,752,2.0),(1060,750,2.1)),(222,(1150,668,1.36),(1200,668,1.40))]);w=lwz(cam)*1.04;s_=1.15;OUT=(990,672);th=[k for k in ALL if not(t>=84 and k=='thimble')];fr,c,PL=den(t,cam,things=th,cap_=False);bedback(c);bedfront(c,up=.1)
     outline(c,'cap',*CAPX,0,1.10);X=KF(t,[(0,980.),(66,980.),(78,690.,'io'),(88,690.),(92,1150.),(222,1150.),(226,1150.),(252,1690.,'in')]);b=dict(btn=19,hide='',sx=1.04,mouth='smile',eye=(bl(t,8,72),)*2,look=(.7,-.5),hN=(-98,-40,'rest',.2),hF=(118,-44,'rest',-.1),eN=.8,eF=-.8);fl_=-1;held=None
@@ -168,7 +172,7 @@ def gleam(c,cam,u):
     d=dk(690);x=cam[0]+(-1150-cam[0])*d;c.save();c.translate(x,690);c.scale(d,d);c.clipRect(skia.Rect(22,-1500,122,0));k=sin(pi*min(1,max(0,u+.08)));q=-30+60*u;c.save();c.clipPath(circle(58,-300,50,50),doAntiAlias=True);c.drawPath(topath(np.array([(58+q-16,-360),(58+q+6,-360),(58+q-24,-240),(58+q-46,-240)])),fillp('#EFE3B4',.9*k));c.restore();star4(c,84+q*.3,-326,30*k,.2,'#F6E9BE');c.restore()
 def m5(t):
     """from under the fringe: over there"""
-    cam=(GAPCAM[0],GAPCAM[1],GAPCAM[2]+.0010*t);fr,c=gappic(t,cam);52<=t<58 and gleam(c,cam,(t-52)/6.);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5)
+    cam=(GAPCAM[0],GAPCAM[1],GAPCAM[2]);fr,c=gappic(t,cam);52<=t<58 and gleam(c,cam,(t-52)/6.);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5)
     # in front: the fringe, dark, and the back of his head
     lift=KF(t,[(0,0.),(12,1.,'back'),(200,1.)]);sw=6*sin(t*.07)
     for i in range(-1,14):
@@ -225,7 +229,7 @@ def m6(t):
 CKX=1640.
 def m7(t):
     if t<56:
-        cam=(1880,330,1.35+.0008*t);fr,c=day(cam);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5);u=max(0.,(t-2)/60.);g_=2+HU.RUBGO*60;hx,hy=900+3*sin(t*.09),800+4*sin(t*.11)
+        cam=(1880,330,1.37);fr,c=day(cam);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5);u=max(0.,(t-2)/60.);g_=2+HU.RUBGO*60;hx,hy=900+3*sin(t*.09),800+4*sin(t*.11)
         ck=lambda:HU.crumb(c,hx,hy-14,2.3);v=t-g_
         if v>=0: fy=1.7*v*v;c.save();c.translate(0,fy);c.rotate(v*2.4,hx,hy+60);ck();c.restore()
         HU.rub(c,hx,hy,1.95,u,6.4,ck);return fr.arr()
@@ -253,7 +257,7 @@ def m7(t):
 # ---------------------------------------------------------------- 8: the plank
 def m8(t):
     if 54<=t<88:
-        cam=(GAPCAM[0]-60,GAPCAM[1]+30,1.5+.002*t);on=(t>=66,t>=74);fr,c=gappic(t,cam,on,KF(t,[(66,(0.,0.)),(78,(0.,0.)),(81,(.85,.05),'io'),(90,(.85,.05))]),lid=(.0,.0) if t<77 else (.18,.18));return dayend(fr,cam,t)
+        cam=(GAPCAM[0]-60,GAPCAM[1]+30,1.52);on=(t>=66,t>=74);fr,c=gappic(t,cam,on,KF(t,[(66,(0.,0.)),(78,(0.,0.)),(81,(.85,.05),'io'),(90,(.85,.05))]),lid=(.0,.0) if t<77 else (.18,.18));return dayend(fr,cam,t)
     s_=1.15;cam=cuts(t,[(0,(1560,776,1.42),(1530,776,1.50)),(88,(1470,800,1.80),(1464,804,1.95))]);fr,c=day(cam);w=lwz(cam);dip=KF(t,[(37,0.),(39,1.,'out'),(98,1.),(128,0.,'io')]);plankd(c,cam,dip)
     X=KF(t,[(0,1640.),(6,1640.),(16,1570.,'io'),(24,1570.),(36,1490.,'io'),(200,1490.)]);G=GY;b=dict(mouth='smile',look=(.5,.2),eye=(bl(t,4),)*2,hN=(-78,-226,'flat',-.9),hF=(96,-230,'flat',.9),eN=-.5,eF=.5,earN=(-.75,.6,1.),earF=(.6,.6,1.));B=0.
     if t<37: B=max(0,sin(pi*min(1,max(0,(t-2)/16.))))*.8+max(0,sin(pi*min(1,max(0,(t-20)/16.))))*.8;b.update(lean=.16*B,bend=.08*B,look=(.6,.3),eye=(1-.95*B if B>.6 else 1.,)*2);k=6<=t<16 or 24<=t<37;u=((t-6)/10. if t<16 else (t-24)/12.);k and b.update(fN=(-26-46*sin(u*pi/2) if u<1 else -26,-26*sin(u*pi),.1),fF=(44+20*(1-u),-2,0.))
