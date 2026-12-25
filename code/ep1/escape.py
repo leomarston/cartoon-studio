@@ -115,6 +115,8 @@ def tongueduck(c,x=250,w_='#CDB9CC'):
     c.saveLayer(None,skia.Paint(ColorFilter=_LT_(w_,'#0C0508')));shadow(c,x+4,ty(x)+36,60,9,'#12060C',.5);duck(c,x,ty(x)+4,.60,0);c.restore()
 def ty(x): return float(np.interp(x,[-60,160,520,900,1240,1560],[800,752,742,764,820,930]))
 def e5(t):
+    if 14<=t<44: from looks import e5_out;return e5_out(t-14)      # from outside: a fence, and somebody at it
+    if 62<=t<88: from looks import e5_duck;return e5_duck(t-62)
     fr=Frame('#000000');c=fr.c;sq=[(54,1.),(72,1.),(80,1.),(92,1.),(99,1.),(106,1.)];s_=max([max(0,1-(t-T)/5.) for T,_ in sq if t>=T] or [0.]);jolt=14*max([max(0,1-(t-T)/7.) for T in(60,86) if t>=T] or [0.])+(16*max(0,1-(t-8)/6.) if t>=8 else 0)
     z=cuts(t,[(0,(960,540,1.0),(980,560,1.06)),(46,(790,640,1.6),(800,640,1.7)),(88,(960,560,1.12),(980,570,1.2))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,jolt)
     k=ez('out',t/8.);bx=KF(t,[(0,-300.),(8,690.,'lin'),(11,650.),(200,640.)]);

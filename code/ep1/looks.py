@@ -716,4 +716,52 @@ def f5_in(t):
         P=Pen(c,5.6)
         for i in range(4): x=1010+i*150;h=150+36*(i%2);P.shape([(x-52,1130,0),(x+52,1130,0),(x+34,1130-h*.8-40),(x+3,1130-h-60,0),(x-30,1130-h*.78-40)],CREAM)
     c.restore();nvig(c,.72);return fr.arr()
-SHOTS=[('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def e5_out(t):
+    """t: 0..30. From outside, at night: its closed mouth, from very near. Something in there would like to come out"""
+    from fluff2 import hand
+    fr=Frame('#000000');c=fr.c;c.drawColor(C('#160A14'));N=lambda a:max(0.,1-abs(t-a)/2.)
+    # what one sees between the teeth. Three goes, each one different: a hand, both hands, the whole face
+    fc=snap(t,[(0,0.),(7,1.),(20,.35),(24,0.)],.16);pr=(3*(1 if t%2 else -1)) if 8<=t<17 else 0.;sq=.06*sin(t*2.7)*(8<=t<17)
+    with nlayer(c):
+        c.drawPath(topath(cr([(-60,830),(400,770),(960,750),(1520,770),(1980,830)],False).tolist()+[(1980,1200),(-60,1200)]),fillp('#7A2A36'))
+        if fc>.02:
+            c.save();c.translate(960+pr,1560-420*fc);c.scale(4.1*(1+sq),4.1*(1-sq))
+            fluff(c,0,0,1.,5.6/4.1,1,seed=1,**dict(btn=0,hide='ck',turn=0.,sx=1.02,sy=1.,mouth='grit' if t<17 else 'flat',m=.9,look=(0,0) if t<17 else (-.85,.0) if t<19 else (.85,.0) if t<21 else (0.,.1),eye=(.05,.05) if 8<=t<14 else (1.08,1.08),pup=.6,browa=(.35,-.35) if t<17 else (-.3,.3),brow=(.02,.02),earN=(-.9,.2,1.),earF=(.9,.2,1.),hN=(-10,-90,'fist',0.),hF=(10,-90,'fist',0.),over='n'));c.restore()
+        P=Pen(c,8.);k=1+.02*N(8)
+        # the fence
+        for i in range(9): x=-20+i*245;h=560+70*(i%2);P.shape([(x-128,60,0),(x+128,60,0),(x+104,h*.55),(x+66,h*.86),(x+6,h+30,0),(x-58,h*.86),(x-100,h*.55)],mix('#B9B2AA','#EBDDBE',.75));P.line([(x+60,160),(x+52,h*.5)],5.,(.3,.5),'#A79C8E')
+        for i in range(9): x=100+i*245;h=480+60*((i+1)%2);y0=1080;P.shape([(x-124,y0,0),(x+124,y0,0),(x+98,y0-h*.52),(x+54,y0-h*.84),(x+2,y0-h-26,0),(x-52,y0-h*.84),(x-96,y0-h*.52)],mix('#A79F98','#DCCFB2',.75));P.line([(x+54,y0-60),(x+46,y0-h*.45)],5.,(.3,.5),'#998E82')
+        P.shape([(-80,-80,0),(2000,-80,0),(2000,250),(1500,176),(960,150),(420,176),(-80,250)],EN);P.clip(P.shape([(-80,120,0),(-80,250),(420,176),(960,150),(1500,176),(2000,250),(2000,120)],END,line=False) if 0 else topath(np.array([(-80,250),(420,176),(960,150),(1500,176),(2000,250),(2000,170),(1500,96),(960,70),(420,96),(-80,170)])),lambda:c.drawColor(C(END))) if 0 else P.shape([(-80,166,0),(420,92),(960,66),(1500,92),(2000,166,0),(2000,250,0),(1500,176),(960,150),(420,176),(-80,250,0)],END)
+        P.shape([(-80,1200,0),(-80,960),(420,1010),(960,1026),(1500,1010),(2000,960),(2000,1200,0)],RU)
+        # fingers round the teeth
+        g1=snap(t,[(0,0.),(2,1.),(21,1.),(24,.0)],.2);g2=snap(t,[(0,0.),(5,1.),(20,1.),(23,.0)],.2);dn=max(0,t-17)*9.
+        for sg,g,x0,y0_ in((-1,g1,690,560),(1,g2,1232,590)):
+            if g>.05:
+                for j in range(4): y=y0_+j*52+dn+pr*sg*.7;L=(96-10*abs(j-1.3))*min(1.15,g);P.shape([(x0-sg*56,y-24,0),(x0+sg*(L*.2),y-28),(x0+sg*(L*.8),y-22),(x0+sg*L,y),(x0+sg*(L*.8),y+22),(x0+sg*(L*.2),y+26),(x0-sg*56,y+24,0)],FU)
+        # the nose comes through
+        if fc>.8: nz=(960+pr,668+(1-fc)*420);P.shape(ell(nz[0],nz[1],66*(1+sq),44),'#4A3A55');P.fill(ell(nz[0]-20,nz[1]-14,18,8),'#8A78A0')
+        if 8<=t<16: [dash(c,960+sg*(330+16*(t%3)),600+q*70,960+sg*(410+30*(t%3)),590+q*92,8,'#E6E1F0',.8) for sg in(-1,1) for q in(-1,0,1)]
+    c.drawPath(topath(np.array([(1240,-60),(1720,-60),(1250,1140),(770,1140)])),fillp('#C9D3EA',.13));nvig(c,.7);return fr.arr()
+def e5_duck(t):
+    """t: 0..26. On the tongue, right beside the duck. It squeaks. Behind it somebody has an idea, and one can watch it arrive"""
+    from fx2 import duck
+    fr=Frame('#000000');c=fr.c;c.drawColor(C('#2A1020'));S=(10,18);sq=max([0]+[(.55,1.,.45,-.25,.08)[t-q] for q in S if 0<=t-q<5])
+    with nlayer(c):
+        P=Pen(c,6.)
+        # the fence behind them, from below
+        c.drawPath(topath(np.array([(-60,-60),(1980,-60),(1980,900),(-60,900)])),fillp('#A9C0DE'))
+        for i in range(8): x=-60+i*300;P.shape([(x-150,-90,0),(x+150,-90,0),(x+116,250),(x+16,470+50*(i%2),0),(x-104,250)],'#CFC6BA')
+        for i in range(8): x=90+i*300;P.shape([(x-150,900,0),(x+150,900,0),(x+112,560),(x+6,330+50*(i%2),0),(x-108,560)],'#B9AFA6')
+        T=cr([(-60,800),(420,742),(960,730),(1500,752),(1980,820)],False);P.shape([tuple(q) for q in T]+[(1980,1200,0),(-60,1200,0)],'#8E2B38');[P.stroke(cr([(-120+i*300,1130),(-40+i*290,960),(70+i*270,860),(180+i*250,780)],False),11.,False,(.1,.2),col='#D9C49A') for i in range(8)]
+        # him, above them. looks; looks again; and then the ears go up
+        id_=snap(t,[(0,0.),(19,.45),(21,1.)],.16);lk=(-.35,.85) if t<11 else (-.35,.85) if t<14 else (.0,-.55) if t<19 else (-.25,.55);bl=t in(5,16)
+        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#F0DDE6','#0C0508')));c.save();c.translate(1240,1010-26*id_);c.rotate(-5);c.scale(3.1,3.1)
+        fluff(c,0,0,1.,5.8/3.1,-1,seed=1,**dict(btn=0,hide='ck',sx=.72,sy=.96+.06*id_,turn=.35,mouth='flat' if t<11 else 'o' if t<20 else 'smile',m=.6+.4*id_,look=(-lk[0]*-1,lk[1]) if 0 else (lk[0]*-1,lk[1]),eye=(.05,.05) if bl else (1.+.22*(id_>.5),)*2,pup=1. if t<20 else .8,earN=snap(t,[(0,(-.62,.7,1.)),(10,(-.35,.2,1.06)),(14,(-.62,.7,1.)),(21,(-.12,-.05,1.14))],.3),earF=snap(t,[(0,(.50,.7,1.)),(10,(.25,.2,1.06)),(14,(.50,.7,1.)),(21,(.14,-.05,1.14))],.3),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,thread=t*.09));c.restore();c.restore()
+        # Button, and the duck, as large as he is
+        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#F6E3E0','#0C0508')));mote(c,330,1000,4.4,6.,1,seed=2,eye=(1.25,1.25) if sq>.3 else (1.,1.) if t not in(7,) else (.05,.05),look=(.55,.35) if t<21 else (.75,-.45),tuft=(.15-.25*max(0,sq),.4,1.1+.10*max(0,sq)),hN=(-30,-24),hF=(56,-40+10*max(0,sq)),lean=.05)
+        k=1-.40*sq;c.save();c.translate(690,1010);c.scale(2.7*(1+.18*sq),2.7*k);duck(c,0,-62,1.05,0,1.);c.restore()
+        P=Pen(c,6.);y_=1010-250*k*.98;[P.shape([(560+q*44,y_-14,0),(590+q*44,y_-24),(618+q*44,y_-4),(612+q*44,y_+20),(580+q*44,y_+26),(556+q*44,y_+12,0)],FU) for q in(0,1)];c.restore()
+    if sq>.4: [dash(c,740+cos(a)*300,800+sin(a)*250,740+cos(a)*(390+30*sq),800+sin(a)*(330+30*sq),11,'#F6E3A8') for a in(-2.3,-1.85,-1.4,-.95,-.5)]
+    if t>=21: [dash(c,1180+cos(a)*420,470+sin(a)*330,1180+cos(a)*(500+18*(t-21)),470+sin(a)*(400+18*(t-21)),10,'#F6E3A8',.9) for a in(-2.6,-2.2,-.9,-.5)] if t<26 else None
+    nvig(c,.72);return fr.arr()
+SHOTS=[('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
