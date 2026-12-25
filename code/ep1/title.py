@@ -47,7 +47,7 @@ def title(t):
     for i,(ch,x,y) in enumerate(ROW):
         if t<T0[i]: continue
         u=t-T0[i];z=KF(u,[(0,.25),(3,1.22,'out'),(7,.90),(11,1.04),(15,1.)]) if u<15 else 1.;sx=2-z if z>.8 else z+.4;sy=z*(1-.05*scared);dx=dy=0.;rot=0.
-        if scared: dx=(3.2*sin(t*2.7+i*1.3))*scared+18*scared;rot=.03*scared
+        if scared: dx=(3.2*sin(t*1.45+i*1.3))*scared+18*scared;rot=.03*scared
         g=t-go[i]
         if g>0: dx-=(9*g**2.1);dy-=(y-300)*min(1,g/9.)*.6;rot-=.09*g;sx*=1+.12*g;sy*=max(.2,1-.07*g)
         if x+dx<-500: continue
@@ -61,7 +61,7 @@ def title(t):
         if t<104 or t<go[0]:
             if t<98: u=(t-82)/16.;x=1960+(560-1960)*u if u<1 else 560;x=KF(t,[(82,1980.),(96,Dx+70,'lin'),(98,Dx+16,'lin')]);y=KF(t,[(82,106.),(93,106.),(98,92.)])-26*abs(sin((t-82)*.55))*(t<95);a=-(1980-x)/52.
             else: u=min(1,(t-98)/4.);x,y=Dx+16*(1-u),92+(Dy-92)*u*u;a=-26.9
-            k=KF(t,[(102,1.),(104,1.12),(107,1.)]) if t>=102 else 1.;brass(c,x+(3.2*sin(t*2.7)+18)*scared,y,54*k,a if t<102 else -26.9,7.)
+            k=KF(t,[(102,1.),(104,1.12),(107,1.)]) if t>=102 else 1.;brass(c,x+(3.2*sin(t*1.46)+18)*scared,y,54*k,a if t<102 else -26.9,7.)
         elif t<130: g=t-go[0];x=Dx+18-9*g**2.1;x>-200 and brass(c,x,Dy-(170)*min(1,g/9.)*.6,54,-26.9-.3*g,7.)
     if t>=118:
         for i in range(9): u=((t-118)*.10+hs(i,1))%1;y=140+760*hs(i,2);dash(c,1700*(1-u)+200,y,1700*(1-u)+520,y,9,'#E9DCE8',.45)
