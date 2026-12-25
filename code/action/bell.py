@@ -36,6 +36,16 @@ def sit(p,head=0,t=0,**k):
     tail(p,-86,-14,-46+16*math.sin(t)); dleg(p,52,-100,58,-54,64,0,True); body(p,"M -40,-176 L 20,-206 L 66,-190 L 80,-140 L 70,-90 L 50,-60 L 20,-30 L -6,-10 L -70,-4 L -104,-20 L -108,-66 L -84,-124 Z"); p.shape("M -96,-60 L -50,-84 L -8,-54 L 6,-16 L 44,-14 L 46,2 L -84,2 L -108,-22 Z",D['c'],"M -110,-30 L 50,-20 L 50,10 L -110,10 Z",D['s']); dleg(p,38,-110,36,-56,40,2); p.push(36,-196,1,rot=head); scarf(p); dhead(p,**k); p.pop()
 def bark(p): tail(p,-118,-142,36); dleg(p,-78,-104,-104,-52,-92,0,True); dleg(p,88,-110,112,-60,126,-6,True); body(p); dleg(p,-104,-108,-134,-54,-122,2); dleg(p,62,-100,86,-54,98,2); p.push(108,-172,1,rot=-24); scarf(p,24); dhead(p,mouth=1,ear=-.9,brow=1); p.pop()
 def listen(p): sit(p,head=-34,eye=.05,ear=-1.2)
+def curled(p,breath=0.):
+    """asleep in a ring, nose on the tail"""
+    b=breath*5; body(p,f"M -132,-30 L -124,-82 L -84,{-116-b} L -40,{-112-b} L 6,{-136-b} L 62,{-124-b} L 108,{-88-b} L 134,-46 L 130,-10 L 100,0 L -96,0 Z"); p.line(f"M -44,-54 Q 20,{-104-b} 88,-52",1.1); p.line(f"M 40,{-120-b} L 52,-96",.8); p.line(f"M 74,{-108-b} L 82,-86",.8)
+    p.shape("M 86,-34 L 132,-20 L 118,4 L 20,12 L -70,10 L -118,2 L -96,-8 L -122,-18 L -88,-22 L 10,-20 Z",D['c'],"M 140,-6 L 20,0 L -120,-4 L -120,14 L 140,14 Z",D['s'])
+    p.push(20,-26,-1,1,rot=-6); scarf(p,60); dhead(p,eye=0.,ear=1.2); p.pop()
+def paws(p,peek=1.):
+    """flat on the floor, both paws over the eyes. And one eye looks out"""
+    tail(p,-124,-46,-46); dleg(p,-60,-40,-20,-20,-50,0,True); body(p,"M -130,-62 L -92,-104 L -40,-84 L 40,-60 L 110,-50 L 130,-34 L 110,-8 L 60,-2 L 20,-8 L -20,0 L -70,-4 L -120,-2 L -146,-26 Z"); p.shape("M -124,-60 L -80,-88 L -30,-40 L -40,2 L -120,2 L -140,-24 Z",D['c'],"M -140,-20 L -30,-24 L -30,6 L -140,6 Z",D['s'])
+    p.push(108,-26,1,rot=9); scarf(p,60); dhead(p,eye=1.*peek,look=.7,ear=1.9,brow=-1.4)
+    p.shape("M -20,30 L 6,-30 L 14,-76 L 34,-90 L 52,-78 L 44,-60 L 34,-20 L 24,34 Z",D['c'],"M -20,30 L 6,-30 L 14,-80 L 24,-84 L 14,34 Z",D['s']); [p.line(f"M {24+i*9},-86 L {26+i*8},-74",.8) for i in range(2)]; p.pop()
 def tower(p,swing=0.,wick_=True,clap=False):
     """the bell stand from the front, a little from below"""
     st="M -300,40 L -258,-250 L 262,-262 L 320,40 Z"; p.shape(st,'#878c80',"M -310,50 L -264,-260 L -110,-256 L -130,50 Z",'#5b635d')

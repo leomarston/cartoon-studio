@@ -190,6 +190,7 @@ def face(p, eye=1.0, brow=0.0, mouth=0):
     for a,b_,c,d in ((-94,-60,-78,-58),(-100,-10,-84,-12),(82,-60,100,-64),(88,0,106,2)): p.line(f"M {a},{b_} L {c},{d}", .8, taper=.8)
     if mouth==0: p.line("M -46,28 L -24,20 L -4,30 L 18,20 L 40,30 L 58,22", 1.4, corner=70)
     elif mouth==1: p.line("M -34,30 L -8,38 L 22,34 L 54,10", 1.6, corner=60); p.line("M 48,4 L 60,14", 1.0)
+    elif mouth==4: p.fill("M 22,20 L 38,16 L 48,28 L 42,44 L 26,44 L 18,32 Z", p.ink_col); p.line("M 2,22 L 8,40", .9); p.line("M 62,12 L 60,34", .9)          # as little as he can
     elif mouth==2:
         m="M -58,14 L -30,20 L -8,10 L 18,20 L 42,10 L 66,18 L 58,46 L 36,38 L 12,50 L -12,38 L -34,50 L -54,40 Z"; p.fill(m, C['storm_s']); p.line(m,.9); p.line("M -54,30 L 62,30",1.0,c=C['wind_l'])
     else:

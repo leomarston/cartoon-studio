@@ -21,4 +21,6 @@
 
 **Through all pictures:** the clapper is copper, and nothing else in the film is that colour. The bell stand is the same one on the map. The ship always sails to the right, the rocks are always on the right.
 
-**Not solved:** picture 1 (who the man with the sack is), 9 (how he got up there), 12 (which way the wind blows). The dog lies in the same pose in 1, 9, 31 and 32. The giant is still a cut-out in 10, 17, 19 and 24. All of these are stills: no motion exists.
+**Drawn as new drawings instead of moving the cut-out:** 10 (what the dog sees), 17 (the claw as big as he is), 24 (he looks at his hands). The dog has two new poses: paws over the eyes (9, 31), asleep in a ring (32).
+
+**Not solved:** picture 1 (who the man with the sack is), 9 (how he got up there), 12 (which way the wind blows). The giant is still the cut-out in 11, 14 and 19. All of these are stills: no motion exists.

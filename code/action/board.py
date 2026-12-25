@@ -100,7 +100,7 @@ def b09():                                                       # on its nose, 
     p=new(500,1.1); headbig(p,1180,2290,2.05,lampdir=2,lid=.52)
     with at(p,880,330,.86,1,-3): cast.wick(p,mood=2,brow=9,dy=8,farm=-60)
     p.shape("M 962,262 L 982,256 L 984,286 L 966,290 Z",hb.B['moon'],w=.7) if 0 else None
-    dogat(p,250,1040,.8,bell.duck); return p
+    dogat(p,250,1040,1.05,bell.paws); return p
 def b10():                                                       # he pulls the hood shut. The patch lands upside down
     p=new(200); hb.shadow(p,900,1000,420)
     with at(p,900,1000,1.02): cast.boot(p,1.4); cast.gale(p,prot=180,eye=1.,mouth=2,na=-30,nf=-50,fa=-30,ff=-30,flap=.9)
@@ -234,7 +234,7 @@ def b30():                                                       # the answer
 def kettle_(p):
     p.shape("M -90,0 L -110,-70 L -70,-130 L 70,-134 L 112,-70 L 92,0 Z",C['must'],"M -120,0 L -50,0 L -60,-140 L -120,-140 Z",C['must_s']); p.shape("M 100,-60 L 160,-110 L 176,-96 L 110,-24 Z",C['must'],w=.9); p.line("M -80,-130 Q 0,-220 82,-132",4.); p.shape("M -30,-134 L 30,-136 L 24,-150 L -24,-148 Z",C['must_l'],w=.8); p.line("M -40,-50 L -20,-36 L -34,-20",1.2)
 def b31():                                                       # another evening, one more on the rope
-    p=new(700); tower_(p,1000,1010,1.05,20,True); dogat(p,860,1024,.72,bell.duck)
+    p=new(700); tower_(p,1000,1010,1.05,20,True); dogat(p,830,1024,.9,bell.paws,peek=0.)
     with at(p,1330,1000,.66,-1,8): cast.wick(p,mood=0,brow=4,arm=-120)
     with p.push(1318,470,.86,rot=6): kettle_(p)                                        # it pulls too. The rope takes it up every time
     with p.push(1262,474,.86,rot=4): keys.crab(p,up=1.,snap=-.6,anger=-.4,look=0,tin=False)
