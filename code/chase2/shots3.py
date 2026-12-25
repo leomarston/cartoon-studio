@@ -252,7 +252,7 @@ def n5(t):
         vac(c,X,VY,S,LW,seed=t//2,hx=40,hy=-9999,sx=1-.14*sq,sy=1+.14*sq,pole=.95,bag=1.5-.2*(t%2),bagsway=.5,lean=.10*sq,nohead=True,tail=[(-420,-560),(-640,-380),(-900,-420),(-1500,-160)],plug=False,wheel=.4,inside=IN3)
         P=Pen(c,LW);n=9
         for i in range(n): u=i/(n-1);x0,x1=X+44,EDGE-168;P.shape(ellp(x0+(x1-x0)*u,VY-112*S,(x1-x0)/n*.8,56*(1.12 if i%2 else .92)),RU)
-        c.save();c.translate(EDGE-6+j*.4,VY-128*S);c.scale(.46*S,1.30*S);f_=dict(_v.VB);f_.update(jaw=.02,lid=(0,0),look=(0,0),pup=.45,lamp=1.);_v.head(Pen(c,LW/1.0),f_,-350,30,0.);c.restore()
+        kx,ky,ox_,oy_=.46*S,1.30*S,EDGE-6+j*.4,VY-128*S;f_=dict(_v.VB);f_.update(jaw=.02,lid=(0,0),look=(0,0),pup=.45,lamp=1.);_v.head(Pen(c,LW*1.05,lambda X:X*np.array([kx,ky])+np.array([ox_,oy_]),t//2),f_,-350,30,0.)
         if t>=2:
             for i in range(9): a=-pi/2-(i-1)*.36+.4;r=130+66*(t-2);twinkle(c,EDGE-60+cos(a)*r,VY-200+sin(a)*r,(28 if i%2 else 18)*(1-(t-2)/9.),t*.3+i)
             [puff(c,EDGE-60-i*90,905-30*(i%2),74,(t-1)/12.,i) for i in range(4)]
@@ -340,16 +340,18 @@ def n7(t):
         o=KF(t,[(76,.05),(78,1.05,'out')]);b.update(mouth='flat',puff=.0,eye=(o,o),pup=KF(t,[(76,.95),(81,.95),(83,.45,'out')]),look=KF(t,[(78,(.05,.05)),(82,(-.92,-.02),'io'),(86,(-.92,-.02)),(88,(.05,.05),'out')]),earN=KF(t,[(76,(-.50,.75,1.)),(81,(-.30,-.3,1.05)),(87,(-1.2,-.7,.95))]),earF=KF(t,[(76,(.46,-.55,1.)),(81,(.25,.2,1.05)),(87,(1.2,.8,.95))]))
         if t>=87: b.update(mouth='gulp' if t<91 else 'wobble',m=1.,eye=(1.14,1.12),brow=(-.05,-.05),browa=(-.45,.42),cap=(0,-3 if t<91 else 0,0.))
     on=t>=69;zl=COOL
-    if on:                                                   # his light finds him
-        HXw=cam[0]-1100
-        for dy_ in(-30,46): c.drawPath(topath(np.array([(HXw,650+dy_),(HXw,690+dy_),(10400,1180+dy_),(10400,330+dy_)])),R_soft('#FFE680',.24,12))
+    if on:                                                   # his two lamps find him: two circles on the wall, and a shadow
+        gr=KF(t,[(69,.55),(72,1.06,'out'),(74,1.)]);sw=8*sin(t*.35);U2=skia.Path()
+        for cx_,cy2,r_ in((x-70+sw,560,350*gr),(x+300+sw,590,330*gr)): U2=skia.Op(U2,circle(cx_,cy2,r_*1.12,r_),skia.kUnion_PathOp)
+        c.save();c.clipRect(skia.Rect(-1e5,-2000,1e5,Y0));c.drawPath(U2,fillp('#E9D27C',.90));c.save();c.clipPath(U2,doAntiAlias=True);c.saveLayer(None,skia.Paint(Alphaf=.62,ColorFilter=skia.ColorFilters.Blend(C('#1F3A3C'),skia.BlendMode.kSrcIn)));fluff(c,x+190,Y0+236,s*1.62,LW,seed=(t//3)%4,**{**b});c.restore();c.restore();c.restore()
+        c.save();c.clipRect(skia.Rect(-1e5,Y0,1e5,2000));[c.drawPath(topath(np.array([(x-1500,770+q),(x-1500,800+q),(x+620,1010+q*2.2),(x+760,Y0+4+q*.4)])),fillp('#E9D27C',.55)) for q in(0,60)];c.restore()
     bite=3
     if cam[0]>8300:
         bun(c,x,y,t=t,**b);cookie(c,x+50*s,y+(cy_)*s+18,96,.35,bite);[Pen(c,LW*.9).shape(ellp(x+(50+sd*70)*s,y+cy_*s+6,19*s,17*s),FU) for sd in(-1,1)]
         if t>=7: crumbs(c,[(7,x+66+36*(i-3.5),y-86*s,(i-3.5)*3.2,-9-5*hs(i,3),4.4+3.4*hs(i,4)) for i in range(8)]+[(e,x+66+26*(hs(e,1)-.5),y-84*s,(hs(e,2)-.5)*9,-3-4*hs(e,3),3.4+3.4*hs(e,4)) for e in range(10,76,4)],t,floor=y+6,life=22)
     if not (wy<900 or t<8): wh()
     if 57<=t<61: [dash(c,7486+cos(a)*90,884+sin(a)*60,7486+cos(a)*(130+14*(t-57)),884+sin(a)*(96+12*(t-57)),7) for a in np.linspace(-pi,0,7)]
-    if on: c.drawPath(topath(np.array([(cam[0]-1100,560),(cam[0]-1100,770),(10400,1400),(10400,180)])),skia.Paint(AntiAlias=True,Color=C('#FFDD66',.40),BlendMode=skia.BlendMode.kOverlay))
+    if on: c.drawRect(skia.Rect(cam[0]-1200,-900,cam[0]+1200,1500),skia.Paint(Color=C('#FFDD88',.16),BlendMode=skia.BlendMode.kOverlay))
     HO.air(c,cam,t,.4);fr.end();vignette(c,COOL,.5)
     if t>=88:
         r=KF(t,[(88,1300.),(94,235.,'out'),(99,226.),(102,0.,'in')]);ex,ey=(x+34-cam[0])*cam[2]+960,(y-128*s-cam[1])*cam[2]+540;p=skia.Path();p.addRect(skia.Rect(-10,-10,W+10,H+10));p.setFillType(skia.PathFillType.kEvenOdd);r>0 and p.addCircle(ex,ey,r);c.drawPath(p,fillp('#000000'))
