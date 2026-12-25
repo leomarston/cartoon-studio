@@ -87,6 +87,7 @@ def a2(t):
     n=sum(t>=q+30 for q,_ in EV[1:]);trail(c,n,X-190,X+200,9)
     return homeend(fr,cam,t,8)
 def a3(t):
+    if 92<=t<106: from acts2 import a3_marble;return a3_marble(t-92)  # from the floor, where marbles live
     """what else could be a button? A cork. A thimble. A marble"""
     cam=cuts(t,[(0,(1120,786,2.05),(1116,786,2.12)),(48,(1104,784,1.92),(1100,784,1.98)),(92,(1092,790,2.0),(1088,790,2.08))]);fr,c,PL=home(t,cam,sl=-140.,lc='#CC7644',fc=('#D88F50','#B46C40'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;trail(c,13,X-190,X+200,9);homecookie(c)
     ck=(-34,-104);W2=lambda q:(X-q[0]*s_,FY+q[1]*s_);b=dict(LOOSE,sx=.92,sy=.90,hN=(-80,-30,'rest',.2),hF=(104,-34,'rest',-.1),look=(-.1,.8),eye=(.9,.88),earN=(-.80,.9,1.),earF=(.66,.9,.98),mouth='flat',eN=.8,eF=-.8,turn=1.);cork=thim=mar=None
@@ -217,6 +218,10 @@ def a7_(t):
     him(c,X,FY,s_,w,fl_,t,**b);t>=152 and wire(c,X+(b['hF'][0]+4)*s_,FY+(b['hF'][1]-30-b.get('up',0))*s_,-.1,1.2,1.,w*.8);held and botcap(c,*held,.1*sin(t*.2),1.10,w)
     flakes(c,[(16,X+60,FY-150,.5,9),(70,X+70,FY-160,.4,9),(126,X+50,FY-120,.4,10),(170,1010,FY-150,-.4,9),(196,1330,FY-160,-.4,9)],t,life=58)
     f=homeend(fr,cam,t,14,nk=1.);return f
+_a5=a5
+def a5(t):
+    if 22<=t<70: from acts2 import a5_top;return a5_top(t-22)         # he is the hand of a clock
+    return _a5(t)
 _a2=a2
 def a2(t):
     if t>=54: from acts import a2_search;return a2_search(t-54)   # four places, four drawings, and then he knows
