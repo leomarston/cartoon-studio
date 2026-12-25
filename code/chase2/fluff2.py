@@ -2,7 +2,7 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ink'))
 from ink import *
 FU,FUD='#A596C4','#7F6FA3';LI='#E6DDEE';PK,PKD='#7B689D','#5A4368';CA,CAL,CAD='#3F86B5','#7DB9DC','#27587E';MO,TO='#5A1628','#D8596B';WH='#FBF7EE'
-BASE=dict(bend=0.,sx=1.,sy=1.,taper=.10,lean=0.,up=0.,rot=0.,earN=(-.30,.45,1.),earF=(.16,.35,.96),eye=(1.,1.),es=1.,look=(.15,.1),pup=1.,lid=(0.,0.),lida=(0.,0.),low=(0.,0.),brow=(0.,0.),browa=(0.,0.),browk=0.,mouth='smile',m=1.,puff=0.,chew=0.,hN=(-86,-26,'rest',0.),hF=(112,-34,'rest',0.),eN=1.,eF=-1.,fN=(-26,0,0.),fF=(44,-3,0.),legs=True,cap=(0,0,0.),thread=0.,sway=0.,hide='',shad=False,over='')
+BASE=dict(bend=0.,sx=1.,sy=1.,taper=.10,lean=0.,up=0.,rot=0.,earN=(-.30,.45,1.),earF=(.16,.35,.96),eye=(1.,1.),es=1.,look=(.15,.1),pup=1.,lid=(0.,0.),lida=(0.,0.),low=(0.,0.),brow=(0.,0.),browa=(0.,0.),browk=0.,mouth='smile',m=1.,puff=0.,chew=0.,hN=(-86,-26,'rest',0.),hF=(112,-34,'rest',0.),eN=1.,eF=-1.,fN=(-26,0,0.),fF=(44,-3,0.),legs=True,cap=(0,0,0.),thread=0.,sway=0.,hide='',shad=False,over='',btn=11.)
 HANDS=dict(
  open=([(0,-9),(9,-13),(13,-26),(18,-37),(27,-37),(28,-26),(27,-17,0),(40,-24),(55,-29),(62,-23),(56,-15),(41,-9,0),(58,-8),(69,-1),(60,7),(41,5,0),(53,12),(58,21),(49,26),(33,19),(16,15),(0,10)],[[(12,-6),(18,2),(17,10)]]),
  fist=([(0,-9),(9,-17),(24,-20),(37,-13),(42,0),(38,13),(24,19),(9,15),(0,10)],[[(41,-3),(33,-4),(26,-3)],[(41,6),(33,6),(27,6)],[(14,-15),(24,-9),(28,-1),(20,2)]]),
@@ -47,7 +47,14 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     if 'n' in back: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
     'e' in p['hide'] or ear(P,-22,-198,*p['earN'])
     # the ball
-    B=P.shape(body(p['sway'],seed),FU);P.fill([(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;clip_(P,*at(-70,-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(-34,-104);P.shape([(bx_+11*cos(a),by_+11*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)],'#C9A24A',P.w*.7);[P.fill([(bx_+dx_+2.1*cos(a),by_+dy_+2.1*sin(a)) for a in np.linspace(0,2*pi,6,endpoint=False)],INK) for dx_,dy_ in((-3,-3),(3,3))];P.warp=W
+    B=P.shape(body(p['sway'],seed),FU);P.fill([(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;clip_(P,*at(-70,-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(-34,-104)
+    if p['btn']>0:
+        r_=p['btn'];P.shape([(bx_+r_*cos(a),by_+r_*sin(a)) for a in np.linspace(0,2*pi,10 if r_<12 else 16,endpoint=False)],'#C9A24A',P.w*.7)
+        if r_>=12: P.stroke(cr([(bx_+r_*.70*cos(a),by_+r_*.70*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],True),P.w*.45,True,col='#8E6528')
+        [P.fill([(bx_+dx_*r_/11.+2.1*r_/11.*cos(a),by_+dy_*r_/11.+2.1*r_/11.*sin(a)) for a in np.linspace(0,2*pi,8,endpoint=False)],INK) for dx_,dy_ in((-3,-3),(3,3))]
+    else:                                                        # two loose threads and a dent where it was
+        P.fill([(bx_+13*cos(a),by_+10*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)],FUD);[P.line([(bx_+q,by_),(bx_+q*3-6,by_+12+3*sin(ts+q)),(bx_+q*2.2-10,by_+30),(bx_+q*4-6,by_+42+4*sin(ts+q))],P.w*.7,(.0,.4),'#C9A24A') for q in(-3,4)]
+    P.warp=W
     face(P,c,p,B)
     if 'c' not in p['hide']: cap(P,c,p,W,at)
     if 'F' in back: arm(P,at(92,-58),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
