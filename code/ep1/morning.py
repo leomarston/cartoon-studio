@@ -129,7 +129,8 @@ def m4(t):
     outline(c,'cap',*CAPX,0,1.10);X=KF(t,[(0,980.),(66,980.),(78,690.,'io'),(88,690.),(92,1150.),(222,1150.),(226,1150.),(252,1690.,'in')]);b=dict(btn=19,hide='',sx=1.04,mouth='smile',eye=(bl(t,8,72),)*2,look=(.7,-.5),hN=(-98,-40,'rest',.2),hF=(118,-44,'rest',-.1),eN=.8,eF=-.8);fl_=-1;held=None
     B=KF(t,[(12,0.),(22,1.,'io'),(50,1.),(60,0.,'io')])
     if 8<=t<62: b.update(bend=-.32*B,lean=-.10*B,look=(.7,-.5+.9*B),eye=(1-.95*B if B>.6 else 1.,)*2,hF=(118-26*B,-44-210*B,'fist',.4+.9*B),eF=-.8+1.2*B,hN=(-98+40*B,-40-46*B,'flat',-.4*B),cap=(52*B,-52*B,.42*B),earN=(-.30-.5*B,.45+.3*B,1.),earF=(.16+.7*B,.35,.96))
-    if 66<=t<78: b.update(walkb(t,.9,30,16),look=(.8,.1))
+    if 66<=t<78: import gait;b.update(look=(.8,.1));b.setdefault('earN',(-.30,.45,1.));b.setdefault('earF',(.16,.35,.96));X=gait.on(b,gait.gait(t,66,980.,690.,3,4,s_,-1))
+    if 78<=t<80: X=690.
     if 78<=t<92: q=loc(X,s_,574,478);h=KF(t,[(78,(118,-44)),(83,q,'io'),(85,q),(91,(118,-56),'io')]);b.update(hF=(h[0],h[1],'fist',1.),eF=.3,look=(.7,-.7));held=('thimble',X-h[0]*s_-4,FY+h[1]*s_-14) if t>=84 else None
     if 92<=t<222:
         q=loc(X,s_,OUT[0]+20,OUT[1]+6);k='thimble' if t<136 else 'cork';z=KF(t,[(92,0.),(102,1.,'io'),(118,1.),(126,0.,'io'),(136,0.),(144,1.,'io'),(158,1.),(166,0.,'io'),(200,0.),(206,1.,'io'),(216,1.),(222,0.,'io')]);PT_=11*max(math.exp(-((t-209)/1.8)**2),math.exp(-((t-215)/1.8)**2));h0=(120,-52) if t<166 else (118,-44);h=(h0[0]+(q[0]-h0[0])*z,h0[1]+(q[1]-h0[1])*z);b.update(hF=(h[0],h[1],'fist' if t<166 else 'flat',1.),eF=.3 if z>.3 else -.7,look=(.6,-.8) if z>.3 else (.5,.3),mouth='flat',over='F')
