@@ -11,6 +11,7 @@ def vrm(c,x,y=905,s=1.18,t=0,up=0.,sh=True,w=LW,**k): sh and shadow(c,x+30,y+2,2
 # ------------------------------------------------------------------ 1: the floor is ticklish
 def e1(t):
     if t<44: from looks_a import e1_back;return e1_back(t)
+    if t>=66: from acts import e1_bounce;return e1_bounce(t-66)      # small, higher, and the third time only one comes down
     J=[(14,24.),(47,14.)]+[(74+k*13,34.+3*k) for k in range(6)];amp=sum(a*math.exp(-(t-T)*.16) for T,a in J if t>=T and t-T<26);quake(min(58.,amp),t*.95)
     cam=cuts(t,[(0,(1378,-430,2.10),(1376,-432,2.0)),(66,(1290,-500,1.18),(1300,-500,1.26))]);w=lwz(cam);fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,1.6*sin(t*.95)*min(1,amp/30.)+sin(t*.052),1.);stagethings(c);X=FX+44;g=gy(X)+5
     up=0.;b=dict(mouth='smile',eye=(bl(t,24),)*2,look=(.75,.6),earN=(-.40,.3,1.),earF=(.28,.2,1.),hN=(-98,-36,'rest',.2),hF=(112,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+.012*sin(t*.12));q=dict(eye=(bl(t,31),)*2,look=(.7,-.5),tuft=(.25+.05*sin(t*.1),.7,1.));u=0.
@@ -47,7 +48,7 @@ def boat(c,x,y,s,a=0.,w=5.): c.save();c.translate(x,y);c.rotate(math.degrees(a))
 def fly(t,T,h,d): """up fast, hang, down"""; u=(t-T)/d;return 0. if not 0<=u<=1 else h*sin(pi*u**.62)
 def e3(t):
     H1,H2=8,64;a=(60*math.exp(-(t-H1)*.12) if H1<=t<H2 else 0)+(70*math.exp(-(t-H2)*.10) if t>=H2 else 0);quake(a,t*.9)
-    cam=KF(t,[(0,(620,-420,.95)),(H1,(620,-420,.95)),(30,(620,-560,.92),'out'),(H2,(630,-600,1.0)),(H2+3,(630,-760,.95)),(90,(640,-1900,.80),'io')]);k=(hs(t,1)-.5)*50*math.exp(-min(abs(t-H1) if t>=H1 else 99,abs(t-H2) if t>=H2 else 99)*.3);cam=(cam[0],cam[1]+k,cam[2])
+    cam=KF(t,[(0,(620,-420,.95)),(H1,(620,-420,.95)),(30,(620,-560,.92),'out'),(H2,(590,-420,1.0)),(H2+4,(610,-620,.95)),(90,(640,-1900,.80),'io')]);k=(hs(t,1)-.5)*50*math.exp(-min(abs(t-H1) if t>=H1 else 99,abs(t-H2) if t>=H2 else 99)*.3);cam=(cam[0],cam[1]+k,cam[2])
     fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,2.2*sin(t*.9)*min(1,a/40.)+sin(t*.052),1.)
     # the way out: the neck, high up
     e=lambda r1,r2:circle(640,-2330,r1,r2);c.drawPath(e(330,150),fillp('#17131C'));c.drawPath(e(300,132),fillp('#4A4553'));c.drawPath(e(262,112),fillp('#0B080F'));Pen(c,6.).stroke(np.array([(640+330*cos(q),-2330+150*sin(q)) for q in np.linspace(0,2*pi,60,endpoint=False)]),7.,True)
@@ -57,7 +58,7 @@ def e3(t):
     h_=fly(t,H1,380,52);king(c,60,gy(60)+8-h_,.98,.03+.9*sin(min(1,h_/380.)*1.2),crown=h_<20);h_>=20 and (ring(c,70,gy(60)-190-h_*1.35,1.05,-.1+t*.3,4.6,False),ring(c,70,gy(60)-190-h_*1.35,1.05,-.1+t*.3,4.6,True))
     # the two of them turn in the air like in a slow dream, and the sock comes by
     X0,M0=560,760;air=t>=H1;rise=KF(t,[(H1,0.),(H1+16,520.,'out'),(44,560.),(52,470.,'io'),(H2,470.),(H2+3,560.,'in'),(H2+12,2300.,'in'),(H2+16,2700.,'lin')]) if air else 0.
-    sit=ez('io',(t-42)/10.);sy_=KF(t,[(H1,40.),(24,-250.,'out'),(46,-392.,'io'),(52,-430.,'io'),(200,-430.)])-(rise-470. if t>=52 else 0.);sx=KF(t,[(H1,900.),(30,760.,'io'),(48,650.,'io'),(200,650.)])
+    sit=ez('io',(t-42)/10.);sy_=KF(t,[(H1,40.),(24,-250.,'out'),(46,-392.,'io'),(52,-430.,'io'),(200,-430.)])-(rise-470. if t>=52 else 0.);sx=KF(t,[(H1,900.),(30,760.,'io'),(48,650.,'io'),(200,650.)]);sy_+=(gy(650)+400.)*max(0.,1-max(0,t-H2)/5.) if t>=60 else 0.
     b=dict(mouth='smile',eye=(1.,1.),look=(.7,.2));q=dict(eye=(1.,1.),look=(.6,-.4))
     if air: b.update(mouth='o' if t<30 else 'smile',m=.6,eye=(1.15,1.15) if t<30 else (bl(t,54),)*2,look=(.2,.8) if t<34 else (.6,.6) if t<52 else (.05,.05),hN=(-120+26*sit,-130+60*sit,'open',0.),hF=(146-24*sit,-134+64*sit,'open',0.),eN=-.6,eF=.6,earN=(-.6-.3*sin(t*.12),.5,1.05),earF=(.5+.3*sin(t*.12),.5,1.05),fN=(-40,16*(1-sit),-.3),fF=(56,12*(1-sit),.3));q.update(eye=(1.2,1.2) if t<52 else (bl(t,55),)*2,hN=(-42,-52),hF=(46,-54),tuft=(.2+.5*sin(t*.15),.5,1.15))
     if t>=H2: b.update(mouth='scream',m=1.2,eye=(1.25,1.25),pup=.45,sy=1.18,sx=.82,earN=(-.12,.1,1.3),earF=(.12,-.1,1.3),hN=(-60,-30,'fist',0.),hF=(100,-30,'fist',0.));q.update(eye=(.08,.08),hN=(-34,-92),hF=(38,-94),tuft=(0.,.1,1.3),sy=1.15,sx=.9)
@@ -192,8 +193,8 @@ def e9(t):
     if t>=T:
         d=t-T;O=lambda i,a,sp,f,D=0:(lambda e:e>0 and (lambda r,s:(c.save(),c.translate(960+cos(a)*r,760+sin(a)*r*.8),c.rotate(e*(9+8*hs(i,2))*(1 if i%2 else -1)),c.scale(s,s),f(),c.restore()))(26*sp*e**1.35,.12+.045*e**1.45))(d-D)
         with nlayer(c):
-            for i in range(9): O(i+20,hs(i,5)*2*pi,1.1+.4*hs(i,6),lambda:coin(c,0,0,44,0,.6),i%4)
-            O(1,-2.5,1.05,lambda:spoon(c,0,200,.8,0),1);O(2,-.5,1.,lambda:pencil(c,0,200,.8,0),2);O(3,-2.9,1.35,lambda:glove(c,0,250,.8),-2);O(4,2.7,1.1,lambda:knight(c,0,90,1.),1);O(5,.35,1.1,lambda:thing(c,'domino',0,0,0,1.2),2);O(6,3.5,1.2,lambda:die(c,0,0,1.4),3);O(7,-1.9,1.2,lambda:duck(c,0,0,1.,0),4);O(8,.9,1.05,lambda:bigsock(c,0,160,.5),3)
+            for i in range(9): O(i+20,hs(i,5)*2*pi,1.1+.4*hs(i,6),lambda:coin(c,0,0,44,0,.6),i%4+1)
+            O(1,-2.5,1.05,lambda:spoon(c,0,200,.8,0),1);O(2,-.5,1.,lambda:pencil(c,0,200,.8,0),2);O(3,-2.9,1.35,lambda:glove(c,0,250,.8),1);O(4,2.7,1.1,lambda:knight(c,0,90,1.),1);O(5,.35,1.1,lambda:thing(c,'domino',0,0,0,1.2),2);O(6,3.5,1.2,lambda:die(c,0,0,1.4),3);O(7,-1.9,1.2,lambda:duck(c,0,0,1.,0),4);O(8,.9,1.05,lambda:bigsock(c,0,160,.5),3)
             # and the two of them; one of them holds, one doesn't
             e=d-5
             if e>0:
@@ -273,7 +274,7 @@ def e10(t):
 # ------------------------------------------------------------------ 11: hush
 def e11(t):
     if t>=98: from looks_a import e11_snow;return e11_snow(t-98)
-    k=1.;cam=KF(t,[(0,(2260,560,1.0)),(8,(2240,562,1.0)),(66,(1250,720,1.45),'io'),(96,(1250,720,1.5)),(104,(1330,740,1.62),'io'),(140,(1336,742,1.68))]);fr,c=nbegin(cam,k);G=962.
+    k=1.;cam=cuts(t,[(0,(2240,562,1.0),(2240,562,1.0)),(26,(1720,640,1.30),(1720,640,1.30)),(48,(1250,720,1.5),(1250,720,1.5))]);fr,c=nbegin(cam,k);G=962.
     with nlayer(c):
         things10(c,400,k);x=1236;tuftup=KF(t,[(64,60.),(69,34.,'back'),(80,34.),(83,-10.,'back'),(87,0.)])
         looseeyes(c,1386,930,1.,KF(t,[(96,(-.9,-.1)),(120,(-.9,-.1)),(124,(0,0)),(140,(0,0))]),1. if t<100 or t in(108,109,121,122) else 0.) if t>=60 else None
@@ -296,6 +297,8 @@ def bellyear(c,x,y,s,at,a,b,l,w=LW,px=104,py=-40):
 def wrong(c,x,y,s,w,be,**k):
     at=fluff(c,x,y,s,w,1,seed=1,**{**THIN,'hide':'ce','sx':.98,**k});up=k.get('up',0.);bellyear(c,x,y-up*s,s,at,*be,w=w);return at
 def e12(t):
+    if t<66: from acts import e12_pump;return e12_pump(t)            # every stroke gives one thing, and what is there stays
+    if 100<=t<127: from looks_a import e12_ear;return e12_ear(t-100)
     cam=cuts(t,[(0,(1330,800,1.75),(1340,798,1.80)),(66,(1420,800,2.0),(1420,798,2.1)),(127,(1232,912,5.0),(1232,911,5.4)),(158,(1330,790,1.50),(1330,788,1.56))]);w=LW*min(1.12,1.95/cam[2])*1.05*(1 if cam[2]<3 else 1.25);fr,c=nbegin(cam,1.);G=962.;X=1420.;s=1.12
     with nlayer(c):
         things10(c,400,1.)
@@ -314,8 +317,8 @@ def e12(t):
             c.restore();mx=[X-190,X-150,X-170,X-160][n-1];h_=hop(t,T[n-1]-5,[150,170,20,10][n-1],10.) if t-T[n-1]<6 else 0;h2=hop(t,(T+[62])[n]-5,[170,20,10,0][min(3,n)] if n<4 else 0,10.) if n<4 and t>=(T+[62])[n]-5 else 0
             q.update(up=max(h_,h2),hN=(-20,-64),hF=(54,-70),eye=(1.1,1.1));z<1 and [dash(c,X+cos(a)*150*s,G-120*s+sin(a)*150*s,X+cos(a)*(190+20*z)*s,G-120*s+sin(a)*(190+20*z)*s,6,'#F0ECF4') for a in np.linspace(0,2*pi,9)[:-1]]
         else:
-            mx=X-196;up=0.;z=KF(t,[(66,0.),(69,1.25,'out'),(73,.8),(77,1.05),(80,1.)]);b=dict(sy=.70+.30*z,sx=.98*(1.20-.20*z),mouth='flat',eye=(bl(t,78,138),)*2,look=(.1,0.),earF=(.16,.35,.96),hN=(-98,-36,'rest',.2),hF=(122,-34,'rest',-.1),eN=.8,eF=-.8);ea=EA+.04*sin(t*.13);eb=EB;el=EL
-            if t<76: b.update(eye=(1.2,1.2),mouth='o',m=.7)
+            mx=X-196;up=0.;z=1.;b=dict(sy=.70+.30*z,sx=.98*(1.20-.20*z),mouth='flat',eye=(bl(t,78,138),)*2,look=(.1,0.),earF=(.16,.35,.96),hN=(-98,-36,'rest',.2),hF=(122,-34,'rest',-.1),eN=.8,eF=-.8);ea=EA+.04*sin(t*.13);eb=EB;el=EL
+            if t<72: b.update(eye=(1.2,1.2),mouth='flat')
             if 82<=t<94: b.update(look=KF(t,[(82,(-.8,0.)),(87,(-.8,0.)),(90,(.8,0.),'io')]))
             if t>=94: b.update(look=KF(t,[(94,(.8,0.)),(99,(.35,.95),'io'),(126,(.35,.95)),(131,(-.85,.35),'io')]))
             if 102<=t<122:                                       # what is that doing here: a handle, so one lifts it
@@ -337,7 +340,7 @@ def e12(t):
     if t>=202: puff(c,mx+50,G-4,50,(t-202)/16.,3,4.,col='#E4DEEA',sh=SNC)
     return nend(fr,cam,t,1.,70)
 def e2b(t): return e2(56+t)
-def e3a(t): return e3(t)
+def e3a(t): from acts import e3a;return e3a(t)                # everything hangs until they look down
 def e3b(t): return e3(62+t)
 def e5b(t): from tickle import tickle;return tickle(t)
 def e7b(t): from tickle import cling;return cling(t)
