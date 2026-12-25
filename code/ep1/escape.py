@@ -116,8 +116,8 @@ def tongueduck(c,x=250,w_='#CDB9CC'):
     c.saveLayer(None,skia.Paint(ColorFilter=_LT_(w_,'#0C0508')));shadow(c,x+4,ty(x)+36,60,9,'#12060C',.5);duck(c,x,ty(x)+4,.60,0);c.restore()
 def ty(x): return float(np.interp(x,[-60,160,520,900,1240,1560],[800,752,742,764,820,930]))
 def e5(t):
-    if 14<=t<44: from looks import e5_out;return e5_out(t-14)      # from outside: a fence, and somebody at it
-    if 62<=t<88: from looks import e5_duck;return e5_duck(t-62)
+    if 14<=t<46: from looks import e5_out;return e5_out(min(29,t-14))      # from outside: a fence, and somebody at it
+    if 62<=t<92: from looks import e5_duck;return e5_duck(min(25,t-62))
     fr=Frame('#000000');c=fr.c;sq=[(54,1.),(72,1.),(80,1.),(92,1.),(99,1.),(106,1.)];s_=max([max(0,1-(t-T)/5.) for T,_ in sq if t>=T] or [0.]);jolt=14*max([max(0,1-(t-T)/7.) for T in(60,86) if t>=T] or [0.])+(16*max(0,1-(t-8)/6.) if t>=8 else 0)
     z=cuts(t,[(0,(960,540,1.0),(980,560,1.06)),(46,(790,640,1.6),(800,640,1.7)),(88,(960,560,1.12),(980,570,1.2))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,jolt)
     k=ez('out',t/8.);bx=KF(t,[(0,-300.),(8,690.,'lin'),(11,650.),(200,640.)]);
@@ -256,6 +256,7 @@ def things10(c,t,k):
         else:
             z=math.exp(-(t-54)*.06);ring(c,x,y-14*z,1.1,.7*z*sin((t-54)*.9),4.6,False);ring(c,x,y-14*z,1.1,.7*z*sin((t-54)*.9),4.6,True)
 def e10(t):
+    if t>=98: from acts2 import e10_front;return e10_front(t-98)     # one flake, and it takes its time
     k=KF(t,[(20,0.),(120,1.)]);k_=shk(t,26*math.exp(-t*.10));cam=cuts(t,[(0,(1540,430,.50),(1512,444,.527)),(98,(400,560,2.05),(404,556,2.16))]);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr,c=nbegin(cam,k)
     with nlayer(c):
         rec=math.exp(-t*.09);j=KF(t,[(0,1.15),(10,.9),(18,.06,'io')]);ld=KF(t,[(0,1.),(20,1.),(26,.35,'out'),(200,.35)]);lk=KF(t,[(26,(.2,0.)),(44,(.8,-.4),'io'),(66,(.8,-.4)),(76,(-.9,.3),'io'),(97,(-.9,.3)),(98,(.9,.35)),(103,(.9,.35)),(108,(.5,-.85),'io'),(114,(-.2,-.75)),(120,(.25,-.35)),(124,(0.,-.05)),(131,(0.,-.05)),(134,(.0,-.95),'io'),(200,(.0,-.95))])
