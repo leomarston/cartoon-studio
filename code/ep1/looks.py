@@ -113,15 +113,19 @@ def c14_away(t):
     monster_away(c,cam,X,-1130.,t);u=snap(t,[(0,0.),(12,.5),(20,1.)],.2);ef=snap(t,[(0,0.),(14,.5),(22,1.)],.3);bx,by=1330.,1190.;k=2.15
     CH.crumbck(c,bx-372,by-500+200*u,196,-.1);CH.fback(c,bx,by+20*u,k,5.8,0,cook=False,still=.28+.42*ef,arms=lambda sg:((-126,-150+93*u),.5,'fist') if sg<0 else ((104,-40+10*u),0.))
     lens(c,fr,WARM,.62);return fr.arr()
+def mf_(c,t=0,op=.5,lid=.2,look=(0,.2),sw=0.,pup=1.,y=-250,bag=1.,snarl=1.,sl=52.):
+    """the whole of it from the front, at 0,0"""
+    from shots3 import front
+    P=Pen(c,4.6);B=P.shape([(-20,-640,0),(20,-650,0),(110,-560),(150*bag,-420),(150*bag,-260),(60,-190),(-70,-200),(-140*bag,-300),(-130*bag,-450)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.5,(16,-14),(-7,6));P.stroke(B,None,True)
+    X_=P.shape([(-140,-30),(-150,-130),(-110,-200),(0,-222),(110,-200),(150,-130),(140,-30)],GU);light2(c,X_,GUD,GUL,.45,.6,(14,-16),(-2,6));P.stroke(X_,None,True)
+    for sg in(-1,1): P.shape(ell(sg*144,-44,28,48),RU);P.shape(ell(sg*150,-44,14,26),'#EBDDBE',3.4)
+    P.tube([(0,-120),(6,-180),(0,y)],(120,130,150),RU);c.rotate(3.*sw);front(c,0,y,.98,op=op,sw=t*.1,lid=lid,look=look,pup=pup,snarl=snarl,roll=t*.05,sl=sl)
 def monster_front(c,cam,X,Z,t,s=1.,op=.5,lid=.2,look=(0,.2),hop=0.,tint=None,sw=0.,pup=1.,y=-250,bag=1.,snarl=1.,sl=52.):
     """it comes at us: the face, and behind it motor, neck and bag"""
     from shots3 import front
     blot(c,cam,X,Z,300*s,120*s)
     with stand(c,cam,X,Z,Y=hop,k=.25,s=s,tint=tint):
-        P=Pen(c,4.6);B=P.shape([(-20,-640,0),(20,-650,0),(110,-560),(150*bag,-420),(150*bag,-260),(60,-190),(-70,-200),(-140*bag,-300),(-130*bag,-450)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.5,(16,-14),(-7,6));P.stroke(B,None,True)
-        X_=P.shape([(-140,-30),(-150,-130),(-110,-200),(0,-222),(110,-200),(150,-130),(140,-30)],GU);light2(c,X_,GUD,GUL,.45,.6,(14,-16),(-2,6));P.stroke(X_,None,True)
-        for sg in(-1,1): P.shape(ell(sg*144,-44,28,48),RU);P.shape(ell(sg*150,-44,14,26),'#EBDDBE',3.4)
-        P.tube([(0,-120),(6,-180),(0,y)],(120,130,150),RU);c.rotate(3.*sw);front(c,0,y,.98,op=op,sw=t*.1,lid=lid,look=look,pup=pup,snarl=snarl,roll=t*.05,sl=sl)
+        mf_(c,t,op,lid,look,sw,pup,y,bag,snarl,sl)
 def c1_door(t):
     """t: 0..26. We stand in front of him. He holds quite still. Behind him a door that never shuts, and what comes out of it"""
     import chase as CH
@@ -835,6 +839,13 @@ def l5_who(t):
     from shots3 import front
     cam=Cam((1180,330,-2560),(1330,290,-900),1240,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True)
     lostreal(c,cam,[('knight',2350,-820,1.),('die',2150,-1250,1.),('coin',900,-1300,1.),('coin',1900,-1120,1.),('domino',640,-800,1.)])
+    # Fluff, behind the knight, as flat as he can, one arm out: come here. And when it looks down: lint
+    ph=0 if t<9 else 1 if t<20 else 2 if t<31 else 3;hX,hZ=2190.,-1210.;blot(c,cam,hX,hZ,150,54,'#4A4460',.5)
+    from light import hero as LH_,lump as LL_,EA,EB,EL
+    with stand(c,cam,hX,hZ,k=.35,tint=NT):
+        if ph==3 and t<40: LL_(c,0,0,1.5,4.8,1.)
+        else:
+            pop=t>=40;LH_(c,0,0,1.42*(1. if not pop else 1.),4.8,1,(EA,EB,EL),mouth='grit',m=.8,look=(-.9,.25) if not pop else (-.9,-.3),eye=(1.15,1.15),pup=.6,sy=(.80,.72,.84,.62)[ph],sx=(1.06,1.12,1.02,1.16)[ph],lean=(-.10,-.26,-.18,0.)[ph],earF=(-.35-.3*(ph==1),.5,1.),hN=((-130,-56),(-196,-40),(-168,-84),(-98,-30))[ph]+('open',.1),hF=(110,-20,'flat',-.1),eN=.4,eF=-.8)
     # Button, far behind. Leans to the left, to the right, stands on tiptoe
     ln=snap(t,[(0,0.),(9,-.34),(20,.38),(31,0.)],.18);tp=snap(t,[(0,0.),(31,1.),(38,0.)],.2);bX,bZ=1830.,-1290.;blot(c,cam,bX,bZ,70,28,'#4A4460',.5)
     with stand(c,cam,bX,bZ,Y=16*tp,k=.35,tint=NT): mote(c,0,0,2.15,4.8,1,seed=2,eye=(1.15,1.15) if t not in(17,18) else (.05,.05),look=(-.8,-.35),tuft=(.15-.9*ln,.45,1.1+.12*tp),lean=ln,hN=(-30,-24-20*tp),hF=(32,-24-20*tp),sy=1+.12*tp)
@@ -999,4 +1010,24 @@ def l8_top(t):
     if 0<=hit<9:
         for i in range(7): a=2.2+i*.42;puff(c,1240+cos(a)*(330+20*hit),770+sin(a)*(170+16*hit),46+10*(i%3),hit/9.,i,4.6,col='#FFF4D8',sh='#E2BE94')
     c.restore();return fr.arr()
-SHOTS=[('l8_top',46),('c5_noodle',32),('e2_bag',42),('e6_under',60),('m4_wall',50),('d3_dash',24),('l15_ring',38),('l5_who',44),('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def d6_hit(t):
+    """t: 0..11. They're in. It comes after them, and the sofa is lower than it is"""
+    from dawn import dw;import chase as CH
+    XS,ZF,YC=3190.,-520.,232.;cam=Cam((4240,84+(8 if t in(2,4) else -5 if t==3 else 0),-96),(2700,190,-1080),1500,2);fr=Frame(NIGHT.deep);c=fr.c;room(c,cam,NIGHT,left=-1500.,z0=-20000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
+    k=(0.,.45,1.,1.,1.,1.,1.,1.,.97,.88,.74)[min(10,t)];X=2380+470*k;Z=-1500+340*k;sx,sy=((1.,1.),(.92,1.1),(1.62,.58),(1.56,.62),(1.46,.70),(1.40,.72),(1.38,.74),(1.36,.75),(1.24,.82),(1.12,.92),(1.04,.97))[min(10,t)];hit=t>=2
+    blot(c,cam,X,Z,330,120,'#0C0B14',.5)
+    with stand(c,cam,X,Z,k=.25,s=1.06,tint=NT):
+        c.scale(sx,sy);mf_(c,0,op=.95 if t<2 else -.3,lid=.05 if t<2 else 1.02 if t<8 else .55,look=(.2,.3) if t<8 else (-.5+.5*(t%2),.4),sw=(0.,0.,2.,-1.5,1.,0.,0.,0.,0.,0.,0.)[min(10,t)],pup=.8,y=-215,bag=.9,snarl=1. if hit else .2,sl=0. if hit else 40.)
+        if t>=5:                                                 # and then its own bag comes over the top
+            b=(-560.,-330.,-120.,-150.,-134.,-120.)[min(5,t-5)];P=Pen(c,5.);B=P.shape([(-60,b-330,0),(60,b-330,0),(150,b-170),(190,b+10),(110,b+120),(-110,b+120),(-190,b+10),(-150,b-170)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.5,(16,-14),(-7,6));P.stroke(B,None,True);[P.line([(q*30,b-300),(q*80,b-100),(q*60,b+90)],4.,(.1,.2),'#6C2A31') for q in(-1,0,1)]
+    undersofa(c,cam,XS,ZF,YC,1.,440.,t+(17*t if 2<=t<6 else 0));LTD=_LT_('#7A7298','#04040C');fx,fz=3440.,-300.
+    # the two: skid past us on their bellies and stay lying
+    u=(0.,.55,.9,1.04,1.,1.)[min(5,t)];jm=(0,0,34,48,22,0)[min(5,t)]
+    with stand(c,cam,fx-520*(1-u)+10,fz-420*(1-u),Y=jm,k=.3,tint=LTD): c.save();c.scale(1.+.12*(t<3),.84-.16*(t<3)+.10*(t==3));CH.fback(c,0,0,1.06,5.,0,cook=False,capp=False,broken=True,still=(.55 if t<2 else -.35 if t<6 else .04),arms=lambda sg:((-96,-30),0.) if sg<0 else ((98,-32),0.));c.restore()
+    with stand(c,cam,fx-560*(1-u)+30,fz-190-420*(1-u),Y=jm*1.3,k=.3,tint=LTD): buttonback(Pen(c,4.4),0,-8,.34,(26. if t<2 else -20. if t<6 else 0.))
+    if hit and t<9:
+        q=cam.p(X,200,Z)
+        for i in range(10): a=2*pi*i/10+.2;r=260+58*(t-2);t<6 and dash(c,q[0]+cos(a)*r,q[1]+sin(a)*r*.62,q[0]+cos(a)*(r+90),q[1]+sin(a)*(r+90)*.62,10,'#F6E3B0')
+        for i in range(14): x=1920*hs(i,31);y=60+(t-2)*(26+30*hs(i,32))+90*hs(i,33);c.drawPath(circle(x,y,4+8*hs(i,34),4+7*hs(i,34)),fillp('#8A82A8',.8))
+    lens(c,fr,NIGHT,.6);return dw(fr.arr())
+SHOTS=[('d6_hit',11),('l8_top',46),('c5_noodle',32),('e2_bag',42),('e6_under',60),('m4_wall',50),('d3_dash',24),('l15_ring',38),('l5_who',44),('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

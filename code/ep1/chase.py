@@ -187,15 +187,21 @@ def c4_(t,ho=-1):
     ang=.11*(h>0) if t<N0+n*per else 0.
     if 34<=t<48: a=math.sin(pi*(t-34)/14.);k.update(look=(.35,.95),hr=.10+.22*a,hy=-300+26*a,lid=(.30+.5*a,.30+.5*a))      # after you
     if t>=62: k.update(look=(.6,.1),lid=(.0,.0) if t>=68 else (.3,.3),pup=.4 if t>=68 else 1.,lida=(-.15,-.15) if t>=68 else (0,0))
+    if 70<=t<72: k.update(hy=k['hy']+(34,62)[t-70],hr=k['hr']-.10,sx=(1.05,1.10)[t-70],sy=(.96,.92)[t-70],lid=(1.,1.) if t==71 else (.3,.3),bagsway=.10)                 # it ducks first
     if t>=72:
-        fl=1 if t>=74 else -1;z=KF(t,[(72,0.),(74,1.),(77,0.)]);k.update(sx=1-.35*z,look=(.8,.1),lid=(.02,.02),pup=.4,tail=TAILR)
+        fl=1 if t>=74 else -1;u_=t-74;k.update(look=(.8,.1),lid=(.02,.02),pup=.4,tail=TAILR if t>=75 else k['tail'])
+        if 0<=u_<5 and ho<0: k.update(hx=k['hx']+(120,64,-22,8,0)[u_],sx=(1.14,1.06,.97,1.,1.)[u_],hr=k['hr']+(.12,.05,-.03,0.,0.)[u_],bagsway=(-.5,-.28,.16,-.06,0.)[u_],lean=(.10,.05,0.,0.,0.)[u_])
         if ho>=0: v=ez('io',(ho-7)/7.);k.update(lid=(.02+.24*v,)*2,lida=(-.1+.40*v,)*2,pup=.4+.4*v,bag=1.15+.05*sin(ho*.5),look=(.8,.1),hy=k['hy']+3*sin(ho*.4),jaw=.05+.03*v,lips=('clench',v),snarl=1. if v>.6 else 0.)      # it remembers what it was about
         if t>=80: H=KF(t,[(80,(110,-330,-.06)),(83,(270,-250,.10),'in'),(90,(276,-240,.08))]);k.update(hx=H[0],hy=H[1],hr=H[2],jaw=KF(t,[(80,.05),(83,1.15,'in')]),snarl=1.,lid=(.24,.24),lida=(.32,.32),pup=.8,bag=1.3)
     hop=0;Xm=X
     if t>=88: k,hop=gallop(t);Xm=X+2.2*(t-88)**2+10*(t-88)
     # he
     d2,h2,ft,f2=tiptoe(t,N0+3,n,per);x=ML+880*d2;fb_=dict(**ON(12.,-302.),mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
-    mb=lambda:mon(c,Xm,VY,VS,fl,t//2*2 if t<72 else t,up=hop,rotb=k.pop('rotb',0.)+ang*(-1 if fl<0 else 1)*-1,**k)
+    def mb():
+        if t in(72,73) and ho<0:                                 # and is round before one has seen how: once from the front, wide
+            from looks import mf_
+            q_=t-72;shadow(c,Xm,VY+3,330,22,a=.42);c.save();c.translate(Xm+(-26,40)[q_],VY);c.scale(VS*1.02*(1.10,1.24)[q_],VS*1.02*(.97,.93)[q_]);mf_(c,t,op=-.2,lid=.0,look=((-.5,.1),(.75,.1))[q_],sw=(-1.6,1.8)[q_],pup=.45,snarl=0.,sl=-10.);c.restore();[dash(c,Xm-300+40*i,VY-130-110*i,Xm+330+30*i,VY-140-110*i,7,'#FFF1D2',.75) for i in range(4)];return
+        mon(c,Xm,VY,VS,fl,t//2*2 if t<72 else t,up=hop,rotb=k.pop('rotb',0.)+ang*(-1 if fl<0 else 1)*-1,**k)
     mb()
     if t<N0-8: e=KF(t,[(3,0.),(7,1.,'back')]);lint(c,ML,BY,BS,earup=e,peek=KF(t,[(7,0.),(10,1.)]),look=(.6,-.2),t=t)
     else:

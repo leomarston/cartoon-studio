@@ -126,6 +126,10 @@ def l5(t):
     if bk: u=KF(t,[(26,0.),(32,1.,'out'),(62,1.),(70,0.,'in')]);k.update(hd='back',hx=130-50*u,hy=-292-6*u,hr=-.02,nd=-.2,look=KF(t,[(26,(.9,.2)),(38,(.9,.2)),(43,(.4,.95),'io'),(50,(.4,.95)),(55,(.95,-.2),'io')]),lid=(.0,.0),lida=(-.1,-.1),pup=.8,nk=1.2)
     if t>=70: u=KF(t,[(70,0.),(76,1.,'out')]);k.update(hx=150+50*u,hy=-292+30*u,hr=.04+.22*u,look=KF(t,[(70,(-.4,.1)),(76,(.55,.95),'io')]),lid=(.04,.30) if t>=80 else (.05,.05),lida=(-.12,.10),jaw=.06)
     with nlayer(c):
+        if t>=70:                                                # he is still there: lint, one eye, and then an arm after it
+            X3=1548.;shadow(c,X3,G+2,140,13,'#4A4460',.5)
+            if t<75: lump(c,X3,G,1.12,LW,1.)
+            else: r_=(.4,1.12,.94,1.)[min(3,t-75)];hero(c,X3,G,1.12,LW,1,EAR,mouth='grit',m=.8,look=(-.9,.1),eye=(1.15,1.15),pup=.6,sy=.84,sx=1.06,lean=-.20*r_,earF=(-.45,.5,1.),hN=(-98-94*r_,-36-24*r_,'open',.1),hF=(122,-24,'flat',-.1),eN=.4,eF=-.8)
         shadow(c,470,962,330,24,'#4A4460',.5);big(c,420,960,1.62,t,**k);q=dict(eye=(bl(t,18,84),)*2,look=(-.5,-.95),tuft=(.12,.45,1.1),hN=(-28,-22),hF=(30,-22));z=KF(t,[(42,0.),(48,1.,'io'),(64,1.),(70,0.,'io')])
         q.update(lean=.34*z,look=(-.5-.4*z,-.95+.75*z),sy=1+.08*z,tuft=(.12+.5*z,.45,1.1));shadow(c,1306,970,50,8,'#4A4460',.5);mote(c,1300,970,1.2,LW,-1,seed=2,**q)       # it also wants to know who's there
     return nend(fr,cam,t,1.,60)
