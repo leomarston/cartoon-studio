@@ -132,6 +132,16 @@ def c1_door(t):
     for i in range(3):
         v=((t+i*7)%20)/20.;drop(c,1440+[-250,240,205][i]*1.05,640+[40,-20,150][i]+260*v*v,1.7*(1-.4*v))
     lens(c,fr,WARM,.62);return fr.arr()
+def c1_gulp(t):
+    """t: 0..10. It comes. It doesn't stop in front of the lens"""
+    from shots3 import front
+    u=(0,.05,.11,.19,.30,.45,.66,.95,1.35,1.9)[min(9,t)];fr=Frame(WARM.deep);c=fr.c;cam=Cam((2300,210,-1650),(900,330,-1150),1250-40*t,(-1)**t*1.4);room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1150,-240,1.25),('pot',2420,-340,1.)));k=.62*math.exp(1.62*u);sh=(7*sin(t*2.7),7*cos(t*2.2))
+    if u<1.2:
+        q=.62*math.exp(1.2*u);P=Pen(c,5.);X,Y=960,900+60*u;P.shape([(X-150*q,Y),(X-160*q,Y-120*q),(X,Y-230*q),(X+160*q,Y-120*q),(X+150*q,Y)],GU);[P.shape(ell(X+sg*150*q,Y-20*q,28*q,52*q),RU) for sg in(-1,1)]
+        B=P.shape([(X+20*q,Y-720*q,0),(X+110*q,Y-600*q),(X+160*q,Y-430*q),(X-150*q,Y-430*q),(X-90*q,Y-620*q)],'#8F3B3F')
+    front(c,960+sh[0],520-30*u+sh[1]-(.30*k*250 if u<1 else .55*k*250),k*1.30,op=.55+.75*min(1.,u*1.6),sw=t*.25,lid=.20,look=(0,.25),pup=.7,snarl=1.,roll=t*.06)
+    for i in range(16): a=2*pi*hs(i,91);r0=420+500*hs(i,92)+t*46;dash(c,960+cos(a)*r0*1.3,540+sin(a)*r0,960+cos(a)*(r0+190)*1.3,540+sin(a)*(r0+190),7,'#FFF1D2',.6)
+    lens(c,fr,WARM,.5+.4*min(1,u));return fr.arr()
 def c1_down(t):
     """t: 0..18. From inside the crack between two boards. Something has creaked, and two of them bend down and look at us. Then at each other"""
     fr=Frame(WARM.deep);c=fr.c;cam=Cam((1500,30,-1900),(1450,1500,-900),900,8);room(c,cam,WARM,rug=False,things=(('pot',2420,-340,1.),('lamp',160,-260,1.1)))
@@ -169,8 +179,8 @@ def c10_up(t):
     lens(c,fr,WARM,.6+.3*u);return fr.arr()
 def c13_front(t):
     """t: 0..24. He explains it. He explains it well. It is not somebody who listens"""
-    cam=Cam((3480,170,-1960),(2560,300,-950),1240,3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,rug=False,left=-1500.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)));bl=t in(13,14)
-    monster_front(c,cam,2560,-1090.,0,1.36,op=-.20,lid=1.02 if bl else .44,look=(.42,.30),hop=0.,sw=snap(t,[(0,0.),(17,1.1)],.3),pup=.9,y=-215,bag=1.0,snarl=0.,sl=0.)
+    cam=Cam((3480,170,-1960),(2560,300,-950),1240,3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,rug=False,left=-1500.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)));bl=t in(18,19)                       # it looks round at its own bag: that? in there?
+    monster_front(c,cam,2560,-1090.,0,1.36,op=-.20,lid=1.02 if bl else .20 if 10<=t<19 else .44,look=(-.88,-.30) if 10<=t<19 else (.42,.30),hop=0.,sw=snap(t,[(0,0.),(10,-1.3),(19,.9)],.3),pup=.9,y=-215,bag=1.0,snarl=0.,sl=0.)
     pt=t//6%2;bx,by=1390.,1210.;ar=snap(t,[(0,(-150,-150)),(1,(-190,-230)),(7,(-120,-150)),(9,(-200,-236)),(15,(-130,-140)),(17,(-150,-250))],.25)
     CH_().crumbck(c,bx+330,by-330,190,.2);CH_().fback(c,bx,by,2.2,5.8,0,cook=False,still=snap(t,[(0,-.1),(9,.12),(17,-.2)],.4),arms=lambda sg:((ar[0],ar[1]),.6,'point' if t<15 else 'open') if sg<0 else ((112,-60),0.))
     lens(c,fr,WARM,.62);return fr.arr()
@@ -302,7 +312,7 @@ def l7_door(t):
     with stand(c,cam,X,Z,k=.6,tint=NT): LI_.lump(c,0,0,1.25,4.6,1.);LI_.mheap(c,-215,8,4.4)
     falling(c,t,26,71,.6,.8);lens(c,fr,NIGHT,.6);f=fr.arr()
     # the light from the door, and whoever stands in it
-    G=lambda L:np.array([cam.p(max(-1490.,4440-d),6,-1500+z) for d,z in L]);D=snap(t,[(0,-1700.),(2,-900.),(8,0.)],.06)
+    G=lambda L:np.array([cam.p(max(-1490.,4440-d),6,-1500+z) for d,z in L]);D=KF(t,[(0,-1500.),(2,-1500.),(12,-820.,'io'),(16,-820.),(26,-120.,'io'),(60,-120.)])            # two steps, on the frames of the two steps
     wedge=G([(330,-560),(900,-660),(2400,-1080),(3900,-1500),(5900,-1950),(5900,1420),(3900,1290),(2400,1000),(900,600),(330,470)])
     M=[(120,-260),(820,-170),(900,-330),(1420,-300),(1800,-250),(1960,-90),(2010,-150),(2140,-176),(2240,-150),(2300,-190),(2420,-250),(2560,-262),(2640,-330),(2720,-318),(2730,-240),(2660,-205),(2600,-130),(2500,20),(2360,130),(2240,160),(2120,168),(2010,140),(1960,90),(1800,250),(1420,310),(900,330),(820,190),(120,250),(120,60),(800,36),(800,-30),(120,-70)]
     man=G([(max(120,d+D),z*1.05) for d,z in M]);return LI_.lit_(f,[wedge],[cr([tuple(q) for q in man],True,5)] if t>=2 else [],1.,[])
@@ -315,7 +325,7 @@ def l15_nose(t):
     frontface(c,(1.02,1.02) if bl else (.10,.10) if not on else (.30,.30),lk,True,1.,0.,True,dy-30,pup=1.15 if not on else 1.3)
     j=2.*(1 if t%4<2 else -1)*(t>=9);e=snap(t,[(0,0.),(9,1.)],.4)
     with nlayer(c):
-        CH.fback(c,1130+j,1165,1.42,5.6,0,cook=False,capp=False,broken=True,still=.10-.22*e,arms=lambda sg:((-104-30*e,-40-30*e),.2) if sg<0 else ((106,-34),0.));buttonback(Pen(c,5.),850+j*.6,1108,.62,-8*e)
+        CH.fback(c,1130+j,1165,1.42,5.6,0,cook=False,capp=False,broken=True,still=.10-.22*e,arms=lambda sg:((-104-30*e,-40-30*e),.2) if sg<0 else ((106,-34),0.));hp=snap(t,[(0,0.),(16,.5),(21,1.)],.1);up_=40*(t in(15,16,20,21));buttonback(Pen(c,5.),850+j*.6*(t<15)+34*hp,1108-78*hp-up_,.62-.10*hp,-8*e+10*(hp>0))
     falling(c,t,40,83);lens(c,fr,NIGHT,.72);return fr.arr()
 # ------------------------------------------------------------------ first light
 def d2_under(t):
@@ -379,4 +389,4 @@ def d6_two(t):
     with stand(c,cam,fx+10,fz,k=.3,tint=LTD): c.save();c.scale(1.,.84);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=False,broken=True,still=.04+snap(t,[(0,0.),(10,.14)],.5),arms=lambda sg:((-96,-30),0.) if sg<0 else ((98,-32),0.));c.restore()
     with stand(c,cam,fx+30,fz-190,k=.3,tint=LTD): buttonback(Pen(c,4.4),0,-8,.34,snap(t,[(0,0.),(12,10.)],.5))
     lens(c,fr,NIGHT,.6);return dw(fr.arr())
-SHOTS=[('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+SHOTS=[('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
