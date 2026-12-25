@@ -38,7 +38,8 @@ def bedheap(c,x,y,s,w,br=0.,t=0,ear_=0.):
     if ear_>0: ear(P,-20,-96-8*br,-1.2+.9*ear_+.10*br,.5+.5*(1-ear_),.25+.67*min(1,ear_))
     c.restore()
 BED=(560,862)
-def m1(t):
+def m1(t): return m1_(float(np.interp(t,(0,40,104),(0,50,144))))
+def m1_(t):
     """light comes in, and nobody is here"""
     lit=KF(t,[(0,.0),(50,1.,'io'),(200,1.)]);cam=KF(t,[(0,(960,540,1.0)),(20,(960,540,1.0)),(144,(720,640,1.42),'io')]);fr,c,PL=den(t,cam,things=FULL,lit=lit);w=lwz(cam);br=sin(t*.105)
     bedback(c);bedheap(c,BED[0]+20,BED[1]-86,1.0,w,br,t);bedfront(c)
@@ -145,10 +146,10 @@ def gapdoor(b,z,open_=.20):
 KINDS['gap']=(gapdoor,(-50,-1510,660,40))
 LGT=[(1020,1920),(-500,60)]
 HM=House([(-90000,WARM)],[('gap',-1150,690,1.),('lamp',160,690,1.1),('pot',2420,730,1.),('sofa',3150,716,1.05),('shelf',4900,700,1.)],LGT,[])
-def gaplamps(c,cam,on=(0.,0.),look=(0,0),X=-1150,y=690,lid=(.0,.0),peek=0.):
+def gaplamps(c,cam,on=(0.,0.),look=(0,0),X=-1150,y=690,lid=(.0,.0),peek=0.,lw=1.):
     """two dark lamps in the crack, one over the other, because he holds his head at an angle to see out"""
     from vrumm2 import eye as veye,VB
-    d=dk(y);x=cam[0]+(X-cam[0])*d;c.save();c.translate(x,y);c.scale(d,d);c.clipRect(skia.Rect(22,-1500,122,0));P=Pen(c,4.6/d*.8,None,2)
+    d=dk(y);x=cam[0]+(X-cam[0])*d;c.save();c.translate(x,y);c.scale(d,d);c.clipRect(skia.Rect(22,-1500,122,0));P=Pen(c,4.6/d*.8*lw,None,2)
     for i,(ex,ey,r) in enumerate(((58,-300,50),(96,-404,38))): p={**VB,'lamp':1. if on[i]>.5 else 0.,'look':look,'lid':(lid[0],lid[1]),'lida':(.12,.12)};veye(P,p,ex+peek,ey,r,i,i==1)
     c.restore()
 def day(cam,house=None): fr=Frame('#000000');fr.world(cam);HM.back(fr.c,cam);return fr,fr.c
@@ -243,9 +244,9 @@ def m8(t):
     if t<37: B=max(0,sin(pi*min(1,max(0,(t-2)/16.))))*.8+max(0,sin(pi*min(1,max(0,(t-20)/16.))))*.8;b.update(lean=.16*B,bend=.08*B,look=(.6,.3),eye=(1-.95*B if B>.6 else 1.,)*2);k=6<=t<16 or 24<=t<37;u=((t-6)/10. if t<16 else (t-24)/12.);k and b.update(fN=(-26-46*sin(u*pi/2) if u<1 else -26,-26*sin(u*pi),.1),fF=(44+20*(1-u),-2,0.))
     if t>=36: b.update(look=(.6,.3) if t<42 else KF(t,[(42,(.6,.3)),(45,(-.98,-.05),'io'),(54,(-.98,-.05))]) if t<54 else (-.98,-.05) if t<92 else (-.35,.95),eye=(1.18,1.18) if t<92 else (1.05,1.05),pup=.7,mouth='grit' if t<126 else 'flat',earN=(-.12,.0,1.12),earF=(.10,.0,1.12),fN=(-60,0,0.),fF=(44,0,0.),sy=1.04)
     if t>=92:                                                    # very, very slowly. It still talks, only backwards
-        u=KF(t,[(98,0.),(128,1.,'io'),(200,1.)]);tr=1.2*sin(t*2.7)*(t<130);b.update(fN=(-60+14*u+tr,-44*u,-.25*u),lean=.10*u,hN=(-78,-226+tr,'flat',-.9),earN=(-.35,.5+.2*u,1.05),earF=(.3,.5+.2*u,1.05))
+        u=KF(t,[(98,0.),(128,1.,'io'),(200,1.)]);tr=1.2*sin(t*1.45)*(t<130);b.update(fN=(-60+14*u+tr,-44*u,-.25*u),lean=.10*u,hN=(-78,-226+tr,'flat',-.9),earN=(-.35,.5+.2*u,1.05),earF=(.3,.5+.2*u,1.05))
         if t>=130: b.update(look=KF(t,[(130,(-.35,.95)),(136,(.05,.0),'io'),(146,(.05,.0)),(150,(-.98,-.05),'io')]),mouth='smile' if t<146 else 'grit',earN=(-.35,.6,1.05) if t<146 else (-.10,.0,1.14),earF=(.3,.6,1.05) if t<146 else (.10,.0,1.14))
     bnd(c,X,s_,w*1.03,1,t,**b);c.save();c.translate(X+8+40*B,G-262*s_*b.get('sy',1.)-22+20*B);c.rotate(14*B);HU.crumb(c,0,-58,1.45);c.restore()
     if 37<=t<46: [dash(c,1430+q*70,1000,1430+q*(100+4*(t-37)),986,6,'#FFF0C8') for q in(-1,1.3)]
     return dayend(fr,cam,t)
-SHOTS=[('m1',144),('m2',140),('m3',208),('m4',214),('m5',98),('m6',218),('m7',206),('m8',156)]
+SHOTS=[('m1',104),('m2',140),('m3',208),('m4',214),('m5',98),('m6',218),('m7',206),('m8',156)]
