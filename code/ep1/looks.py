@@ -746,19 +746,19 @@ def e5_duck(t):
     """t: 0..26. On the tongue, right beside the duck. It squeaks. Behind it somebody has an idea, and one can watch it arrive"""
     from fx2 import duck
     fr=Frame('#000000');c=fr.c;c.drawColor(C('#2A1020'));S=(10,18);sq=max([0]+[(.55,1.,.45,-.25,.08)[t-q] for q in S if 0<=t-q<5])
-    with nlayer(c):
+    if 1:
         P=Pen(c,6.)
         # the fence behind them, from below
-        c.drawPath(topath(np.array([(-60,-60),(1980,-60),(1980,900),(-60,900)])),fillp('#A9C0DE'))
-        for i in range(8): x=-60+i*300;P.shape([(x-150,-90,0),(x+150,-90,0),(x+116,250),(x+16,470+50*(i%2),0),(x-104,250)],'#CFC6BA')
-        for i in range(8): x=90+i*300;P.shape([(x-150,900,0),(x+150,900,0),(x+112,560),(x+6,330+50*(i%2),0),(x-108,560)],'#B9AFA6')
-        T=cr([(-60,800),(420,742),(960,730),(1500,752),(1980,820)],False);P.shape([tuple(q) for q in T]+[(1980,1200,0),(-60,1200,0)],'#8E2B38');[P.stroke(cr([(-120+i*300,1130),(-40+i*290,960),(70+i*270,860),(180+i*250,780)],False),11.,False,(.1,.2),col='#D9C49A') for i in range(8)]
+        c.drawPath(topath(np.array([(-60,-60),(1980,-60),(1980,900),(-60,900)])),fillp('#8FA6C8'))
+        for i in range(8): x=-60+i*300;P.shape([(x-150,-90,0),(x+150,-90,0),(x+116,250),(x+16,470+50*(i%2),0),(x-104,250)],'#C6BBB4')
+        for i in range(8): x=90+i*300;P.shape([(x-150,900,0),(x+150,900,0),(x+112,560),(x+6,330+50*(i%2),0),(x-108,560)],'#A89C9A')
+        T=cr([(-60,800),(420,742),(960,730),(1500,752),(1980,820)],False);P.shape([tuple(q) for q in T]+[(1980,1200,0),(-60,1200,0)],'#8E2B38');P.fill([tuple(q) for q in T]+[(q[0]-20,q[1]+40) for q in T[::-1]],'#B4434C');[P.stroke(cr([(-120+i*300,1130),(-40+i*290,960),(70+i*270,860),(180+i*250,780)],False),11.,False,(.1,.2),col='#D9C49A') for i in range(8)]
         # him, above them. looks; looks again; and then the ears go up
         id_=snap(t,[(0,0.),(19,.45),(21,1.)],.16);lk=(-.35,.85) if t<11 else (-.35,.85) if t<14 else (.0,-.55) if t<19 else (-.25,.55);bl=t in(5,16)
-        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#F0DDE6','#0C0508')));c.save();c.translate(1240,1010-26*id_);c.rotate(-5);c.scale(3.1,3.1)
+        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#CDB9CC','#0C0508')));c.save();c.translate(1240,1010-26*id_);c.rotate(-5);c.scale(3.1,3.1)
         fluff(c,0,0,1.,5.8/3.1,-1,seed=1,**dict(btn=0,hide='ck',sx=.72,sy=.96+.06*id_,turn=.35,mouth='flat' if t<11 else 'o' if t<20 else 'smile',m=.6+.4*id_,look=(-lk[0]*-1,lk[1]) if 0 else (lk[0]*-1,lk[1]),eye=(.05,.05) if bl else (1.+.22*(id_>.5),)*2,pup=1. if t<20 else .8,earN=snap(t,[(0,(-.62,.7,1.)),(10,(-.35,.2,1.06)),(14,(-.62,.7,1.)),(21,(-.12,-.05,1.14))],.3),earF=snap(t,[(0,(.50,.7,1.)),(10,(.25,.2,1.06)),(14,(.50,.7,1.)),(21,(.14,-.05,1.14))],.3),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,thread=t*.09));c.restore();c.restore()
         # Button, and the duck, as large as he is
-        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#F6E3E0','#0C0508')));mote(c,330,1000,4.4,6.,1,seed=2,eye=(1.25,1.25) if sq>.3 else (1.,1.) if t not in(7,) else (.05,.05),look=(.55,.35) if t<21 else (.75,-.45),tuft=(.15-.25*max(0,sq),.4,1.1+.10*max(0,sq)),hN=(-30,-24),hF=(56,-40+10*max(0,sq)),lean=.05)
+        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#CDB9CC','#0C0508')));mote(c,330,1000,4.4,6.,1,seed=2,eye=(1.25,1.25) if sq>.3 else (1.,1.) if t not in(7,) else (.05,.05),look=(.55,.35) if t<21 else (.75,-.45),tuft=(.15-.25*max(0,sq),.4,1.1+.10*max(0,sq)),hN=(-30,-24),hF=(56,-40+10*max(0,sq)),lean=.05)
         k=1-.40*sq;c.save();c.translate(690,1010);c.scale(2.7*(1+.18*sq),2.7*k);duck(c,0,-62,1.05,0,1.);c.restore()
         P=Pen(c,6.);y_=1010-250*k*.98;[P.shape([(560+q*44,y_-14,0),(590+q*44,y_-24),(618+q*44,y_-4),(612+q*44,y_+20),(580+q*44,y_+26),(556+q*44,y_+12,0)],FU) for q in(0,1)];c.restore()
     if sq>.4: [dash(c,740+cos(a)*300,800+sin(a)*250,740+cos(a)*(390+30*sq),800+sin(a)*(330+30*sq),11,'#F6E3A8') for a in(-2.3,-1.85,-1.4,-.95,-.5)]
