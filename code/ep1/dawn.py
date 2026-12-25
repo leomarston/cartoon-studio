@@ -40,6 +40,7 @@ def d1_(t,z0=24.):
 # ------------------------------------------------------------------ 2: one, two
 SHUT=[(16,23),(38,45),(60,999)]
 def d2(t):
+    if t<28: from looks import d2_under;return d2_under(t)
     cam=KF(t,[(0,(930,560,1.28)),(80,(934,552,1.38))]);fr,c=nbegin(cam,1.);sh=any(a<=t<b for a,b in SHUT);nod=max([0]+[math.exp(-((t-a-2)/3.)**2) for a,_ in SHUT]);lk=KF(t,[(0,(.75,.45)),(26,(.75,.45)),(30,(.98,-.10),'io'),(48,(.98,-.10)),(52,(.7,.5),'io'),(200,(.7,.5))])
     with nlayer(c):
         things(c,False);gr=KF(t,[(62,0.),(68,1.,'io'),(200,1.)]);mbig(c,t,hx=148,hy=-196+16*nod,hr=.02+.06*nod,jaw=.10+.10*gr,lid=(1.,1.) if sh else (.10,.10),lida=(0,0) if sh else (-.10,-.10),low=.0 if sh else .10,look=lk,snarl=.0,bag=.55)
@@ -65,6 +66,7 @@ def d3(t):
     return dw(nend(fr,cam,t,1.,26))
 # ------------------------------------------------------------------ 4: it doesn't give anybody a head start
 def d4(t):
+    if t<38: from looks import d4_front;return d4_front(t)
     cam=(934,552,1.38+.0008*t);k_=shk(t,5 if t>=44 else 0);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr,c=nbegin(cam,1.)
     a,b=1.,1.;lk=(.7,.5);pp=1.
     if 12<=t<30: b=KF(t,[(12,1.),(15,.40,'out'),(26,.40),(28,1.,'in')]);lk=KF(t,[(12,(.95,.0)),(18,(.95,.0)),(21,(.05,.15),'io'),(30,(.05,.15))])          # one lamp looks where they've got to. Then it sees us

@@ -95,6 +95,7 @@ def f3(t):
     """throws; sits and taps his foot, seen from between the teeth; and pulls"""
     if t<28: return f3_(t*33/27.)
     if t<54: from angles import waiting;return waiting(t-28)
+    if 58<=t<80: from looks import f3_low;return f3_low(t-58)
     return f3_(58+(t-54)*57/46.)
 def f3_(t):
     X=1190.;cam=cuts(t,[(0,(960,760,1.40),(966,762,1.46)),(34,(1120,800,2.0),(1120,798,2.1)),(58,(1000,760,1.42),(1004,758,1.46))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);T=[14,58,80];b=angler(t);tug=0;m=mouthp(t,0);hk=None;tt=t+20
@@ -154,6 +155,7 @@ def tongue_(c,A,B,w,k=0.):
     for i in range(3,len(X)-6,6): nx,ny=d[i][1]/l[i],-d[i][0]/l[i];P.stroke(cr([(X[i][0]+nx*24,X[i][1]+ny*24),(X[i][0]+d[i][0]/l[i]*10,X[i][1]+d[i][1]/l[i]*10),(X[i][0]-nx*24,X[i][1]-ny*24)],False),4.,False,(.1,.1),col='#D9C49A')
 def f5(t):
     """third try. And then a lamp goes on"""
+    if 16<=t<44: from looks import f5_back;return f5_back(t-16)
     if t<72: return f5_(t)
     if t<136: from angles import lampclose;return lampclose(t-72)
     return f5_(88+(t-136)*35/34.)

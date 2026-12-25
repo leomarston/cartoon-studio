@@ -52,6 +52,7 @@ def l1(t):
 def loom(c,X,Y,k): m=skia.Matrix();m.setAll(1,0,0,0,1,0,0,k,1);a=skia.Matrix();a.setTranslate(X,Y);b=skia.Matrix();b.setTranslate(-X,-Y);c.concat(a);c.concat(m);c.concat(b)
 def big(c,x,y,s,t,**k): return vrm(c,x,y,s,t,sh=False,w=6.4/s*s,**{**dict(hd='34',lamp=1.,lid=(.16,.16),lida=(.22,.22),snarl=.6,bag=-.05,look=(.8,.55),pup=.75,pole=.15),**k})
 def l2(t):
+    if t>=38: from looks import l2_above;return l2_above(t-38)
     cam=(1290,560,.92+.0006*t);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);g=max(math.exp(-((t-26)/5.)**2),math.exp(-((t-50)/6.)**2));u=ez('io',t/60.)
     with nlayer(c):
         things(c);under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.40)
@@ -107,6 +108,7 @@ def l4(t):
     return nend(fr,cam,t,1.,26)
 # ------------------------------------------------------------------ 5: who, me?
 def l5(t):
+    if t<26: from looks import l5_under;return l5_under(t)
     cam=cuts(t,[(0,(700,500,1.06),(706,500,1.09))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.)
     bk=26<=t<70;k=dict(hd='34',hx=200,hy=-262,hr=.24,jaw=.10,snarl=0.,lid=(.10,.10),lida=(0,0),look=(.55,.95),pup=.9,bag=-.05,lean=.06)
     if 12<=t<16: k.update(lid=(1.,.10))
@@ -264,6 +266,7 @@ def doorc(f,cam,o,man_=None):
     y0,y1=900+(-420-900)*o,900+500*o;P=[(2600,y0),(2600,y1),(200+1000*(1-o),900+500*o),(-60+1300*(1-o),900+110*o),(420+900*(1-o),900-340*o)];return lit_(f,[scr(cam,P)],[scr(cam,h) for h in man_] if man_ else (),1.,[scr(cam,INFRONT())] if man_ and o>.8 else ())
 # ------------------------------------------------------------------ 13: it has never been patted
 def l13(t):
+    from looks import l13_front;return l13_front(t)
     cam=KF(t,[(0,(846,735,1.58)),(80,(846,722,1.66))]);fr,c=nbegin(cam,1.);on=t>=16
     k={}
     if on: a=KF(t,[(16,1.),(20,1.),(27,.42,'out'),(30,.42),(31,1.),(33,1.),(37,.14,'out'),(200,.14)]);b=KF(t,[(16,1.),(24,1.),(31,.42,'out'),(32,1.),(34,1.),(38,.14,'out'),(200,.14)]);k=dict(lamp=1.,lid=(a,b),lida=(-.10,.10),pup=1.25,look=KF(t,[(20,(0.,.2)),(36,(0.,.2)),(42,(-.10,-.98),'io'),(58,(-.10,-.98)),(200,(-.10,-.98))]),hr=KF(t,[(36,0.),(44,-.05,'io'),(200,-.05)]),hy=KF(t,[(36,-66.),(44,-78.,'io'),(200,-78.)]))

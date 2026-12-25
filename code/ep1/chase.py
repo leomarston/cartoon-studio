@@ -240,7 +240,7 @@ def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None,st
         wd=[15,22,27,29.5,29,26,20,12,3];lf=[(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)];rt=[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in zip(S,wd)];P.shape(lf+[(X,Y)]+rt[::-1],FU);P.line([q[:2] for q in S[1:6]],P.w*.7,(.4,.6))
     B=P.shape(body(1.2*sin(t*1.35),seed),FU);[P.line([(sg*(q[0]-4),q[1]) for q in L_[0]],P.w*.8,(.45,.55)) for L_ in FUZZ[:4] for sg in(-1,1)]
     P.shape([(-20,-40),(-27,-54),(-14,-62),(-7,-75,0),(4,-64),(20,-64),(25,-50),(18,-37),(2,-33)],LI,P.w*.9)
-    for sg in(-1,1): arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*(78 if cook else 62),(-240 if cook else -222)-6*sin(t*1.46)),sg*(1.1 if cook else 1.3))),'fist' if cook and not arms else 'open',0. if arms else -sg*(.6 if cook else .5),sg)
+    for sg in(-1,1) if arms!=0 else ():arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*(78 if cook else 62),(-240 if cook else -222)-6*sin(t*1.46)),sg*(1.1 if cook else 1.3))),'fist' if cook and not arms else 'open',0. if arms else -sg*(.6 if cook else .5),sg)
     capp and cap(P,c,{**BASE,'turn':0.,'nod':0.,'cap':(0,-2,0.)},W,at);c.restore()
 def cA(t):
     """from inside: teeth above, teeth below, and in the middle he runs. He looks round once. That was one time too many"""
@@ -475,6 +475,7 @@ def inpos():
     import vrumm2 as V;q=V.LASTIN[0] or (-250,-215);return MX10+q[0]*ms(MY10),MY10+q[1]*ms(MY10)
 def c10(t):
     """a very small hand, on tiptoe. A very big nose, likewise. They look at each other. Then it's gone, and everybody saw where to"""
+    if 12<=t<32: from looks import c10_near;return c10_near(t-12)
     OP=46;SL=57;IN=67;SH=69;cam=KF(t,[(0,(2930,712,1.38)),(28,(2926,712,1.42),'io'),(SL,(2924,712,1.45)),(90,(2926,712,1.46))]);cam=shake(cam,t,7*math.exp(-(t-SH)*.5) if t>=SH else 0);fr,c=dbeg(cam);w=LW*.92
     H=KF(t,[(0,(40,-330,-.04)),(8,(40,-330,-.04)),(20,(150,-250,.12),'io'),(32,(176,-196,.13),'io'),(OP-3,(172,-200,.10)),(OP+3,(178,-222,.04),'out'),(SL,(180,-218,.05)),(IN-2,(186,-206,.07),'io'),(SH,(190,-190,.12),'in'),(SH+4,(176,-216,.02),'out'),(99,(170,-226,.0))])
     k=dict(hd='34',hx=H[0],hy=H[1]+2*sin(t*.3),hr=H[2],look=(.72,.85),lid=(.04,.04),lida=(-.08,-.08),pup=.85,jaw=.07,bag=.62+.02*sin(t*.2),pole=.05,tail=TAILR,snarl=0.)

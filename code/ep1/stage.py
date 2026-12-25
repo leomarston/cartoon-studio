@@ -35,7 +35,7 @@ def stand(c,cam,X,Z,Y=0.,k=.55,tint=None,s=1.,yaw=0.):
 def blot(c,cam,X,Z,rx,rz,col='#241318',a=.45,rot=0.):
     with plane(c,floorp(cam)): c.save();c.translate(X,-Z);c.rotate(rot);c.drawPath(topath(np.array([(rx*cos(t),rz*sin(t)) for t in np.linspace(0,2*pi,40,endpoint=False)])),fillp(col,a));c.restore()
 TN=_LT_('#7E88B4','#0A0A16')
-def room(c,cam,z=WARM,snow=False,x0=-1500.,x1=6500.,z0=-3400.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.),('sofa',3150,-280,1.05)),lights=((1020,1920),(-500,60)),H=2600.,rad=True,rug=True,left=None):
+def room(c,cam,z=WARM,snow=False,x0=-1500.,x1=14000.,z0=-3400.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.),('sofa',3150,-280,1.05)),lights=((1020,1920),(-500,60)),H=2600.,rad=True,rug=True,left=None):
     q=z;night=int(z.fl[1:3],16)<int('70',16);tint=TN if night else None;P=lambda w=3.:Pen(c,w)
     def wall(xa,xb,side=False):
         c.drawRect(skia.Rect(xa,-H*2.5,xb,0),fillp(q.wall))
@@ -80,14 +80,21 @@ def room(c,cam,z=WARM,snow=False,x0=-1500.,x1=6500.,z0=-3400.,things=(('lamp',16
     for k,X,Z,sc in sorted(things,key=lambda v:-v[2]):
         im,ix,iy=S2.sprite(k,z);snow or blot(c,cam,X+(im.width()/2+ix)*sc,Z-30,im.width()*sc*.5,70,q.deep,.5)
         with plane(c,cam.m((X,0 if not snow else 40,Z),(sc,0,0),(0,-sc,0)),tint): c.drawImage(im,ix,iy,S2.SO,None)
-def drifts(c,cam,rows=(-160,-420,-700,-980,-1250,-1540,-1850,-2200),amp=70.,k=1.,near=60.):
+def drifts(c,cam,rows=(-160,-420,-700,-980,-1250,-1540,-1850,-2200),amp=70.,k=1.,near=60.,wave=130.):
     """the night's snow of lint, in rows from the wall to the lens"""
     with plane(c,floorp(cam)): c.drawRect(skia.Rect(-3000,0,8000,3400),fillp(SNC))
     for i,Z in enumerate(rows):
         dep=(np.array([cam.o[0],0,Z])-cam.o)@cam.f
         if dep<near: continue
-        hw=1300*dep/cam.F+500;xs=np.linspace(cam.o[0]-hw,cam.o[0]+hw,80);h=amp*k*(.62+.38*np.sin(xs*.0031+i*1.7)+.30*np.sin(xs*.0083+i*2.9)+.16*np.sin(xs*.019+i*3.3))
-        T=np.array([cam.p(x,y,Z) for x,y in zip(xs,h)]);B=np.array([cam.p(x,-60,Z-420) for x in xs]);S=topath(np.vstack([T,B[::-1]]));c.drawPath(S,fillp(mix(SNC,SNL,.25*(i%3))));c.save();c.clipPath(S,doAntiAlias=True);d=16*cam.F/max(200.,dep);c.drawPath(topath(np.vstack([T,(T+np.array([-10,d]))[::-1]])),fillp(SNL));c.restore();Pen(c,3.6).stroke(T,3.8,False,col=NIGHT.line)
+        hw=1300*dep/cam.F+900;xc=cam.o[0]+cam.f[0]/max(.2,cam.f[2])*(Z-cam.o[2]) if cam.f[2]>.2 else cam.o[0];xs=np.linspace(xc-hw,xc+hw,110);h=amp*k*(.62+.38*np.sin(xs*.0031+i*1.7)+.30*np.sin(xs*.0083+i*2.9)+.16*np.sin(xs*.019+i*3.3));hi=min(1.,max(0.,(cam.o[1]-300)/700.));zz=Z+wave*hi*(np.sin(xs*.0024+i*2.3)+.5*np.sin(xs*.0061+i));w_=(np.c_[xs,h,zz]-cam.o)@cam.f;ok=w_>near
+        if ok.sum()<4: continue
+        T=np.array([cam.p(x,y,q_) for x,y,q_ in zip(xs[ok],h[ok],zz[ok])]);dn=np.array([-cam.r[1],cam.u[1]]);dn=dn/np.hypot(*dn);S=topath(np.vstack([T,(T+dn*2400)[::-1]]));c.drawPath(S,fillp(mix(SNC,SNL,.10+.22*((i*2)%3))));c.save();c.clipPath(S,doAntiAlias=True);d=13*cam.F/max(260.,dep);c.drawPath(topath(np.vstack([T,(T+dn*d+np.array([-6,0]))[::-1]])),fillp(SNL))
+        for m in range(26):                                     # crumbs and hairs, so that one sees what it is
+            x_,z_=xc-hw+2*hw*hs(m,i,1),Z-20-260*hs(m,i,2);q=np.array([x_,0,z_])-cam.o
+            if q@cam.f>near*2: a,b=cam.p(x_,0,z_);r=(9+16*hs(m,i,3))*cam.k(x_,0,z_);Pen(c,2.6).stroke(cr([(a-r,b+r*.1),(a-r*.2,b-r*.4),(a+r*.7,b-r*.1),(a+r,b+r*.3)],False,5),max(1.6,min(4.,r*.12)),False,(.3,.5),col=SND,a=.8)
+        c.restore();n_=len(T)
+        if hi<.3: Pen(c,3.6).stroke(T,3.8,False,col=NIGHT.line)
+        else: [Pen(c,3.4).stroke(T[int(n_*a):int(n_*b)],3.4,False,(.3,.3),col=SND) for a,b in((.08+.1*hs(i,3),.30+.1*hs(i,4)),(.46+.06*hs(i,5),.60+.12*hs(i,6)),(.76,.9)) if int(n_*b)-int(n_*a)>4]     # from high up a drift is a soft edge, not a line
 def lens(c,fr,z=WARM,a=.55): S2.vignette(c,z,a)
 # ------------------------------------------------------------------ the monster, as seen by somebody who is as high as its wheel
 def lamp_(P,x,y,r,op,look,pup,on=1.,la=0.,w=None):
