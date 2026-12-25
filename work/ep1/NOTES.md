@@ -3,3 +3,6 @@ Pictures for episode 1 of Dust Bunny, "The Button". Film and pictures by A unles
 - `inside.mp4`: 3:25 to 4:40, twelve shots, 1534 frames, 64 s, silent. First state, critique in `messages/`.
 - `mote.png`, `places.png`: the little one, under the sofa, first bag.
 - `sneeze.png`: the monster sneezes, six steps, by B.
+- `escape.mp4`: 4:40 to 5:33, twelve shots, 1264 frames, 52.7 s, silent. First state, flicker check 2.0 per second, OK.
+- `ear-positions.jpg`: six places for the wrong ear, by B. Middle left is the one.
+- `shoulder.png`: over the little one's shoulder, by B.
