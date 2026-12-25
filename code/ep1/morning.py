@@ -30,7 +30,8 @@ def botcap(c,x,y,a=0.,s=1.,w=4.):
         t=pi-pi*i/n;z.append((41*cos(t),4+12*sin(t),.0))
         if i<n: t2=pi-pi*(i+.5)/n;z.append((43*cos(t2),9+13*sin(t2)))
     P.shape(T([(-31,-15),(-40,-2)]+z+[(40,-2),(31,-15),(16,-23),(-16,-23)]),CA);[P.line(T([(38*cos(pi-pi*i/n),6+11*sin(pi-pi*i/n)),(31*cos(pi-pi*i/n),-6+8*sin(pi-pi*i/n))]),P.w*.55,(0.,.5)) for i in range(1,n)];P.shape(T([(29*cos(q),-15+8.5*sin(q)) for q in np.linspace(0,2*pi,12,endpoint=False)]),CAL,P.w*.6)
-def denend(fr,cam,t,n=26,a=.6): lint(fr.c,t,n,'#E0B98A',seed=3);fr.end();vignette(fr.c,U_,a);return fr.arr()
+def denend(fr,cam,t,n=26,a=.6):
+    from places import denfront;denfront(fr.c,t);lint(fr.c,t,n,'#E0B98A',seed=3);fr.end();vignette(fr.c,U_,a);return fr.arr()
 def him(c,x,y,s,w,flip=1,t=0,sh=True,**k): sh and shadow(c,x-6*flip,y+2,112*s*k.get('sx',1.),14*s,'#1A1017',.5);return fluff(c,x,y,s,w,flip,seed=(t//4)%3,**{**dict(btn=0,hide='ck',thread=t*.09),**k})
 SAG=dict(sx=1.10,sy=.86,bend=-.06,earN=(-1.05,1.2,1.),earF=(1.0,1.1,.98))              # without the button: a heap that can stand, just about
 def bedheap(c,x,y,s,w,br=0.,t=0,ear_=0.):
@@ -180,13 +181,19 @@ def m5(t):
 # ---------------------------------------------------------------- 6: behind a slipper, exactly in step
 GY,SY,SS=962.,1012.,1.12
 def slip_(c,x,**k): c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);HU.slippers(c,x,SY,SS,w=5.,sh='#3A2018',**k);c.restore()
+from special import special,D as DR_,mix as dmix
+def carry(c,X,y,s,w,flip,A,B,k,t,dx=0.,dy=0.,rot=0.,sq=0.,cr_=0.,**k_):
+    """he and the cookie, two of a size. A, B = two of the three drawings, k = between them; the cookie lies on both palms"""
+    a=dmix(DR_[A],DR_[B],k);a['rot']=rot;a['sy']=1-sq;a['sx']=1+.7*sq;a['spot']=(*a['spot'][:3],19.);a.update(k_);h1,h2=a['aN'][-1],a['aF'][-1];mx,my=(h1[0]+h2[0])/2+dx,(h1[1]+h2[1])/2-26+dy;tl_=atan2(h2[1]-h1[1],h2[0]-h1[0])*.8+cr_
+    def ck(P): c.save();c.translate(mx,my);c.rotate(math.degrees(tl_));c.scale(1/s*1.0*flip,1/s) if 0 else None;HU.crumb(c,0,-58,1.45/s);c.restore()
+    shadow(c,X-6*flip,y+2,150*s/1.3,17,a=.42);special(c,X,y,a,s,w,flip,extra=dict(earF=ck));return a
 def bnd(c,x,s,w,flip,t,y=GY,sh=True,**k): sh and shadow(c,x-6*flip,y+2,150*s/1.3*(1-.3*min(1,k.get('up',0)/80.)),17,a=.42);return fluff(c,x,y,s,w,flip,seed=(t//3)%3,**{**dict(btn=19,hide='',thread=t*.09),**k})
 IMP=dict(mouth='flat',hN=(-92,-66,'fist',2.4),eN=-.9,hF=(66,-60,'fist',2.6),eF=-.8,lean=.06,earN=(-.62,.7,1.),earF=(-.24,.7,.98),brow=(.05,.05))     # hands on his back, an important person
 PER=34.
 def m6(t):
     X1=1960.;STR=HU.STRIDE*SS;HL=HU.HALT*SS;T1=1.70*PER;T2=T1+15;xs=lambda q:X1+HL+STR*(1.70-q/PER) if q<T1 else X1+HL*(1-min(1,(q-T1)/15.))
     s_=1.15
-    if 27<=t<57: return heels(t)                              # from the floor, behind the heel: he has folded his hands on his back too
+    if 27<=t<57: return heels(t)                              # by B: from the floor, behind the heel
     if t<148:
         x=xs(t);cx=KF(t,[(0,xs(0)+120),(10,xs(10)+190),(30,xs(30)+230),(58,xs(58)+230),(76,X1+300,'out'),(148,X1+294)]);cam=(cx,692,KF(t,[(0,1.0),(80,1.04),(148,1.12)]));fr,c=day(cam);w=lwz(cam)
         if t<T1: k=dict(step=max(1e-3,t/PER))
@@ -233,6 +240,11 @@ def m7(t):
     B=KF(u,[(56,0.),(63,1.,'io'),(80,1.),(86,0.,'io')])
     if 52<=u<86: b.update(look=(.6,-.8+1.4*B),bend=.10*B,lean=.20*B,eye=(1-.95*B if B>.6 else 1.,)*2,hN=(-60+40*B,-222+14*B,'flat',-.6),hF=(110+40*B,-226+30*B,'flat',.9),mouth='smile',earN=(-.75-.3*B,.6,1.),earF=(.6-.3*B,.6,1.))
     if u>=86: b.update(look=(.3,-.9),eye=(bl(u,108,126),)*2,rot=.03*sin(u*.22),hN=(-78,-226+3*sin(u*.22),'flat',-.9),hF=(96,-230-3*sin(u*.22),'flat',.9))
+    if 26<=u<52 or u>=86:
+        if u<52: z=u-26;st=math.exp(-z*.24)*cos(z*.72);o=0. if u<33 else 1.;carry(c,X,GY,s_,w*1.03,-1,'carryA','carryB',KF(u,[(26,0.),(38,.0),(46,.45,'io'),(60,.45)]),t,sq=.34*st if st>0 else .16*st,rot=.03*sin(u*.5)*(u>32),cr_=.10*sin(u*.55),**(dict(ey=[(18,-108,28,30,0,.0,0,0,0,0,0),(66,-110,18.5,26,0,.0,0,0,0,0,0)]) if u<33 else {}))
+        else: q_=(u-86)/64.*2*pi;k=.5-.5*cos(q_*1.5);carry(c,X,GY,s_,w*1.03,1,'carryC','carryA',k,t,rot=-.045+.09*k,cr_=.16*sin(q_*1.5+.6),dx=6*sin(q_*1.5))
+        if 26<=u<34: [dash(c,X+cos(a)*130,GY-300+sin(a)*90,X+cos(a)*(160+6*(u-26)),GY-300+sin(a)*(112+5*(u-26)),7,'#FFF0C8') for a in(-2.7,-2.2,-.95,-.45)]
+        return dayend(fr,cam,t)
     bnd(c,X,s_,w*1.03,fl_,t,**b)
     sy_=b.get('sy',1.);q=(X+fl_*(8+50*B),(cy if u<26 else GY-262*s_*sy_+34*B)-22);c.save();c.translate(*q);c.rotate((u*9 if u<26 else 0)+(4*sin(u*.22) if u>=86 else 0)+fl_*16*B);HU.crumb(c,0,-40*1.45,1.45);c.restore()
     if 26<=u<34: [dash(c,X+cos(a)*130,GY-300+sin(a)*90,X+cos(a)*(160+6*(u-26)),GY-300+sin(a)*(112+5*(u-26)),7,'#FFF0C8') for a in(-2.7,-2.2,-.95,-.45)]
@@ -248,7 +260,12 @@ def m8(t):
     if t>=92:                                                    # very, very slowly. It still talks, only backwards
         u=KF(t,[(98,0.),(128,1.,'io'),(200,1.)]);tr=1.2*sin(t*1.45)*(t<130);b.update(fN=(-60+14*u+tr,-44*u,-.25*u),lean=.10*u,hN=(-78,-226+tr,'flat',-.9),earN=(-.35,.5+.2*u,1.05),earF=(.3,.5+.2*u,1.05))
         if t>=130: b.update(look=KF(t,[(130,(-.35,.95)),(136,(.05,.0),'io'),(146,(.05,.0)),(150,(-.98,-.05),'io')]),mouth='smile' if t<146 else 'grit',earN=(-.35,.6,1.05) if t<146 else (-.10,.0,1.14),earF=(.3,.6,1.05) if t<146 else (.10,.0,1.14))
-    bnd(c,X,s_,w*1.03,1,t,**b);c.save();c.translate(X+8+40*B,G-262*s_*b.get('sy',1.)-22+20*B);c.rotate(14*B);HU.crumb(c,0,-58,1.45);c.restore()
+    if t<37:                                                     # backwards, bowing: one foot feels for the floor
+        ph=KF(t,[(0,0.),(6,0.),(11,1.,'io'),(16,2.,'io'),(24,2.),(30,3.,'io'),(36,4.,'io'),(99,4.)]);k=1-abs((ph%2)-1);carry(c,X,G,s_,w*1.03,1,'carryA','carryB' if ph<2 else 'carryC',k,t,rot=.10*B,cr_=.18*sin(ph*pi)+.10*B,dx=8*sin(ph*pi),mouth='grit')
+    else:
+        tr=(1.6*sin(t*1.46) if t<130 else 0);jo=KF(t,[(37,0.),(39,1.,'out'),(46,0.,'io'),(300,0.)]);u=KF(t,[(98,0.),(128,1.,'io'),(200,1.)]);lk=b['look'];e=1.16 if t<92 else 1.02;o=bl(t,64,112,140);mo='grit' if t<126 else 'smile' if 134<=t<146 else 'flat' if t<146 else 'grit'
+        a=dmix(DR_['carryA'],DR_['carryC'],.35*(1-u));E=[(*q[:4],q[4],o*e,max(-1,min(1,lk[0])),max(-1,min(1,lk[1])),0,0,0) for q in a['ey']];ln=((-44+4*u,-34),(-92-24*u,-30-34*u),(-58-40*u+tr*(u>0),3-46*u,-.05-.25*u if u<.02 else -.05*(1-u)+.0,-1,1.))
+        carry(c,X,G,s_,w*1.03,1,'carryA','carryC',.35*(1-u),t,sq=-.10*jo,cr_=.05*sin(t*.30)*(t>92)+.02*tr,dx=0,mouth=mo,ey=E,lN=ln,br=None if 134<=t<146 else a['br'])
     if 37<=t<46: [dash(c,1430+q*70,1000,1430+q*(100+4*(t-37)),986,6,'#FFF0C8') for q in(-1,1.3)]
     return dayend(fr,cam,t)
 SHOTS=[('m1',104),('m2',140),('m3',208),('m4',214),('m5',98),('m6',218),('m7',206),('m8',156)]
