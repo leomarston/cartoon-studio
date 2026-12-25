@@ -159,7 +159,7 @@ def i6(t):
 # ------------------------------------------------------------------ 7: the mirror
 FX,MX=1262.,1512.
 def i7(t):
-    cam=cuts(t,[(0,(1392,-456,1.80),(1392,-454,1.86)),(35,(1500,-392,3.25),(1502,-392,3.4)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
+    cam=cuts(t,[(0,(1370,-430,2.15),(1376,-428,2.25)),(35,(1440,-400,2.85),(1444,-400,2.98)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
     b=dict(mouth='flat',eye=(bl(t,8,96),)*2,look=(.75,.45),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+br)
     q=dict(eye=(bl(t,16,72),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.),sy=1-br*1.5)
     a=KF(t,[(22,0.),(30,1.,'back'),(46,1.),(54,0.,'io')]);b.update(rot=.20*a,look=(.75-.1*a,.45),earN=(-.36+.5*a,.3+.4*a,1.),earF=(.24+.4*a,.2+.4*a,1.))
@@ -177,10 +177,14 @@ def i7(t):
     dx=KF(t,[(142,0.),(158,-74.,'io'),(200,-74.)])
     if t>=164: q.update(up=30*abs(sin((t-164)*.42)),hN=(-40,-58),hF=(44,-60),eye=(1.15,1.15),tuft=(.2+.5*cos((t-164)*.42),.6,1.1),sy=1+.08*cos((t-164)*.84))
     if t>=158: l_=ez('out',(t-158)/6.);b.update(mouth='laugh',m=.9+.15*sin(t*.9),eye=(.05,.05),sy=1+.035*sin(t*.9),sx=.90-.03*sin(t*.9),hN=(-64+30*0,-66,'fist',-.3),hF=(96,-62,'fist',2.6),eN=.9,eF=-.9,over='F',bend=-.10*l_,earN=(-.6+.1*sin(t*.9),.5,1.),earF=(.42+.1*sin(t*.9+1),.4,1.))
-    bunny(c,FX,t,w=w,**b);cy=q.pop('cyc',0);r=q.pop('rot',0.)
+    r=q.get('rot',0.);abs(r)<.5 and shadow(c,MX+6,gy(MX)+5,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5)
+    if t<62:                                                     # flat on his belly in front of it; whoever tilts his head gets a tilted head back
+        kk=.5-.5*cos(t*.16);e=dmix(DR_['bellyA'],DR_['bellyB'],a);o=bl(t,8,58);e['ey']=[(*v[:5],v[5]*o,*v[6:]) for v in e['ey']];e['lN']=dmix({'l':DR_['bellyA']['lN']},{'l':DR_['bellyB']['lN']},kk)['l'];e['lF']=dmix({'l':DR_['bellyA']['lF']},{'l':DR_['bellyB']['lF']},kk)['l'];sl_=atan2(gy(FX+70)-gy(FX-90),160.);e['rot']=sl_;shadow(c,FX-20,gy(FX-20)+5,150,14,SH,.5);special(c,FX-18,gy(FX-18)+6,e,1.,w,1)
+    else: bunny(c,FX,t,w=w,**b)
+    cy=q.pop('cyc',0);r=q.pop('rot',0.)
     if abs(r)>.6:                                                # turning over: round its own middle, not round its feet
         x=MX+dx;g=gy(x)+5;shadow(c,x+6,g,44,8,SH,.5);c.save();c.translate(x,g-36-q.get('up',0));c.rotate(-math.degrees(r));q['up']=0;mote(c,0,36,1.,w,-1,seed=2,**q);c.restore()
-    else: small(c,MX+dx,t,rot=r,w=w,**q)
+    else: small(c,MX+dx,t,rot=r,w=w,sh=abs(r)>=.5,**q)
     flakes(c,[(60,1320,-560,.6,9),(150,1200,-520,-.6,10),(170,1330,-520,.8,9)],t);return finish(fr,cam,t,34)
 # ------------------------------------------------------------------ 8: mine
 MX2=MX-74.
@@ -197,7 +201,7 @@ def i8(t):
     if 60<=t<92: q.update(look=KF(t,[(60,(.8,-.6)),(66,(.1,.9),'io'),(74,(.1,.9)),(78,(.8,-.6),'io')]),hF=KF(t,[(62,(34,-22)),(68,(16,-34),'io'),(76,(16,-34)),(200,(16,-34))])if t<88 else None,puff=KF(t,[(74,0.),(80,1.3,'back'),(90,.3)]),tuft=(.1,.3,1.15))      # this? mine!
     if t>=92: a=KF(t,[(92,(104,-44,.1)),(104,(104,-16,-1.2),'io'),(200,(104,-16,-1.2))]);b.update(hF=(a[0],a[1],'flat',a[2]),eF=-.5,brow=(.05,.05),browa=(-.35,.35),mouth='smile')
     if t>=106: k=KF(t,[(106,0.),(116,1.,'io')]);q.update(hF=(30+20*k,-20+7*k),hN=(-10+42*k,-20+9*k),lean=.10*k,look=(.8,-.75))
-    bunny(c,FX,t,w=w,**b);small(c,MX2,t,w=w,**q);flakes(c,[(4,FX+146,gy(FX)-118,.9,11),(44,FX-90,gy(FX)-120,-.5,10),(96,FX+60,gy(FX)-170,.5,10),(112,FX-70,gy(FX)-60,-.5,9)],t);return finish(fr,cam,t,30)
+    shadow(c,MX2+6,gy(MX2)+5,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5);bunny(c,FX,t,w=w,**b);small(c,MX2,t,w=w,sh=False,**q);flakes(c,[(4,FX+146,gy(FX)-118,.9,11),(44,FX-90,gy(FX)-120,-.5,10),(96,FX+60,gy(FX)-170,.5,10),(112,FX-70,gy(FX)-60,-.5,9)],t);return finish(fr,cam,t,30)
 # ------------------------------------------------------------------ 9: he takes it
 def i9(t):
     x=MX2;g=gy(x)+5;cam=KF(t,[(0,(x-44,g-54,5.0)),(60,(x-46,g-52,5.35)),(62,(x-54,g-52,5.2)),(110,(x-66,g-54,4.8))]);fr,c=begin(cam,t,king_=False);w=lwz(cam)*1.12;tw=KF(t,[(22,0.),(34,.35,'io'),(40,.35),(54,1.0,'io'),(60,1.05)]);gone=t>=61
