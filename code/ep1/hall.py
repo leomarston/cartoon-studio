@@ -4,7 +4,9 @@ import sys,os;_d=os.path.dirname(os.path.abspath(__file__));[sys.path.insert(0,o
 from places import *
 YB,TOP=-150.,3000.
 G0=cr([(-4200,-160),(-3000,-60),(-1900,60),(-900,40),(-300,10),(150,0),(560,-30),(900,-150),(1230,-300),(1450,-352),(1660,-330),(1950,-190),(2400,-60),(3200,-140),(4400,-60)],False,14)
-gy=lambda x:float(np.interp(x,G0[:,0],G0[:,1]))
+WV=[0.,0.]                                                    # the floor is a belly: height of the wave, phase
+wave=lambda x:WV[0]*np.sin(np.asarray(x)*.0105-WV[1])
+gy=lambda x:float(np.interp(x,G0[:,0],G0[:,1])+wave(x))
 RI=[-1.75,-1.28,-.90,-.60,-.36,-.13,.10,.33,.57,.86,1.24,1.72]
 SEC=['#3A141D','#46181F','#571F27','#68272D','#762D31','#80333A','#843538','#7A2F33','#672529','#501C24','#3E151D']
 def rib(i,q,br): a=q*pi/2;return 1700*RI[i]*(1+.022*br*(1-q))*cos(a)**.72+140*q,YB-TOP*sin(a)*(1+.012*br)
@@ -47,10 +49,11 @@ def hall(c,cam,t=0,breath=0.,light=1.,shade=None):
     if light>0:                                                  # the light falls slanting onto the top of the hill, with a cut edge
         for a_,o in((.15,0),(.13,70)): c.drawPath(topath(np.array([(620+o,-2300),(1010-o*.6,-2300),(1800-o*1.5,-120),(1180+o*1.6,-120)])),skia.Paint(AntiAlias=True,Color=C('#F09A62',a_*light),BlendMode=skia.BlendMode.kScreen))
     # the hill the story stands on
-    c.drawPath(topath(np.vstack([G0,[(4400,3000),(-4200,3000)]])),fillp(z.fl2));c.save();c.clipPath(topath(np.vstack([G0,[(4400,3000),(-4200,3000)]])),doAntiAlias=True);c.drawPath(topath(np.vstack([G0,(G0+np.array([-34,46]))[::-1]])),fillp(z.fl3))
+    GW=np.c_[G0[:,0],G0[:,1]+wave(G0[:,0])]
+    c.drawPath(topath(np.vstack([GW,[(4400,3000),(-4200,3000)]])),fillp(z.fl2));c.save();c.clipPath(topath(np.vstack([GW,[(4400,3000),(-4200,3000)]])),doAntiAlias=True);c.drawPath(topath(np.vstack([GW,(GW+np.array([-34,46]))[::-1]])),fillp(z.fl3))
     if light>0: L0=np.array([(x,gy(x)-4) for x in np.linspace(1160,1800,24)]);c.drawPath(topath(np.vstack([L0,cr([(1830,-190),(1700,-120),(1560,-150),(1400,-110),(1270,-160),(1190,-200)],False,6)])),fillp('#C39A98',.80*light));c.drawPath(topath(np.vstack([L0[2:-2],(L0[2:-2]+np.array([-20,30]))[::-1]])),fillp('#E0B9A2',.85*light))
     for i in range(150): x=-3300+i*48+40*hs(i,1);y=gy(x)+60+430*hs(i,2)**1.3;Pen(c,3.4).stroke(cr([(x,y),(x+20,y-13),(x+46,y-4)],False,4),3.4,False,(.4,.5),col=z.gap,a=.6)
-    c.restore();Pen(c,4.6).stroke(G0,5.2*min(1.,1.9/zo),False,col=z.line)
+    c.restore();Pen(c,4.6).stroke(GW,5.2*min(1.,1.9/zo),False,col=z.line)
 def spoon(c,x,y,s,a,w=5.):
     P=Pen(c,w);T=lambda L:R_(L,a,x,y,s);P.shape(T([(-13,80),(-9,-240),(-14,-300),(-44,-350),(-58,-430),(-40,-510),(0,-540),(40,-510),(58,-430),(44,-350),(14,-300),(9,-240),(13,80)]),'#9A96A0');P.shape(T([(-36,-430),(-26,-498),(0,-518),(28,-496),(38,-430),(24,-370),(0,-350),(-24,-370)]),'#77727F',w*.7);P.line(T([(-3,-240),(-3,20)]),w*.8,(.2,.4),'#C6C2CA')
 def glove(c,x,y,s,a=0.,w=5.):
