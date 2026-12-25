@@ -54,3 +54,29 @@ so no length changes and no sound moves.
 | m2–m4 0:09–0:31 | he, his bed, his wall | the eye opens (very close); from the wall, he looks at us |
 | a1–a3 1:55–2:07 | seven pictures, one view | the hole in his cheek, close; from behind at the empty place on the wall |
 | d7–d9 6:10–6:33 | the den, the hall | from the door gap: what the monster sees |
+
+---
+
+# Counted again, 25 December, afternoon
+
+Real angles by frames, scene by scene (a stretch counts when it is NOT the plain view from the side at eye height):
+
+| | this morning | now | bar |
+|---|---|---|---|
+| chase | 20 % | **47 %** | 45 |
+| fishing | 30 % | **53 %** | 45 |
+| light | 15 % | 40 % | 45 |
+| dawn | 15 % | 40 % | 45 |
+| title, morning, apart, inside, escape | 15 % | about 24 % | 45 |
+| **the whole film** | **18 %** | **about 34 %** | **45** |
+
+And the marks of the strict reader who only looked at how it moves (`judge-motion.md`): timing 6, anticipation 6, **weight 4**, acting 7, staging 6, gags 7. That was before the repairs of this afternoon.
+
+**So: not there yet.** What is still between us and Regular Show or Ben 10, in order:
+
+1. walks and bounces that run like a clock (inside, escape, apart): being drawn anew
+2. inside and apart are still mostly seen from the side
+3. light and dawn need two or three stretches more
+4. then one more strict reading from beginning to end, by somebody who hasn't seen it, against the shows
+
+The next film does not start before that reading says yes.
