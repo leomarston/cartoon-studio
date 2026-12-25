@@ -82,7 +82,9 @@ def l3(t):
         back and small_()
         b=dict(mouth='grit',eye=(1.15,1.15),look=(.7,-.9),pup=.55,earF=(-.3,.3,1.),lean=-.08,brow=(.3,.3),browa=(-.4,.35),hN=(-150,-86,'open',.15),hF=(158,-88,'open',-.15),eN=.3,eF=-.3)
         if t<18: a=t*.75;b.update(fN=(-34+12*sin(a),-8*max(0,cos(a)),0.),fF=(50-12*sin(a),-8*max(0,-cos(a)),0.),hN=(-104,-60,'open',.3),hF=(126,-60,'open',-.3))
-        if 18<=t<24: b.update(sx=.92,sy=1.05,eye=(1.25,1.25),lean=.05)
+        if 18<=t<21: b.update(sx=.92,sy=1.05,eye=(1.25,1.25),lean=.05)
+        if 21<=t<24: b.update(sx=.95,sy=1.03,eye=(1.2,1.2),look=(.15,-1.),lean=0.)      # it hangs there. He sees it coming
+        if t>=24: b.update(sx=1.12,sy=.82,eye=(.05,.05),lean=0.)
         if t>=60: b.update(look=KF(t,[(60,(.7,-.9)),(65,(.8,.75),'io'),(200,(.8,.7))]),mouth='o' if t<72 else 'grit',m=.7)
         if t>=68: g_=KF(t,[(68,0.),(73,1.,'out'),(76,.9)]);b.update(lean=-.08+.26*g_,hF=(158+34*g_,-88+66*g_,'open' if t<73 else 'fist',-.15+.5*g_),eF=-.2,brow=(.5,.5))
         LU=26
@@ -93,7 +95,7 @@ def l3(t):
             a['aF']=[(88,-122),(130,-116+14*dn),(166-8*dn,-150+46*dn)];tq=.045*sin(t*1.46)*(1-.5*dn);ga=-.62+.62*dn+tq;gx,gy_=a['aF'][-1]
             def sword(P): u=lambda r,o=0.:(gx+16*cos(ga)+r*cos(ga)-o*sin(ga),gy_+16*sin(ga)+r*sin(ga)+o*cos(ga));sear(P,[u(-22),u(8,-2),u(48,-6),u(92,-4),u(136,10+10*sin(t*1.46)*(1-dn))],.86)
             a['hF']=('grip',ga-atan2(-34+32*dn,36-8*dn),1,1.);shadow(c,XL+8,G+2,190*s,15,'#4A4460',.5);special(c,XL+tr*.5,G,a,s,w,-1,extra=dict(armF=sword))
-        if t>=18: snowcap(c,*((KX+34-KF(t,[(18,0.),(26,1.)])*(KX+34-1560+6),KF(t,[(18,G-205.),(21,G-262.,'out'),(26,G-214*s,'in')])) if t<26 else (XL+4+tr*.5,G-186*s*a['sy'])),1.02,-.02 if t>=26 else (t-18)*.2)
+        if t>=18: snowcap(c,*((KX+34-KF(t,[(18,0.),(21,1.)])*(KX+34-1560+6),KF(t,[(18,G-205.),(21,G-338.,'out'),(23,G-344.),(25,G-206*s,'in')])) if t<26 else (XL+4+tr*.5,G-186*s*a['sy'])),1.02,-.02 if t>=26 else (t-18)*.2)
         if not back: small_()
     under_(c,[(900,300),(1850,300),(1790,760),(1690,1200),(900,1200)],.30)
     return nend(fr,cam,t,1.,40)

@@ -111,7 +111,7 @@ def f3_(t):
         k=(t-T[1])*.9;p=ez('io',(t-T[1]-4)/16.);tug=1;b.update(lid=(0,0),eye=(1.18,1.18) if t<T[1]+5 else (1.,1.),earN=(-.1,-.1,1.12) if t<T[1]+5 else (.25,.4,1.05),earF=(.1,.1,1.12) if t<T[1]+5 else (.7,.4,1.05),lean=-.30*p,bend=-.20*p,sy=.94-.06*p,browa=(.35*p,-.35*p),mouth='o' if t<T[1]+5 else 'grit',m=.6,hF=(110-40*p+18*sin(k),-90,'fist',.1),hN=(40-60*p-18*sin(k),-84,'fist',-.2),fF=(76*p+44*(1-p),-4,-.35*p),fN=(-26,0,0.))
     else:                                                        # the thread gives, and he goes over backwards. Sits. Looks up
         from looks import snap
-        X=1190.+snap(t,[(79,30.),(80,84.),(84,128.)],.10);u_=t-80
+        X=1190.+snap(t,[(79,30.),(80,84.),(84,128.)],.10);u_=int(t-80)
         b.update(look=KF(t,[(80,(.2,-.9)),(88,(.2,-.9)),(94,(-.9,.4),'io'),(112,(-.9,.4))]),mouth='o' if t<90 else 'flat',m=.6,sx=KF(t,[(80,.72),(86,.66,'io'),(200,.66)]),earN=(-.45,.7,.98),earF=(.3,.4,.98),lid=(0,0) if t<100 else (.28,.28),lean=0)
         if u_<4: b.update(rot=(.30,.62,.80,.50)[u_],up=(26,58,44,14)[u_],sx=.80,sy=1.08,mouth='scream',eye=(1.25,1.25),fN=(-96,-34,.6),fF=(104,-48,-.6),hN=(-120,-130,'open',.2),hF=(130,-150,'open',-.2),over='',earN=(-1.1,-.2,1.1),earF=(-.8,-.2,1.1))
         elif u_<11: b.update(sy=(.62,.74,.94,.90)[min(3,(u_-4)//2)],sx=(1.0,.88,.70,.74)[min(3,(u_-4)//2)],fN=(-92,-4,.5),fF=(96,-6,-.4),hN=(-104,-20,'flat',.2),hF=(118,-20,'flat',-.1),over='',eye=(.05,.05) if u_<6 else (1.15,1.15),look=(.2,-.95),mouth='grit' if u_<6 else 'o')
