@@ -113,7 +113,7 @@ class House:
             for a,b in((0,.46),(.54,1.)):
                 for y0,y1 in((-760,-190),(-150,360)): sl=.42;c.drawPath(topath(np.array([(X+w*a-sl*(y0-Y0),y0),(X+w*b-sl*(y0-Y0),y0),(X+w*b-sl*(y1-Y0),y1),(X+w*a-sl*(y1-Y0),y1)])),fillp(q.lit,.92))
         # floor
-        q0=z;c.drawRect(skia.Rect(xa,Y0,xb,1500),fillp(q0.fl));bw=205.;yb=1500.;k0=int(math.floor((cx-hw/d0)/bw))
+        q0=z;c.drawRect(skia.Rect(xa,Y0,xb,1900),fillp(q0.fl));bw=205.;yb=1900.;k0=int(math.floor((cx-hw/d0)/bw))
         for k in range(k0,k0+int(2*hw/d0/bw)+2):
             q=s.zone(k*bw);A=[(px(k*bw,Y0),Y0),(px((k+1)*bw,Y0),Y0),(px((k+1)*bw,yb),yb),(px(k*bw,yb),yb)];h=hs(k,3.3);c.drawPath(topath(np.array(A)),fillp(q.fl if h<.4 else q.fl2 if h<.72 else q.fl3))
         for k,X,_ in DR.ONWALL: s.thing(c,cam,k,X,Y0,1.,s.zone(X))
