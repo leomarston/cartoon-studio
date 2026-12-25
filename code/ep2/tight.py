@@ -110,9 +110,10 @@ def c8(v):
     fl(c,x,G_+30,1.5,-1,w,**{**dict(turn=1.,eye=(.05,.05) if v in(40,41,70,71) else (1.1,1.1),earN=(-.4,.4,1.),earF=(.3,.4,1.)),**z});return rend(fr,cam,.6)
 def c9(v):
     """v 0..20. What it looks at: the edge of the door. The cord lies on the floor. The paint is off, and not only since today"""
-    fr=Frame('#120D16');c=fr.c;jamb(c);c.drawRect(skia.Rect(-10,960,1930,1090),fillp('#9A6440'));c.drawRect(skia.Rect(-10,954,1930,964),fillp(INK))
-    P=Pen(c,8.);[P.shape(L,'#C99A70') for L in([(1120,300,0),(1180,286,0),(1180,360,0),(1132,350)],[(1104,620,0),(1180,604,0),(1180,700,0),(1118,690)])];cablep_(c,[(-80,1010),(420,1034),(820,1012),(1180,1030),(1520,1004),(2000,1026)])
+    fr=Frame('#120D16');c=fr.c;jamb(c);c.drawRect(skia.Rect(-10,850,1930,1090),fillp('#9A6440'));c.drawRect(skia.Rect(-10,844,1930,854),fillp(INK));[c.drawPath(topath(np.array([(960+i*330,854),(968+i*330,854),(980+i*620,1090),(964+i*620,1090)],float)),fillp('#6B4028')) for i in range(-4,5)]
+    P=Pen(c,8.);[P.shape(L,'#C99A70') for L in([(1120,300,0),(1180,286,0),(1180,360,0),(1132,350)],[(1104,620,0),(1180,604,0),(1180,700,0),(1118,690)])];y=step(v,[(0,-620.),(2,-330.),(4,-60.),(6,-120.),(8,0.)]);b_=step(v,[(0,1.),(6,.5),(8,0.)]);cablep_(c,[(-80,950+y*1.0),(420,974+y*.9+60*b_),(820,952+y*.8),(1180,970+y*.6-50*b_),(1520,944+y*.8),(2000,966+y*1.1)]);4<=v<12 and [puffy(c,x,940,20,(v-4)/8.,i) for i,x in enumerate((330,1240,1660))]
+    if 12<=v<18: hits(c,1190,320 if v<15 else 650,24,60,(-.9,-.3,.3,.9),7)
     vignette(c,WARM,.6);return fr.arr()
-def c8b(v): return c8(v+42)
-SHOTS=[('c1',44),('c2',16),('c3',34),('c4',30),('c5',10),('c6',40),('c7',36),('c8',42),('c9',20),('c8b',44)]
+def c8b(v): return c8(v+(44 if v<8 else 54))
+SHOTS=[('c1',44),('c2',16),('c3',34),('c4',30),('c5',10),('c6',40),('c7',36),('c8',42),('c9',26),('c8b',32)]
 if __name__=='__main__': AC.show(globals(),sys.argv[1:])
