@@ -64,10 +64,10 @@ def p6(v):
     P=Pen(c,11.,None,1);c.drawPath(topath(ellp(x+70,y+r*.96,r*1.05,44,30)),fillp('#5A2E1A',.5));c.drawPath(topath(ellp(x+190,y+r*1.02,110,26,24)),fillp('#FFE9B8',.75))
     # his foot: what it stops at
     tw=step(v,[(0,0.),(16,16.),(18,-6.),(20,0.)]);P.shape([(1480+tw,900),(1470+tw,770),(1520+tw,680),(1640+tw,640),(1800,650),(2000,690,0),(2000,920,0)],LI);[P.line([(1560+tw+q*70,690-q*16),(1550+tw+q*66,750-q*10),(1556+tw+q*64,800-q*8)],8.,(.2,.4)) for q in(0,1)]
-    X=P.pts(ell(x,y,r,r,n=26));p=topath(X);c.drawPath(p,fillp('#BFD9DE'));c.save();c.clipPath(p,doAntiAlias=True)
+    X=P.pts(ell(x,y,r,r,n=26));p=topath(X);c.drawPath(p,fillp('#6FAEA4'));c.save();c.clipPath(p,doAntiAlias=True)
     # the room upside down; he in it
-    c.drawRect(skia.Rect(x-r,y-r,x+r,y-20),fillp('#D79A58'));c.drawRect(skia.Rect(x-r,y-20,x+r,y+r),fillp('#8FA6B4'));c.drawPath(topath(np.array([(x-150,y+30),(x-60,y+30),(x-110,y+r),(x-220,y+r)])),fillp('#F2D79A',.8))
-    c.save();c.translate(x,y);c.rotate(math.degrees(th)*(1. if v<22 else 1.));Q=Pen(c,7.);[Q.shape([(20*k-60,-200),(60+40*k,-60),(-30+50*k,80),(30+30*k,210),(80+30*k,200),(30+50*k,70),(120+40*k,-70),(20*k-10,-205)],col,.0,line=False) if 0 else c.drawPath(topath(cr([(20*k-60,-220),(60+40*k,-60),(-30+50*k,80),(30+30*k,230),(76+30*k,220),(24+50*k,70),(112+40*k,-70),(20*k-14,-225)],True)),fillp(col,.85)) for k,col in((-1,'#C8573E'),(1,'#3F86B5'))];c.restore()
+    c.drawRect(skia.Rect(x-r,y-r,x+r,y-20),fillp('#8DB38E'));c.drawRect(skia.Rect(x-r,y-20,x+r,y+r),fillp('#4F8283'));c.drawPath(topath(np.array([(x-150,y+30),(x-60,y+30),(x-110,y+r),(x-220,y+r)])),fillp('#BFD6A6',.8))
+    c.save();c.translate(x,y);c.rotate(math.degrees(th)*(1. if v<22 else 1.));Q=Pen(c,7.);[Q.shape([(20*k-60,-200),(60+40*k,-60),(-30+50*k,80),(30+30*k,210),(80+30*k,200),(30+50*k,70),(120+40*k,-70),(20*k-10,-205)],col,.0,line=False) if 0 else c.drawPath(topath(cr([(20*k-60,-220),(60+40*k,-60),(-30+50*k,80),(30+30*k,230),(76+30*k,220),(24+50*k,70),(112+40*k,-70),(20*k-14,-225)],True)),fillp(col,.85)) for k,col in((-1,'#B8483C'),(1,'#D9A63E'))];c.restore()
     if v>=22:
         k=.58;lk=(-.7,-.2) if v<40 else (.35,.55) if v<50 else (-.7,-.2);c.save();c.translate(x-6,y-54);c.scale(k,-k);R_=Pen(c,13.);R_.shape([(-230,20,0),(-240,-80),(-150,-170),(20,-190),(170,-130),(240,-20),(230,40,0),(0,60)],EN);R_.shape([(-236,30,0),(0,66),(236,42,0),(210,96),(0,120),(-220,90)],'#2B2533')
         for ex,er in((-70,70),(80,54)): R_.shape(ell(ex,-236,er,er,n=16),'#F2C73E');R_.fill([(ex-er,-236+er*.0),(ex+er,-236),(ex+er,-236-er),(ex-er,-236-er)],END) if 0 else None;c.drawPath(topath(ellp(ex+lk[0]*er*.5,-236+lk[1]*er*.5,er*.26,er*.40,14)),fillp(INK))
