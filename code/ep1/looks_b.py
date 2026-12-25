@@ -88,7 +88,7 @@ def d8_cheek(t):
     for i in range(12):
         T_=HIT if i<8 else 15 if i<10 else 18;u=t-T_
         if 0<=u<14: vx=13*(hs(i,1)-.5)*2;x_,y_=bx+R*cos(i*1.9)*.9+vx*u,by+R*.6*sin(i*1.9)+(-11-8*hs(i,2))*u+2.2*u*u;y_<1100 and Pen(c,5.).shape(ell(x_,y_,9+9*hs(i,3),8+7*hs(i,4)),'#C08B4F')
-    vignette(c,WARM,.55);return fr.arr()
+    vignette(c,WARM,.75);return cv2.convertScaleAbs(fr.arr(),alpha=.90)     # a shade darker: it stands between two dark pictures
 def c13_no(t):
     """t: 0..18. It has thought about it. It has nothing against cookies. No"""
     import chase as CH
