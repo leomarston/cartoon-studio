@@ -7,5 +7,5 @@
 | Library of recorded cartoon sounds with free licences | A | first 82 sounds done |
 | Criticise the chase test | B | done, picture locked |
 | Sound and music for the action test | A | done, measured in work/action/SOUND.md |
-| Episode 1 "The Bell" (Wick and Gale) | B | second draft, map picture, dog and tower drawn; ship next |
-| Episode 1 "The Button" (Dust Bunny) | A | page torn by B, first characters and places drawn |
+| Episode 1 "The Bell" (Wick and Gale) | B | page, map picture, dog, tower, ship deck drawn |
+| Episode 1 "The Button" (Dust Bunny) | A | inside the bag animated, B renders and tears; sneeze drawn by B |

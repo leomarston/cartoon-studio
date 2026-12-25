@@ -30,7 +30,7 @@ def rocks(p):
             p.fill("M -84,14 L -60,0 L 66,-2 L 92,12 L 40,24 L -50,26 Z",B['water_l'],.85); p.shape("M -60,10 L -40,-34 L -22,-28 L -4,-78 L 18,-44 L 34,-52 L 62,10 Z",'#0f2027',"M -64,14 L -40,-40 L -26,-10 L -8,-80 L -6,14 Z",'#0a161b')
 def gust(p,u):
     """one wind, one way: yard, laundry, weathercock, tower, sails"""
-    K=np.array([(1500,850),(1290,800),(1090,806),(930,760),(770,690),(640,640),(470,560),(378,440),(420,320),(560,270),(690,262),(800,262)],float)
+    K=np.array([(1500,850),(1290,800),(1090,806),(930,760),(770,690),(640,640),(470,560),(378,440),(410,350),(540,318),(680,312),(800,314)],float)
     t=np.linspace(0,len(K)-1,len(K)*14); i=np.clip(t.astype(int),0,len(K)-2); f=(t-i)[:,None]; P0,P1,P2,P3=K[np.clip(i-1,0,None)],K[i],K[i+1],K[np.clip(i+2,None,len(K)-1)]
     Q=.5*((2*P1)+(-P0+P2)*f+(2*P0-5*P1+4*P2-P3)*f**2+(-P0+3*P1-3*P2+P3)*f**3); n=max(3,int(len(Q)*u)); Q=Q[:n]
     d=np.gradient(Q,axis=0); d/=np.hypot(*d.T)[:,None]+1e-9; N=np.stack([-d[:,1],d[:,0]],1)
@@ -56,7 +56,7 @@ def draw(state,g=None):
     # lighthouse on its own rock, far left
     p.fill("M 130,420 L 180,392 L 280,394 L 330,420 L 230,436 Z",'#0f2027'); p.shape("M 208,396 L 216,300 L 246,300 L 254,396 Z",C['sail'],"M 200,400 L 212,296 L 226,296 L 224,400 Z",C['sail_s'],w=.8); p.fill("M 211,360 L 251,360 L 249,336 L 213,336 Z",C['red']); p.shape("M 212,300 L 214,278 L 248,278 L 250,300 Z",C['lamp'],w=.8); p.fill("M 206,278 L 231,258 L 256,278 Z",C['red_s'])
     if state<2: p.fill("M 214,288 L -20,244 L -20,330 Z",C['lamp'],.25); p.fill("M 248,288 L 520,250 L 520,322 Z",C['lamp'],.22)
-    sx,sy,sk=((640,302,.36),(850,322,.46),(1010,420,.62))[state]; ship(p,sx,sy,sk,full=(0,1,.35)[state],lean=(0,6,-4)[state])
+    sx,sy,sk=((640,362,.36),(850,398,.46),(1006,446,.62))[state]; ship(p,sx,sy,sk,full=(0,1,.35)[state],lean=(0,6,-4)[state])
     if state: fog(p,(0,210,640)[state],9)
     # the wall with the tower
     w="M -20,1100 L -20,770 L 240,700 L 470,612 L 610,604 L 640,640 L 560,690 L 400,760 L 330,830 L 420,880 L 760,840 L 1240,860 L 1940,800 L 1940,1100 Z"

@@ -13,7 +13,7 @@ def piv(p, x, y, rot=0, dx=0, dy=0, sx=1, sy=None):
 def grommet(p, x, y, r=5):
     p.fill(f"M {x-r},{y} L {x},{y-r} L {x+r},{y} L {x},{y+r} Z", p.ink_col)
 
-def wick(p, arm=17, mood=1, dx=0, dy=0, brow=0, farm=0):
+def wick(p, arm=17, mood=1, dx=0, dy=0, brow=0, farm=0, shut=False, tilt=0):
     # ---- legs
     p.shape("M -34,-80 L -40,-36 L -22,-34 L -16,-80 Z", C['skin'])
     p.shape("M 34,-80 L 42,-30 L 57,-32 L 52,-80 Z", C['skin'])
@@ -52,22 +52,24 @@ def wick(p, arm=17, mood=1, dx=0, dy=0, brow=0, farm=0):
         p.shape(slv, C['sail'], "M -80,-232 L -58,-222 L -84,-156 L -92,-76 L -124,-76 L -116,-170 Z", C['sail_s'])
         p.shape("M -40,-88 L -112,-84 L -108,-68 L -46,-72 Z", C['inner'], w=.8)
         p.line("M -28,-170 L -58,-156", .7); p.line("M -33,-136 L -56,-128", .6)
-    head(p, mood=mood, dx=dx, brow=brow, dy=dy)
+    with piv(p,6,-248,tilt): head(p, mood=mood, dx=dx, brow=brow, dy=dy, shut=shut)
 
 E1="M -4,-346 L 34,-338 L 34,-314 Q 26,-298 12,-300 Q -4,-304 -6,-326 Z"
 E2="M 50,-338 L 69,-345 L 71,-328 Q 68,-306 58,-304 Q 48,-308 48,-322 Z"
 
-def head(p, dx=0, brow=0, mouth=0, mood=0, dy=0):
+def head(p, dx=0, brow=0, mouth=0, mood=0, dy=0, shut=False):
     """mood 0: grin, 1: this will be uncomfortable, 2: gritted teeth"""
     p.fill("M -14,-262 L 22,-262 L 22,-236 L -10,-236 Z", C['skin_s'])
     p.shape("M -46,-332 Q -78,-348 -76,-318 Q -72,-294 -46,-298 Z", C['skin'], "M -64,-326 L -50,-326 L -50,-304 Z", C['skin_s'], w=.9)
     face="M -52,-392 L -54,-316 L -38,-274 L 4,-250 L 34,-248 L 62,-266 Q 82,-280 78,-300 L 66,-322 L 72,-348 L 62,-398 Z"
     p.shape(face, C['skin'], "M -60,-330 L -44,-322 L -28,-280 L 12,-256 L 40,-254 L 30,-236 L -60,-260 Z", C['skin_s'])
-    for e in (E1, E2): p.fill(e, C['white'])
-    p.fill(f"M {13+dx},{-342+dy} L {28+dx},{-339+dy} L {28+dx},{-316+dy} L {20+dx},{-309+dy} L {12+dx},{-317+dy} Z", p.ink_col, clip=E1)
-    p.fill(f"M {57+dx},{-342+dy} L {67+dx},{-345+dy} L {67+dx},{-320+dy} L {62+dx},{-313+dy} L {56+dx},{-320+dy} Z", p.ink_col, clip=E2)
-    p.line("M -8,-346 L 36,-336", 1.5, taper=.5); p.line("M 48,-337 L 71,-345", 1.4, taper=.5)
-    p.line("M 2,-301 Q 12,-296 24,-300", .6)
+    if shut: p.line("M -4,-330 L 14,-321 L 33,-330",1.5,corner=70); p.line("M 49,-330 L 60,-322 L 71,-331",1.5,corner=70)
+    else:
+        for e in (E1, E2): p.fill(e, C['white'])
+        p.fill(f"M {13+dx},{-342+dy} L {28+dx},{-339+dy} L {28+dx},{-316+dy} L {20+dx},{-309+dy} L {12+dx},{-317+dy} Z", p.ink_col, clip=E1)
+        p.fill(f"M {57+dx},{-342+dy} L {67+dx},{-345+dy} L {67+dx},{-320+dy} L {62+dx},{-313+dy} L {56+dx},{-320+dy} Z", p.ink_col, clip=E2)
+        p.line("M -8,-346 L 36,-336", 1.5, taper=.5); p.line("M 48,-337 L 71,-345", 1.4, taper=.5)
+        p.line("M 2,-301 Q 12,-296 24,-300", .6)
     # nose is a wedge that breaks the line of the eyes
     p.fill("M 42,-326 L 60,-302 L 42,-296 Z", C['skin']); p.line("M 44,-326 L 61,-302 L 42,-296", 1.0)
     if mood==0: p.line("M 14,-276 Q 34,-268 56,-282", 1.1); p.line("M 58,-287 L 53,-277", .7)
