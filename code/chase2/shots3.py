@@ -91,6 +91,9 @@ def front(c,x,y,s,op=1.,sw=0.,lid=.3,look=(0,.3),pup=1.,snarl=1.,roll=0.):
         P.clip(e,eye_)
     c.restore()
 
+def rays(c,x,y,r0,r1,n,seed,col,w=26,a=1.,turn=0.):
+    """the same rays all the time, slowly turning: speed without flicker"""
+    c.save();c.rotate(turn,x,y);radial(c,x,y,r0,r1,n,seed,col,w,a);c.restore()
 def n3(t):
     """the needle, ten frames; the mouth, sixteen"""
     if t<10:
@@ -106,7 +109,7 @@ def n3(t):
         c.restore();vignette(c,WARM,.5);return fr.arr()
     t-=10;fr=Frame('#D98A2E');c=fr.c;op=KF(t,[(0,.0),(2,.0),(4,1.14,'out'),(6,.95),(8,1.03),(16,1.08)]);k=shk(t,13 if t>=3 else 2);z=KF(t,[(0,.92),(2,.88),(4,1.12,'out'),(11,1.22),(16,4.6,'in')])
     if t<3: c.clear(C('#2A141C'));radial(c,960,480,420,1300,26,2,'#4A2028',44)
-    else: radial(c,960,520,250,1400,44,t//2,'#B4471F',60);radial(c,960,520,420,1400,30,t//2+9,'#F3CF7A',24)
+    else: rays(c,960,520,250+5*t,1400,44,4,'#B4471F',60,1.,.8*t);rays(c,960,520,420+5*t,1400,30,13,'#F3CF7A',24,.8,-.6*t)
     c.save();c.translate(960+k[0],500+k[1]);c.scale(z,z);c.translate(0,-KF(t,[(11,0.),(16,130.)]));front(c,0,24,1.08,max(.0,op),t*.55,.36 if t<3 else .24,(0,.35),1. if t<3 else .6,roll=t*.4);c.restore()
     if t>=3:
         for i in range(15): a=hs(i,3)*2*pi;u=((t-3)*.12+hs(i,5))%1;r=200+900*u*u;c.drawPath(ribbon([(960+cos(a)*r,560+sin(a)*r*.8),(960+cos(a)*(r+90*u+20),560+sin(a)*(r+90*u+20)*.8)],[2,4+13*u],2),fillp('#FFF4DC',.9))
@@ -215,11 +218,11 @@ def n4front(t):
     fr=Frame(WARM.wall2);c=fr.c;k=shk(t,6);c.save();c.translate(k[0],k[1]);vx_,vy_=960.,400.;P=Pen(c,3.2,None,1)
     c.drawRect(skia.Rect(-60,-60,1980,700),fillp(WARM.dark));[c.drawPath(topath(np.array(q)),fillp(col)) for q,col in(([(0-60,-60),(620,200),(620,470),(-60,1100)],WARM.wall),([(1980,-60),(1300,200),(1300,470),(1980,1100)],WARM.wall2),([(620,200),(1300,200),(1300,470),(620,470)],WARM.deep))]
     for sd in(-1,1):                                         # wall stripes and skirting rush by
-        for i in range(9): z=((i/9.+t*.13)%1)**2.2;x0=960+sd*(340+1100*z);h=1.;yt,yb_=200-260*z*1.2,470+630*z*1.1;c.drawPath(topath(np.array([(x0,yt),(x0+sd*(14+130*z),yt-26*z-4),(x0+sd*(14+130*z),yb_+60*z+4),(x0,yb_)])),fillp(WARM.motif if sd<0 else WARM.wall,.55))
+        for i in range(9): z=((i/9.+t*.045)%1)**2.2;x0=960+sd*(340+1100*z);h=1.;yt,yb_=200-260*z*1.2,470+630*z*1.1;c.drawPath(topath(np.array([(x0,yt),(x0+sd*(14+130*z),yt-26*z-4),(x0+sd*(14+130*z),yb_+60*z+4),(x0,yb_)])),fillp(WARM.motif if sd<0 else WARM.wall,.38))
         c.drawPath(topath(np.array([(960+sd*340,440),(960+sd*340,470),(960+sd*1100,1168),(960+sd*1100,1000)])),fillp(WARM.base));P.stroke(np.array([(960+sd*340,470),(960+sd*1100,1168)]),4.,False,col=WARM.line)
     F=topath(np.array([(620,470),(1300,470),(2100,1210),(-180,1210)]));c.drawPath(F,fillp(WARM.fl));c.save();c.clipPath(F,doAntiAlias=True)
     for i in range(-9,10): a0,a1=960+i*46,960+i*330;c.drawPath(topath(np.array([(a0,470),(a0+46,470),(a1+330,1210),(a1,1210)])),fillp((WARM.fl2,WARM.fl3,WARM.fl)[i%3]));c.drawPath(topath(np.array([(a0-.8,470),(a0+.8,470),(a1+4,1210),(a1-4,1210)])),fillp(WARM.gap,.9))
-    for i in range(3): z=((i/3.+t*.12)%1)**2.4;y0,y1=470+720*z,470+720*min(1,z*1.5+.05);w0,w1=(340+1100*z)*.62,(340+1100*min(1,z*1.5+.05))*.62;c.drawPath(topath(np.array([(960-w0*.2,y0),(960+w0,y0),(960+w1,y1),(960-w1*.2,y1)])),fillp(WARM.flit,.85))
+    for i in range(3): z=((i/3.+t*.05)%1)**2.4;y0,y1=470+720*z,470+720*min(1,z*1.5+.05);w0,w1=(340+1100*z)*.62,(340+1100*min(1,z*1.5+.05))*.62;c.drawPath(topath(np.array([(960-w0*.2,y0),(960+w0,y0),(960+w1,y1),(960-w1*.2,y1)])),fillp(WARM.flit,.85))
     for i in range(10): z=((hs(i,3)+t*.12)%1)**2.4;yy=470+720*z;xx=960+(hs(i,5)-.5)*2*(340+1100*z);c.drawRect(skia.Rect(xx,yy,xx+60+320*z,yy+2+6*z),fillp(WARM.gap,.85))
     c.restore()
     grab=t>=14;g=t/4.*pi;op=KF(t,[(0,.75),(4,1.0),(8,.8),(12,1.15,'out'),(14,.0,'in'),(16,.06),(22,.05)]);sc=KF(t,[(0,.80),(12,1.16),(14,1.24,'in'),(22,1.30)]);hy_=KF(t,[(0,430.),(12,400.),(14,470.,'in'),(22,474.)])-12*abs(sin(g))
@@ -231,7 +234,7 @@ def n4front(t):
     if t<13:
         for i in range(4): e=int(t/3)*3-i*3;u=(t-e)/10.;z=hs(e,1);u<1 and drop(c,bxx+(z-.5)*380+(z-.5)*400*u,by-470-220*u+300*u*u,1.5*(1-.4*u))
     if t>=14: [dash(c,960+cos(a)*300,300+sin(a)*170,960+cos(a)*(400+30*(t%2)),300+sin(a)*(240+20*(t%2)),10) for a in np.linspace(-pi*.9,-pi*.1,7)] if t<18 else None
-    radial(c,960,430,900,1500,26,t//2,'#FFE9B8',26,.35);c.restore();vignette(c,WARM,.6);return fr.arr()
+    rays(c,960,430,900,1500,26,3,'#FFE9B8',26,.28,.6*t);c.restore();vignette(c,WARM,.6);return fr.arr()
 
 # ------------------------------------------------------------------ 5: the cupboard was not a door
 CC=(6110,600,1.10);EDGE=CC[0]+(6700-CC[0])*dk(862)
