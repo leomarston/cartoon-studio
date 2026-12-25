@@ -3,29 +3,28 @@ Ground at y=0, about 74 high. mote(c,x,y,s,w,flip,seed, sx,sy,bend,lean,up,rot, 
 import sys,os;_d=os.path.dirname(os.path.abspath(__file__));[sys.path.insert(0,os.path.join(_d,q)) for q in('..'+os.sep+'ink','..'+os.sep+'chase2','.')]
 from fluff2 import *
 BR_,BRL,BRD='#C99B45','#EBC977','#8E6528'
-MB=dict(sx=1.,sy=1.,bend=0.,lean=0.,up=0.,rot=0.,tuft=(.25,.7,1.),eye=(1.,1.),slant=(0.,0.),look=(0.,0.),tilt=0.,bx=5.,by=-39.,fN=(-13,0),fF=(17,-1),hN=None,hF=None,sway=0.,puff=0.,button=True)
+MB=dict(sx=1.,sy=1.,bend=0.,lean=0.,up=0.,rot=0.,tuft=(.25,.7,1.),eye=(1.,1.),slant=(0.,0.),look=(0.,0.),tilt=0.,bx=5.,by=-39.,fN=(-13,0),fF=(17,-1),hN=None,hF=None,sway=0.,puff=0.,button=True,heap=0.)
 def mbody(sway,seed,puff=0.):
-    V=[-100,-62,-28,8,44,80,118,152,188,224];B=[.13,.10,.13,.09,.12,.09,.13,.15,.14,.17];O=[]
+    V=[-104,-70,-24,2,50,74,122,146,196,218];B=[.10,.21,.08,.17,.07,.12,.09,.22,.10,.24];O=[]
     q=lambda a,r:(33*(1+.10*puff)*r*cos(math.radians(a)),-36+34*(1+.10*puff)*r*sin(math.radians(a)))
     for i,a in enumerate(V):
         b=V[(i+1)%len(V)]+(360 if i==len(V)-1 else 0);h=B[i]*(1+.22*sin(seed*2.1+i*1.7));d=b-a;O+=[(*q(a,.98),0),q(a+d*.22,1+h*.7),q(a+d*.52+sway*5,1+h),q(a+d*.82,1+h*.6)]
-        if i in(6,8): O[-1:]=[(*q(b+4+sway*6,1.30),0),(*q(b-3,1.02),0)]
+        if i in(1,4,6,8): O[-1:]=[(*q(b+(4 if i>4 else -9)+sway*6,(1.30,1.24,1.34,1.42)[(1,4,6,8).index(i)]),0),(*q(b-3,1.0),0)]
     return O
 def button(P,x,y,r,a=0.,eye=None,slant=(0,0),look=(0,0),w=None,flat=1.):
     """a turned brass button; eye=None: plain button with two holes"""
     w=w or P.w;ca,sa=cos(a),sin(a);T=lambda L:[(x+(q[0]*ca-q[1]*flat*sa)*r,y+(q[0]*sa+q[1]*flat*ca)*r,*q[2:]) for q in L];E=lambda X,Y,rx,ry,n=14:[(X+rx*cos(t),Y+ry*sin(t)) for t in np.linspace(0,2*pi,n,endpoint=False)]
-    O=P.shape(T(E(0,0,1,1)),BR_,w);P.clip(O,lambda:(P.fill(T(E(.16,.20,1.02,1.02)),BRD),P.fill(T(E(-.07,-.09,.96,.96)),BR_)));P.stroke(P.pts(T(E(0,.01,.72,.72)),True),w*.62,True,col=BRD);P.stroke(P.pts(T([(-.60,-.62),(-.30,-.82),(.05,-.88)]),False),w*.9,False,(.3,.3),col=BRL)
+    O=P.shape(T(E(0,0,1,1)),BR_,w);P.clip(O,lambda:(P.fill(T(E(.16,.20,1.02,1.02)),BRD),P.fill(T(E(-.07,-.09,.96,.96)),BR_)));P.stroke(P.pts(T(E(0,.01,.72,.72)),True),w*.62,True,col=BRD)
     for i,X in enumerate((-.26,.27)):
         o=1. if eye is None else eye[i];s_=0 if eye is None else slant[i];lx,ly=look
         if o<.16: P.stroke(P.pts(T([(X-.17+lx*.10,.02+s_*-.16+ly*.1),(X+lx*.10,-.05+ly*.1),(X+.17+lx*.10,.02+s_*.16+ly*.1)]),False),w*1.0,False,(.1,.1));continue
         H=P.fill(T(E(X+lx*.10,.0+ly*.12,.145 if eye else .12,(.25 if eye else .12)*min(1.35,o))),INK)
         if eye and s_: P.fill(T([(X-.30,-.60,0),(X+.30,-.60,0),(X+.30,-.10+s_*.30-.12*(1-abs(s_)),0),(X-.30,-.10-s_*.30-.12*(1-abs(s_)),0)]),BR_)
-        if eye and o>.5: P.fill(T(E(X+lx*.10+.045,-.10+ly*.12,.042,.065,8)),'#F4E3B0')
     return O
 KK=5.
 T4=lambda X:np.asarray(X)*KK
 def mote(c,x,y,s=1.,w=4.,flip=1,seed=0,**k):
-    p={**MB,**k};c.save();c.translate(x,y-p['up']*s);c.rotate(math.degrees(p['rot']));c.scale(s*flip/KK,s/KK);W0=bender(p['bend'],74.,0.,p['sx'],p['sy'],-.06,p['lean']);W=lambda X:W0(X)*KK;P=Pen(c,w/s*KK,W,seed);at=lambda X,Y:tuple(W0(np.array([[X,Y]],float))[0])
+    p={**MB,**k};c.save();c.translate(x,y-p['up']*s);c.rotate(math.degrees(p['rot']));c.scale(s*flip/KK,s/KK);B0=bender(p['bend'],74.,0.,p['sx'],p['sy'],-.06,p['lean']);hp=p['heap'];W0=B0 if hp<=0 else (lambda X:(lambda Y:np.c_[Y[:,0]*(1+hp*(.55-1.25*np.clip(-Y[:,1]/34.,0,1.05))),Y[:,1]*(1+.30*hp*np.sin(Y[:,0]*.085+1.))])(B0(X)));W=lambda X:W0(X)*KK;P=Pen(c,w/s*KK,W,seed);at=lambda X,Y:tuple(W0(np.array([[X,Y]],float))[0])
     def ft(f): P.warp=T4;P.shape([(f[0]-10,f[1]-9),(f[0]-2,f[1]-13),(f[0]+10,f[1]-9),(f[0]+15,f[1]-3),(f[0]+7,f[1]+1),(f[0]-8,f[1]+1)],LI,P.w*.9);P.warp=W
     ft(p['fF']);ft(p['fN'])
     a,b,l=p['tuft'];n=5;X,Y=0,-66;an=a-pi/2;S=[]                                                   # the tuft: like his ears, but it has only just learned it
