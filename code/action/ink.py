@@ -50,7 +50,7 @@ def topath(cs):
 class Pen:
     def __init__(s, w, h, bg='#ffffff'):
         s.surf = skia.Surface(w, h); s.c = s.surf.getCanvas(); s.w, s.h = w, h
-        s.c.clear(col(bg)); s.m = [np.eye(3)]; s.warps = [[]]
+        s.c.clear(col(bg) if bg else 0); s.m = [np.eye(3)]; s.warps = [[]]
         s.ink_col = '#10151c'; s.lw = 4.0; s.sil = None
 
     # --- space
@@ -87,7 +87,7 @@ class Pen:
     def line(s, p, w=None, c=None, taper=.35, corner=32, side=.30, a=1.0, clip=None):
         """swelling line, cut at every corner. taper: width left at the ends."""
         if s.sil: return
-        w = (w or 1.0) * s.lw; out = skia.Path()
+        w = (w or 1.0) * s.lw; out = skia.Path(); caps = skia.Path()
         for q, closed in s.cs(p):
             d = np.hypot(*np.diff(q, axis=0).T); keep = np.r_[True, d > .05]; q = q[keep]
             if len(q) < 2: continue
@@ -108,9 +108,9 @@ class Pen:
                 nn = np.stack([-tt[:,1], tt[:,0]], 1)*h[:,None]
                 g = np.concatenate([pp+nn, (pp-nn)[::-1]])
                 out.addPoly([skia.Point(float(x), float(y)) for x, y in g], True)
-                for e in (0,-1): out.addCircle(float(pp[e][0]), float(pp[e][1]), float(h[e]))
+                for e in (0,-1): caps.addCircle(float(pp[e][0]), float(pp[e][1]), float(h[e]))
         out.setFillType(skia.PathFillType.kWinding)
-        s._draw(out, skia.Paint(AntiAlias=True, Color=col(c or s.ink_col, a)), clip)
+        for g in (out, caps): s._draw(g, skia.Paint(AntiAlias=True, Color=col(c or s.ink_col, a)), clip)
 
     def shape(s, p, c, shade=None, shade_c=None, w=None, spots=()):
         """one flat colour, at most one hard shadow, black spots, then the line."""
