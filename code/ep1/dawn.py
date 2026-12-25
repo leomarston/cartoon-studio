@@ -123,7 +123,7 @@ def d6(t):
 MS=1.24;MX_,MY_=988.,718.                                     # somebody who fits
 DAY=dict(lit=1.)
 def d7(t):
-    if 64<=t<100: from looks_a import d7_wall;return d7_wall(t-64)
+    if 82<=t<112: from looks_a import d7_wall;return d7_wall((t-82)*1.2)
     cam=cuts(t,[(0,(1080,640,1.26),(1010,650,1.36)),(100,(930,716,2.35),(934,712,2.5))]);w=lwz(cam)*1.04;th=tuple(k for k in ALL if k not in('thimble','marble'));fr,c,PL=den(t,cam,things=th,cap_=t<36);t>=36 and outline(c,'cap',*CAPX,0,1.10);asleft(c,w);bedback(c);bedfront(c,up=.0);s=1.15
     fit=t>=84
     # the little one: on foot, nearly asleep
