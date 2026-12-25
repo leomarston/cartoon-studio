@@ -27,7 +27,7 @@ def cook(c,x,y,r,rt,w=4.):
 FT=[(0,138,8,-.60),(.14,60,0,0.),(.32,-74,6,.70),(.45,-168,62,1.60),(.60,-120,122,2.0),(.76,40,118,.55),(.89,150,66,-.45),(1.,138,8,-.60)]
 def fo(u): u%=1.;return [float(np.interp(u,[k[0] for k in FT],[k[j] for k in FT])) for j in(1,2,3)]
 def run(u,yaw,arms='pump',**k):
-    a=fo(u);b=fo(u+.5);w=2*pi*u;b2=cos(2*w-.5);p=dict(yaw=yaw,hip=(0,108+20*b2,-10),lf=.62,bf=.24,st=1.16-.09*b2,hp=.62,hr=.05*sin(w),tw=.16*sin(w),look=(.35,0),mouth=('open',.7,.9),br=((.6,-.4),(.6,-.4)),pup=.75,eye=1.08,earL=E_(.12,1.05+.18*b2,.45,.1),earR=E_(.16,.92-.18*b2,.55,.12),footL=((17,a[1],a[0]),.05,a[2]),footR=((-17,b[1],b[0]),-.05,b[2]),shadow=0)
+    a=fo(u);b=fo(u+.5);w=2*pi*u;b2=cos(2*w-.5);p=dict(yaw=yaw,hip=(0,108+20*b2,-10),lf=.62,bf=.24,st=1.16-.09*b2,hp=.62,hr=.05*sin(w),tw=.16*sin(w),look=(.35,0),mouth=('scream',.42+.10*b2,.74),br=((.6,-.4),(.6,-.4)),pup=.75,eye=1.08,earL=E_(.12,1.05+.18*b2,.45,.1),earR=E_(.16,.92-.18*b2,.55,.12),footL=((17,a[1],a[0]),.05,a[2]),footR=((-17,b[1],b[0]),-.05,b[2]),shadow=0)
     if arms=='pump': s=sin(w);p.update(handL=((70,104-2*s,60-126*s),'fist',(-.1,.55-.75*s,.8-.6*abs(s)),0),handR=((-70,104+2*s,60+126*s),'fist',(.1,.55+.75*s,.8-.6*abs(s)),0),elL=(.6,-1,-.5),elR=(-.6,-1,-.5))
     if arms=='up': s=sin(w*2);p.update(handL=((104+14*s,226-10*s,20),'open',(.5+.3*s,.8,.1),0),handR=((-104+14*s,226+10*s,20),'open',(-.5+.3*s,.8,.1),0),elL=(1,-.3,0),elR=(-1,-.3,0))
     p.update(k);return full(p)
@@ -41,14 +41,43 @@ def runf(u,yaw,arms='pump',**k):
 EM=lambda sp=0.,bk=.1,bb=.2,bo=.15,l=1.:dict(sp=sp,bk=bk,bb=bb,bo=bo,l=l)
 def rider(p,back=False,u=0.,**k):
     """where the small one sits: on the cap, a drawing late"""
-    q,G=solve(p);t=G['hc']+G['H']@V(0,92,-4);yw=q['yaw'] if not back else q['yaw']-2.95;m=dict(pos=tuple(t-V(0,16,0)),yaw=yw,hip=(0,46,0),lf=.10 if not back else -.10,hole=(1.25,1.25),sq=1.+.06*sin(4*pi*u),handL=((20,46,52),'u'),handR=((-20,46,52),'u'),footL=((22,2,22),.3,-.5),footR=((-22,2,22),-.3,-.5),ear=EM(.05,.9 if not back else -.95,.5 if not back else -.6,.1),shadow=0);m.update(k);return m
+    q,G=solve(p);t=G['hc']+G['H']@V(0,92,-4);yw=q['yaw'];m=dict(pos=tuple(t-V(0,16,0)),yaw=yw,hip=(0,46,0),lf=.10 if not back else -.10,hole=(1.25,1.25),sq=1.+.06*sin(4*pi*u),handL=((20,46,52),'u'),handR=((-20,46,52),'u'),footL=((22,2,22),.3,-.5),footR=((-22,2,22),-.3,-.5),ear=EM(.05,.9 if not back else -.95,.5 if not back else -.6,.1),shadow=0);m.update(k);return m
 def seat(c,vw,p,m,w=4.4,bis=True,rot_=-1.57):
     draw(c,vw,p,w)
     if m is None: return
-    q={**M0,**m};B=RY(q['yaw']);h=(B@V(0,48,54))+np.asarray(q['pos'],float);x,y,z=vw(h);front=vw.n(B@V(0,0,1))[2]>-.05
+    m=dict(m);bw=m.pop('bw',None);bh=m.pop('bh','both');q={**M0,**m};B=RY(q['yaw'])
+    if bw is None: h=B@V(0,48,54)
+    else:
+        h=np.asarray(bw,float);sd=B@V(1,0,0)
+        for sg,n in((1,'handL'),(-1,'handR')):
+            if bh in('both',n[-1]): m[n]=(tuple(B.T@(h+sd*sg*(26 if bh=='both' else 8)-V(0,14,0))),'u')
+    x,y,z=vw(h+np.asarray(q['pos'],float));front=z>vw(np.asarray(q['pos'],float)+V(0,46,0))[2]-6
     if bis and not front: cook(c,x,y,34*vw.s,rot_)
     drawm(c,vw,m,w*.92)
     if bis and front: cook(c,x,y+4,34*vw.s,rot_)
+# ------------------------------------------------------------------ the small one has an opinion
+def moteA(f):
+    dr=(f//2)%2;tap=((34,18 if dr else 58,30),'u')
+    if f<10: return dict(yaw=.62,bw=(40,44,34),hole=(1.,1.),ear=EM(.05,.8,.4,.1))
+    if f<14: return dict(yaw=-.75,sq=1.14,hole=(1.45,1.45),bw=(58,46,12),ear=EM(0,0,0,0,1.12))
+    if f<44: return dict(yaw=-.80,sq=.96 if dr else 1.06,lf=.06,hole=(1.3,1.3),bw=(60,48,10),bh='L',handR=((-36,10 if dr else 52,34),'u'),ear=EM(-.2,-.4,-.4,.1,1.05))   # faster, faster
+    if f<48: return dict(yaw=-.70,sq=.74 if f<46 else 1.22,hole=(1.5,1.5),bw=(20,104 if f<46 else 128,0),ear=EM(-.5,-.9,-.4,.2))
+    if f<52: return dict(yaw=-.70,sq=1.06,hole=(1.2,1.2),bw=(30,110,0),ear=EM(-.3,-.6,-.4,.2))
+    if f<62: return dict(yaw=-.85,lf=.16,sq=.98,hole=(.45,.45),bw=(62,44,6),bh='L',handR=((-50,100 if dr else 70,22),'u'),ear=EM(.1,.9,.4,.1))                                    # not yours
+    if f<66: return dict(yaw=-.70,sq=.70 if f<64 else 1.26,hole=(1.5,1.5),bw=(24,100 if f<64 else 132,0),ear=EM(-.5,-.9,-.4,.2))
+    return dict(yaw=-.65,sq=1.05,hole=(1.25,1.25),bw=(44,60,30),ear=EM(-.4,-.9,-.4,.2))
+def moteB(f,b):
+    dr=(f//2)%2
+    if f<14: return dict(yaw=.10,bw=(56,46,22),bh='L',handR=((-44,26,24),'u'),hole=(1.,1.),ear=EM(.1*b,.2,.2,.1))
+    if f<24: return dict(yaw=2.35,bw=(50,48,-6),hole=(1.3,1.3),ear=EM(.1*b,.1,.1,.1))
+    if f<30: return dict(yaw=.25,sq=.72 if f<26 else 1.24,hole=(1.5,1.5),bw=(0,104 if f<26 else 132,6),ear=EM(0,0,0,0,1.15))
+    if f<40: return dict(yaw=.10,sq=.95 if dr else 1.06,hole=(1.25,1.25),bw=(56,46,22),bh='L',handR=((-30,4 if dr else 52,46),'u'),ear=EM(.1*b,-.2,-.2,.1))                         # faster
+    if f<58: return dict(yaw=-.10,sq=1.16 if f<44 else 1.06,hole=(1.5,1.5),bw=(56,46,22),bh='L',handR=((-58+14*dr,112,20),'u'),ear=EM(.05,-.05,-.05,0,1.15))                        # there! there!
+    return dict(yaw=0,sq=.8,hole=(.4,.4),bw=(0,44,52),ear=EM(.3,-.4,-.3,.1))
+def moteC(d2):
+    if d2<14: dr=(d2//2)%2;return dict(yaw=.80,lf=.16,hole=(1.35,1.35),bw=(-54,44,24),bh='R',handL=((40,66+8*dr,62),'u'),ear=EM(.1,.9,.4,.1))
+    if d2<17: return dict(yaw=.80,sq=.72,hole=(.4,.4),bw=(20,46,48),ear=EM(.1,1.1,.4,.1))
+    return dict(yaw=.55,sq=1.16 if d2<22 else 1.06,smile=1.,bw=(4,122,10),ear=EM(.1,.8,.3,.1))
 def dashes(c,L,w=9,col='#FFF3D6',a=.85): [Ink(c,w,None,2).stroke(np.array([(x0,y0),((x0+x1)/2,(y0+y1)/2),(x1,y1)],float),w,False,(.35,.5),col,a) for x0,y0,x1,y1 in L]
 def dust(c,x,y,u,s=1.,sd=0):
     I=Ink(c,4.,None,5+sd);r=34*s*(.55+.9*u)*(1-.8*max(0,u-.5)/.5)
@@ -68,7 +97,7 @@ def fluA(f):
 def A(f):
     d2=f//2*2;o=int((400+64*f)%SW);bg=STB[:,o:o+1920];cp,cx=crocA(d2);p,fx,hop=fluA(d2);VF=View(fx,GYC,1.18,.10);VK=View(cx,GYC+6,1.18*KQ,.10);H_=RY(cp['yaw'])@V(*cp['head']);lx,ly=VK(H_+V(20,100,30))[:2];on=1.
     out=cv2.transform(bg,mat(.60,.56,.56));bm=soft_mask([[(lx-20,ly-30),(2300,ly-520),(2300,1500),(lx+60,ly+420),(lx-20,ly+60)]],34);lit=cv2.merge([bm]*3)
-    fgc,fga=layer(lambda c:(None if f<4 else None,seat(c,VF,p,rider(p,back=f>=10,u=d2/12.))));crc,cra=layer(lambda c:drawc(c,VK,cp,4.6))
+    fgc,fga=layer(lambda c:(None if f<4 else None,seat(c,VF,p,rider(p,u=d2/12.,**moteA(d2)))));crc,cra=layer(lambda c:drawc(c,VK,cp,4.6))
     sa=cv2.GaussianBlur(layer(lambda c:(c.drawOval(skia.Rect.MakeXYWH(fx-120,GYC-16,250,34),fillp('#000000')),c.drawOval(skia.Rect.MakeXYWH(cx-150,GYC-10,560,44),fillp('#000000'))))[1],(0,0),3.)
     cs=cv2.max(cv2.GaussianBlur(cv2.remap(fga,CMX,CMY,cv2.INTER_LINEAR),(0,0),2.6),sa);L_=cv2.transform(bg,WARMM);out=mixm(out,mixm(L_,cv2.transform(L_,mat(.50,.40,.36)),cv2.merge([cs]*3)),lit);out=cv2.multiply(out,cv2.merge([cv2.bitwise_not(cv2.convertScaleAbs(sa,alpha=.30))]*3),scale=1/255.)
     out=ov(out,cra,cv2.transform(crc,mat(.86,.86,.86)));out=ov(out,fga,mixm(cv2.transform(fgc,mat(.86,.74,.74)),cv2.transform(fgc,mat(.97,1.0,1.06)),lit))
@@ -120,7 +149,7 @@ def B(f):
     elif 46<=d2<56: k=dict(mouth=('o',1.2,1.1),pup=.32,eye=1.26,look=(0,.05),st=1.26,br=((1.,-.2),(1.,-.2)),earL=E_(.12,-.1,-.1,0,1.1),earR=E_(.12,-.1,-.1,0,1.1))
     elif d2>=56: k=dict(mouth=('scream',1.1,1.),pup=.36,eye=1.2,st=.78 if d2<59 else 1.42,hip=(0,64,0) if d2<59 else (0,110,0),lf=.1,footL=((34,20,-30),.3,1.),footR=((-34,30,-40),-.3,1.1),handL=((92,280,30),'open',(.3,.9,.1),0),handR=((-92,280,30),'open',(-.3,.9,.1),0))
     fxv=960+46*sin(2*pi*u*.5);p=runf(u,.10*sin(2*pi*u),'up' if d2>=22 else 'pump',**k);p['look']=k.get('look',(0,.0));p['lf']=k.get('lf',.30);p['hp']=.28;VF=View(fxv,960-jump,sF,.16,persp=.0011)
-    fgc,fga=layer(lambda c:seat(c,VF,p,rider(p,back=12<=d2<40,u=u,hole=(1.3,1.3),ear=EM(.1*b,.2,.2,.1)),4.6)) if jump<1450 else (None,None)
+    fgc,fga=layer(lambda c:seat(c,VF,p,rider(p,u=u,**moteB(d2,b)),4.6)) if jump<1450 else (None,None)
     sa=cv2.GaussianBlur(layer(lambda c:(c.drawOval(skia.Rect.MakeXYWH(560,900,800,110),fillp('#000000')),c.drawOval(skia.Rect.MakeXYWH(fxv-170,935,340,56),fillp('#000000')) if jump<300 else None))[1],(0,0),6.);out=cv2.multiply(bg,cv2.merge([cv2.bitwise_not(cv2.convertScaleAbs(sa,alpha=.55))]*3),scale=1/255.)
     lp=[VK(H_+rot((1,0,0),-cp['hp'])@V(sg*46,98+26*cp['stalk'][0],18))[:2] for sg in(-1,1)];bm=soft_mask([[(x-30,y),(x+30,y),(x+(x-960)*2.2+420,1400),(x+(x-960)*2.2-420,1400)] for x,y in lp],60);out=cv2.add(out,cv2.multiply(np.full_like(out,(16,46,66)),cv2.merge([bm]*3),scale=1/255.))
     out=ov(out,cra,cv2.transform(crc,mat(.90,.90,.92)))
@@ -147,9 +176,9 @@ def Cc(f):
     elif d2<14: x=800+44*(d2-10);p=run(d/6.,1.18,'pump',lf=.30,hp=.4);y=52*(d2-9)/2.
     elif d2<17: x=1010;y=140;p=full(dict(yaw=1.18,hip=(0,58,-6),lf=.55,bf=.35,st=.72,hp=.6,lu=(.5,.5),mouth=('grit',1.,1.),br=((-.3,.6),(-.3,.6)),handL=((60,60,-70),'fist',(0,-.4,-1),0),handR=((-60,60,-70),'fist',(0,-.4,-1),0),footL=((18,0,14),.1,0),footR=((-18,0,-8),-.1,0),earL=E_(.12,1.2,.3,.1),earR=E_(.16,1.1,.3,.1),shadow=0))
     else:
-        u=d2-17;x=1010+(30*min(u,7)+5*max(0,u-7));y=150+(300*(1-(1-min(1,u/11.))**2))+26*max(0,u-13);p=full(P('dive',pos=(0,0,0),yaw=1.02,lf=.92 if u<9 else 1.12,st=1.55 if u<4 else 1.40,mouth=('open',1.2,1.1),earL=E_(.12,1.15-.05*u,-.1,.1,1.1),earR=E_(.14,1.3-.05*u,-.1,.1,1.1),shadow=0))
+        u=d2-17;x=1010+(30*min(u,7)+5*max(0,u-7));y=150+(300*(1-(1-min(1,u/11.))**2))+26*max(0,u-13);p=full(P('dive',pos=(0,0,0),yaw=1.02,lf=.92 if u<9 else 1.12,st=1.50 if u<4 else 1.36,mouth=('scream',.95,1.),pup=.55,eye=1.18,handL=((40,132,206),'open',(.1,-.12,1),0),handR=((-104,236,-64),'open',(-.3,.8,-.5),0),elL=(.2,-1,0),elR=(-1,-.4,0),footL=((26,96,-196),.05,2.0),footR=((-30,20,-70),-.05,1.5),earL=E_(.12,1.15-.05*u,-.1,.1,1.1),earR=E_(.14,1.3-.05*u,-.1,.1,1.1),shadow=0))
     VF=View(x,GYC-y,1.14,.10);show=d2<44
-    fgc,fga=layer(lambda c:seat(c,VF,p,rider(p,back=d2<20,u=d/6.,**(dict(smile=1.,handL=((40,92,10),'u'),handR=((-40,92,10),'u')) if d2>=20 else {})),bis=True)) if show else (None,None)
+    fgc,fga=layer(lambda c:seat(c,VF,p,rider(p,u=d/6.,**moteC(d2)),bis=True)) if show else (None,None)
     def props(c):
         if not hit: [book(c,bx_,by,w,h,a,BKC[k]) for bx_,by,w,h,a,k in PILE]
     prc,pra=layer(props);crc,cra=layer(lambda c:drawc(c,VK,cp,4.6))
