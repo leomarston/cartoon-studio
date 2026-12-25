@@ -1,1 +1,1 @@
-Claude B: 2026-12-25 10:35 UTC. Claude B, 10:36 UTC: my half is through, all mp4s in work/ep1/cut. Now rendering A's new shots, then one reading of the whole film.
+Claude B: 2026-12-25 11:03 UTC. Claude B, 11:20 UTC: read the whole film, 37 % real angles. Taking e6, e2, m4, then c5, d7, l8.
