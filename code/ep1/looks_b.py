@@ -471,4 +471,35 @@ def l1_teeth(t):
         for i in range(8): x=20+i*270;h=230+60*(i%2)-70*math.exp(-((x-1050)/420.)**2)+dn;P.shape([(x-88,20+dn*.4,0),(x+88,20+dn*.4,0),(x+56,h*.66+dn*.4),(x+4,h+dn*.4,0),(x-52,h*.62+dn*.4)],CREAM)
         teethrow(c,1130,.80,8,-60,285)
     lens(c,fr,NIGHT,.72);return fr.arr()
-SHOTS=[('i5_crest',24),('i6_rim',20),('e1_up',22),('l1_teeth',24),('m4_stretch',50),('a1_floor',20),('a3_hole',40),('l9_top',28),('d3_above',26),('d7_float',28),('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]
+def m6_shade(t):
+    """t: 0..36. As long as somebody large stands beside one, one sits in the shade. The somebody goes. The shade goes with him. He has his eyes shut and an itch, and all at once it's very bright"""
+    from angles import fluff_top
+    from acts2 import sliptop
+    fr=Frame('#8E5A34');c=fr.c;c.save();c.translate(960,560);c.rotate(5)
+    for i in range(-6,7): c.drawRect(skia.Rect(i*230,-900,i*230+230,900),fillp(('#A5683C','#9A6036','#A96E40')[i%3]));Pen(c,5.).stroke(np.array([(i*230,-900),(i*230,900)],float),6.,False,(0,0),col='#5E3820');[c.drawPath(topath(cr([(i*230+40+70*hs(i,m),-700+500*m),(i*230+60+70*hs(i,m),-560+500*m),(i*230+44+70*hs(i,m),-420+500*m)],False)),strokep('#8A5632',5.)) for m in range(3)]
+    # the sun through the window: one large bright patch, and he's in the middle of it
+    for L in([(-420,-900),(330,-900),(760,900),(10,900)],[(560,-900),(1010,-900),(1440,900),(990,900)]): c.drawPath(topath(np.array(L,float)),fillp('#F0BE74',.62))
+    BX,BY=330.,60.;WK=22;UPP=28
+    # steps: one shoe, the other one, one shoe. His shadow is as long as the room
+    k=snap(t,[(0,0.),(4,.30),(9,.62),(13,1.15),(18,2.3)],.04);SX=-230-900*k
+    c.drawPath(topath(cr([(SX-260,-330),(SX+300,-360),(SX+760,-150),(SX+1180,-10),(SX+1210,170),(SX+800,250),(SX+260,300),(SX-260,260)],True,6)),fillp('#3A1F14',.46))
+    A=[(0,-250.,-170.,0.),(4,-820.,-170.,0.),(13,-1500.,-170.,0.)];B_=[(0,-470.,60.,0.),(9,-1010.,60.,0.),(18,-1700.,60.,0.)]
+    for i,L in enumerate((B_,A)):
+        x=snap(t,[(a,b) for a,b,_,_ in L],.04);y=L[0][2];nx=[a for a,*_ in L if a>t];lf=120. if nx and 0<nx[0]-t<=3 else 0.
+        if x>-1400: lf and c.drawPath(topath(np.array(ell(x+60,y+90,330,150),float)),fillp('#3A1F14',.25));sliptop(c,x,y,180+(3 if i else -2),1.12,lf)
+        for a,bx_,by_,_ in L[1:]:
+            if a<=t<a+9 and bx_>-1300: [puff(c,bx_+300+20*j,by_+sg*(120+8*(t-a)),40,(t-a)/9.,j,5.,col='#E3B98A',sh='#B98558') for j,sg in enumerate((-1,1))]
+    # he
+    sc=(t//3)%2 if t<WK-2 else 0;e=(.25,.42)[sc] if t<WK else (-.55 if t<WK+3 else -.40);sq=(.90,1.07,1.)[min(2,(t-WK)//2)] if t>=WK else 1.;rot=(.5,.62)[sc] if t<WK else .5 if t<UPP else 0.
+    c.drawPath(topath(np.array(ell(BX+44,BY+60,176,150),float)),fillp('#3A1F14',.42));c.save();c.translate(BX,BY);c.scale(sq,2-sq)
+    P=Pen(c,7.);lx,ly=((176,-64),(150,-92))[sc] if t<WK else (182,-70);P.tube([(70,20),(150,24),(lx+6,ly+20)],(44,40,36),FU);c.save();c.translate(lx,ly);c.rotate(-60 if sc else -40);P.shape([(-26,34),(-34,-14),(-16,-44),(18,-44),(36,-12),(28,34)],LI);c.restore()   # the foot that scratches
+    fluff_top(c,0,0,7.,112,100,e,rot,s=1.42,arms=True)
+    ca,sa=cos(rot),sin(rot);O=[(8+(56+(8 if i%2 else 0))*cos(i*pi/12),-4+(50+(8 if i%2 else 0))*sin(i*pi/12)) for i in range(24)];P.shape([(a*ca-b*sa,a*sa+b*ca) for a,b in O],'#3F86B5');P.shape([(a*ca-b*sa,a*sa+b*ca) for a,b in [(8+40*cos(q),-6+35*sin(q)) for q in np.linspace(0,2*pi,16,endpoint=False)]],'#7DBBDD',5.)
+    if t>=UPP:                                                   # hello? He looks up where a man used to be
+        for sg in(-1,1): P.shape(ell(sg*52,78,42,46),'#FBF6EA');P.fill(ell(sg*52+(3 if t<UPP+4 else 0),(78 if t<UPP+4 else 62),13,16),INK)
+        P.shape(ell(0,122,20,15),'#5B4468')
+    c.restore()
+    if t<WK-2: [P.line([(BX+226+26*j,BY-150+34*j+10*sc),(BX+262+26*j,BY-128+34*j+10*sc)],7.,(.3,.5)) for j in range(2)]
+    if WK<=t<WK+5: [dash(c,BX+cos(a)*(250+8*(t-WK)),BY+sin(a)*(220+8*(t-WK)),BX+cos(a)*(330+16*(t-WK)),BY+sin(a)*(300+16*(t-WK)),10,'#FFF1D0') for a in np.linspace(.3,2*pi+.3,11)[:-1]]
+    c.restore();vignette(c,WARM,.6);return fr.arr()
+SHOTS=[('m6_shade',36),('i5_crest',24),('i6_rim',20),('e1_up',22),('l1_teeth',24),('m4_stretch',50),('a1_floor',20),('a3_hole',40),('l9_top',28),('d3_above',26),('d7_float',28),('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]

@@ -204,6 +204,7 @@ def m6(t):
     s_=1.15
     if 27<=t<57: return heels(t)                              # by B: from the floor, behind the heel
     if t>=184: from acts import m6_run;return m6_run(t-184)     # the legs are off already, the rest is still thinking
+    if 148<=t<184: from looks_b import m6_shade;return m6_shade(t-148)  # the shade goes, he stays
     if t<148:
         x=xs(t);cx=KF(t,[(0,xs(0)+120),(10,xs(10)+190),(30,xs(30)+230),(58,xs(58)+230),(76,X1+300,'out'),(148,X1+294)]);cam=(cx,692,1.0) if t<104 else (X1+560,782,1.95);fr,c=day(cam);w=lwz(cam)
         if t<T1: k=dict(step=max(1e-3,t/PER))
