@@ -283,7 +283,9 @@ def f7(t):
     return nend(fr,cam,t)
 def f8(t):
     """the fence shuts. In the dark there are two eyes. Then not even those"""
-    u=t if t<57 else 57 if t<78 else 57+(t-78)*23/16.;f=f8_(u,t)
+    u=t if t<57 else 57 if t<78 else 57+(t-78)*23/16.
+    if t<54: from acts3 import f8_walk;return f8_walk(t)             # on tiptoe
+    f=f8_(u,t)
     return f
 def f8_(t,T):
     """from inside: the night is a gap between two rows of teeth, and it closes"""
