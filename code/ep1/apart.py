@@ -209,9 +209,10 @@ def a7_(t):
     """tidy, as somebody does who may not come back"""
     cam=cuts(t,[(0,(860,640,1.55),(850,636,1.64)),(118,(810,636,1.95),(810,632,2.05)),(152,(1080,650,1.20),(1156,650,1.27))]);k=dict(things=tuple(k for k in NS if k!='marble'),lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));fr,c,PL=home(t,cam,**k);w=lwz(cam)*1.04;bedback(c);bedfront(c,up=.0);s_=1.15;on=t>=52;homecookie(c);trail(c,22,SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);cork_(c,*REST[0],w);thing(c,'thimble',*REST[1],w);thing(c,'marble',SH_X-232,FY-34,-6.3,1.0,w)
     outline(c,'cap',*CAPX,0,1.10);X=KF(t,[(0,1080.),(26,866.,'io'),(152,866.),(158,866.),(206,1420.,'lin'),(230,1740.,'lin')]);fl_=-1 if t<152 else 1;b=dict(LOOSE,sx=.86,sy=.97,hide='' if t<30 else 'c',look=(.5,-.5),eye=(.95,.95),earN=(-.40,.5,1.),earF=(.24,.4,1.),hN=(-80,-36,'rest',.2),hF=(98,-40,'rest',-.1),eN=.8,eF=-.8,mouth='flat');held=None;ta=0.
-    if t<26: b.update(walkb(t,.46,22,9))
-    if 22<=t<52:                                                 # he takes it off with both hands
-        q=loc(X,s_,CAPX[0]+4,CAPX[1]+30);h=KF(t,[(22,(98,-40)),(29,(34,-226),'io'),(33,(34,-226)),(40,(86,-150),'io'),(45,(86,-150)),(52,q,'io')]);b.update(hF=(h[0],h[1],'fist',.9),eF=.3,look=(.4,-.9) if t<33 else (.7,-.2) if t<46 else (.5,-.9));held=(X-h[0]*s_,FY+h[1]*s_-18) if t>=30 else None
+    if t<24: import gait;X=gait.on(b,gait.gait(t,0,1080.,866.,3,8,s_,-1,big=.8))
+    elif t<30: X=866.;b['sy']=.97*(1.02 if t<26 else 1.)
+    if 24<=t<52:                                                 # he takes it off with both hands
+        q=loc(X,s_,CAPX[0]+4,CAPX[1]+30);h=KF(t,[(24,(98,-40)),(29,(34,-226),'io'),(33,(34,-226)),(40,(86,-150),'io'),(45,(86,-150)),(52,q,'io')]);b.update(hF=(h[0],h[1],'fist',.9),eF=.3,look=(.4,-.9) if t<33 else (.7,-.2) if t<46 else (.5,-.9));held=(X-h[0]*s_,FY+h[1]*s_-18) if t>=30 else None
     if 52<=t<118:                                                # a little to the left. No. A little to the right
         ta=KF(t,[(52,.22),(62,.22),(66,-.14,'io'),(76,-.14),(80,.0,'io'),(200,0.)]);q=loc(X,s_,CAPX[0]+44,CAPX[1]+22+30*ta);z=KF(t,[(52,1.),(56,.72,'io'),(60,.72),(63,1.,'io'),(81,1.),(92,0.,'io'),(200,0.)]);b.update(hF=(98+(q[0]-98)*z,-40+(q[1]+40)*z,'flat',.9*z),eF=.3 if z>.4 else -.8,look=(.45,-.85),lean=-.05*(1-z)*(t<81))
         if t>=92: b.update(look=KF(t,[(92,(.45,-.85)),(100,(.45,-.85)),(108,(-.55,-.7),'io'),(200,(-.55,-.7))]))
