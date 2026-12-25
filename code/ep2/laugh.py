@@ -83,6 +83,26 @@ def q3(v):
         elif v<T1+8: h=(v-T1)/8.;shoes(X0+HU.HALT*MO.SS*(1-h),halt=max(1e-3,h))
         else: s_=(v-44)/42.;shoes(X0,scratch=s_ if 0<s_<1 else 0.)
     return rend(fr,cam)
+def q3b(v):
+    """v 0..58. From the lint, as it was in the morning. One slipper goes up and scratches the other ankle. Something small falls off it. It falls on us"""
+    from shoes import toe
+    cam3=Cam((1700,46,-1500),(-1100,240,-1340),1050,0);fr=Frame(WARM.deep);c=fr.c;room3(c,cam3,WARM,x0=-3600.,left=-3600.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1150,-240,1.25)))
+    hop=step(v,[(0,16.),(2,-8.),(4,0.)]);c.save();c.translate(0,hop)
+    S=lambda y0,a,k: cr([(-60,y0+a*.3),(260,y0-a),(560,y0+a*.2),(900,y0-a*.8),(1260,y0+a*.3),(1600,y0-a),(1980,y0)],False,8)
+    def drift_(y0,a,k,col,ln=5.): X=S(y0,a,k);c.drawPath(topath(np.vstack([X,[(1980,1200),(-60,1200)]])),fillp(col));Pen(c,ln).stroke(X,None,False,(.05,.05),col='#5B4C66')
+    drift_(612,14,0,'#C9BCCB');drift_(668,18,1,'#D8CDD9');T=16;st=16<=v<42
+    toe(c,560,892,1.42,0.,0.);k=(v-T)//4
+    if v<T: toe(c,1170,840,1.16,0.,0.)
+    drift_(842,20,2,'#E4DAE4')
+    if v>=T:                                                     # up it goes. across. and down, and up, and down
+        x,y,r=step(v,[(T,(1150.,760.,-4.)),(T+2,(1040.,640.,-14.)),(T+4,(890.,500.,-24.)),(T+6,(880.,590.,-22.)),(T+8,(890.,480.,-26.)),(T+10,(880.,590.,-22.)),(T+12,(890.,480.,-26.)),(T+14,(880.,600.,-22.)),(T+18,(890.,490.,-26.)),(T+20,(880.,600.,-22.)),(T+24,(1020.,660.,-10.)),(T+26,(1150.,780.,-3.)),(T+28,(1170.,840.,0.))]);c.save();c.translate(x,y);c.rotate(r);toe(c,0,0,1.26,60. if v<T+28 else 0.,0.);c.restore();v>=T+28 and drift_(842,20,2,'#E4DAE4')
+        if T+4<=v<T+22 and (v//2)%2: hits(c,770,600,150,200,(2.6,3.1,3.6),9)
+    P=Pen(c,10.,None,1);X=P.shape([(760,1140,0),(800,1010),(880,960),(930,900,0),(980,930),(1090,880),(1220,872),(1330,900),(1410,860,0),(1424,916),(1560,900),(1700,930),(1800,900,0),(1810,960),(1900,990),(1990,1140,0)],FU);P.fill([(760,1180,0),(840,1050),(1200,980),(1600,1000),(1990,1100),(1990,1180,0)],FUD,1.,X);P.shape([(1660,960),(1760,900),(1880,850),(2000,846,0),(2000,900),(1900,930),(1800,980)],FU)
+    e,lx,ly=step(v,[(0,(.05,0.,0.)),(8,(.5,-.4,-.3)),(12,(.9,-.6,-.5)),(38,(1.05,-.4,-.9)),(42,(1.05,0.,-1.)),(46,(.05,0.,0.)),(50,(.55,.0,-.8)),(52,(.8,.1,-1.))])
+    if e>.1: Q=P.shape(ell(1160,1000,66,72*e,n=18),'#FBF6EA');P.fill(ell(1160+22*lx,1000+26*ly*e*.8,19,26*min(1,e*1.2),n=14),INK,1.,Q)
+    else: P.line([(1096,1004),(1130,990),(1190,990),(1226,1006)],11.,(.25,.25))
+    if v>=34: x,y=step(v,[(34,(800.,560.)),(36,(850.,600.)),(38,(960.,640.)),(40,(1060.,730.)),(42,(1110.,820.)),(44,(1140.,900.)),(46,(1160.,948.)),(50,(1160.,934.)),(52,(1160.,926.))]);puff(c,x,y,34,.10,3,7.,**DU)
+    c.restore();[lintbit(c,1920*hs(i,1),(1080*hs(i,2)+v//2*7*(.6+hs(i,3)))%1080,9+8*hs(i,4),v*.05+i,3.6,i) for i in range(16)];vignette(c,WARM,.6);return fr.arr()
 def groove(c,L,closed=False,wd=74.):
     P=Pen(c,5.);X=cr(L,closed);P.stroke(X,wd+16,closed,(.0,.0),col='#F6F0F8');P.stroke(X,wd,closed,(.0,.0),col='#A99CBE');P.stroke(X+np.array([0,8]),max(4.,wd-20),closed,(.0,.0),col='#BBAFCE')
 def dustground(c):
@@ -179,10 +199,10 @@ def q7(v):
     """v 0..132. In the den. One more outline, a very big one. The last teeth. Tock, tock, tock, from outside. So he has learned it. Lamps in the dark behind the fringe"""
     from cord import den,FYM,ALL
     cam=(900,500,1.12);w=lwz(cam);j=v>=64;jolt=step(v,[(0,0.),(64,7.),(66,-4.),(68,0.),(72,7.),(74,-4.),(76,0.),(84,9.),(86,-5.),(88,0.)]);fr,c,PL=den(30,(cam[0],cam[1]+jolt,cam[2]),things=ALL,cap_=False);y=FYM
-    n=step(v,[(0,3.),(4,3.5),(6,4.),(14,4.5),(16,5.)]);e=chalkface(c,n);dr=v<24;FX=step(v,[(0,0.),(24,1200.),(28,1270.)]) or e[0]+128;q=lambda x_,y_:((FX-x_)/1.15,(y_-y)/1.15)
+    n=step(v,[(0,3.),(4,3.5),(6,4.)]);e=chalkface(c,n);dr=v<14;FX=step(v,[(0,0.),(14,1200.),(18,1270.)]) or e[0]+128;q=lambda x_,y_:((FX-x_)/1.15,(y_-y)/1.15)
     r0=dict(hF=(*q(e[0]+6,e[1]+4),'fist',.2),eF=.4,over='F',hN=(-90,-40,'rest',0.),lean=.05,look=(.7,-.5),mouth='smile',m=.5)
     st_=dict(hN=(-90,-40,'rest',0.),mouth='smile',m=.5);kn=dict(turn=1.,hN=(-90,-40,'rest',0.),hF=(92,-40,'rest',0.),mouth='flat')
-    if v<64: fl(c,FX,y,1.15,-1,w,**step(v,[(0,r0),(24,dict(st_,look=(.7,-.5),lean=-.04)),(28,dict(st_,look=(.8,-.6),lean=-.10,earN=(-.5,.4,1.),earF=(.3,.4,1.))),(42,dict(st_,look=(.8,-.6),eye=(.05,.05),lean=-.08)),(45,dict(st_,look=(.8,-.6),lean=-.12)),(52,dict(st_,look=(.8,-.6),lean=-.06,hF=(70,-110,'fist',.2)))]))
+    if v<64: fl(c,FX,y,1.15,-1,w,**step(v,[(0,r0),(14,dict(st_,look=(.7,-.5),lean=-.04)),(18,dict(st_,look=(.8,-.6),lean=-.10,earN=(-.5,.4,1.),earF=(.3,.4,1.))),(30,dict(st_,look=(.8,-.5),eye=(1.1,.7),lean=.06,earN=(-.2,.3,1.),earF=(.6,.3,1.))),(40,dict(st_,look=(.8,-.6),mouth='laugh',m=.4,lean=-.06,hF=(70,-130,'fist',.2)))]))
     else: fl(c,FX,y,1.15,1,w,**step(v,[(64,dict(kn,turn=.5,look=(-.3,-.1),eye=(1.25,1.25),pup=.8,earN=(-.05,.0,1.15),earF=(.10,.0,1.12),sy=1.05)),(68,dict(kn,look=(.9,-.1),eye=(1.2,1.2),earN=(.1,.05,1.1),earF=(.5,.1,1.08))),(84,dict(kn,look=(.9,-.1),eye=(1.2,1.2),earN=(-.2,.05,1.12),earF=(.6,.05,1.1),lean=.05)),(106,dict(kn,look=(.9,-.2),mouth='smile',m=.6,earN=(-.3,.4,1.),earF=(.6,.5,1.),lean=.02)),(118,dict(turn=1.,look=(.9,-.2),mouth='smile',m=.6,earN=(-.4,.4,1.),earF=(.5,.5,1.),hF=(92,-40,'rest',0.),hN=(-215,-150,'open',-.3)))]))
     mo(c,640,y+24,1.24,1,w,**step(v,[(0,dict(look=(.2,-.9),tuft=(-.1,.4,1.2))),(64,dict(look=(.9,-.2),tuft=(0.,.0,1.35),eye=(1.25,1.25),up=14.)),(66,dict(look=(.9,-.2),tuft=(0.,.0,1.35),eye=(1.25,1.25))),(104,dict(look=(.9,-.2),tuft=(.3,.3,1.15),hN=(-40,-72),hF=(42,-72))),(112,dict(look=(.9,-.2),tuft=(.1,.3,1.15)))]))
     if v>=94:                                                    # two lamps
@@ -193,6 +213,34 @@ def q7(v):
         if T<=v<T+4: hits(c,1840,500,40,120,(2.6,pi,3.7),9)
     vignette(c,WARM,.5)
     return fr.arr()
+def q7b(v):
+    """v 0..96. From the empty place, out. The last tooth, very near. Then behind him: tock, tock, tock. Two lamps in the fringe. He steps aside. It's for you"""
+    from wall import tassels
+    from looks_a import armup
+    fr=Frame('#2A1A24');c=fr.c;T=(34,42,56);j=0
+    for t in T: j+=step(v-t,[(0,9.),(2,-5.),(4,0.)]) if 0<=v-t<6 else 0
+    c.save();c.translate(0,j);c.drawRect(skia.Rect(-10,-40,1930,620),fillp('#332029'));c.drawRect(skia.Rect(-10,610,1930,1120),fillp('#5C4146'));[c.drawPath(topath(np.array([(960+(i-5)*170,610),(960+(i-5)*170+85,610),(960+(i-5)*520+260,1120),(960+(i-5)*520,1120)])),fillp('#543A40')) for i in range(-3,13)]
+    # there's the front door
+    c.drawPath(topath(np.array([(-40,90),(1010,170),(1010,612),(-40,760)])),fillp('#E3AE66'));[c.drawPath(topath(np.array([(60+i*170,700-22*i),(140+i*170,700-22*i),(700+i*300,1120),(520+i*300,1120)])),fillp('#C98A55',.62)) for i in range(5)]
+    kn=[t for t in T if 0<=v-t<6];l=step(v,[(0,1.),(66,.8),(70,.45),(74,.04)]);lk=step(v,[(66,(.7,.1)),(74,(.7,.0)),(84,(.95,-.05))])
+    if v>=66: P=Pen(c,9.,None,2);from_=((330.,470.,150.),(640.,452.,112.));from vrumm2 import eye as veye,VB;P.shape([(80,700),(120,560),(330,500),(640,480),(860,560),(900,690)],EN);[veye(P,{**VB,'look':lk,'lid':(l,l),'lida':(-.1,-.1),'pup':1.15 if v<84 else 1.4},x,y,r,i,i==1) for i,(x,y,r) in enumerate(from_)]
+    o=step(v,[(0,0.),(66,110.),(70,250.),(72,350.),(74,320.)]);P=Pen(c,9.,None,3);n=8
+    for i in range(n):
+        x=-40+131*(i+.5);y0=94+76*(x+40)/1050;yt=700-96*(x+40)/1050+14*sin(i*1.7);d=x-480;sw=(1 if d>0 else -1)*o*math.exp(-(d/520.)**2)+(14*(-1)**(v//2) if kn else 0);P.shape([(x-68,y0-4,0),(x+68,y0+4,0),(x+60+sw*.5,y0+(yt-y0)*.6),(x+sw*1.2,yt,0),(x-60+sw*.5,y0+(yt-y0)*.6)],('#7A3A34','#6A302D')[i%2])
+    P.shape([(-40,-60,0),(1960,-60,0),(1960,60),(1010,174,0),(-40,96,0)],'#5A2829')
+    # him. nearer than anybody has been
+    X=step(v,[(0,1180.),(76,1240.),(78,1330.),(80,1400.),(82,1390.)]);s=2.75;Y=1240.
+    b=step(v,[(0,dict(turn=.2,look=(-.75,-.75),mouth='smile',m=.5,lean=-.05)),(14,dict(turn=.1,look=(-.55,-.7),mouth='smile',m=.6,lean=.06)),(20,dict(turn=.1,look=(-.1,-.7),eye=(.05,.05),mouth='smile',m=.6,lean=.05)),(23,dict(turn=.0,look=(-.1,-.8),mouth='smile',m=.8,lean=.05)),(34,dict(turn=.0,look=(0.,-.1),mouth='flat',eye=(1.3,1.3),pup=.75,earN=(-.12,.0,1.15),earF=(.12,.0,1.15),sy=1.05)),(38,dict(turn=.6,look=(.9,.0),mouth='flat',eye=(1.2,1.2),earN=(.2,.1,1.1),earF=(.6,.1,1.1))),(56,dict(turn=.6,look=(.9,-.05),mouth='flat',eye=(1.25,1.25),earN=(-.1,.0,1.14),earF=(.4,.0,1.14))),(68,dict(turn=.6,look=(.9,-.15),mouth='smile',m=.4,eye=(1.1,1.1),earN=(-.3,.4,1.),earF=(.6,.5,1.))),(76,dict(turn=.3,look=(-.6,-.6),mouth='smile',m=.6,earN=(-.6,.4,1.),earF=(.5,.4,1.)))])
+    fl(c,X,Y,s,-1 if 38<=v<76 else 1,7.,sh=False,**{**dict(eye=(1.05,1.05),hN=(-90,-46,'rest',.2),hF=(92,-46,'rest',-.2),earN=(-.5,.5,1.),earF=(.5,.5,1.),hide='N' if v<14 else ''),**b})
+    # the line, seen from behind: we're in his mouth, and it's a nice place
+    Q=Pen(c,5.,None,5);ln=lambda L,wd=24.:Q.stroke(cr(L,False),wd,False,(.0,.02),col='#DCCFE6',a=.95);U=lambda x:(x,250-.030*(x-200)+18*sin(x*.003));z=step(v,[(0,.30),(2,.55),(4,1.),(6,1.45),(8,2.)]);ln([U(x) for x in(2000,1500,1000,600,330)]);ln([(330,U(330)[1]),(250,330),(236,520),(300,760),(560,960),(1000,1034),(1500,1050),(2000,1030)])
+    for x in(1780,1430,1080): ln([(x-104,U(x-104)[1]+6),(x,U(x)[1]+190,0),(x+104,U(x+104)[1]+6)],20.)
+    x=730.;A,B_,C_=(x+104,U(x+104)[1]+6),(x,U(x)[1]+190),(x-104,U(x-104)[1]+6);pt=(A[0]+(B_[0]-A[0])*min(1,z),A[1]+(B_[1]-A[1])*min(1,z)) if z<=1 else (B_[0]+(C_[0]-B_[0])*(z-1),B_[1]+(C_[1]-B_[1])*(z-1));ln([A,pt] if z<=1 else [A,(*B_,0),pt],20.)
+    if v<14: hx,hy=(pt[0]+34,pt[1]+60) if v<10 else (980,820);Pk=Pen(c,8.);Pk.shape([(hx-46,hy-56,0),(hx-20,hy-76,0),(hx+40,hy,0),(hx+4,hy+26,0)],'#F1ECF4');armup(c,(1010,1010),(hx+44,hy+40),2.0,8.,'fist',-.3)
+    c.restore()
+    for t in T:
+        if 0<=v-t<4: hits(c,470,330,150,250,(-2.7,-2.,-1.2,-.5),13)
+    vignette(c,WARM,.6);return fr.arr()
 def q8(v):
     """v 0..74. One lamp, as near as it gets. What's drawn on the wall is in it. He looks at that for a while. Then the light goes out"""
     fr=Frame('#4A2A2E');c=fr.c
@@ -204,5 +252,5 @@ def q8(v):
         W=cr([(X+16,Y-236),(X+190,Y-250),(X+350,Y-180),(X+404,Y+10),(X+350,Y+176),(X+190,Y+216),(X+26,Y+196),(X+56,Y-10)],True);c.drawPath(topath(W),fillp('#4B3149',.92));c.save();c.clipPath(topath(W),doAntiAlias=True);c.translate(X+228,Y-16);c.rotate(4);c.scale(-.45,.45);c.translate(-860,-600);chalkface(c,5);c.restore();c.restore()
         P=Pen(c,5.);fx=X+92;fy=Y+150;[P.shape([(fx+g*10-9,fy-54),(fx+g*26,fy-104,0),(fx+g*10+11,fy-50)],FU) for g in(-1,1)];P.shape(ell(fx,fy-24,34,34,n=16),FU);P.shape(ell(X+300,Y+142,15,15,n=12),FU)
     n=step(v,[(0,0.),(62,.35),(64,.7),(66,1.)]);n>0 and c.drawRect(skia.Rect(-10,-10,1930,1090),fillp('#0E080D',n));vignette(c,WARM,.55);return fr.arr()
-SHOTS=[('q0',44),('q1',50),('q2',56),('q3',92),('q4',112),('q5',114),('q5b',72),('q6',88),('q7',132),('q8',74)]
+SHOTS=[('q0',44),('q1',50),('q2',56),('q3',30),('q3b',58),('q4',112),('q5',114),('q5b',72),('q6',88),('q7',46),('q7b',96),('q8',74)]
 if __name__=='__main__': AC.show(globals(),sys.argv[1:])
