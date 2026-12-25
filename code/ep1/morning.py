@@ -78,6 +78,7 @@ def walkb(t,sp=.75,st=26.,h=16.): a=t*sp;return dict(fN=(-26+st*cos(a),-3-h*max(
 FY=900.
 def loc(X,s,wx_,wy,flip=-1,y=FY): return ((wx_-X)/s*flip,(wy-y)/s)
 def m3(t):
+    if t<20: from acts import m3_start;return m3_start(t)            # he doesn't walk out of bed, he falls out
     if 20<=t<56: from looks_a import m3_wall;return m3_wall(t-20)
     return m3_(float(np.interp(t,(0,56,86,208),(0,56,78,200))))
 def m3_(t):
@@ -198,6 +199,7 @@ def m6(t):
     X1=1960.;STR=HU.STRIDE*SS;HL=HU.HALT*SS;T1=1.70*PER;T2=T1+15;xs=lambda q:X1+HL+STR*(1.70-q/PER) if q<T1 else X1+HL*(1-min(1,(q-T1)/15.))
     s_=1.15
     if 27<=t<57: return heels(t)                              # by B: from the floor, behind the heel
+    if t>=184: from acts import m6_run;return m6_run(t-184)     # the legs are off already, the rest is still thinking
     if t<148:
         x=xs(t);cx=KF(t,[(0,xs(0)+120),(10,xs(10)+190),(30,xs(30)+230),(58,xs(58)+230),(76,X1+300,'out'),(148,X1+294)]);cam=(cx,692,KF(t,[(0,1.0),(80,1.04),(148,1.12)]));fr,c=day(cam);w=lwz(cam)
         if t<T1: k=dict(step=max(1e-3,t/PER))
@@ -228,6 +230,9 @@ def m6(t):
 # ---------------------------------------------------------------- 7: something round falls from the sky
 CKX=1640.
 def m7(t):
+    if 54<=t<82: from acts import m7_pov;return m7_pov(t-54)     # what he sees
+    far=28<=t<54
+    if far: t+=28
     if t<56:
         cam=(1880,330,1.37);fr,c=day(cam);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5);u=max(0.,(t-2)/60.);g_=2+HU.RUBGO*60;hx,hy=900+3*sin(t*.09),800+4*sin(t*.11)
         ck=lambda:HU.crumb(c,hx,hy-14,2.3);v=t-g_
@@ -236,7 +241,7 @@ def m7(t):
     u=t-56;s_=1.15;cam=cuts(u,[(0,(1790,716,1.06),(1790,716,1.10)),(86,(1640,800,1.75),(1630,798,1.85))]);fr,c=day(cam);w=lwz(cam);PLKd=plankd(c,cam);SX=2220.
     if u>=86: c.save();c.translate(0,-86);u<150 and slip_(c,SX-120-HU.STRIDE*SS*(u-86)/PER,step=((u-86)/PER+.30)%1. or 1e-3);c.restore()      # he passes behind him
     else: slip_(c,SX)
-    X=KF(u,[(0,CKX+110),(6,CKX+110),(11,CKX-80,'io'),(15,CKX-80),(19,CKX+50,'io'),(23,CKX,'io'),(200,CKX)]);cy=KF(u,[(0,-160.),(26,GY-262*s_,'in')]);b=dict(mouth='o',m=.5,look=(.2,-1.),eye=(1.15,1.15),hN=(-96,-196,'open',-.4),hF=(120,-200,'open',.4),eN=-.6,eF=.6,earN=(-.75,.6,1.),earF=(.6,.6,1.));up=0.;fl_=-1
+    X=KF(u,[(0,CKX+110),(6,CKX+110),(11,CKX-80,'io'),(15,CKX-80),(19,CKX+50,'io'),(23,CKX,'io'),(200,CKX)]);cy=KF(u,[(0,-160.),(26,GY-262*s_,'in')]) if not far else -900.;b=dict(mouth='o',m=.5,look=(.2,-1.),eye=(1.15,1.15),hN=(-96,-196,'open',-.4),hF=(120,-200,'open',.4),eN=-.6,eF=.6,earN=(-.75,.6,1.),earF=(.6,.6,1.));up=0.;fl_=-1
     if u<26 and u%8<4: b.update(fN=(-40,-10,0.))
     if 26<=u: 
         z=math.exp(-(u-26)*.26);b.update(sy=1-.38*z*cos((u-26)*.7),sx=1+.30*z*cos((u-26)*.7),mouth='flat' if u<34 else 'smile',eye=(.05,.05) if u<32 else (1.,1.),look=(.1,-1.) if u<50 else (.4,-.6),hN=(-78,-226,'flat',-.9),hF=(96,-230,'flat',.9))
