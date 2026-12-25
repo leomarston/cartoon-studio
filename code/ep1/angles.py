@@ -77,12 +77,12 @@ def together(t,go=False):
 def waiting(t):
     """from between the teeth: he sits out there with his thread, taps his foot. On the tongue the hook passes a toothbrush"""
     from fishing import brushy,line_
-    fr=Frame('#000000');c=fr.c;z=1.03+.0014*t;c.translate(960,540);c.scale(z,z);c.translate(-965,-560);S_=1.16;FX_,FY_=1330.,930.;got=t>=17;p=ez('io',(t-18)/7.)
+    fr=Frame('#000000');c=fr.c;z=1.05;c.translate(960,540);c.scale(z,z);c.translate(-965,-560);S_=1.16;FX_,FY_=1330.,930.;got=t>=17;p=ez('io',(t-18)/7.)
     hx=KF(t,[(0,560.),(4,560.),(9,690.,'io'),(12,690.),(17,770.,'io'),(20,764.),(30,900.,'in')]);hy=ty(hx)-22-26*p;tap=max(0,sin(t*.95));H=(-58-4*p,-104-26*p)
     def out():
         c.drawPath(topath(np.array([(560,880),(1990,850),(1990,1240),(560,1240)])),fillp('#5F6E8B'));b=dict(sx=.72,sy=.96,stance=0.,turn=KF(t,[(0,.15),(5,.15),(9,-.55,'io'),(14,-.55),(18,.0,'io')]),nod=-.12 if t<17 else .1,look=KF(t,[(0,(0.,.1)),(5,(.2,.1)),(9,(-.7,-.1)),(14,(-.7,-.1)),(18,(0.,.35)),(60,(0.,.35))]),eye=(1.,1.) if t<17 else (1.2,1.2),lid=(.34,.34) if t<16 else (0,0),mouth='flat' if t<17 else 'o' if t<21 else 'grit',m=.5,fN=(-42,0,0.),fF=(42,-2,-.42*tap*(t<16)),earN=(-.5,.7,1.) if t<17 else (-.12,-.1,1.12),earF=(.4,.6,1.) if t<17 else (.12,.1,1.12),hN=(H[0],H[1],'fist',.3),hF=(H[0]+64,H[1]+34-10*p,'fist',2.6),eN=.9,eF=-.7,over='F',lean=.0)
         c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#A6AFCE','#05060E')));shadow(c,FX_,FY_+2,110,12,'#0C0B14',.4);fluff(c,FX_,FY_,S_,5.4,1,seed=1,**{**dict(btn=0,hide='ck',thread=t*.09),**b});c.restore()
-    behindteeth(c,t,0,1.02+.05*sin(t*.1),(0.,0.),out);from escape import tongueduck;tongueduck(c)
+    behindteeth(c,t,0,1.04,(0.,0.),out);from escape import tongueduck;tongueduck(c)
     bx=830+150*max(0,p) if got else 830.;c.drawPath(topath(cr(ellp(bx+30,ty(bx)+20,190,15),True)),fillp('#5E1826',.55));brushy(c,bx+190,ty(bx+100)-2-24*p,-1.62+.04*sin(t*1.46)*(got),1.25,5.)
     h=(FX_+H[0]*S_,FY_+H[1]*S_);sag=90*(1-p) if got else 96;line_(c,[h,((h[0]+hx)/2,(h[1]+hy)/2+sag),(hx+4,hy-20)],4.2);hook(c,hx,hy+4,.25,1.6,5.);vigh(c,.72);return fr.arr()
 SHOTS=[('lampclose',64),('together',48),('waiting',26)]
