@@ -85,7 +85,7 @@ def e3(v):
             if -20<x<1940 and -20<y<1100: q=(6+8*hs(i*7+j,2))*(.6+.6*u);(lintbit(c,x,y,q*1.5,i+j+v*.2,3.,j) if j%6==0 else (c.save(),c.translate(x,y),c.rotate(math.degrees(math.atan2(y0-M[1],x0-M[0]))*al),c.drawPath(topath(ellp(0,0,q*(1+.9*al),q*.62,8)),fillp(('#6E4A80','#54301F','#4E3A5C')[j%3])),c.restore()))
     P=Pen(c,6.);R_=lambda L:[(hx+a*k,hy+b*k,*r) for a,b,*r in L];P.shape(R_([(150,-200),(260,-214),(410,-120),(440,0),(410,120),(260,214),(150,200)]),'#2B2533');P.shape(R_([(150,-160),(260,-176),(386,-96),(408,0),(386,96),(260,176),(150,160)]),'#1E0A12');CD.hoodtop(c,hx,hy,k,7.)
     for sg in(-1,1): r=84 if sg<0 else 74;P.shape(ell(hx+60*k,hy+sg*88*k,r*k*1.05,r*k*1.03,n=20),'#7B7486');P.shape(ell(hx+60*k,hy+sg*88*k,(r-13)*k,(r-15)*k,n=20),'#F2C73E');c.drawPath(topath(ellp(hx+60*k-18,hy+sg*88*k-16,13,10,10)),fillp('#FFE896'))
-    e=step(v,[(0,.5),(8,.2),(14,-.9),(20,-1.2)]);rt=step(v,[(0,pi*.5),(10,pi*.5),(12,pi*.62),(18,pi*.40)]);c.drawPath(topath(ellp(1540,640,150,120,20)),fillp('#3A1D14',.35));fluff_top(c,1500,590,7.,rot=rt,s=1.35,earsd=e)
+    e=step(v,[(0,.5),(8,.2),(12,-.5),(14,-.9),(18,-1.3),(20,-1.62),(22,-1.45),(24,-1.52)]);rt=step(v,[(0,pi*.5),(10,pi*.5),(12,pi*.62),(18,pi*.40)]);c.drawPath(topath(ellp(1540,640,150,120,20)),fillp('#3A1D14',.35));fluff_top(c,1500,590,7.,rot=rt,s=1.35,earsd=e)
     c.drawPath(topath(ellp(1530,846,70,54,20)),fillp('#3A1D14',.35));c.save();c.translate(1506,820);fz=__import__('above').fuzz;Q=Pen(c,6.);fz(Q,0,0,60,54,11,5,(1,4,7),FU,.3);Q.shape([(-20,-10),(-62-20*(v>14),-24,0),(-24,14)],FU);Q.shape(ell(-44,18,17,32,n=14),'#D0A24A');[Q.fill(ell(-48,18+q_,4,5,n=8),INK) for q_ in(-10,10)];c.restore()
     vignette(c,WARM,.6);return fr.arr()
 def foot_(c,x,y,s,w,grip=0.,flip=1):
@@ -149,7 +149,7 @@ def e7(v):
     x1=step(v,[(0,0.),(4,1240.),(6,1200.),(14,1180.),(24,1150.)])          # where his shoulders are
     HEAD=196*s*L
     if v<4:                                                      # only a hand comes along. It finds something
-        for i,(x,y) in enumerate(((1120,430),(1420,470))[:1+v//2]): i==v//2 and (P.tube([(x-900,y+80),(x-300,y+20),(x-60,y)],(60,66,72),FU,ends=(False,False)),hand(P,x,y,0.,'open',1,4.6,FU))
+        for i,(x,y) in enumerate(((1120,430),(1420,470))[:1+v//2]): i==v//2 and (P.tube([(-180,y+120),(x*.5,y+50),(x+14,y)],(60,66,72),FU,ends=(False,False)),hand(P,x,y,0.,'open',1,4.6,FU))
     elif not letgo:
         X0=x1-150*s*L;Y=600.+(3 if (v//2)%2 else -3)
         lk=(0.,-1.) if v<30 else (.95,.2) if v<36 else (.9,-.6);m='grit' if v<34 else 'o' if v<38 else 'scream'

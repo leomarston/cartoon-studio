@@ -55,7 +55,7 @@ def f0(v):
 def lampbg2(c): lampbg(c)
 def f1(v):
     """v 0..34. Two empty lamps. In both of them, quite small, somebody with a button. Two coins drop in, spin, stand. He's there"""
-    fr=Frame('#4E6270');c=fr.c;j=hum(v,3.) if v<16 else 0;c.save();c.translate(j,j*.4);lampbg(c);P=Pen(c,12.,None,2);X=P.shape([(620,1100,0),(566,500),(700,200),(860,110),(1000,84),(1160,120),(1330,230),(1430,520),(1380,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,200),(1330,240),(1450,700),(1400,1140,0)],'#6C2A31',.8,X);P.stroke(X,None,True);lampfoot(c)
+    fr=Frame('#4E6270');c=fr.c;j=hum(v,3.) if v<16 else 0;lampbg(c);c.save();c.translate(j,j*.4);P=Pen(c,12.,None,2);X=P.shape([(620,1100,0),(566,500),(700,200),(860,110),(1000,84),(1160,120),(1330,230),(1430,520),(1380,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,200),(1330,240),(1450,700),(1400,1140,0)],'#6C2A31',.8,X);P.stroke(X,None,True);lampfoot(c)
     a=step(v,[(0,None),(14,(.0,-1.1,1.,1.)),(16,(.0,.55,1.,.95)),(18,(-.10,.22,1.,.8)),(20,(-.12,.28,.18,.8)),(22,(-.12,.28,.7,.8)),(24,(-.10,.30,1.,.62)),(28,(-.06,.32,1.,.46))]);b=step(v,[(0,None),(16,(.0,-1.1,1.,1.)),(18,(.0,.55,1.,.95)),(20,(-.10,.24,.4,.8)),(22,(-.12,.28,1.,.8)),(24,(-.10,.30,1.,.62)),(28,(-.06,.32,1.,.46))])
     lamps(c,[(610,470,300,1.,0.,[a] if a else None),(1330,500,232,1.,0.,[b] if b else None)])
     for x,y,r in((610,470,300),(1330,500,232)):                  # who is standing in there
@@ -112,7 +112,7 @@ def f4(v):
     vignette(c,WARM,.65);return fr.arr()
 def f5(v):
     """v 0..26. What can't get in at the front looks for another way. The curtain leans over to him. One corner of the rug stands up. A sock leaves the picture"""
-    cam=(980,560,.80);w=lwz(cam);fr,c=room(cam);X=760;k=step(v,[(0,.4),(4,1.),(6,.85),(8,.95)]);q=hum(v,4.)
+    cam=(1130,650,1.32);w=lwz(cam);fr,c=room(cam);X=760;k=step(v,[(0,.4),(4,1.),(6,.85),(8,.95)]);q=hum(v,4.)
     P=Pen(c,w*1.2);cx=1720.;L=[(cx-110,-180,0),(cx+190,-180,0),(cx+170-90*k,300),(cx+60-330*k,640+40*sin(v)),(cx-40-560*k,790+30*sin(v*1.3),0),(cx-170-480*k,700),(cx-150-250*k,520),(cx-130-40*k,240)];Q=P.shape(L,'#B5653F');[P.line([(cx-50+58*i,-170),(cx-30+46*i-90*k,330),(cx-60+40*i-330*k,620)],w,(.1,.3),'#8E4A3C') for i in range(4)]
     croc(c,X+q,t=v,s=1.30,tail=TIGHT,pole=-.22,hx=190,hy=-190,hr=.06,jaw=0.,bag=1.25+.32*k,lamp=1,lid=(0.,0.),lida=(0,0),look=(.8,.4),pup=.55,sx=1.05+.05*k,sy=1.0+.04*((v//2)%2),lips=('clench',1.))
     hx=X+1.3*190;P=Pen(c,w*1.1);P.shape([(1500,1010,0),(1420-40*k,960-60*k),(1330-60*k,900-190*k),(1262-60*k,840-250*k,0),(1390-20*k,900-120*k),(1640,964),(2300,980,0),(2300,1050,0)],'#7E5A6B');P.line([(1420-30*k,930-60*k),(1560,980),(1800,1010)],w,(.2,.2),'#C9A77A')
@@ -121,7 +121,7 @@ def f5(v):
     pull_(c,(X+260,760),v,8,71,.9,(1100,2300,80,1040),7.);return rend(fr,cam,.6)
 def f6(v):
     """v 0..52. He knows it before it comes. He looks at them for as long as he can"""
-    fr=Frame('#4E6270');c=fr.c;j=hum(v,2.+(v>=20)*2.);c.save();c.translate(j,j*.4);lampbg(c);P=Pen(c,12.,None,2);X=P.shape([(560,1100,0),(500,500),(660,170),(850,70),(1000,50),(1180,90),(1380,220),(1500,540),(1440,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,160),(1380,240),(1500,700),(1460,1140,0)],'#6C2A31',.8,X);P.stroke(X,None,True);lampfoot(c)
+    fr=Frame('#4E6270');c=fr.c;j=hum(v,2.+(v>=20)*2.);lampbg(c);c.save();c.translate(j,j*.4);P=Pen(c,12.,None,2);X=P.shape([(560,1100,0),(500,500),(660,170),(850,70),(1000,50),(1180,90),(1380,220),(1500,540),(1440,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,160),(1380,240),(1500,700),(1460,1140,0)],'#6C2A31',.8,X);P.stroke(X,None,True);lampfoot(c)
     s=step(v,[(0,.62),(10,.70),(40,.70),(42,.44),(44,.20),(46,0.)]);px,py=step(v,[(0,(.44,.36)),(8,(.48,.42)),(14,(.46,.40)),(24,(.50,.43)),(40,(.50,.43))]);fade=step(v,[(0,1.),(14,.80),(20,.62),(26,.46),(32,.34),(40,.24)]);low=step(v,[(0,.0),(10,.05),(24,.09),(42,0.)])
     o=1. if v not in(6,7) else .05
     # the pupils are drawn by hand here: they get paler, they don't get smaller. That is the difference

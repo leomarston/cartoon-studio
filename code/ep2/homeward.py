@@ -61,7 +61,7 @@ def h3(v):
     c.restore();vignette(c,WARM,.6);return fr.arr()
 def h4(v):
     """v 0..24. The lamp, very near. Empty. In the glass the line. It doesn't think about it. It simply starts at the beginning"""
-    fr=Frame('#4E6270');c=fr.c;j=hum(v,3.);c.save();c.translate(j,j*.4);lampbg(c);P=Pen(c,12.,None,2);X=P.shape([(560,1100,0),(500,500),(660,170),(850,70),(1000,50),(1180,90),(1380,220),(1500,540),(1440,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,160),(1380,240),(1500,700),(1460,1140,0)],'#6C2A31',.8,X);P.stroke(X,None,True);lampfoot(c);lamps(c,[(610,470,300,1.,0.,None),(1330,500,232,1.,0.,None)])
+    fr=Frame('#4E6270');c=fr.c;j=hum(v,3.);lampbg(c);c.save();c.translate(j,j*.4);P=Pen(c,12.,None,2);X=P.shape([(560,1100,0),(500,500),(660,170),(850,70),(1000,50),(1180,90),(1380,220),(1500,540),(1440,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,160),(1380,240),(1500,700),(1460,1140,0)],'#6C2A31',.8,X);P.stroke(X,None,True);lampfoot(c);lamps(c,[(610,470,300,1.,0.,None),(1330,500,232,1.,0.,None)])
     u=step(v,[(0,.25),(4,.5),(8,.75),(12,1.)])
     for x,y,r in((610,470,300),(1330,500,232)):
         k=r/300.;c.save();c.clipPath(topath(np.array(ell(x,y,r*.96,r*.96,n=40),float)),doAntiAlias=True);L=cr([(x-60*k,y+290*k),(x+30*k,y+210*k),(x-70*k,y+150*k),(x+70*k,y+96*k),(x+20*k,y+50*k),(x+110*k,y+20*k)],False,10);[c.drawPath(topath(ellp(q[0]+6*k*sin(i*3.),q[1],(17-.20*i)*k,(12-.15*i)*k,10)),fillp('#6B4A7E',.75)) for i,q in enumerate(L[:int(len(L)*u)]) if i%3==0];u>=1. and c.drawPath(topath(ellp(x+122*k,y+12*k,26*k,18*k,12)),fillp('#A33B3C',.8));c.restore()

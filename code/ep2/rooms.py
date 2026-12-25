@@ -4,6 +4,7 @@ import sys,os;_d=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[_d,os.
 from blink import *
 from closeups import heel_
 from looks import headbehind
+from slipfront import toe
 GR_='#A39C96'
 def flower(c,x,y,s,a=0.,sq=.42,col='#C9574E'):
     """a flower out of a carpet. Somebody wove that, by hand"""
