@@ -6,13 +6,16 @@ U_=Zone(wall='#4A3440',wall2='#412D39',line='#1A1017',deep='#1E131B',dark='#281A
 DUSTL='#9A8590'
 def R_(L,a,x=0,y=0,s=1.): ca,sa=cos(a),sin(a);return [(x+(q[0]*ca-q[1]*sa)*s,y+(q[0]*sa+q[1]*ca)*s,*q[2:]) for q in L]
 # ---- the collection. every thing is an outline (silhouette) and a drawing
-SIL=dict(comb=[(-92,-24,0),(92,-24,0),(92,26,0),(-92,26,0)],key=[(-70,-22),(-44,-34),(-18,-20),(-10,-8,0),(74,-8,0),(74,26,0),(50,26,0),(50,8,0),(-10,8,0),(-20,22),(-46,34),(-70,20)],marble=[(34*cos(t),34*sin(t)) for t in np.linspace(0,2*pi,12,endpoint=False)],
+SIL=dict(clip=[(-13,-20),(0,-30),(14,-22),(15,20),(2,34),(-12,24)],button=[(23*cos(t),23*sin(t)) for t in np.linspace(0,2*pi,12,endpoint=False)],comb=[(-92,-24,0),(92,-24,0),(92,26,0),(-92,26,0)],key=[(-70,-22),(-44,-34),(-18,-20),(-10,-8,0),(74,-8,0),(74,26,0),(50,26,0),(50,8,0),(-10,8,0),(-20,22),(-46,34),(-70,20)],marble=[(34*cos(t),34*sin(t)) for t in np.linspace(0,2*pi,12,endpoint=False)],
  tooth=[(-24,-26),(0,-20),(24,-26),(28,-4),(16,30),(6,8),(-6,8),(-16,30),(-28,-4)],cap=[(-31,-15),(-44,12),(-20,20),(0,22),(20,20),(44,12),(31,-15),(0,-24)],domino=[(-34,-62,0),(34,-62,0),(34,62,0),(-34,62,0)],stamp=[(-40,-48,0),(40,-48,0),(40,48,0),(-40,48,0)],
  thimble=[(-30,34),(-22,-26),(0,-38),(22,-26),(30,34)],empty=[(-6,-44),(-2,-66),(14,-84),(34,-88),(24,-66),(18,-44),(36,-30),(42,-4),(34,24),(14,36),(-12,36),(-36,28),(-44,4),(-36,-24)])
 def outline(c,kind,x,y,a=0.,s=1.,col=DUSTL,al=.75):
     X=cr(R_(SIL[kind],a,x,y,s*1.07),True,6);c.drawPath(topath(X),fillp('#6A5360',.55));Pen(c,3.4,None,len(kind)).stroke(X,5.,True,col=col,a=al,swell=1.6)
 def thing(c,kind,x,y,a=0.,s=1.,w=4.):
     P=Pen(c,w);T=lambda L:R_(L,a,x,y,s)
+    if kind=='clip': X=cr(T([(-6,14),(-8,-14),(0,-22),(9,-14),(9,18),(2,26),(-5,20),(-4,-8),(1,-12),(4,-8),(4,12)]),False,6);P.stroke(X,3.6*s+P.w*1.3,False);P.stroke(X,3.6*s,False,col='#C9C3B4')
+    if kind=='button':
+        P.shape(T([(20*cos(v),20*sin(v)) for v in np.linspace(0,2*pi,16,endpoint=False)]),'#C9A24A');P.stroke(cr(T([(14*cos(v),14*sin(v)) for v in np.linspace(0,2*pi,14,endpoint=False)]),True),w*.6,True,col='#8E6528');[P.fill(T([(q+3.6*cos(v),q+3.6*sin(v)) for v in np.linspace(0,2*pi,8,endpoint=False)]),INK) for q in(-5.2,5.2)]
     if kind=='comb':
         P.shape(T([(-90,-24,0),(90,-24,0),(94,-14),(90,-2,0),(-90,-2,0),(-94,-14)]),'#B5613F');[P.shape(T([(-84+i*13.4,-2,0),(-76+i*13.4,-2,0),(-77.5+i*13.4,26,0),(-82.5+i*13.4,26,0)]),'#B5613F',w*.6) for i in range(13) if i not in(4,9)]
     if kind=='key': X=P.shape(T(SIL['key']),'#8F8A7E');P.fill(T([(-44+13*cos(t),13*sin(t)) for t in np.linspace(0,2*pi,10,endpoint=False)]),'#3A2832');P.line(T([(-6,-3),(70,-3)]),w*.6,(.1,.3),'#C9C3B4')
@@ -54,7 +57,7 @@ def under(c,t=0,cap=True,things=('comb','key','marble','tooth','domino','stamp',
         u=(i/9.)**1.25;v=((i+.80)/9.)**1.25;f=lambda q:1330+600*q;yt=lambda q:196-206*q;yb=lambda q:640+300*q;sw=8*sin(t*.06+i*.7)*(.4+u);b.area([(f(u),yt(u),0),(f(v),yt(v),0),(f(v)+sw,yb(v)-90-40*v),(f((u+v)/2)+sw*1.4,yb((u+v)/2),0),(f(u)+4+sw,yb(u)-90-40*u)],('#7A3A34','#6A302D')[i%2])
     b.area([(1330,176,0),(1930,-40,0),(1930,74,0),(1330,232,0)],'#5A2829')
     # the collection
-    PL=dict(comb=(470,300,-.03),key=(730,296,.08),domino=(1236,330,.05),stamp=(960,300,-.05),marble=(420,468,0),thimble=(570,470,0),tooth=(1090,316,0),cap=(700,470,0),empty=(990,674,0))
+    PL=dict(comb=(470,300,-.03),key=(730,296,.08),domino=(1236,330,.05),stamp=(960,300,-.05),marble=(420,468,0),thimble=(570,470,0),tooth=(1090,316,0),cap=(700,470,0),clip=(800,472,.12),button=(884,470,0),empty=(990,674,0))
     for k,(x,y,a) in PL.items(): outline(c,k,x,y,a,1.10)
     for k in things: x,y,a=PL[k];c.drawPath(shift(topath(cr(R_(SIL[k],a,x,y,1.1),True,5)),-12,14),fillp(z.deep,.45));thing(c,k,x,y,a,1.10)
     return PL
