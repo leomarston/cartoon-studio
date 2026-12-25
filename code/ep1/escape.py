@@ -10,6 +10,7 @@ def hop(t,T,h,d=12.): u=(t-T)/d;return h*4*u*(1-u) if 0<=u<=1 else 0.
 def vrm(c,x,y=905,s=1.18,t=0,up=0.,sh=True,w=LW,**k): sh and shadow(c,x+30,y+2,250*(1-.25*min(1,up/90.)),20,a=.45);return vac(c,x,y-up,s,w,seed=1,**{**dict(tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)],plug=False,hd='34'),**k})
 # ------------------------------------------------------------------ 1: the floor is ticklish
 def e1(t):
+    if t<44: from looks_a import e1_back;return e1_back(t)
     J=[(14,24.),(47,14.)]+[(74+k*13,34.+3*k) for k in range(6)];amp=sum(a*math.exp(-(t-T)*.16) for T,a in J if t>=T and t-T<26);quake(min(58.,amp),t*.95)
     cam=cuts(t,[(0,(1378,-430,2.10),(1376,-432,2.0)),(66,(1290,-500,1.18),(1300,-500,1.26))]);w=lwz(cam);fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,1.6*sin(t*.95)*min(1,amp/30.)+sin(t*.052),1.);stagethings(c);X=FX+44;g=gy(X)+5
     up=0.;b=dict(mouth='smile',eye=(bl(t,24),)*2,look=(.75,.6),earN=(-.40,.3,1.),earF=(.28,.2,1.),hN=(-98,-36,'rest',.2),hF=(112,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+.012*sin(t*.12));q=dict(eye=(bl(t,31),)*2,look=(.7,-.5),tuft=(.25+.05*sin(t*.1),.7,1.));u=0.
@@ -145,7 +146,7 @@ class nlayerw:
 from night import _LT as _LT_
 # ------------------------------------------------------------------ 6: who squeaks?
 def e6(t):
-    cam=(380,600,1.28+.0008*t);fr,c=nbegin(cam);S=[6,13,30,37,50,56];s_=max([max(0,1-(t-T)/6.) for T in S if t>=T] or [0.])
+    cam=(380,600,1.30);fr,c=nbegin(cam);S=[6,13,30,37,50,56];s_=max([max(0,1-(t-T)/6.) for T in S if t>=T] or [0.])
     k=dict(hx=150,hy=-190-14*s_,hr=.06-.05*s_,jaw=.05,lid=(.22,.22),lida=(.10,.10),look=KF(t,[(0,(.2,.1)),(8,(.2,.1)),(13,(-.9,-.1),'io'),(26,(-.9,-.1)),(34,(.9,-.2),'io'),(46,(.9,-.2)),(54,(.55,.95),'io')]),bag=.9+.05*sin(t*.3),pole=.05,pup=1-.35*s_)
     if t>=9 and t<28: k.update(hr=-.10,hx=130)
     if t>=54: k.update(lid=(.05,.05),lida=(-.2,-.2),jaw=.09,hr=.18)
@@ -269,6 +270,7 @@ def e10(t):
     return near
 # ------------------------------------------------------------------ 11: hush
 def e11(t):
+    if t>=104: from looks_a import e11_snow;return e11_snow(t-104)
     k=1.;cam=KF(t,[(0,(2260,560,1.0)),(8,(2240,562,1.0)),(66,(1250,720,1.45),'io'),(96,(1250,720,1.5)),(104,(1330,740,1.62),'io'),(140,(1336,742,1.68))]);fr,c=nbegin(cam,k);G=962.
     with nlayer(c):
         things10(c,400,k);x=1236;tuftup=KF(t,[(64,60.),(69,34.,'back'),(80,34.),(83,-10.,'back'),(87,0.)])
