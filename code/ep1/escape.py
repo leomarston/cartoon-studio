@@ -13,7 +13,7 @@ def e1(t):
     if t<44: from looks_a import e1_back;return e1_back(t)
     if t>=66: from acts import e1_bounce;return e1_bounce(t-66)      # small, higher, and the third time only one comes down
     J=[(14,24.),(47,14.)]+[(74+k*13,34.+3*k) for k in range(6)];amp=sum(a*math.exp(-(t-T)*.16) for T,a in J if t>=T and t-T<26);quake(min(58.,amp),t*.95)
-    cam=cuts(t,[(0,(1378,-430,2.10),(1376,-432,2.0)),(66,(1290,-500,1.18),(1300,-500,1.26))]);w=lwz(cam);fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,1.6*sin(t*.95)*min(1,amp/30.)+sin(t*.052),1.);stagethings(c);X=FX+44;g=gy(X)+5
+    cam=cuts(t,[(0,(1378,-430,2.10),(1376,-432,2.0)),(66,(1290,-500,1.18),(1300,-500,1.26))]);w=lwz(cam);fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,1.6*sin(t*.95)*min(1,amp/30.)+0.,1.);stagethings(c);X=FX+44;g=gy(X)+5
     up=0.;b=dict(mouth='smile',eye=(bl(t,24),)*2,look=(.75,.6),earN=(-.40,.3,1.),earF=(.28,.2,1.),hN=(-98,-36,'rest',.2),hF=(112,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+.012*sin(t*.12));q=dict(eye=(bl(t,31),)*2,look=(.7,-.5),tuft=(.25+.05*sin(t*.1),.7,1.));u=0.
     if t<16: u=hop(t,2,34);q.update(hN=(-40,-58),hF=(44,-60),eye=(1.15,1.15),tuft=(.1+.02*u,.6,1.1))
     if 14<=t<40: j=math.exp(-(t-14)*.1)*sin(t*.95);b.update(look=(.3,.9),mouth='o',m=.5,eye=(1.12,1.12),earN=(-.62,-.2,1.04),earF=(.5,.2,1.04),rot=.05*j,up=8*abs(j));q.update(look=(.2,.8),eye=(1.25,1.25),tuft=(-.1,.2,1.2),rot=-.09*j)
@@ -50,7 +50,7 @@ def fly(t,T,h,d): """up fast, hang, down"""; u=(t-T)/d;return 0. if not 0<=u<=1 
 def e3(t):
     H1,H2=8,64;a=(60*math.exp(-(t-H1)*.12) if H1<=t<H2 else 0)+(70*math.exp(-(t-H2)*.10) if t>=H2 else 0);quake(a,t*.9)
     cam=KF(t,[(0,(620,-420,.95)),(H1,(620,-420,.95)),(30,(620,-560,.92),'out'),(H2,(590,-420,1.0)),(H2+4,(610,-620,.95)),(90,(640,-1900,.80),'io')]);k=(hs(t,1)-.5)*50*math.exp(-min(abs(t-H1) if t>=H1 else 99,abs(t-H2) if t>=H2 else 99)*.3);cam=(cam[0],cam[1]+k,cam[2])
-    fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,2.2*sin(t*.9)*min(1,a/40.)+sin(t*.052),1.)
+    fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,2.2*sin(t*.9)*min(1,a/40.)+0.,1.)
     # the way out: the neck, high up
     e=lambda r1,r2:circle(640,-2330,r1,r2);c.drawPath(e(330,150),fillp('#17131C'));c.drawPath(e(300,132),fillp('#4A4553'));c.drawPath(e(262,112),fillp('#0B080F'));Pen(c,6.).stroke(np.array([(640+330*cos(q),-2330+150*sin(q)) for q in np.linspace(0,2*pi,60,endpoint=False)]),7.,True)
     y=lambda x,h,d=54,D=0:gy(x)-fly(t,H1+D,h,d)
@@ -206,7 +206,7 @@ def e9(t):
                     e2=e-15
                     for i in range(11): a=i*2.4+.5*hs(i,1);r=(50+62*e2)*(.8+.6*hs(i,2));q=(.62,.44,.30,.21)[i%4]*s*(.9+.03*e2);tuftball(c,x+cos(a)*r,y-20+sin(a)*r*.85,q,a+e2*(.10 if i%2 else -.13),i)
                     for i in range(14): a=i*2*pi/14+.4*hs(i,4);r=(70+88*e2)*(.6+.6*hs(i,5));hx,hy=x+cos(a)*r,y-20+sin(a)*r*.85;L_=60+50*hs(i,6);a+=1.2*(hs(i,7)-.5)+e2*.08;c.drawPath(ribbon([(hx-cos(a)*L_,hy-sin(a)*L_),(hx+sin(a)*L_*.35,hy-cos(a)*L_*.35),(hx+cos(a)*L_,hy+sin(a)*L_)],[2,6,2],6),fillp(FUD))
-                    looseeyes(c,x-30,y+30*e2*.3,1.6+.08*e2,(.9,0.) if e2<4 else (0.,0.),0.,apart=60+16*e2)
+                    looseeyes(c,x-30,y+26*e2,1.6*1.17**e2,(.9,0.) if e2<4 else (0.,0.),0.,apart=60+(44+7*e2)*e2)
                 s=.14+.05*e**1.3;c.save();c.translate(1000+52*e,790-20*e);c.rotate(e*16);mote(c,0,36*s,s*1.3,LW*1.1,1,seed=2,eye=(1.25,1.25),look=(0,0),hN=(-44,-62),hF=(48,-64),tuft=(-.2,-.2,1.2));c.restore()
         with nlayer(c):
             for ln in(1,0):                                          # one cloud: only its rim is a line, inside there are only edges of shadow
@@ -305,7 +305,7 @@ def wrong(c,x,y,s,w,be,**k):
 def e12(t):
     if t<66: from acts import e12_pump;return e12_pump(t)            # every stroke gives one thing, and what is there stays
     if 100<=t<127: from looks_a import e12_ear;return e12_ear(t-100)
-    cam=cuts(t,[(0,(1330,800,1.75),(1340,798,1.80)),(66,(1330,800,1.75),(1330,800,1.75)),(127,(1232,912,5.0),(1232,911,5.4)),(158,(1330,790,1.50),(1330,788,1.56))]);w=LW*min(1.12,1.95/cam[2])*1.05*(1 if cam[2]<3 else 1.25);fr,c=nbegin(cam,1.);G=962.;X=1420.;s=1.12
+    cam=cuts(t,[(0,(1330,800,1.75),(1340,798,1.80)),(66,(1330,800,1.75),(1330,800,1.75)),(127,(1232,911,5.2),(1232,911,5.2)),(158,(1330,790,1.50),(1330,788,1.56))]);w=LW*min(1.12,1.95/cam[2])*1.05*(1 if cam[2]<3 else 1.25);fr,c=nbegin(cam,1.);G=962.;X=1420.;s=1.12
     with nlayer(c):
         things10(c,400,1.)
         c.drawPath(topath(np.array([(1150,968),(1160,956),(X-60,950),(X-40,972)])),fillp('#9A8FAC',.6)) if t>4 else None
@@ -332,7 +332,7 @@ def e12(t):
                 if t>=118: b.update(hF=(182,-96,'open',-.3))
             if 118<=t<138: q_=math.exp(-(t-118)*.16);ea=EA+.62*q_*-cos((t-118)*.85);eb=EB+.5*q_*sin((t-118)*.85)
             if t>=122: b.update(mouth='flat' if t<158 else 'smile',earF=(.05,.2,1.) if t<158 else (.2,.3,1.),look=KF(t,[(122,(.45,.7)),(126,(-.85,.35),'io')]))
-            if 122<=t<158: q.update(hN=(-46+34*min(1,max(0,(t-128)/6.)),-52+32*min(1,max(0,(t-128)/6.))),hF=(48-32*min(1,max(0,(t-128)/6.)),-56+36*min(1,max(0,(t-128)/6.))),eye=(1.1,1.1) if t<130 else (.08,.08),puff=KF(t,[(122,.0),(128,1.2,'io'),(140,1.5),(141,1.1),(146,1.7,'io'),(152,1.3),(156,1.9,'in')]),tuft=(.05,.2,1.2+.05*sin(t*1.45)),rot=.035*sin(t*1.46)*(t>=132),sy=1+.02*sin(t*1.47))
+            if 122<=t<158: q.update(hN=(-46+34*min(1,max(0,(t-128)/6.)),-52+32*min(1,max(0,(t-128)/6.))),hF=(48-32*min(1,max(0,(t-128)/6.)),-56+36*min(1,max(0,(t-128)/6.))),eye=(1.1,1.1) if t<130 else (.08,.08),**(lambda k:(dict(puff=1.7,rot=.09,sy=1.08,sx=.96,tuft=(-.10,.1,1.25)),dict(puff=1.1,rot=-.05,sy=.92,sx=1.05,tuft=(.35,.6,1.1)),dict(puff=1.4,rot=0.,sy=1.03,sx=1.,tuft=(.05,.2,1.2)))[k])(2 if t<132 else {0:0,1:1,2:0,3:1,4:2,5:2,6:2,7:0,8:1,9:0,10:1,11:0,12:1}[min(12,(t-132)//2)]))
             v=t-10                                                       # from here on in the wide picture
             bw=KF(v,[(156,0.),(164,1.,'io'),(176,1.),(184,0.,'io')])
             if bw>0: b.update(bend=-.34*bw,lean=-.10*bw,look=(-.6,.45+.4*bw),eye=(1-.95*bw if bw>.6 else 1.,)*2,hN=(-98+112*bw,-36-34*bw,'flat',.2),hF=(122+24*bw,-34-14*bw,'open',.2*bw),earF=(.2-.9*bw,.3-.4*bw,1.));ea=EA+.7*bw;eb=EB+.5*bw
