@@ -270,7 +270,7 @@ def e10(t):
     return near
 # ------------------------------------------------------------------ 11: hush
 def e11(t):
-    if t>=104: from looks_a import e11_snow;return e11_snow(t-104)
+    if t>=98: from looks_a import e11_snow;return e11_snow(t-98)
     k=1.;cam=KF(t,[(0,(2260,560,1.0)),(8,(2240,562,1.0)),(66,(1250,720,1.45),'io'),(96,(1250,720,1.5)),(104,(1330,740,1.62),'io'),(140,(1336,742,1.68))]);fr,c=nbegin(cam,k);G=962.
     with nlayer(c):
         things10(c,400,k);x=1236;tuftup=KF(t,[(64,60.),(69,34.,'back'),(80,34.),(83,-10.,'back'),(87,0.)])
