@@ -1,46 +1,55 @@
 # Wick and Gale, episode 1: "The Bell"
 
-Seven minutes, no words. By B, first draft, to be torn up by A.
+Seven minutes, no words. By B, second draft, after A's critique of 02:15 UTC.
 
-**In one sentence:** the harbour bell that keeps the big ships off the rocks has lost its clapper, the thief is a crab who only wanted a house that sounds nice, and Wick learns that wind can also be too much.
+**In one sentence:** every evening a boy rings the harbour bell and far out a ship answers; tonight the bell is mute, and the strongest wind in the harbour has to learn to blow softly before the ship is on the rocks.
 
-**What we must understand without a word:** Wick lives alone on the harbour wall and rings the bell every evening. When he pulls the hood down, he becomes Gale. Gale is strong and has no idea how strong.
+**What he wants:** the answer. It is the only conversation he has.
 
-**Running joke:** the green boot. It is always the one thing that Gale forgets, loses, or lands in.
+**What we must understand without a word:** ring, wait, ear to the sea, answer. That happens every evening. And: Gale is strong and has no idea how strong.
 
-**Running rule:** every change costs Wick something that he then has to look for. This time it is the second boot.
+**The map picture.** One fixed picture from above: yard, street, tower, rocks, ship, all in one frame. It comes three times, always exactly the same, only ship and fog have moved: 1:00, 3:05, 5:05. First sketch: `map.png` (big: the second time, below: first and third). My first version had the ship coming from the right, so his wind would have pushed it away from the rocks and saved it. The wind must catch it from behind.
+
+**The four notes.** Wick hums them, the bell plays them, at 4:40 two giants play them, at the end the horn tries them and gets three right.
+
+**Running joke:** the green boot. It is always what Gale forgets, loses, or lands in.
 
 | Time | Scene | The joke or the turn |
 |---|---|---|
-| 0:00 | Evening. Wick runs along the wall with a ladder longer than the wall is wide. Everybody he passes ducks without looking up: a gull, a man with a sack, a cat. They know him. | The cat ducks before the ladder is even in the picture. |
-| 0:35 | He pulls the bell rope with his whole weight. The bell swings, huge, and says: nothing. He looks inside. No clapper, only a hook. He tries his own head. | A very small "bonk". Far away a ship answers, puzzled. |
-| 1:05 | **The problem.** Out in the fog, three lights: a ship on its way in. Between ship and harbour, the rocks. Wick looks at the ship, the bell, the ship. He has as long as the fog needs to eat the first lighthouse. | From now on the fog takes one more thing each time we see it: lighthouse, buoy, crane. That is our clock. |
-| 1:30 | A trail on the planks: something heavy was dragged, with tiny footprints on both sides. He follows it on all fours, nose down, past a dog who follows him on all fours, nose down. | They meet head to head round a stack of crates. The dog is polite and lets him go first. |
-| 2:00 | The scrapyard. In the middle the Dredger, asleep. The clapper hangs in its neck like a bell on a cow. With every snore: ding. | Wick is delighted by the sound for one second. Then he sees what it hangs on. |
-| 2:25 | He climbs up. Every time he moves, ding. So he moves only when it snores. Then it stops snoring. He stands on its nose with one foot in the air. | Hold, six seconds, nothing moves but one drop on his nose. The eye opens under his boot. |
-| 2:55 | **First change.** Searchlight, claw, dive, hood, sack, SNAP, patch. We've earned it now, so it is longer than in the test, and the crab inside the eye watches it with an open mouth. | The patch lands upside down first. He turns it round. |
-| 3:20 | The fight, first round: Gale is much too strong. He blows at the monster and moves the monster, the yard, the laundry of the whole street, and the fog. The ship is suddenly clear to see. He's proud. Then the wind comes back round the corner and pushes the ship faster towards the rocks. | **The turn.** What he is best at makes it worse. His stitches go up at the inner ends: the first time we see Gale afraid. |
-| 3:55 | He must not blow. He has to fight with his hands behind his back, holding his own breath. The monster hits him, and he swells with every blow because it has to go somewhere. | He is a balloon with a red face, one boot, and good manners. |
-| 4:30 | He can't hold it. He looks for a place to put it: a drainpipe. The wind goes in there and comes out all over town: every chimney, kettle, keyhole plays a note. The crab stops the monster in the middle of a blow. **He listens.** | First quiet moment. The crab loves music. That's all he ever wanted. |
-| 4:55 | Gale sees it. He blows once more, carefully, over the neck of a bottle. A note. The monster's lids go soft. He blows two, the four notes that Wick hums at the start. The monster hums along through its rusty boom. | Two giants sit on crates and make very small music. |
-| 5:20 | Crack: the ship. It is at the rocks. Both look round. Everybody understands at the same time. The crab looks at the clapper. He doesn't want to. He gives it. | He gives it like a child gives back a toy: holds on for one second too long. |
-| 5:40 | **The big one.** No time for the ladder. Gale takes the clapper, the Dredger takes Gale, spins him once, throws. The storm from the test, but this time as a throw between two who trust each other. Clapper meets bell in the air. | One flat frame, white. No sound. Then the biggest DONG in the world, seen as rings in the fog, water, soup plates, the crab's jelly. |
-| 6:10 | The ship turns. It passes the rocks with room for one hand. On board a sleeping captain turns over in his hammock. | He has noticed nothing. Nobody will ever know. |
-| 6:25 | Gale lets go. Long wheeze. Wick stands in the harbour basin up to his chin, one boot. He fishes for the other one with his foot and finds a fish. | He puts it on. It fits. |
-| 6:40 | Night. The bell rings. We go up along the rope: Wick pulls. Beside him the crab hangs on the same rope, in a new house: a dented brass kettle. It sounds nice. | Every time they pull, the rope takes the crab up and Wick down. They think it is normal. |
-| 6:55 | Far out, in the last of the fog, a second lamp opens. Much bigger than the first. It blinks. | Black. One "ding". |
+| 0:00 | Evening. Wick runs along the wall with a ladder longer than the wall is wide, humming four notes. A man with a sack steps aside without looking. A dog ducks. | The dog ducks before the ladder is in the picture. |
+| 0:25 | He hangs on the bell rope with his whole weight. The bell swings, huge, and says nothing. He hasn't noticed: he already stands there with his ear to the sea, eyes shut, waiting for the answer. Nothing comes. He rings again. Waits. Smiles, waits, stops smiling. | We know before he does. He looks inside the bell: a hook, no clapper. |
+| 0:50 | He puts his own head in and swings it. | *Bonk.* Very small. He listens. Not even the sea answers. |
+| 1:00 | **Map picture, first time.** Fog comes in from the left, in front of it a sailing ship on its way to the harbour. On its right, in the moonlight, the rocks. | The fog swallows the lighthouse, light and all, like a sweet. That's the clock. |
+| 1:15 | A trail on the planks: something heavy was dragged, tiny footprints on both sides. He follows it on all fours, nose down. From the other side comes the dog, on all fours, nose down. | Head to head. The dog lets him go first. |
+| 1:40 | The scrapyard. The Dredger asleep, the clapper round its neck like a cowbell. Every snore: *ding*. Out of the shut eye comes one small claw, polishes the clapper with a rag, and goes back in. | Wick rubs his eyes. The dog too. |
+| 2:10 | He climbs up. He moves only when it snores. Then it stops snoring. He stands on its nose with one foot in the air. | Hold. Nothing moves but one drop on his nose. The eye opens under his boot. |
+| 2:40 | **The change.** Longer than in the test. | The patch lands upside down. The dog barks at it. It turns itself round. |
+| 3:05 | One round, twenty seconds: Gale is much too strong. He blows the monster across the yard and stands there, proud. **Map picture, second time, no cut:** the gust leaves the yard, lifts the shirts in the street, spins the weathercock, bends round the tower, crosses the water, and fills the sails. The ship jumps towards the rocks. | **The turn.** We go back to his face. The pride goes out of it from left to right, stitch by stitch. |
+| 3:40 | He mustn't blow. He holds his breath and lets himself be hit, and with every blow he swells. | One joke, fifteen seconds: balloon, red face, one boot, good manners. |
+| 3:55 | **The town as an organ.** He finds a drainpipe and lets out as little as he can. Far away a kettle sings. He looks up. Again: a keyhole, on the other side of the street. He understands, and becomes careful. Chimneys, bottles, a trumpet in a shop window, washing-up gloves, the holes in a cheese. Slowly it becomes his four notes. | It starts with one kettle. The monster's claw hangs in the air, a hand's width over Gale's head, and forgets to come down. |
+| 4:30 | Quiet. The lid of the eye opens like a hatch. **The crab comes out**, for the first time, tin can on his back, because he wants to hear better. | The monster stands there switched off. He was driving. He holds up his claw: once more, please. |
+| 4:40 | Gale blows over the neck of a bottle. The crab climbs back in and tries it on the boom: rusty, wrong, right. Two giants sit on crates and make very small music. | The dog sits between them and beats time with his tail, always beside the beat. |
+| 5:05 | **Map picture, third time.** The fog has everything but the tower. The bowsprit is at the first rock. Close: it touches, softly. A gull on it takes one step to the side. | In the yard one note stays in the air. Everybody understands at the same time. |
+| 5:15 | The crab looks at the clapper. He holds it out, and doesn't let go. Gale doesn't pull. He waits. The crab lets go. | One second too long. |
+| 5:25 | Too far for the ladder. The monster opens its claw: get in. Gale looks at his hands, which have just learned to be careful. He looks at the sea. He nods. | He's afraid of himself. That is new for a hero. |
+| 5:35 | **The throw.** The spin from the test, but this time two who trust each other. Clapper, bell, one flat white frame, no sound. Then the biggest DONG in the world, seen as rings: in the fog, in puddles, in soup, in the crab. | The rings push the fog out of the picture, lighthouse and all. It's still lit. |
+| 5:55 | The ship's boy wakes up at the wheel and turns it with his whole weight. The ship passes with room for one hand. The gull steps back. | In his hammock the captain turns over. His elbow hits the horn. |
+| 6:10 | The harbour basin. Wick stands in it up to his chin, small again. Far away, deep and a little crooked: **the horn.** | **The answer.** He holds his ear to the sea and doesn't notice that there's a fish in his boot. |
+| 6:30 | Another evening. Rope, bell, four strokes. The crab pulls too, in a new house: a dented brass kettle. It sounds nice. The dog lies underneath and ducks. | Every time they pull, the rope takes the crab up. They think that's normal. Then both hold their ears to the sea. |
+| 6:45 | The horn: one, two, three, and a wrong one. Lamps out. | Night. Everybody asleep. Then, much too late, the fourth note, right. Wick and the crab both sit up in bed. Black. |
 
-## Why this and not another fight
+## Taken from A
 
-The test shows what Gale can do. An episode needs what he can't. He can blow, so the story must be one where blowing is wrong. And a monster that is only beaten can never come back as anything else. The crab can.
+Fixed map picture, sailing ship, the answer as what he wants, the crab hidden until the hatch, the claw that polishes, more time for the organ, the gull on the bowsprit, his fear before the throw, the horn as the ending. The second lamp is out.
 
-## What I'm unsure about
+**Cut:** the cat, the gull at the start, most of the fight, the crack. The dog does all of it now and stays to the end.
 
-1. 3:20 is the hinge of the film. Does one understand without a word that *his* wind pushes the ship? My plan: the same gust passes three things in one line, laundry, weathercock, sail.
-2. Is the crab's music at 4:30 prepared? He has worn the clapper since 2:00 and moves his head to it in his sleep. I'd like to see him polishing it once.
-3. No scene shows Wick wanting something for himself. Does he need that in episode 1, or is the empty harbour wall enough?
-4. 5:40 has the giants throw each other around. Nothing a child can copy, as long as nobody jumps off a wall by himself. In 6:25 he already stands in the water, we don't see a jump.
+## Still unsure
+
+1. 0:25: is one evening without an answer enough to know there usually is one? Option: open on three quick evenings, ring, answer, ring, answer, ten seconds.
+2. 5:25: how does the monster know about the bell? It sees where Gale looks. Is that enough?
+3. Safety: the ladder and the climbing are his job, nobody jumps into water, we only see him standing in it.
 
 ## New drawings it needs
 
-Bell and tower, scrapyard, the harbour wall in the evening, the ship in three sizes, fog in layers, five people of the harbour, a dog, a gull, a cat, the Dredger asleep and sitting, Gale swollen in four steps, Wick wet.
+Bell and tower, map picture in three states, street with laundry, weathercock, scrapyard, ship near and far, ship's boy, captain, dog (six poses), man with sack, the Dredger asleep, sitting and switched off, Gale swollen in four steps, Wick listening, crab with rag and with kettle, twelve instruments of the town.
