@@ -302,7 +302,7 @@ def wrong(c,x,y,s,w,be,**k):
 def e12(t):
     if t<66: from acts import e12_pump;return e12_pump(t)            # every stroke gives one thing, and what is there stays
     if 100<=t<127: from looks_a import e12_ear;return e12_ear(t-100)
-    cam=cuts(t,[(0,(1330,800,1.75),(1340,798,1.80)),(66,(1420,800,2.0),(1420,798,2.1)),(127,(1232,912,5.0),(1232,911,5.4)),(158,(1330,790,1.50),(1330,788,1.56))]);w=LW*min(1.12,1.95/cam[2])*1.05*(1 if cam[2]<3 else 1.25);fr,c=nbegin(cam,1.);G=962.;X=1420.;s=1.12
+    cam=cuts(t,[(0,(1330,800,1.75),(1340,798,1.80)),(66,(1330,800,1.75),(1330,800,1.75)),(127,(1232,912,5.0),(1232,911,5.4)),(158,(1330,790,1.50),(1330,788,1.56))]);w=LW*min(1.12,1.95/cam[2])*1.05*(1 if cam[2]<3 else 1.25);fr,c=nbegin(cam,1.);G=962.;X=1420.;s=1.12
     with nlayer(c):
         things10(c,400,1.)
         c.drawPath(topath(np.array([(1150,968),(1160,956),(X-60,950),(X-40,972)])),fillp('#9A8FAC',.6)) if t>4 else None
