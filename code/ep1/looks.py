@@ -582,4 +582,43 @@ def d9_walk(t):
         P.shape([(-15,-90),(-20+j*.5,-122),(-8+j,-150),(24+1.6*j,-176,0),(14+j,-142),(17+j*.5,-112),(16,-90)],FU);P.line([(-2,-100),(-3+j*.5,-122),(6+j,-144)],3.,(.4,.6))
         for q in(-1,1): P.tube([(q*46,-46),(q*70,-84),(q*52,-126)],(16,15,14),FU,ends=(True,True));P.shape(ell(q*50,-128,12,11),FU)
     lens(c,fr,WARM,.62);return fr.arr()
-SHOTS=[('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def f4_glasses(t):
+    """t: 0..20. What one sees with them on. To the right: nothing. To the left: oh. That's what they look like, then"""
+    from shots3 import front
+    u=snap(t,[(0,0.),(8,1.)],.06);br=.5+.5*sin(t*.2);cam=Cam((1650,250,-1640),(1960-1130*u,300-10*u,-560-740*u),1000,1.5);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,left=-1500.);op=.40+.10*br;s_=1.30;h=70+250*op;y=-(h+142)*s_;X,Z=760.,-1370.
+    if t>=7:
+        blot(c,cam,X-40,Z,520,220,'#0C0B14',.55)
+        with stand(c,cam,X-420,Z+170,k=.3,tint=NT): vac(c,0,0,1.7,4.6,1,nohead=True,bag=.7+.4*br,pole=.1,plug=False,tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)])
+        with stand(c,cam,X,Z,k=.4,tint=NT): front(c,0,y,s_,op=op,sw=0.,lid=1.02,look=(0,0),pup=1.,snarl=0.,roll=t*.004)
+    f=fr.arr();sm=0 if t not in(8,9) else 90
+    if sm: f=cv2.blur(f,(sm*2+1,1))
+    d=24+3*sin(t*.5);M=lambda dx:np.float32([[1,0,dx],[0,1,0]]);two=cv2.addWeighted(cv2.warpAffine(f,M(-d),(1920,1080),borderMode=cv2.BORDER_REFLECT),.5,cv2.warpAffine(f,M(d),(1920,1080),borderMode=cv2.BORDER_REFLECT),.5,0);out=cv2.addWeighted(two,.80,np.zeros_like(two),0,0)
+    j=(0,14,-6,3)[t-8] if 8<=t<12 else 0;z=1.55+.55*snap(t,[(0,0.),(11,1.)],.15);R=392
+    for cx,ox in((512+j,960-105),(1408+j,960+105)):
+        cy=560+j*.4;S=np.float32([[z,0,cx-ox*z],[0,z,cy-575*z]]);g=cv2.warpAffine(f,S,(1920,1080),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);m=np.zeros((1080,1920),np.uint8);cv2.ellipse(m,((float(cx),float(cy)),(2.*R,1.92*R),0),255,-1,cv2.LINE_AA);m3=cv2.merge([m]*3);out=cv2.add(cv2.multiply(g,m3,scale=1/255.),cv2.multiply(out,255-m3,scale=1/255.))
+    fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(out,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0)
+    with nlayer(c):
+        P=Pen(c,8.)
+        for cx in(512+j,1408+j):
+            cy=560+j*.4;E=ellp(cx,cy,R+10,R*.96+10,40);P.stroke(cr(E,True),62.,True,col=INK);P.stroke(cr(E,True),46.,True,col='#B0763C');P.stroke(cr(ellp(cx-5,cy-7,R+16,R*.96+16,40),True),12.,True,col='#CF9556')
+            c.drawPath(topath(np.array([(cx-250,cy-170),(cx-130,cy-290),(cx-86,cy-262),(cx-214,cy-134)])),fillp('#DCE8F2',.30));c.drawPath(topath(np.array([(cx-206,cy-104),(cx-52,cy-250),(cx-30,cy-234),(cx-188,cy-84)])),fillp('#DCE8F2',.30))
+        Q=cr([(512+j+R*.98,500),(960+j,424),(1408+j-R*.98,500)],False,10);P.stroke(Q,62.,False,col=INK);P.stroke(Q,46.,False,col='#B0763C')
+        for a,b in(((100+j,500),(-60,470)),((1820+j,500),(1980,470))): P.stroke(np.array([a,b],float),62.,False,col=INK);P.stroke(np.array([a,b],float),46.,False,col='#B0763C')
+    nvig(c,.75);return fr.arr()
+def f6_cheek(t):
+    """t: 0..34. From between the teeth. The last bit of thread, an empty place in his cheek, and nobody else there who could go"""
+    cam=Cam((1010,140,-1980),(1590,335,-1240),1300,-2.5);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);X,Z=1520.,-1420.;blot(c,cam,X,Z,190,74,'#0C0B14',.5);br=sin(t*.22)
+    H=snap(t,[(0,(66,-60)),(2,(104,-172)),(14,(116,-140)),(17,(112,-44))],.12);N=snap(t,[(0,(-96,-40)),(19,(-44,-96))],.14);e=snap(t,[(0,(-.42,.36)),(3,(-.30,.26)),(14,(-.62,.58)),(20,(-1.25,1.20)),(29,(-.9,.85))],.2);bl=t in(12,13,25,26)
+    lk=(.02,-.05) if t<2 else (.80,-.05) if t<14 else (.62,.70) if t<19 else (-.80,.50) if t<27 else (-.42,-.60)
+    with stand(c,cam,X,Z,k=.4,tint=NT):
+        fluff(c,0,0,1.78,5.4,1,seed=1,**dict(btn=0,hide='ck',sx=.66,sy=.99-.05*snap(t,[(0,0.),(20,1.)],.3),turn=.05,mouth='flat',m=.8,look=lk,eye=(.05,.05) if bl else (1.08,1.08),pup=1. if t<27 else .72,browa=(-.30,.30) if t>=19 else (0,0),brow=(.03,.03) if t>=19 else (0,0),earN=(e[0]+.03*br,.7,1.02),earF=(e[1]+.03*br,.7,1.02),hF=(H[0],H[1],'fist' if t<14 else 'open' if t<18 else 'rest',.2),hN=(N[0],N[1],'flat' if t>=19 else 'rest',.35),eN=.9 if t>=19 else .8,eF=-.8,thread=t*.09))
+        P=Pen(c,3.4);k=1.78;gx,gy=(H[0]*.80+4)*k*1.0,(H[1]+14)*k
+        if t<14: L=[(gx,gy),(gx-9,gy+34),(gx+6,gy+66),(gx-6+7*sin(t*.5),gy+104)]
+        else: v=min(1.,(t-14)/9.);gy=-128*k*(1-v)-8*v;gx=70*k+12*sin(t*.9);L=[(gx,gy),(gx-24,gy+10-30*(1-v)),(gx+12,gy+18-20*(1-v)),(gx-14,gy+24)] 
+        P.stroke(cr(L,False),9.,False,col=INK);P.stroke(cr(L,False),4.8,False,col='#D9AE57')
+    with nlayer(c):
+        P=Pen(c,7.);b=6*sin(t*.12);P.shape([(-60,-60,0),(1980,-60,0),(1980,70),(1500,16),(960,-4),(420,16),(-60,70)],END)
+        for i in range(8): x=20+i*270;h=250+66*(i%2)-150*math.exp(-((x-960)/420.)**2)+b;P.shape([(x-88,-6,0),(x+88,-6,0),(x+56,h*.66),(x+4,h,0),(x-52,h*.62)],CREAM)
+        teethrow(c,1140-b,.80,8,-60,285)
+    lens(c,fr,NIGHT,.72);return fr.arr()
+SHOTS=[('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

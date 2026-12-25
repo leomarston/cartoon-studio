@@ -137,6 +137,7 @@ def f4in(t):
 def f4(t):
     """a pair of glasses. The first half from where they lie"""
     if t<30: return f4in(t)
+    if 56<=t<74: from looks import f4_glasses;return f4_glasses(t-56)
     t-=2;X=1190.;cam=cuts(t,[(0,(1000,760,1.42),(1004,758,1.46)),(34,(1160,770,2.3),(1160,768,2.45)),(82,(1040,770,1.5),(1040,770,1.54))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);m=mouthp(t,0);b=angler(t,sx=KF(t,[(0,.66),(82,.66),(90,.60,'io'),(200,.60)]),look=(.8,.05));tt=t+140
     if t<8: hk=cast(t,0,X);b.update(hF=(150,-150,'open',-.1),eF=.4,lean=.12)
     elif t<16: hk=(m[0]+20,m[1])
@@ -190,6 +191,7 @@ def f5_(t):
 def f6(t):
     if t<24: return f6_(t*36/24.)
     if t<58: return bump_(t-24)
+    if t<92: from looks import f6_cheek;return f6_cheek(t-58)
     if t<110: return courage(t-58)
     from angles import together;return together(t-110,True)
 def bump_(t):
