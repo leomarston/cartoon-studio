@@ -12,6 +12,7 @@ def zz(c,t):
     for k in range(3):
         u=((t-k*64)%192-30)/60.
         if 0<u<1: x,y=MX0+520+90*u+16*sin(u*9),760-190*u;r=(9+16*u);Pen(c,3.4).stroke(cr(ellp(x,y,r*1.1,r),True),3.6*(1-u)+.8,True,col='#8C93B4')
+from special import special,D as SD_,mix as smix
 def fbun(c,x,t,s=1.15,y=GY,up=0.,w=LW,sh=True,**k): sh and shadow(c,x-10,y+3,112*s*k.get('sx',.86),14*s,'#0C0B14',.45);return fluff(c,x,y,s,w,-1,seed=1,**{**dict(btn=0,hide='ck',sx=.86,thread=t*.09),'up':up,**k})
 wx=lambda x,s,q:(x-q[0]*s,GY+q[1]*s)
 def line_(c,L,w=3.4): Pen(c,w).stroke(cr(L,False,8),w,False,col='#D9AE57')
@@ -35,7 +36,7 @@ def tl(M):
     return deco
 @tl(((0,0),(28,36),(42,56),(54,72),(88,112)))
 def f1(t):
-    cam=KF(t,[(0,(1010,610,.80)),(110,(980,620,.86))]);fr,c=nbegin(cam);plank(c,cam);X=KF(t,[(0,2030.),(36,1580.,'lin'),(60,1580.),(74,1236.,'lin'),(200,1236.)])
+    cam=cuts(t,[(0,(1010,610,.80),(1000,612,.82)),(38,(1330,790,1.45),(1322,790,1.52)),(59,(1040,610,.84),(1010,614,.86)),(77,(1060,800,1.62),(1054,800,1.68))]);fr,c=nbegin(cam);plank(c,cam);X=KF(t,[(0,2030.),(36,1580.,'lin'),(60,1580.),(74,1236.,'lin'),(200,1236.)])
     b=dict(mouth='flat',look=(.7,.1),eye=(bl(t,46),)*2,earN=(-.5,.4,1.),earF=(.35,.3,1.),hN=(-86,-60,'rest',.3),hF=(70,-150,'fist',.2),eN=.8,eF=-.8,lean=-.02);up=0.
     if t<36:
         q_=.5+.5*sin(t*.52-1.2);b=blend(b,PO['creep'],1.,keep=('hF',));b.update(sy=.50+.16*(1-q_),sx=1.04+.34*q_,bend=.50+.18*(1-q_),hN=(46+34*q_,-4,'flat',.1),hF=(150+44*q_,-34,'fist',.3),fN=(-84-40*q_,-2,.5),fF=(-44-34*q_,-1,.4),eye=(1.,1.),look=(.9,-.1))
@@ -47,7 +48,14 @@ def f1(t):
     if t>=74: z=math.exp(-(t-74)*.3);b.update(sy=1-.22*z,sx=.86+.12*z,look=(.9,-.2),eye=(1.15,1.15) if t<90 else (bl(t,96),)*2,earN=(-.3-.5*z,.3,1.),earF=(.2+.5*z,.3,1.),mouth='grit' if t<88 else 'flat')
     up=b.pop('up',up)
     with nlayer(c):
-        sleeper(c,t);h=wx(X,1.15,b['hF'][:2]);fbun(c,X,t,up=up,w=LW*1.05,**b);hook(c,h[0]-10,h[1]-up*1.15-24,.2,1.1)
+        sleeper(c,t);TT=38<=t<59 or t>=77
+        if not TT: h=wx(X,1.15,b['hF'][:2]);fbun(c,X,t,up=up,w=LW*1.05,**b);hook(c,h[0]-10,h[1]-up*1.15-24,.2,1.1)
+        else:
+            if t<59: k=KF(t,[(38,0.),(42,1.,'out'),(52,1.),(56,.15,'io'),(59,0.)]);wb=(sin((t-40)*.95)*math.exp(-abs(t-46)*.10) if t>=40 else 0)
+            else: k=KF(t,[(77,0.),(81,1.,'out'),(110,1.)]);wb=sin((t-78)*1.05)*math.exp(-(t-78)*.13)
+            a=smix(SD_['sneakA'],SD_['sneakB'],k) if k<.5 or 1 else 0;a['order']=SD_['sneakB']['order'];a['rot']=.07*wb;a['sy']=1+.02*wb;lk=(.85,.15) if t>=59 else KF(t,[(38,(.4,.95)),(47,(.4,.95)),(51,(.95,-.25),'io'),(59,(.95,-.25))]);o=bl(t,55,96)
+            a['ey']=[(*q[:5],q[5]*o*(1.1 if 40<t<50 or 78<=t<90 else 1.),*lk,0,0,0) for q in a['ey']];a['mouth']='grit' if 40<=t<50 or 78<=t<90 else 'flat'
+            shadow(c,X-10,GY+3,118,13,'#0C0B14',.45);special(c,X,GY,a,1.15,LW*1.05,-1);ca,sa=cos(-a['rot']),sin(-a['rot']);qx,qy=a['aF'][-1][0]+58,a['aF'][-1][1]+4;hook(c,X-(qx*ca+qy*sa)*1.15,GY+(-qx*sa*-1+qy*ca)*1.15+20,.2,1.1)
     zz(c,t);flakes(c,[(10+i*14,X+90,GY-120,.7,8) for i in range(6)] if 0 else [(8,1990,850,.6,9),(28,1690,840,.6,9),(66,1400,700,.8,10),(80,1300,820,.7,9)],t)
     return nend(fr,cam,t)
 BX_=1100.
