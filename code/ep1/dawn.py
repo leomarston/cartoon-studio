@@ -169,7 +169,7 @@ def d9(t):
     # one small arm, from below. Whoever belongs to it looks the other way
     P=Pen(c,3.4,None,2);bx_,by_=gx+92,775.;hx,hy=gx+4+wv*.4,by_+40-(by_+40-618.)*up
     if t>=20:
-        c.save();c.clipRect(skia.Rect(-9999,-999,9999,by_+300));X_=bx_+18;Y_=KF(t,[(14,1200.),(26,800.,'out'),(300,800.)]);mote(c,X_,Y_,1.5,3.6,1,seed=2,eye=(bl(t,52),)*2,look=(.85,-.1),tuft=(.30+.05*sin(t*.1),.6,1.05),hF=(30,-22),hN=((hx-X_)/1.5,(hy-Y_)/1.5),lean=.04);HU.crumb(c,hx-4,hy-52,.62);c.restore()
+        c.save();c.clipRect(skia.Rect(-9999,-999,9999,by_+300));X_=bx_+18;Y_=KF(t,[(14,1200.),(26,800.,'out'),(300,800.)]);mote(c,X_,Y_,1.5,3.6,1,seed=2,eye=(bl(t,52),)*2,look=(.85,-.1),tuft=(.30+.05*sin(t*.1),.6,1.05),hF=(30,-22),hN=((hx-X_)/1.5,(hy-Y_)/1.5),lean=.04);HU.crumb(c,hx-4,hy-52,.62);c.drawPath(topath(cr(ellp(hx-4+.62*30,hy-52+.62*52,6.2,5.6),True)),fillp('#8A5C34'));c.restore()
     f=dayend_(fr,cam,t)
     if t>=88: f=np.zeros_like(f)
     return f
