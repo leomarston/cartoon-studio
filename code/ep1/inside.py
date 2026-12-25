@@ -101,7 +101,7 @@ def i4(t):
     for x,r,a,f in((-420,40,.05,.40),(-352,38,-.12,.42),(-385,36,.02,.40),(620,38,-.18,.42)): coin(c,x,gy(x)-(14 if x==-385 else 0)+10,r,a,f)
     die(c,330,gy(330)-14,1.05,-.18);thing(c,'domino',-250,gy(-250)-36,.42,1.1)
     x=KF(t,[(0,268.),(12,206.,'lin'),(200,206.)]);b=dict(mouth='smile',eye=(bl(t,16,74),)*2,look=(.45,-.1),earN=(-.36,.3,1.),earF=(.26,.2,1.),hN=(-96,-40,'rest',.2),hF=(120,-44,'rest',-.1),eN=.8,eF=-.8)
-    if t<12: b.update(walk(t,.55))
+    if t<12: import gait;[b.setdefault(q,THIN.get(q,1.)) for q in('sx','sy')];x=gait.on(b,gait.gait(t,0,268.,206.,2,6,1.,-1))
     bw=KF(t,[(20,0.),(28,1.,'io'),(40,1.),(47,0.,'io')])                                                             # he bows as he bows to every single thing at home
     if bw>0: b.update(bend=.62*bw,lean=.10*bw,look=(.45-.2*bw,-.1+.7*bw),eye=((1-.95*bw),)*2 if bw>.5 else b['eye'],hN=(-96+110*bw,-40-34*bw,'flat',.2),hF=(120-190*bw*0+20*bw,-44-10*bw,'open',.2*bw),earN=(-.36+.9*bw,.3+.6*bw,1.),earF=(.26+.8*bw,.2+.6*bw,1.),over='')
     sl=KF(t,[(30,0.),(35,1.,'in'),(38,.86),(62,.86),(68,0.,'io')])                                                   # the wind of the ears: the crown slides over the eyes
@@ -282,8 +282,8 @@ def i11_(t):
 def behind(t):
     """from behind: he goes to it. We don't see his face, only the ears"""
     cx=1450.;cam=(1443,-466,1.79);fr=Frame('#000000');fr.world(cam);c=fr.c;c.save();c.translate(2*cx,0);c.scale(-1,1);hall(c,(2*cx-cam[0],cam[1],cam[2]),t,0.,1.,None);c.restore();G_=lambda x:gy(2*cx-x);w=LW
-    mx=1330.;x=KF(t,[(0,1640.),(16,1560.,'io'),(60,1556.)]);u=ez('io',(t-14)/14.);st_=abs(sin(t*.42))*(t<16);mg=G_(mx)+5;shadow(c,mx+4,mg,58,8,SH,.5);mote(c,mx,mg,1.,w*.9,1,seed=2,button=False,sy=.48,sx=1.42,heap=1.,fN=(-27,2),fF=(31,3),tuft=(1.8,1.7,.85))
-    g=G_(x)+5;shadow(c,x+14,g,104,14,SH,.5);back(c,x,g-6*st_,1.,w,t,look=0.,sy=1-.13*u-.02*st_,sx=.92+.05*u,earN=(-.50-.50*u,.35+.75*u,1.),earF=(.36+.44*u,.35+.65*u,1.))
+    mx=1330.;k_=min(3,(t%8)//2) if t<16 else 3;x=1640.-40.*(t//8 if t<16 else 2)-(40.*(.25,.6,.9,1.)[k_] if t<16 else 0.);u=ez('io',(t-16)/14.);st_=(.7,1.5,.8,0.)[k_] if t<16 else 0.;r_=(4.,6.5,3.,0.)[k_]*(1 if t<8 else -1) if t<16 else 0.;mg=G_(mx)+5;shadow(c,mx+4,mg,58,8,SH,.5);mote(c,mx,mg,1.,w*.9,1,seed=2,button=False,sy=.48,sx=1.42,heap=1.,fN=(-27,2),fF=(31,3),tuft=(1.8,1.7,.85))
+    g=G_(x)+5;shadow(c,x+14,g,104,14,SH,.5);dn=.07 if t<18 and k_==3 else 0.;le=(-.10,-.22,.0,.24)[k_]*(t<18);c.save();c.translate(x,g);c.rotate(r_);c.translate(-x,-g);back(c,x,g-7*st_,1.,w,t,look=0.,sy=1-.13*u+.03*st_-dn,sx=.92+.05*u-.02*st_+dn*.7,earN=(-.50-.50*u-le,.35+.75*u-.8*le,1.),earF=(.36+.44*u-le,.35+.65*u-.8*le,1.));c.restore()
     flakes(c,[(4,1600,G_(1600)-190,-.5,10),(18,1500,G_(1500)-160,.4,9)],t);snow(c,cam,t,30);fr.end();vigh(c,.7);return fr.arr()
 def i12(t):
     if 84<=t<108: from acts2 import i12_pov;return i12_pov(t-84)      # it wakes up
