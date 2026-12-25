@@ -37,7 +37,7 @@ def tl(M):
     return deco
 @tl(((0,0),(28,36),(42,56),(54,72),(88,112)))
 def f1(t):
-    if 6<=t<38: from looks import f1_snout;return f1_snout(t-6)
+    if 12<=t<38: from looks import f1_snout;return f1_snout(t-6)
     cam=cuts(t,[(0,(1010,610,.80),(1000,612,.82)),(38,(1330,790,1.45),(1322,790,1.52)),(59,(1040,610,.84),(1010,614,.86)),(77,(1060,800,1.62),(1054,800,1.68))]);fr,c=nbegin(cam);plank(c,cam);X=KF(t,[(0,2030.),(36,1580.,'lin'),(60,1580.),(74,1236.,'lin'),(200,1236.)])
     b=dict(mouth='flat',look=(.7,.1),eye=(bl(t,46),)*2,earN=(-.5,.4,1.),earF=(.35,.3,1.),hN=(-86,-60,'rest',.3),hF=(70,-150,'fist',.2),eN=.8,eF=-.8,lean=-.02);up=0.
     if t<36:
@@ -100,7 +100,7 @@ def f3(t):
     """throws; sits and taps his foot, seen from between the teeth; and pulls"""
     if t<28: return f3_(t*33/27.)
     if t<54: from angles import waiting;return waiting(t-28)
-    if 56<=t<70: from looks import f3_low;return f3_low(t-56)
+    if 54<=t<70: from looks import f3_low;return f3_low(max(0,t-56))
     return f3_(58+(t-54)*57/46.)
 def f3_(t):
     X=1190.;cam=cuts(t,[(0,(960,760,1.40),(966,762,1.46)),(34,(1120,800,2.0),(1120,798,2.1)),(58,(1000,760,1.42),(1004,758,1.46))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);T=[14,58,80];b=angler(t);tug=0;m=mouthp(t,0);hk=None;tt=t+20
