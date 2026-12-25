@@ -54,7 +54,7 @@ def under(c,t=0,cap=True,things=('comb','key','marble','tooth','domino','stamp',
         u=(i/9.)**1.25;v=((i+.80)/9.)**1.25;f=lambda q:1330+600*q;yt=lambda q:196-206*q;yb=lambda q:640+300*q;sw=8*sin(t*.06+i*.7)*(.4+u);b.area([(f(u),yt(u),0),(f(v),yt(v),0),(f(v)+sw,yb(v)-90-40*v),(f((u+v)/2)+sw*1.4,yb((u+v)/2),0),(f(u)+4+sw,yb(u)-90-40*u)],('#7A3A34','#6A302D')[i%2])
     b.area([(1330,176,0),(1930,-40,0),(1930,74,0),(1330,232,0)],'#5A2829')
     # the collection
-    PL=dict(comb=(470,300,-.03),key=(730,296,.08),domino=(1236,330,.05),stamp=(960,300,-.05),marble=(420,468,0),thimble=(570,470,0),tooth=(1090,316,0),cap=(700,470,0),empty=(900,486,0))
+    PL=dict(comb=(470,300,-.03),key=(730,296,.08),domino=(1236,330,.05),stamp=(960,300,-.05),marble=(420,468,0),thimble=(570,470,0),tooth=(1090,316,0),cap=(700,470,0),empty=(990,674,0))
     for k,(x,y,a) in PL.items(): outline(c,k,x,y,a,1.10)
     for k in things: x,y,a=PL[k];c.drawPath(shift(topath(cr(R_(SIL[k],a,x,y,1.1),True,5)),-12,14),fillp(z.deep,.45));thing(c,k,x,y,a,1.10)
     return PL
