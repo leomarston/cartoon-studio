@@ -240,7 +240,8 @@ def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None,st
         wd=[15,22,27,29.5,29,26,20,12,3];lf=[(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)];rt=[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in zip(S,wd)];P.shape(lf+[(X,Y)]+rt[::-1],FU);P.line([q[:2] for q in S[1:6]],P.w*.7,(.4,.6))
     B=P.shape(body(1.2*sin(t*1.35),seed),FU);[P.line([(sg*(q[0]-4),q[1]) for q in L_[0]],P.w*.8,(.45,.55)) for L_ in FUZZ[:4] for sg in(-1,1)]
     P.shape([(-20,-40),(-27,-54),(-14,-62),(-7,-75,0),(4,-64),(20,-64),(25,-50),(18,-37),(2,-33)],LI,P.w*.9)
-    for sg in(-1,1) if arms!=0 else ():arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*(78 if cook else 62),(-240 if cook else -222)-6*sin(t*1.46)),sg*(1.1 if cook else 1.3))),'fist' if cook and not arms else 'open',0. if arms else -sg*(.6 if cook else .5),sg)
+    for sg in(-1,1) if arms!=0 else ():
+        q=arms(sg) if arms else ((sg*(78 if cook else 62),(-240 if cook else -222)-6*sin(t*1.46)),sg*(1.1 if cook else 1.3));arm(P,at(sg*66,-112),*q[:2],q[2] if len(q)>2 else 'fist' if cook and not arms else 'open',0. if arms else -sg*(.6 if cook else .5),sg)
     capp and cap(P,c,{**BASE,'turn':0.,'nod':0.,'cap':(0,-2,0.)},W,at);c.restore()
 def cA(t):
     """from inside: teeth above, teeth below, and in the middle he runs. He looks round once. That was one time too many"""
@@ -402,6 +403,7 @@ def peeker(c,cam,t,u,look,cookie_=True,**k):
 C7=(2930,600,1.18)
 def c7(t):
     """home he is. And up there something golden turns"""
+    if t>=40: from looks import c7_sofa;return c7_sofa(t-40)
     cam=C7;cam=shake(cam,t,10*math.exp(-t*.4));fr,c=dbeg(cam);e=edge(cam);u=KF(t,[(36,0.),(42,1.,'out')]);wd=-1.*math.exp(-t*.16)*cos(t*.75)-.42*KF(t,[(36,0.),(40,1.),(60,1.)])*0
     TL=30;p=lambda t:(KF(t,[(0,e-60),(TL,2470.,'lin'),(38,2400.,'lin'),(44,2352.,'lin'),(64,2140.,'lin')]),650-0 if t<=0 else (650+(934-650)*(t/TL)-600*4*(t/TL)*(1-t/TL) if t<TL else 934-(46*sin(pi*(t-TL)/8.) if t<38 else 14*sin(pi*(t-38)/6.) if t<44 else 0)))
     fringe(c,cam,SX0,wd,t,peeker(c,cam,t,u,(.95,.10) if t<46 else (.95,.25)),u)
@@ -558,6 +560,7 @@ def c13(t):
     return dend(fr,cam,t)
 # ------------------------------------------------------------------ 14: what's left
 def c14(t):
+    if 16<=t<46: from looks import c14_away;return c14_away(t-16)
     if t<46:
         cam=(2560,600,.84);fr,c=dbeg(cam);X=MX10-(KF(t,[(0,0.),(8,60.,'in'),(46,1330.,'lin')]));k=dict(hd='side',hx=230,hy=-215+4*abs(sin(t*.35)),hr=-.02,look=(.6,.2),lid=(.44,.44),lida=(0,0),jaw=.04,bag=.74+.03*sin(t*.3),bagsway=.08*sin(t*.35),pole=.12,wheel=t*.6,inside=(BMP,),tail=[(-420,-400),(-700,-160),(-1100,-20),(-2000,-10)]);mon(c,X,MY10,ms(MY10),-1,0,w=4.6,**k)
         q=fs(FY10);x,y=FX10,FY10;b=dict(btn=0,mouth='flat',look=(.95,-.1),eye=(bl_(t,20),)*2,pup=.75,hN=(152,-104,'flat',-.2),hF=(186,-114,'flat',-.3),eN=.6,eF=-.4,over='F',lean=.09,earN=(-1.15,.9,1.),earF=(1.0,.9,1.),thread=t*.05);fringe(c,cam,SX0,0.,t);shadow(c,x+4,y+2,150*q/1.3,15,a=.42);fluff(c,x,y,q,LW,-1,seed=(t//8)%3,**b);cp=(x-208*q,y-146*q);crumbck(c,cp[0],cp[1],90*q/BS,-.05);[Pen(c,LW*.9).shape(ellp(cp[0]+sg*62*q,cp[1]+46*q,17*q,15*q),FU) for sg in(-1,1)]
