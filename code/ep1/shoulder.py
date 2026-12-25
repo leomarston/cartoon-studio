@@ -19,7 +19,7 @@ def palm(P,x,y,a,s,fold=0.):
     P.fill(T([(14,-26),(44,-24),(56,4),(40,32),(12,28),(0,0)]),'#BBAED6',.55)
 HAND=[(1,(1230,1290,1.5,3.9)),(12,(934,742,1.95,4.62),'back'),(24,(922,734,2.02,4.56),'lin'),(29,(905,800,3.4,3.9),'in'),(33,(900,600,14.,3.3),'in')]
 def shoulder(t):
-    cam=KF(t,[(0,(1290,-1330,.66)),(34,(1300,-1300,.70),'lin')]);fr=Frame('#000000');c=fr.c;fr.world(cam);hall(c,cam,t,sin(t*.052),1.);snow(c,cam,t,30,seed=3,k=1.5);fr.end()
+    cam=(1295,-1315,.68);fr=Frame('#000000');c=fr.c;fr.world(cam);hall(c,cam,t,0.,1.);snow(c,cam,t,30,seed=3,k=1.5);fr.end()
     # --- he, against the light, from far below
     shade_=skia.Paint(ColorFilter=skia.ColorFilters.Blend(C('#D9B9BE'),skia.BlendMode.kModulate));c.saveLayer(None,shade_)
     hx,hy,s,a=KF(t,HAND);near=KF(t,[(0,0.),(5,0.),(20,1.,'io')]);SHd=(1236,806);EL=(1150-34*near+10*max(0,min(2,s-2.05)),1142-6*near+40*max(0,min(2,s-2.05)))                    # one arm: shoulder, elbow, wrist, palm. It comes from the side it hangs on
