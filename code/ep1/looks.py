@@ -450,7 +450,7 @@ def f2_heap(t):
     with stand(c,cam,X-420,Z+170,k=.3,tint=NT): vac(c,0,0,1.45,4.6,1,nohead=True,bag=.7+.4*br,pole=.1,plug=False,tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)])
     with stand(c,cam,X,Z,k=.45,tint=NT): front(c,0,y,s_,op=op,sw=0.,lid=1.02,look=(0,0),pup=1.,snarl=0.,roll=t*.004)
     HX,HZ=1330.,-1420.;blot(c,cam,HX,HZ,170,70,'#0C0B14',.5);jolt=n and u<4;sx=.86-.05*n+(.05*(u<2) if n else 0)
-    with stand(c,cam,HX,HZ,k=.4,tint=NT): fluff(c,0,0,1.5,5.,1,seed=1,**dict(btn=0,hide='ckn',turn=.25,sx=sx,sy=1.+(.05 if jolt and u<2 else -.03 if jolt else 0),lean=-.10*e,mouth='flat' if n<1 else 'o' if u<4 else 'grit' if u<8 else 'flat',m=.45,look=(.45,.62) if n<3 else (.30,.35),eye=(1.22,1.22) if jolt or n>3 else (1.,1.) if t not in(3,4) else (.05,.05),pup=.62 if jolt or n>3 else 1.,browa=(-.3*e,.3*e),brow=(.03,.03),earN=(-.38-.25*e,.3,1.02),earF=(.32+.25*e,.4,1.02),hF=(-96,-46,'fist',.1),fN=(-46,0,0.),fF=(46,0,0.),thread=t*.09))
+    with stand(c,cam,HX,HZ,k=.4,tint=NT): fluff(c,0,0,1.5,5.,1,seed=1,**dict(btn=0,hide='ck',turn=.25,sx=sx,sy=1.+(.05 if jolt and u<2 else -.03 if jolt else 0),lean=-.10*e,mouth='flat' if n<1 else 'o' if u<4 else 'grit' if u<8 else 'flat',m=.45,look=(.45,.62) if n<3 else (.30,.35),eye=(1.22,1.22) if jolt or n>3 else (1.,1.) if t not in(3,4) else (.05,.05),pup=.62 if jolt or n>3 else 1.,browa=(-.3*e,.3*e),brow=(.03,.03),earN=(-.38-.25*e,.3,1.02),earF=(.32+.25*e,.4,1.02),hN=(-92,-44,'fist',.1),hF=(4,-96,'fist',.1),fN=(-46,0,0.),fF=(46,0,0.),thread=t*.09))
     F=cam.p(HX+70,120,HZ-50);S_=cam.p(HX+92,168,HZ-40);B=(F[0]+40+(1530-F[0])*e,F[1]+(560-F[1])*e-90*sin(pi*min(1,max(0,e))));k=1.05+1.35*max(0,e)
     hx,hy=760.,1000.
     def th(L,w=10.): L=cr(L,False,8);P=Pen(c,w);P.stroke(L,w+6,False,col=INK);P.stroke(L,w-1,False,col='#D9AE57')
@@ -611,7 +611,7 @@ def f6_cheek(t):
     H=snap(t,[(0,(66,-60)),(2,(104,-172)),(14,(116,-140)),(17,(112,-44))],.12);N=snap(t,[(0,(-96,-40)),(19,(-44,-96))],.14);e=snap(t,[(0,(-.42,.36)),(3,(-.30,.26)),(14,(-.62,.58)),(20,(-1.25,1.20)),(29,(-.9,.85))],.2);bl=t in(12,13,25,26)
     lk=(.02,-.05) if t<2 else (.80,-.05) if t<14 else (.62,.70) if t<19 else (-.80,.50) if t<27 else (-.42,-.60)
     with stand(c,cam,X,Z,k=.4,tint=NT):
-        fluff(c,0,0,1.78,5.4,1,seed=1,**dict(btn=0,hide='ck',sx=.66,sy=.99-.05*snap(t,[(0,0.),(20,1.)],.3),turn=.05,mouth='flat',m=.8,look=lk,eye=(.05,.05) if bl else (1.08,1.08),pup=1. if t<27 else .72,browa=(-.30,.30) if t>=19 else (0,0),brow=(.03,.03) if t>=19 else (0,0),earN=(e[0]+.03*br,.7,1.02),earF=(e[1]+.03*br,.7,1.02),hF=(H[0],H[1],'fist' if t<14 else 'open' if t<18 else 'rest',.2),hN=(N[0],N[1],'flat' if t>=19 else 'rest',.35),eN=.9 if t>=19 else .8,eF=-.8,thread=t*.09))
+        fluff(c,0,0,1.78,5.4,1,seed=1,**dict(btn=0,hide='c',sx=.66,sy=.99-.05*snap(t,[(0,0.),(20,1.)],.3),turn=.05,mouth='flat',m=.8,look=lk,eye=(.05,.05) if bl else (1.08,1.08),pup=1. if t<27 else .72,browa=(-.30,.30) if t>=19 else (0,0),brow=(.03,.03) if t>=19 else (0,0),earN=(e[0]+.03*br,.7,1.02),earF=(e[1]+.03*br,.7,1.02),hF=(H[0],H[1],'fist' if t<14 else 'open' if t<18 else 'rest',.2),hN=(N[0],N[1],'flat' if t>=19 else 'rest',.35),eN=.9 if t>=19 else .8,eF=-.8,thread=t*.09))
         P=Pen(c,3.4);k=1.78;gx,gy=(H[0]*.80+4)*k*1.0,(H[1]+14)*k
         if t<14: L=[(gx,gy),(gx-9,gy+34),(gx+6,gy+66),(gx-6+7*sin(t*.5),gy+104)]
         else: v=min(1.,(t-14)/9.);gy=-128*k*(1-v)-8*v;gx=70*k+12*sin(t*.9);L=[(gx,gy),(gx-24,gy+10-30*(1-v)),(gx+12,gy+18-20*(1-v)),(gx-14,gy+24)] 
@@ -621,4 +621,44 @@ def f6_cheek(t):
         for i in range(8): x=20+i*270;h=250+66*(i%2)-150*math.exp(-((x-960)/420.)**2)+b;P.shape([(x-88,-6,0),(x+88,-6,0),(x+56,h*.66),(x+4,h,0),(x-52,h*.62)],CREAM)
         teethrow(c,1140-b,.80,8,-60,285)
     lens(c,fr,NIGHT,.72);return fr.arr()
-SHOTS=[('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def l3_sword(t):
+    """t: 0..20. What it sees: somebody very small, with one of his own ears for a sword. And it points at us"""
+    import light as LI_
+    u=snap(t,[(0,0.),(2,1.)],.22);tr=(1 if t%4<2 else -1)*(t>5);cam=Cam((1330,300,-2140),(1610,190,-1290),1210,-5);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True)
+    lostreal(c,cam,[('knight',2010,-900,1.),('reel',2330,-960,1.),('die',2250,-1330,1.),('coin',1950,-1500,1.),('coin',1250,-1180,1.),('domino',1180,-900,1.)])
+    X,Z=1625.,-1330.;blot(c,cam,X,Z,230,90,'#4A4460',.55);pk=snap(t,[(0,0.),(9,1.)],.25)
+    with stand(c,cam,X+215+75*pk,Z+90,k=.4,tint=NT): mote(c,0,0,1.75,4.8,1,seed=2,look=(-.6,-.5),eye=(1.2,1.2),tuft=(.1+.1*pk,.4,1.15),hN=(-30,-40),hF=(30,-24),lean=-.16*pk)
+    with stand(c,cam,X,Z,k=.4,tint=NT):
+        fluff(c,2*tr,0,1.72,5.2,1,seed=(t//4)%3,**dict(btn=0,hide='ce',over='n',turn=-.06,sx=1.06,sy=.90+.05*(1-u),lean=.10*u,mouth='grit',m=1.,look=(-.08,.12),eye=(1.18,1.18) if t not in(12,13) else (.05,.05),pup=.55,brow=(.28,.28),browa=(-.42,.42),earF=(.50+.25*u,-.5,1.06),earN=(-.5,0,1.),hN=(-6,-104,'fist',0.),hF=(150,-30,'flat',.2),eN=.4,eF=-.3,fN=(-92,2,-.25),fF=(96,2,.25)))
+        LI_.snowcap(c,6,-206*1.72*.90,1.9,.02*tr,5.)
+    # the sword. It is an ear; one can see that it is soft
+    F=cam.p(X-190,150,Z-70);F=(F[0]+2*tr,F[1]);T=(F[0]+(300-F[0])*u-60*(1-u),F[1]+(800-F[1])*u-300*(1-u)+7*tr);bend=26*sin(t*1.45)*(t>4)
+    d=np.array([T[0]-F[0],T[1]-F[1]],float);L=max(1.,np.hypot(*d));d/=L;n_=np.array([-d[1],d[0]]);A=lambda a,w,b=0.:tuple(np.array(F)+d*L*a+n_*(w+b*bend))
+    k=1.9*u;S=[A(-.05,-16),A(.10,-40-10*k),A(.36,-84-50*k,.3),A(.66,-104-96*k,.7),A(.90,-66-80*k,1.),(*A(1.10,6,1.5),0),A(.90,66+80*k,1.),A(.66,104+96*k,.7),A(.36,84+50*k,.3),A(.10,40+10*k),A(-.05,16)]
+    c.saveLayer(None,skia.Paint(ColorFilter=NT));P=Pen(c,8.);P.shape(S,FU);P.fill([A(.14,-8),A(.38,-40-30*k,.3),A(.66,-54-58*k,.7),A(.86,-30-40*k,1.),(*A(.99,6,1.35),0),A(.86,34+40*k,1.),A(.66,58+58*k,.7),A(.38,42+30*k,.3),A(.14,10)],FUD);P.line([A(.12,0),A(.40,4,.3),A(.78,6,.9)],6.,(.1,.6))
+    from fluff2 import hand
+    Sh=cam.p(X-90,175,Z-30);P=Pen(c,6.4);P.tube([Sh,((Sh[0]+F[0])/2-10,(Sh[1]+F[1])/2+40),F],(50,58,62),FU,ends=(False,False));hand(P,F[0],F[1],-1.2,'fist',1,2.5,FU);c.restore()
+    if t in(2,3): [dash(c,F[0]+(T[0]-F[0])*.2+n_[0]*q,F[1]+(T[1]-F[1])*.2+n_[1]*q,T[0]+n_[0]*q*1.8,T[1]+n_[1]*q*1.8,9,'#E6E1F0',.7) for q in(-210,-130,150,230)]
+    with nlayer(c): c.drawPath(topath(np.array([(0,0),(1920,0),(1920,1080),(0,1080)],float)),fillp('#0B0A1C',.16))
+    falling(c,t,22,37,.6);lens(c,fr,NIGHT,.75);return fr.arr()
+def l9_peek(t):
+    """t: 0..24. Through a crack, from where the lint lies: a hand like a house, and it holds something small up to the light"""
+    import light as LI_,human as HU
+    cam=Cam((1500,40,-1760),(1760,900,-760),1120,4);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
+    f=LI_.lit_(fr.arr(),[np.array([(-60,-60),(1980,-60),(1980,1140),(-60,1140)])],[],1.,[])
+    v=snap(t,[(0,0.),(3,.45),(10,1.)],.10);S=2.75-.70*v;x,y=940+40*v,760-250*v;tw=.10*snap(t,[(0,0.),(13,1.),(18,-.4)],.25)
+    def him(c):
+        c.save();c.translate(x,y);c.rotate(math.degrees(tw)+8);c.translate(-x,-y)
+        HU.rub(c,x,y,S,0.,5.6,obj=lambda:(c.save(),c.translate(x+4*S,y-3*S),c.rotate(-20+30*v),LI_.ring(c,0,0,1.75*S,0.,5.6,False),LI_.ring(c,0,0,1.75*S,0.,5.6,True),c.restore()));c.restore()
+    fr=LI_.over(f,(960,540,1.),him);f=fr.arr();fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0)
+    if 14<=t<20:
+        q=(t-14)/6.;r=150*sin(pi*q);X=x+30*S;Y=y-34*S;c.drawPath(topath(np.array([(X+cos(a)*(r if i%2==0 else r*.16),Y+sin(a)*(r if i%2==0 else r*.16)) for i,a in enumerate(np.linspace(-pi/2,1.5*pi,9)[:-1])])),fillp('#FFF8E4'))
+    # his lids, from inside: fur, and what grows on it
+    o=snap(t,[(0,0.),(1,.72),(9,1.),(22,.45),(23,0.)],.05);bk=.35 if t in(11,12) else 0;o=max(0.,o-bk);W=np.linspace(-80,2000,34);j=3*sin(t*.6)
+    for up in(1,0):
+        base=[(x_,(540-(470*o)*(1-((x_-960)/1250.)**2)+j) if up else (540+(395*o)*(1-((x_-960)/1200.)**2)+j)) for x_ in W];L=[]
+        for i,(x_,y_) in enumerate(base): h_=hs(i,3 if up else 5);k=(4+60*h_**2)*(1 if up else -1);L+=[(x_,y_),(x_+14+22*hs(i,6),y_+k,0)] if h_>.28 else [(x_,y_)]
+        L+=[(2100,-200 if up else 1300,0),(-200,-200 if up else 1300,0)];P=Pen(c,8.);P.shape(L,'#6B5570' if up else '#7A6480')
+        for i in range(9): a=100+i*215;y0=(540-(470*o)*(1-((a-960)/1250.)**2)) if up else (540+(395*o)*(1-((a-960)/1200.)**2));d=-1 if up else 1;P.line([(a,y0+d*60),(a+26,y0+d*(86+30*hs(i,8))),(a+18,y0+d*(130+30*hs(i,9)))],7.,(.2,.5),'#4C3A54')
+    nvig(c,.5);return fr.arr()
+SHOTS=[('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
