@@ -153,13 +153,14 @@ def a5(t):
     sx=.88-.06*u;b=dict(LOOSE,sx=sx,sy=.88+.008*sin(t*.10),look=(.55,.6),eye=(bl(t,40,95),)*2 if t<140 else (bl(t,168),)*2,earN=(-.95,1.0,1.),earF=(.80,.95,.98),mouth='flat',hN=(-60,-34,'rest',.2),hF=(92,-40,'fist',.3),eN=.8,eF=-.6)
     if t>=140: b.update(look=KF(t,[(140,(.55,.6)),(150,(-.75,.55),'io'),(176,(-.95,.0),'io'),(300,(-.95,.0))]),earN=KF(t,[(170,(-.95,1.0,1.)),(180,(-.40,.4,1.02),'io'),(300,(-.40,.4,1.02))]),earF=KF(t,[(170,(.80,.95,.98)),(182,(.24,.35,1.0),'io'),(300,(.24,.35,1.))]),sy=KF(t,[(170,.88),(184,.97,'io'),(300,.97)]),hF=(92,-40+8*ez('io',(t-150)/20.),'fist' if t<160 else 'rest',.3))
     g_=KF(t,[(14,0.),(56,1.,'io'),(150,1.),(180,0.,'io')]);b=blend(dict(b,hF=(104,-34,'rest',-.1)),dict(PO['small'],sx=PO['small']['sx']*sx/.9,look=(0.,.85) if t<140 else b['look']),g_);b['eye']=tuple(min(q,bl(t,40,95,168)) if bl(t,40,95,168)<.4 else q for q in b['eye'])
-    if t<22: him(c,SH_X,FY,1.15,w,-1,t,**b)
+    if t<22:                                                     # he puts it down. It wasn't one either
+        dn=ez('io',(t-10)/9.);b.update(hN=(-60+44*(1-dn)*0,-34,'rest',.2),hF=(96+18*dn,-86+52*dn,'open',.4),eF=-.4,over='',look=(.7,.45+.3*dn));him(c,SH_X,FY,1.15,w,-1,t,**b)
     else:                                                        # he goes flat like something somebody has let the air out of. Then, much later, he hears it
         z=t-22;st=math.exp(-z*.30)*cos(z*.75) if z<20 else 0.;hk=KF(t,[(168,0.),(178,1.,'back'),(300,1.)]);a=dmix(DR_['slump'],DR_['listen'],hk);br_=.014*sin(t*.10);a['sy']=1-.20*st+br_;a['sx']=1+.16*st-br_*.6
         lk=(.35,.85) if t<62 else KF(t,[(62,(.35,.85)),(74,(.95,.55),'io'),(118,(.95,.55)),(128,(.2,.9),'io'),(166,(.2,.9)),(171,(.95,-.1),'io'),(300,(.95,-.1))]);dr=KF(t,[(22,.50),(60,.50),(120,.64,'io'),(150,.70),(166,.62),(170,.0,'out'),(300,0.)]);o=bl(t,48,95,126,190)
         a['ey']=[(*q[:5],q[5]*o,*lk,dr,q[9]*(1-hk),0) for q in a['ey']];sg_=KF(t,[(100,0.),(106,1.,'io'),(114,0.,'io'),(300,0.)]);a['S']=[(p,q*(1+.05*sg_)) for p,q in a['S']]
         shadow(c,SH_X+16,FY+3,150,14,'#1A1017',.5);special(c,SH_X,FY+1,a,1.15,w,-1)
-    thing(c,'marble',SH_X-KF(t,[(14,168.),(30,232.,'out'),(300,232.)]),FY-34,-4.4+KF(t,[(14,0.),(30,-1.9,'out'),(300,-1.9)]),1.0,w)
+    thing(c,'marble',SH_X-KF(t,[(10,146.),(19,160.,'io'),(34,232.,'out'),(300,232.)]),FY-34-KF(t,[(10,84.),(19,0.,'in'),(300,0.)]),-4.4+KF(t,[(14,0.),(30,-1.9,'out'),(300,-1.9)]),1.0,w)
     flakes(c,[(12+i*26,SH_X+(-90 if i%2 else 80),FY-140-30*hs(i,3),.4*(1 if i%2 else -1)*-1,9) for i in range(7)],t,life=60)
     return homeend(fr,cam,t,14,nk=nk,ev=ev)
 @tl(((0,6),(66,80)))
