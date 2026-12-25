@@ -25,7 +25,8 @@ def head34(P,p,x,y,a):
     Dn=[(-8,22),(60,34),(130,54),(186,68)];Df=[(186,68),(236,58),(272,30),(288,-10)]                       # lower lip, the same way round
     Ub,Db=[(284,-28),(214,-44),(120,-34)],[(288,-10),(220,-20),(120,-8)]                                  # far side, seen through the open mouth
     cu=lambda L,T:[tuple(q) for q in T([tuple(v) for v in cr(L,False,6)])]
-    I_=P.shape(cu(Un+Uf[1:],U)+cu(Dn+Df[1:],D)[::-1],MO,P.w*.8)
+    fr_=p.get('front')                                          # 'up' / 'low': only what stands in front of somebody who is in the mouth
+    I_=None if fr_ else P.shape(cu(Un+Uf[1:],U)+cu(Dn+Df[1:],D)[::-1],MO,P.w*.8)
     def ins():
         if j<=.10: return
         # far lip and the far row of teeth, darker, smaller
@@ -34,17 +35,18 @@ def head34(P,p,x,y,a):
         for i in range(6): tooth(P,D,fd,.08+i*.15,16*(.4+.6*o),15,col=CRD,up=1.)
         u,d=U([(176,20)])[0],D([(176,36)])[0];m=(u[0]*.30+d[0]*.70,u[1]*.30+d[1]*.70);r=(18+30*min(1,j))*HS;tongue(P,p,m,r*1.75,r*.92,a+.10)
         if j>.5: q=((u[0]*.55+d[0]*.45)-26,(u[1]*.6+d[1]*.4)-8);P.fill(ell(q[0],q[1],30*o,15*o,a=a),'#170810')      # a black throat behind it
-    P.clip(I_,ins)
+    fr_ or P.clip(I_,ins)
     # near teeth: small along the side, big where the mouth turns towards us
     fn,ff=along(Un),along(Uf)
-    for i in range(5): tooth(P,U,fn,.20+i*.18,(24+3*i)*(.45+.55*o)*(1+.2*sn),19+i)
-    for i in range(5 if j<.3 else 4): t=.08+i*.19;tooth(P,U,ff,t,(42-6*abs(i-1.2))*(.45+.55*o)*(1+.25*sn),(27,29,26,21,16)[i])
+    for i in range(0 if fr_=='low' else 5): tooth(P,U,fn,.20+i*.18,(24+3*i)*(.45+.55*o)*(1+.2*sn),19+i)
+    for i in range(0 if fr_=='low' else 5 if j<.3 else 4): t=.08+i*.19;tooth(P,U,ff,t,(42-6*abs(i-1.2))*(.45+.55*o)*(1+.25*sn),(27,29,26,21,16)[i])
     gn,gf=along(Dn),along(Df)
-    for i in range(5): tooth(P,D,gn,.26+i*.17,(19+2*i)*(.30+.70*o),17+i,up=-1.)
-    for i in range(4): t=.14+i*.23;tooth(P,D,gf,t,(33-4*abs(i-1))*(.30+.70*o),(25,25,20,13)[i],up=-1.)
+    for i in range(0 if fr_=='up' else 5): tooth(P,D,gn,.26+i*.17,(19+2*i)*(.30+.70*o),17+i,up=-1.)
+    for i in range(0 if fr_=='up' else 4): t=.14+i*.23;tooth(P,D,gf,t,(33-4*abs(i-1))*(.30+.70*o),(25,25,20,13)[i],up=-1.)
     # rubber lip: one fat band from the hinge round to the far corner
-    lip=[(-22,8),(-24,40),(56,56),(128,78),(184,96),(240,88),(286,58),(308,10),(300,-18),(284,-14),(270,26),(234,54),(186,64),(130,50),(60,30),(-4,16)];P.shape(D(lip),RU)
-    P.line(D([(20,42),(120,66),(182,82),(236,75),(276,46)]),P.w*.8,(.2,.3),RUL);P.line(D([(196,69),(203,92)]),P.w*.8,(.2,.3),RUL)
+    lip=[(-22,8),(-24,40),(56,56),(128,78),(184,96),(240,88),(286,58),(308,10),(300,-18),(284,-14),(270,26),(234,54),(186,64),(130,50),(60,30),(-4,16)]
+    if fr_!='up': P.shape(D(lip),RU);P.line(D([(20,42),(120,66),(182,82),(236,75),(276,46)]),P.w*.8,(.2,.3),RUL);P.line(D([(196,69),(203,92)]),P.w*.8,(.2,.3),RUL)
+    if fr_=='low': return U,D
     # hood
     hood=[(-34,-6),(-46,-52),(-18,-104),(40,-134),(112,-142),(184,-126),(242,-88),(280,-46),(292,-26,0),(280,16),(238,44),(184,54),(126,42),(56,28),(-10,24)]
     H=P.shape(U(hood),EN,line=False)
