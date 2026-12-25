@@ -195,9 +195,9 @@ def w10(v):
     fr=Frame('#5C4146');c=fr.c;c.drawRect(skia.Rect(-10,-10,1930,420),fillp('#543A40'));[c.drawRect(skia.Rect(-10,y,1930,y+7),fillp('#2B1B22')) for y in(150,415,760)];c.drawPath(topath(np.array([(700,-10),(1100,-10),(700,1090),(100,1090)],float)),fillp('#C98A55',.62));c.drawPath(topath(np.array([(1930,40),(-10,420),(-10,1090),(1930,1090)],float)),fillp(BEAM,.22))
     x=step(v,[(0,820.),(8,812.),(10,830.),(12,818.),(14,850.),(16,930.),(18,1090.),(20,1380.),(22,1830.),(24,2500.)]);r=270.;y=620.;th=(x-820)/r;P=Pen(c,11.,None,1)
     if x<2300:
-        c.drawPath(topath(ellp(x-70,y+r*.96,r*1.05,44,30)),fillp('#1E0F14',.55));X=P.pts(ell(x,y,r,r,n=26));p=topath(X);c.drawPath(p,fillp('#6D5563'));c.save();c.clipPath(p,doAntiAlias=True)
-        c.drawRect(skia.Rect(x-r,y-r,x+r,y-30),fillp('#7A5A55'));c.drawRect(skia.Rect(x-r,y-30,x+r,y+r),fillp('#4A3440'));c.drawPath(topath(np.array([(x+r,y-r),(x-60,y-30),(x+40,y+r),(x+r,y+r)])),fillp(BEAM,.35))
-        c.save();c.translate(x,y);c.rotate(math.degrees(th));[c.drawPath(topath(cr([(20*k-60,-220),(60+40*k,-60),(-30+50*k,80),(30+30*k,230),(76+30*k,220),(24+50*k,70),(112+40*k,-70),(20*k-14,-225)],True)),fillp(col,.80)) for k,col in((-1,'#C8573E'),(1,'#3F86B5'))];c.restore()
+        c.drawPath(topath(ellp(x-70,y+r*.96,r*1.05,44,30)),fillp('#1E0F14',.55));X=P.pts(ell(x,y,r,r,n=26));p=topath(X);c.drawPath(p,fillp('#3F6F70'));c.save();c.clipPath(p,doAntiAlias=True)
+        c.drawRect(skia.Rect(x-r,y-r,x+r,y-30),fillp('#5C7F6E'));c.drawRect(skia.Rect(x-r,y-30,x+r,y+r),fillp('#345A60'));c.drawPath(topath(np.array([(x+r,y-r),(x-60,y-30),(x+40,y+r),(x+r,y+r)])),fillp(BEAM,.35))
+        c.save();c.translate(x,y);c.rotate(math.degrees(th));[c.drawPath(topath(cr([(20*k-60,-220),(60+40*k,-60),(-30+50*k,80),(30+30*k,230),(76+30*k,220),(24+50*k,70),(112+40*k,-70),(20*k-14,-225)],True)),fillp(col,.80)) for k,col in((-1,'#B8483C'),(1,'#D9A63E'))];c.restore()
         c.save();c.translate(x-40,y-44);c.scale(1,-1);k=.95;fl(c,-40,0,k*.72,1,5.,sh=False,turn=.8,look=(.9,-.1),mouth='flat',eye=(1.25,1.25),pup=.7,earN=(-.6,.3,1.),earF=(.3,.3,1.));mo(c,110,0,.95,1,5.,sh=False,eye=(1.2,1.2),look=(.9,-.1),tuft=(.3,.2,1.2));c.restore()
         c.drawPath(topath(ellp(x-100,y-150,46,30,16)),fillp('#FFFFFF',.8));c.restore();P.stroke(X,None,True)
     if v>=14: [dash(c,x-r-60-110*i,y+130-120*i,x-r-260-170*i,y+136-122*i,11,'#FFF1D8',.6) for i in range(3) if x<2600]
