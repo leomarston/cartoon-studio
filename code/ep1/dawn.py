@@ -191,7 +191,7 @@ def d8(t):
     return d8_(int(round(float(np.interp(t-48,(0,26,44,66,110,148),(36,62,84,112,182,221))))))
 def d8_(t):
     HL=(-34,-104);X,s=1132.,1.15;hx,hy=X+HL[0]*s,FYM+HL[1]*s;mx=1004.;IN=62
-    cam=cuts(t,[(0,(1070,770,2.0),(1070,768,2.08)),(54,(1100,776,2.7),(1100,774,2.8)),(78,(1110,760,1.95),(1110,758,2.02)),(112,(1130,770,2.5),(1130,768,2.72))]);w=lwz(cam)*1.05;th=tuple(k for k in ALL if k not in('thimble','marble'));fr,c,PL=den(t,cam,things=th,cap_=False);outline(c,'cap',*CAPX,0,1.10);asleft(c,w,True);bedback(c);bedfront(c)
+    cam=cuts(t,[(0,(1070,770,2.0),(1070,768,2.08)),(54,(1070,770,2.0),(1070,768,2.08)),(78,(1110,760,1.95),(1110,758,2.02)),(112,(1130,770,2.5),(1130,768,2.72))]);w=lwz(cam)*1.05;th=tuple(k for k in ALL if k not in('thimble','marble'));fr,c,PL=den(t,cam,things=th,cap_=False);outline(c,'cap',*CAPX,0,1.10);asleft(c,w,True);bedback(c);bedfront(c)
     b=dict(hide='',mouth='smile',look=(-.85,.45),eye=(bl(t,8),)*2,hN=(-98,-36,'rest',.2),hF=(118,-40,'rest',-.1),eN=.8,eF=-.8,sx=1.02,sy=.95,earF=(.30,.6,1.));sm=0.;ch=None
     q=dict(eye=(1.,1.),look=(.6,-.6),tuft=(.25+.05*sin(t*.1),.6,1.),hN=(-28,-22),hF=(30,-22))
     if 10<=t<22: v=sin((t-10)*.9);q.update(hN=(-12+4*v,-24),hF=(14+4*v,-20),look=(.0,.8),eye=(.8,.8))                                       # it, too, keeps things in there
