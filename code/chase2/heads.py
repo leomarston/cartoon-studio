@@ -129,6 +129,7 @@ def yanked(c,x0,x1,y,s=1.,t=0,w=4.6):
     # air
     for i,(u,dy,l) in enumerate(((.30,-104,.16),(.52,-92,.20),(.70,-70,.16),(.36,92,.18),(.62,74,.22),(.80,120,.14))): v=u+(.02 if k else -.02);P.line([(M(v),yy(u)+dy),(M(v+l),yy(u+l)+dy*.96)],P.w*.8,(.45,.45),'#F3EBD6')
     c.restore()
+HEADS.update({'34':head34,'low':headlow})
 if __name__=='__main__':
     F=[]
     def cell(fn,q,x=690,y=640,a=0.,s=2.35):
