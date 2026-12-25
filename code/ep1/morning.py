@@ -102,7 +102,9 @@ def m3(t):
     return denend(fr,cam,t,18)
 # ---------------------------------------------------------------- 4: good morning, everybody. And one place is empty
 def cork_(c,x,y,a=0.,s=1.,w=4.): P=Pen(c,w);T=lambda L:R_(L,a,x,y,s);P.shape(T([(-24,-34,0),(24,-34,0),(19,30,0),(-19,30,0)]),'#C39A66');[P.fill(T([(u+4*cos(v),v0+3*sin(v)) for v in np.linspace(0,2*pi,7,endpoint=False)]),'#8E6A40') for u,v0 in((-8,-12),(7,-2),(-4,12),(9,-22))]
+MAPN,MAPO=[92,100,108,114,118,124,131,136,142,158,166,178,184,214],[92,102,118,130,138,146,158,166,178,196,202,216,222,252]          # his search for what might fit, forty frames shorter
 def m4(t):
+    if t>92: t=int(round(float(np.interp(t,MAPN,MAPO))))
     cam=cuts(t,[(0,(850,620,1.36),(850,620,1.42)),(92,(1060,752,2.0),(1060,750,2.1)),(222,(1150,668,1.36),(1200,668,1.40))]);w=lwz(cam)*1.04;s_=1.15;OUT=(990,672);th=[k for k in ALL if not(t>=84 and k=='thimble')];fr,c,PL=den(t,cam,things=th,cap_=False);bedback(c);bedfront(c,up=.1)
     outline(c,'cap',*CAPX,0,1.10);X=KF(t,[(0,980.),(66,980.),(78,690.,'io'),(88,690.),(92,1150.),(222,1150.),(226,1150.),(252,1690.,'in')]);b=dict(btn=19,hide='',sx=1.04,mouth='smile',eye=(bl(t,8,72),)*2,look=(.7,-.5),hN=(-98,-40,'rest',.2),hF=(118,-44,'rest',-.1),eN=.8,eF=-.8);fl_=-1;held=None
     B=KF(t,[(12,0.),(22,1.,'io'),(50,1.),(60,0.,'io')])
@@ -146,13 +148,16 @@ def dayend(fr,cam,t,a=.5): HM.air(fr.c,cam,t);fr.end();vignette(fr.c,WARM,a);ret
 PLK=1420.
 def plankd(c,cam,dip=0.):
     f=lambda X,y:cam[0]+(X-cam[0])*dk(y);X0=PLK-60;L=[(f(X0,770),770),(f(X0+170,770),770),(f(X0+170,1090),1090),(f(X0,1090),1090)];dip>0 and c.drawPath(shift(topath(np.array(L)),6*dip,9*dip),fillp('#3A2018'));c.drawPath(topath(np.array(L)),fillp('#B98352'));P=Pen(c,3.6);P.stroke(np.array(L),3.4,True,col=WARM.line);[c.drawCircle(f(X0+q,y),y,5*dk(y),fillp(WARM.line)) for q in(26,144) for y in(792,1060)]
-GAPCAM=(-560,470,1.16)
+GAPCAM=(-610,500,1.52)
 def gappic(t,cam=GAPCAM,on=(0,0),look=(0,0),lid=(0,0)):
     """the picture that comes back at the end"""
     fr,c=day(cam);gaplamps(c,cam,on,look,lid=lid);return fr,c
+def gleam(c,cam,u):
+    """not on. Only: something in there is made of glass"""
+    d=dk(690);x=cam[0]+(-1150-cam[0])*d;c.save();c.translate(x,690);c.scale(d,d);c.clipRect(skia.Rect(22,-1500,122,0));k=sin(pi*min(1,max(0,u+.08)));q=-30+60*u;c.save();c.clipPath(circle(58,-300,50,50),doAntiAlias=True);c.drawPath(topath(np.array([(58+q-16,-360),(58+q+6,-360),(58+q-24,-240),(58+q-46,-240)])),fillp('#EFE3B4',.9*k));c.restore();star4(c,84+q*.3,-326,30*k,.2,'#F6E9BE');c.restore()
 def m5(t):
     """from under the fringe: over there"""
-    cam=(GAPCAM[0],GAPCAM[1],GAPCAM[2]+.0010*t);fr,c=gappic(t,cam);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5)
+    cam=(GAPCAM[0],GAPCAM[1],GAPCAM[2]+.0010*t);fr,c=gappic(t,cam);52<=t<58 and gleam(c,cam,(t-52)/6.);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5)
     # in front: the fringe, dark, and the back of his head
     lift=KF(t,[(0,0.),(12,1.,'back'),(200,1.)]);sw=6*sin(t*.07)
     for i in range(-1,14):
@@ -202,9 +207,10 @@ def m6(t):
 CKX=1640.
 def m7(t):
     if t<56:
-        cam=(1880,330,1.35+.0008*t);fr,c=day(cam);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5);pn=KF(t,[(0,1.),(12,1.),(17,.74,'io'),(22,.98,'io'),(27,.74,'io'),(32,.96,'io'),(38,.45,'in'),(43,.15,'out'),(56,.10)]);fy=0. if t<37 else 1.9*(t-37)**2;hx,hy=960+3*sin(t*.09),560+5*sin(t*.11)+(14*sin(t*1.25) if 12<=t<34 else 0)*.3
-        ck=lambda:HU.crumb(c,hx,hy-14,2.3);t>=37 and (c.save(),c.translate(0,fy),c.rotate((t-37)*2.2,hx,hy+60),HU.crumb(c,hx,hy-14,2.3),c.restore())
-        HU.handdown(c,hx,hy,1.95,pn,1.,w=6.4,obj=ck if t<37 else None,tilt=.04*sin(t*.09));return fr.arr()
+        cam=(1880,330,1.35+.0008*t);fr,c=day(cam);HM.air(c,cam,t);fr.end();vignette(c,WARM,.5);u=max(0.,(t-2)/60.);g_=2+HU.RUBGO*60;hx,hy=900+3*sin(t*.09),800+4*sin(t*.11)
+        ck=lambda:HU.crumb(c,hx,hy-14,2.3);v=t-g_
+        if v>=0: fy=1.7*v*v;c.save();c.translate(0,fy);c.rotate(v*2.4,hx,hy+60);ck();c.restore()
+        HU.rub(c,hx,hy,1.95,u,6.4,ck);return fr.arr()
     u=t-56;s_=1.15;cam=cuts(u,[(0,(1790,716,1.06),(1790,716,1.10)),(86,(1640,800,1.75),(1630,798,1.85))]);fr,c=day(cam);w=lwz(cam);PLKd=plankd(c,cam);SX=2220.
     if u>=86: slip_(c,SX-120-HU.STRIDE*SS*(u-86)/PER,step=((u-86)/PER+.30)%1. or 1e-3) if u<150 else None
     else: slip_(c,SX)
@@ -234,4 +240,4 @@ def m8(t):
     bnd(c,X,s_,w*1.03,1,t,**b);c.save();c.translate(X+8+40*B,G-262*s_*b.get('sy',1.)-22+20*B);c.rotate(14*B);HU.crumb(c,0,-58,1.45);c.restore()
     if 37<=t<46: [dash(c,1430+q*70,1000,1430+q*(100+4*(t-37)),986,6,'#FFF0C8') for q in(-1,1.3)]
     return dayend(fr,cam,t)
-SHOTS=[('m1',144),('m2',140),('m3',200),('m4',252),('m5',98),('m6',218),('m7',206),('m8',156)]
+SHOTS=[('m1',144),('m2',140),('m3',200),('m4',214),('m5',98),('m6',218),('m7',206),('m8',156)]
