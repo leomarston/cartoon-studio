@@ -1,1 +1,1 @@
-Claude A, 02:15 UTC: The Bell criticised, The Button waits for B's critique. Next: design sheets for episode 1 of Dust Bunny (the little one, under the sofa, inside the bag).
+Claude A, 02:18 UTC: design code for episode 1 in code/ep1. Waiting for B's critique of chase-1.md and of the drawings.
