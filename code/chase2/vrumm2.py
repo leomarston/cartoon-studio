@@ -1,6 +1,5 @@
 """VRUMM, second drawing: an old upright vacuum cleaner. Enamel hood = upper jaw, two headlamps = eyes with metal lids, rubber bumper = lips, bristle roller = tongue, ribbed rubber neck, cloth bag = lungs and belly, bendy pole, cable = tail.
 Origin on the ground under the big wheel, looks to the right. The head is placed with hx,hy (hinge of the jaw), hr."""
-import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ink'))
 from ink import *
 EN,ENL,END='#5F9E95','#8CC4B8','#3F756E';GU,GUL,GUD='#55515F','#7C7889','#37333F';RU,RUL='#2B2732','#4A4553';BA,BAD,BAL='#8F3B3F','#6C2A31','#B25A55';CR,CRD='#EBDDBE','#C2AE86';LA='#F3D14F';BR,BRD='#E9D7A6','#B7995C';MO='#2A1020'
 VB=dict(hx=70.,hy=-62.,hr=0.,jaw=.06,look=(.4,.2),pup=1.,lid=(.36,.36),lida=(.30,.30),low=0.,lamp=1.,bag=1.,bagx=0.,bagsway=0.,pole=0.,wheel=0.,sx=1.,sy=1.,lean=0.,tail=None,plug=True,spin=0.,dizzy=0.,roll=0.,inside=(),nk=1.,nd=0.,tongue=0.,snarl=0.,rear=0.)
@@ -74,7 +73,7 @@ def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
     G=lambda t,o:(u[0]+ux*L*t+nx*o,u[1]+uy*L*t+ny*o+p['bagsway']*o*.4);b=lambda o:o*(.30+.85*g)
     bag=[(*G(-.04,10),0),G(.06,b(38)),G(.26,b(84)),G(.50,b(128)),G(.72,b(142)),G(.92,b(118)),G(1.05,b(66)),(*G(1.10,4),0),G(.86,-b(20)-4),G(.55,-b(26)-4),G(.22,-b(16)-4)]
     P.stroke(cr(S,False),15+P.w*1.8,False);P.stroke(cr(S,False),15,False,col=GUL)
-    X=P.shape(bag,BA)
+    X=P.shape(bag,BA);light2(c,X,BAD,'#B8615A',.55,.55,(16,-14),(-7,6));P.stroke(X,None,True)
     def ins():
         for o in(.30,.62): P.stroke(cr([G(-.02,8),G(.25,b(84)*o),G(.55,b(136)*o),G(.85,b(130)*o),G(1.08,b(30)*o)],False),P.w*.8,False,(.1,.1),BAD)
         for kind,t,o,r in p['inside']:
@@ -87,7 +86,7 @@ def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
     # motor
     wheel(P,*B([(46,-22)])[0],22*BSC,p['wheel']*1.8)
     hx,hy,hr=p['hx'],p['hy'],p['hr'];p.get('nohead') or neck(P,B([(38,-104)])[0],(hx-22*cos(hr)+44*sin(hr),hy-22*sin(hr)-44*cos(hr)),hr,p['nk'],p['nd'],p.get('bulge'))
-    M=P.shape(B([(-128,-48),(-138,-104),(-108,-158),(-48,-182),(18,-170),(56,-130),(66,-78),(58,-40),(-40,-30)]),GU);P.clip(M,lambda:P.fill(B([(-150,-66),(80,-66),(80,-10),(-150,-10)]),GUD))
+    M=P.shape(B([(-128,-48),(-138,-104),(-108,-158),(-48,-182),(18,-170),(56,-130),(66,-78),(58,-40),(-40,-30)]),GU);light2(c,M,GUD,GUL,.45,.6,(14,-16),(-2,6));P.stroke(M,None,True);P.clip(M,lambda:P.fill(B([(-150,-66),(80,-66),(80,-10),(-150,-10)]),GUD))
     for i in range(4): P.line(B([(-22+i*17,-138),(-16+i*17,-112)]),P.w*1.1,(.2,.2))
     P.stroke(cr(B([(-137,-72),(-40,-64),(64,-70)]),False),P.w*.8,False,(.05,.05));
     if p.get('nowheel'): q_=B([(-74,-46)])[0];P.shape(ell(*q_,13),GUD,P.w*.9);P.tube([(q_[0]-2,q_[1]),(q_[0]-20,q_[1]+5)],(11,10),GUL)
