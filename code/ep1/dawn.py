@@ -74,7 +74,7 @@ def rider(c,x,y,s,w,t,up,ea,eb,el,at_,**q):
     mote(c,x+(X-8)*s,y-up*s+(Y-6)*s,s*1.02,w,1,seed=2,**q)
 def d5(t):
     B=1900+44.*t;V=B-KF(t,[(0,1900.),(24,1330.,'io'),(60,1190.,'io'),(90,1260.,'io'),(120,1120.)]);hop_=max(0,sin((t-58)/13.*pi))*190 if 58<=t<71 else 0
-    k_=shk(t,3);cam=(B-430+k_[0],640+k_[1],KF(t,[(0,.92),(60,.98,'io'),(120,.96)]));fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);mxw=V+690;edge=lambda o:topath(np.array([(mxw+o+60*(y-900)/300.+26*sin(y*.035+t*.8)+16*sin(y*.09-t*1.3),y) for y in range(560,1500,14)]+[(99999,1500),(99999,560)],float))
+    k_=shk(t,3);cam=(B-430+k_[0],640+k_[1],KF(t,[(0,.92),(60,.98,'io'),(120,.96)]));fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);mxw=V+690;edge=lambda o:topath(np.array([(mxw+o+60*(y-900)/300.+26*sin(y*.035+t*.8)+16*sin(y*.09-t*1.3),y) for y in range(-700,1500,14)]+[(99999,1500),(99999,-700)],float))
     c.save();c.clipPath(edge(0),doAntiAlias=True);snowfloor(c,cam,1.);c.restore();Pen(c,3.6).stroke(np.array([(mxw+60*(y-900)/300.+26*sin(y*.035+t*.8)+16*sin(y*.09-t*1.3),y) for y in range(650,1130,14)]),3.6,False,col=NI_LINE)                                # behind it the floor is clean
     with nlayer(c):
         c.save();c.clipPath(edge(10),doAntiAlias=True);things(c,False);c.restore()                          # whatever still lies there, it takes along
@@ -197,8 +197,8 @@ def d8_(t):
 def d9(t):
     """the same picture as in the morning. But this time somebody brings something, and somebody takes it"""
     from vrumm2 import plug;from morning import gaplamps
-    cam=GAPCAM;SU,GO,BU,WG,END=94,101,136,148,214;V=cuts(t,[(0,GAPCAM,GAPCAM),(72,(-806,640,2.42),(-812,640,2.50)),(174,GAPCAM,GAPCAM)]);lw=GAPCAM[2]/V[2];on=t>=66;d=dk(690);x0=cam[0]+(-1150-cam[0])*d;gx=x0+70*d
-    lk=KF(t,[(66,(.0,.0)),(70,(.75,-.15),'io'),(77,(.75,-.15)),(81,(.55,.95),'io'),(88,(.55,.95)),(91,(.8,-.1),'io'),(GO,(.8,-.1)),(GO+4,(.1,.1),'io'),(BU+4,(.1,.1)),(BU+8,(.6,.9),'io'),(999,(.6,.9))])
+    cam=GAPCAM;SU,GO,BU,WG,END=94,101,136,148,214;V=cuts(t,[(0,GAPCAM,GAPCAM),(72,(-806,640,2.42),(-812,640,2.50)),(174,GAPCAM,GAPCAM)]) if not 144<=t<174 else KF(t,[(144,(-811,640,2.476)),(162,(-742,628,2.10),'io'),(174,(-740,628,2.12))]);lw=GAPCAM[2]/V[2];on=t>=66;d=dk(690);x0=cam[0]+(-1150-cam[0])*d;gx=x0+70*d
+    lk=KF(t,[(66,(.0,.0)),(70,(.75,-.15),'io'),(77,(.75,-.15)),(81,(.55,.95),'io'),(88,(.55,.95)),(91,(.8,-.1),'io'),(GO,(.8,-.1)),(GO+4,(.1,.1),'io'),(BU+4,(.1,.1)),(BU+8,(.6,.9),'io'),(158,(.6,.9)),(163,(.95,.05),'io'),(176,(.95,.05)),(182,(.6,.9),'io'),(999,(.6,.9))])
     lid=0. if t<GO+4 else KF(t,[(GO+4,.0),(GO+9,.52,'io'),(BU-1,.52),(BU,.0),(BU+7,.0),(BU+12,.34,'io'),(999,.34)])
     if t in(74,75,86,87): lid=1.
     ch_=(math.sin((t-GO-8)*.9)*.5+.5) if GO+7<=t<BU-3 else 0
@@ -221,6 +221,12 @@ def d9(t):
         if n_>=0:
             T0=(n_+.5)*pi/.62+WG+6;u=(t-T0)/9.;sx=gx+90+58*(1 if n_%2==0 else -1)
             if 0<=u<1: [puff(c,sx+12*(i-1),716,13+3*i,u,i,2.6,col='#EADBC4',sh='#C9B598') for i in range(2)]
+    if t>=144:                                                   # and he? He comes after it. One can never know
+        XF=KF(t,[(144,-230.),(162,-478.,'lin'),(300,-478.)]);wk_=t<162;a=t*.70;gd_=KF(t,[(162,0.),(168,1.,'io'),(300,1.)]);wv_=KF(t,[(166,0.),(170,1.,'io'),(182,1.),(187,0.,'io'),(300,0.)]);sF=1.42
+        b=dict(mouth='flat' if t<164 else 'smile',look=(-.9 if 0 else .9,-.12) if t<176 else (.55,.75),eye=(1.10,1.10) if t<164 else (bl(t,178),)*2,btn=0,hN=(-92,-40,'rest',.2),hF=(104,-40,'rest',-.1),eN=.8,eF=-.8,sy=1.+.02*sin(t*.4),turn=1.)
+        if wk_: b.update(fN=(-26+34*cos(a),-3-30*max(0,sin(a)),-.4*max(0,sin(a))),fF=(40-34*cos(a),-3-30*max(0,-sin(a)),-.4*max(0,-sin(a))),up=4*abs(sin(a)))
+        b.update(hF=(104+30*wv_,-40-116*wv_+8*wv_*sin(t*1.25),'open' if wv_>.4 else 'rest',-.1+.35*wv_*sin(t*1.25)),eF=-.8+1.2*wv_)
+        shadow(c,XF+14,Y+2,118*sF,13,'#2A1510',.45);hero_(c,XF,Y+1,sF,3.8*lw,-1,t,sh=False,**b);u_=b.get('up',0.);cookiebtn(c,XF+34*sF,Y+1-(104+u_)*sF*b['sy'],22*sF,.05,3.8*lw,0.,.25)
     shadow(c,X+6,Y+2,60,8,'#2A1510',.45);mote(c,X,Y,s_,3.8*lw,-1,seed=2,**q)
     if t<=GO+4: c.save();c.translate(*ck);c.rotate(math.degrees(r));c.scale(1.21*cs[0],1.21*cs[1]);homecookie(c,0,0,0.,sh=False,hole=True);c.restore()
     if SU<=t<GO+2: [dash(c,X+150-60*((t*3+17*i)%9)/2.,Y-150-46*i,X+70-60*((t*3+17*i)%9)/2.,Y-156-46*i,3.4,'#FFF1D0',.7) for i in range(4)]
@@ -229,7 +235,7 @@ def d9(t):
     if BU<=t<BU+14: [puff(c,gx+26+(t-BU)*(4+2*i),540-(t-BU)*(1+i*.7),20+8*i,(t-BU-i)/13.,i,3.,col='#EADBC4',sh='#C9B598') for i in range(3) if t-BU>=i]
     f=dayend_(fr,cam,t)
     if t>=END-26:                                                # the black closes, waits for the two of them, and shuts
-        r_=KF(t,[(END-26,1420.),(END-16,322.,'out'),(END-5,306.),(END-3,336.),(END,0.,'in'),(999,0.)]);cx_,cy_=960+(gx+70-cam[0])*cam[2],540+(622-cam[1])*cam[2];M=np.zeros(f.shape[:2],np.uint8);r_>1 and cv2.circle(M,(int(cx_),int(cy_)),int(r_),255,-1,cv2.LINE_AA);f=(f.astype(np.uint16)*M[...,None]//255).astype(np.uint8)
+        r_=KF(t,[(END-26,1520.),(END-16,470.,'out'),(END-5,452.),(END-3,486.),(END,0.,'in'),(999,0.)]);cx_,cy_=960+(gx+186-cam[0])*cam[2],540+(606-cam[1])*cam[2];M=np.zeros(f.shape[:2],np.uint8);r_>1 and cv2.circle(M,(int(cx_),int(cy_)),int(r_),255,-1,cv2.LINE_AA);f=(f.astype(np.uint16)*M[...,None]//255).astype(np.uint8)
     return f
 def r1(t): import again;return again.r1(t)                      # by B
 SHOTS=[('d1',100),('d2',78),('d3',68),('d4',58),('d5',50),('r1',43),('d6',72),('d7',132),('d8',196),('d9',222)]
