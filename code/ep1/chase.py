@@ -170,6 +170,7 @@ def tiptoe(t,T0,n,per):
 HOLD=(78,22)
 def c4(t):
     """... and then a look, a second too long. Both know"""
+    if 76<=t<106: from looks import c4_under;return c4_under(t-76)
     a,n=HOLD;return c4_(t,-1) if t<a else c4_(a,t-a) if t<a+n else c4_(t-n+2,-1)
 def c4_(t,ho=-1):
     """nobody wants to wake him. They pass each other on tiptoe, with a nod"""
@@ -222,18 +223,18 @@ SX0=3150.
 def edge(cam): return cam[0]+(SX0-cam[0])*dk(716.)
 MX5,MY5=2490.,800.
 # ------------------------------------------------------------------ two views that aren't from the side
-def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None):
+def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None,still=None):
     """him from behind, running away from us: soles, a stub of a tail, the ears. broken = the second ear hangs, as after the sneeze"""
     from fluff2 import body,arm,cap,BASE,FUZZ,LI,PKD
     if cook: crumbck(c,x+2*sin(t*.9)*s,y-(up+304)*s,84*s,.07*sin(t*.9))
-    c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*1.45),1+.05*sin(t*1.46),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=t*1.35
+    c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*1.45),1+.05*sin(t*1.46),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=t*1.35 if still is None else 0.                         # still = he stands; the number moves his ears
     for sg,ph in((-1,0.),(1,pi)):
         q=a+ph;l=max(0.,sin(q));fx,fy=sg*(34+16*l),-4-64*l;h=at(sg*28,-26);P.warp=None;P.tube([h,((h[0]+fx)/2+sg*14,(h[1]+fy)/2+8),(fx,fy-10)],(23,20,18),FU,ends=(False,False));k=.42+.58*l
         P.shape([(fx+sg*q_[0]*1.0,fy+q_[1]*k) for q_ in((-24,6),(-22,-14),(-10,-27),(8,-29),(24,-17),(27,4),(18,17),(-10,18))],LI)
         if l>.3: P.fill([(fx+sg*q_[0],fy+q_[1]*k) for q_ in((-12,8),(-10,-4),(2,-8),(12,-2),(12,10),(0,14))],PK,.55);[P.fill([(fx+sg*(q_+4*cos(b)),fy+(-17+3.5*sin(b))*k) for b in np.linspace(0,2*pi,7)[:-1]],PK,.55) for q_ in(-9,3,14)]
         P.warp=W
     for sg in(-1,1):                                         # ears, from behind: no pink
-        L=1.12;an=-pi/2+sg*((1.05 if cook else .42)+.16*sin(t*1.47+sg));S=[];X,Y=sg*27,-198;b_=sg*(.55+.35*sin(t*1.48+sg+1))
+        L=1.12;an=-pi/2+sg*((1.05 if cook else .42)+(.16*sin(t*1.47+sg) if still is None else still));S=[];X,Y=sg*27,-198;b_=sg*(.55+(.35*sin(t*1.48+sg+1) if still is None else .8*still))
         if broken and sg>0: X,Y,an,b_=-88,-44,-pi/2-1.15+.22*sin(t*1.44),.35+.4*sin(t*1.45+1)
         for i in range(9): S.append((X,Y,an));X+=cos(an)*19*L;Y+=sin(an)*19*L;an+=b_*(.25+1.7*i/8)/8*1.35
         wd=[15,22,27,29.5,29,26,20,12,3];lf=[(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)];rt=[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in zip(S,wd)];P.shape(lf+[(X,Y)]+rt[::-1],FU);P.line([q[:2] for q in S[1:6]],P.w*.7,(.4,.6))
