@@ -203,6 +203,7 @@ def i10c(t):
     flakes(c,[(88,x+34,g-30,.35,5),(100,x-40,g-26,-.35,5.5),(116,x+50,g-18,.3,4.5)],t,life=80);return finish(fr,cam,t,14,front=False)
 # ------------------------------------------------------------------ 11: whole again
 def i11(t): return cold(i11_(t),KF(t,[(0,1.),(51,1.),(56,.35,'out'),(72,.45),(100,1.,'io')]))
+from hide import hide
 def i11_(t):
     cam=cuts(t,[(0,(FX+66,-470,1.95),(FX+70,-470,2.05)),(72,(640,-1010,.40),(660,-1000,.41)),(110,(FX+60,-468,2.1),(FX+44,-466,2.75))]);wide=72<=t<110;fr,c=begin(cam,t,king_=wide);on=t>=52;pl=KF(t,[(51,0.),(54,1.3,'out'),(58,.8),(62,1.05),(66,1.)]) if on else 0.
     b=dict(btn=19. if on else 0,sx=.90+.10*pl,sy=1+.012*sin(t*.12)+.06*max(0,pl-1),mouth='flat',eye=(bl(t,20,88),)*2,look=(.55,.3),earN=(-.5,.5,1.),earF=(.36,.4,1.),hN=(-98,-36,'rest',.2),hF=(112,-104,'fist',-.3),eN=.8,eF=-.7);g=gy(FX)+5
@@ -212,10 +213,13 @@ def i11_(t):
     bw=KF(t,[(74,0.),(82,1.,'io'),(92,1.),(100,0.,'io')])
     if bw>0: b.update(bend=.60*bw,look=(.5,.45+.4*bw),eye=(1-.95*bw if bw>.6 else 1.,)*2,hN=(-98+112*bw,-36-34*bw,'flat',.2),hF=(120+24*bw,-40-14*bw,'open',.2*bw),earN=(-.28+.9*bw,.3+.6*bw,1.),earF=(.20+.85*bw,.2+.6*bw,1.))
     if t>=100: w_=ez('io',(t-118)/14.);b.update(look=(.9,.55),earN=(-.28-.7*w_,.2+.8*w_,1.),earF=(.20+.55*w_,.2+.8*w_,1.),mouth='smile' if t<122 else 'flat',lid=(.22*w_,)*2,lida=(-.12*w_,)*2,brow=(.02,.02),browa=(-.3*w_,.3*w_))
-    if t>=126: hd=KF(t,[(126,0.),(136,1.,'io'),(300,1.)]);b=blend(b,dict(PO['hide'],mouth='flat',btn=19.,turn=.9),hd,keep=('btn',));b.update(hF=(b['hF'][0],b['hF'][1]+KF(t,[(144,0.),(150,34.,'io'),(300,34.)]),*b['hF'][2:]),look=(.0,.3) if t<146 else (.95,.55)) if hd>.5 else None
+    hd=pk=0.
+    if t>=126:                                                   # he can't look. The ears come down over the eyes, one in each hand. Then he lifts one, like a curtain
+        hd=KF(t,[(126,0.),(138,1.,'io'),(300,1.)]);pk=KF(t,[(149,0.),(157,1.,'io'),(300,1.)]);q_=ez('io',(t-126)/12.);b.update(sy=1-.13*q_,sx=1+.04*q_,bend=.14*q_,nod=-.32*q_,turn=.88 if pk<.3 else 1.05,mouth='flat',look=(.3,.4) if pk<.4 else (.95,.55),lid=(0,0) if hd>.6 else b['lid'],eye=b['eye'] if hd<.7 else (.05,.05) if pk<.25 else (.05,1.),over='')
     if wide: b.update(btn=26.)
     small(c,MX2,t,y=gy(MX2)+3,w=lwz(cam)*(1. if not wide else 1.6),button=False,sy=.48,sx=1.42,heap=1.,fN=(-27,2),fF=(31,3),tuft=(1.8,1.7,.85))
-    bunny(c,FX,t,w=lwz(cam)*(1. if not wide else 1.6),**b)
+    if hd<=0: bunny(c,FX,t,w=lwz(cam)*(1. if not wide else 1.6),**b)
+    else: shadow(c,FX+16,g,112*b['sx'],14,SH,.5);hide(c,FX,g,1.,lwz(cam),hd,pk,seed=1,**{**THIN,'thread':t*.09,**b})
     if t<52: P=Pen(c,3.4);button(P,FX+bx_,g+by_,19.,.4+.1*sin(t*.3),None,w=3.4)
     if 52<=t<58: [dash(c,FX-32+cos(a)*46,g-104+sin(a)*46,FX-32+cos(a)*(74+6*(t-52)),g-104+sin(a)*(74+6*(t-52)),6,'#F6E3A8') for a in np.linspace(0,2*pi,9)[:-1]]
     return finish(fr,cam,t,26 if not wide else 90)
