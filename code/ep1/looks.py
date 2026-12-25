@@ -545,4 +545,41 @@ def d1_nest(t):
         hoodtop(c,HX,HY,.08,.84*(1+.008*br),6.6,.0,max(0.,1.25*ld-.02))
     for i in range(34): xx=2200*hs(i,11)-140+18*sin(t*.05+i);yy=1300*hs(i,12)-100+12*cos(t*.04+i);r=2.6+4*hs(i,13)**2;c.drawPath(circle(xx,yy,r,r*.8),fillp('#FFFFFF',.55))
     c.restore();nvig(c,.6);return dw(fr.arr())
-SHOTS=[('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def d8_marble(t):
+    """t: 0..27. Every morning he looks into the marble whether his button is on straight. This morning too. In the glass: him, somebody small, and a biscuit that is on straight"""
+    import dawn as DA;from props_b import marble,cookiebtn,lintbit
+    from morning import den
+    cam=(955.,DA.FYM-70,3.1);w=DA.lwz(cam);fr,c,PL=den(t,cam,things=(),cap_=False);DA.asleft(c,w,True);f=DA.denend(fr,cam,t,14)
+    fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);c.drawPath(topath(np.array([(1010+560*cos(a),985+70*sin(a)) for a in np.linspace(0,2*pi,40,endpoint=False)])),fillp('#1A1017',.55))
+    z=snap(t,[(0,.62),(2,.98)],.10);on=snap(t,[(0,0.),(20,1.)],.2);v=(t-7)*1.5;rub=7<=t<18;q=(8*cos(v),6*sin(v)) if rub else (0,0);bl=t in(5,6)
+    def who():
+        c.save();c.translate(975,800);c.scale(1.18*z,1.12*z)
+        b=dict(hide='',sx=1.02,sy=.97+.03*on,turn=.25,mouth='o' if t<4 else 'flat' if t<7 else 'smile',m=.5+.5*on,look=(-.05,.25) if t<7 else (-.45,.35) if t<20 else (.0,.1),eye=(.05,.05) if bl else (1.15,1.15) if t<4 else (.86,.84) if rub else (1.,1.),earN=(-.62+.12*on,.6,1.02),earF=(.55-.1*on,.5,1.0),hN=(-88+q[0],-92+q[1],'fist',.3) if rub else (-98,-36,'rest',.2),hF=(112,-40,'rest',-.1),eN=.4 if rub else .8,eF=-.8)
+        DA.hero_(c,0,0,1.62,6.,1,t,False,**b);cookiebtn(c,-34*1.62,-104*1.62*(.97+.03*on),24*1.62,.05+.06*sin(v)*rub,5.4,0.,1-.6*min(1,max(0,t-7)/10.))
+        if rub: P=Pen(c,5.6);x,y=(-88+q[0])*1.62,(-92+q[1])*1.62;P.shape(ell(x+4,y+4,30,27),FU);[P.line([(x-10+i*13,y-16),(x-8+i*13,y-2)],4.4,(.1,.4)) for i in range(3)]
+        c.save();c.translate(-250,34);c.scale(1.5,1.5);mote(c,0,0,1.24,5.,1,seed=2,look=(.7,-.7),eye=(.05,.05) if t in(13,14) else (1.,1.),tuft=(.25,.6,1.),hN=(-28,-22),hF=(30,-22));c.restore();c.restore()
+    marble(c,1000,545,455,t,who,10.)
+    if t>=20: [dash(c,1000+cos(a)*(500+9*(t-20)),545+sin(a)*(500+9*(t-20)),1000+cos(a)*(560+16*(t-20)),545+sin(a)*(560+16*(t-20)),9,'#F6E3B0') for a in np.linspace(.35,2*pi+.35,11)[:-1]] if t<25 else None
+    for i in range(6):                                           # what comes off when one polishes a biscuit
+        T=8+1.6*i;u=t-T
+        if 0<=u<12: x,y=700+22*i+5*u*(-1)**i,820+9*u+1.1*u*u;y<1030 and Pen(c,4.4).shape(ell(x,y,7+4*hs(i,3),6+4*hs(i,4)),'#C08B4F')
+    lens(c,fr,WARM,.35);return fr.arr()
+def d9_walk(t):
+    """t: 0..44. A very small one with something very large, on the way through a very large hall. We walk behind it, on the floor"""
+    from dawn import homecookie
+    cam=Cam((420,54,-2150),(-1090,470,-330),1180,2.5);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1000,-240,1.25)))
+    n=8;per=5.5;u=t/per;i=int(u);f=u-i;g=(i+min(1.,f*1.6))/n;hop=sin(pi*min(1.,f*1.6));sg=1 if i%2 else -1
+    # who sits in the gap, with the lights off
+    c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#8A8FB0','#07060C')));P=Pen(c,5.)
+    for x,y,r in((1252,372,86),(1352,430,74)): P.shape([(x-22,y+r*.8),(x+22,y+r*.8),(x+32,y+r*1.7),(x-32,y+r*1.7)],GU);P.shape(ell(x,y,r,r*1.02),GU);P.shape(ell(x-5,y,r*.80,r*.84),'#8C8798')
+    X_=P.shape([(1128,740,0),(1130,640),(1176,560),(1270,516),(1375,520,0),(1375,760,0),(1250,744)],EN);P.shape([(1128,740,0),(1250,744),(1375,760,0),(1375,792,0),(1250,776),(1124,770,0)],END);[P.shape([(x-17,776,0),(x+17,778,0),(x+2,826,0)],'#EBDDBE') for x in(1160,1214,1268,1322,1366)];c.restore();c.save();c.restore()
+    X=215-800*g;Z=-1850+1010*g;blot(c,cam,X,Z,78,32)
+    with plane(c,floorp(cam)): c.drawPath(topath(np.array([(X-40,-Z-6),(X+34,-Z+16),(X+330,-Z+330),(X+300,-Z+470),(X+180,-Z+500),(X+60,-Z+200)])),fillp('#241318',.30))
+    with stand(c,cam,X,Z,Y=9*hop,k=.35,s=1.34):
+        c.rotate(3.4*sg*hop);P=Pen(c,3.8)
+        for q in(-1,1): l=10*hop*(q==sg);P.shape([(q*19-16,-1-l),(q*19-11,-13-l),(q*19+8,-14-l),(q*19+16,-4-l),(q*19+10,4-l),(q*19-10,4-l)],LI)
+        buttonback(P,0,-10,.31,7*sg*hop,False);c.save();c.translate(4*sg*hop,-168-3*hop);c.rotate(4*sg*hop);c.scale(.84,.84);homecookie(c,0,0,0.,sh=False,hole=True);c.restore();j=6*sg*hop
+        P.shape([(-15,-90),(-20+j*.5,-122),(-8+j,-150),(24+1.6*j,-176,0),(14+j,-142),(17+j*.5,-112),(16,-90)],FU);P.line([(-2,-100),(-3+j*.5,-122),(6+j,-144)],3.,(.4,.6))
+        for q in(-1,1): P.tube([(q*46,-46),(q*70,-84),(q*52,-126)],(16,15,14),FU,ends=(True,True));P.shape(ell(q*50,-128,12,11),FU)
+    lens(c,fr,WARM,.62);return fr.arr()
+SHOTS=[('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

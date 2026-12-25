@@ -175,6 +175,7 @@ def pull(t):
 def d8(t):
     if 130<=t<158: from looks_a import d8_tongue;return d8_tongue(t-130)
     if t<48: return pull(t)
+    if 87<=t<114: from looks import d8_marble;return d8_marble(t-87)
     return d8_(int(round(float(np.interp(t-48,(0,26,44,66,110,148),(36,62,84,112,182,221))))))
 def d8_(t):
     HL=(-34,-104);X,s=1132.,1.15;hx,hy=X+HL[0]*s,FYM+HL[1]*s;mx=1004.;IN=62
@@ -218,6 +219,7 @@ def sewn(c,x,y,s,w,sy,a):
         u=-20+10*i;p0=(ex+nx*u-cos(an)*8,ey+ny*u-sin(an)*8);p1=(ex+nx*(u+(3 if i%2 else -3))+cos(an)*9,ey+ny*(u+(3 if i%2 else -3))+sin(an)*9);P.stroke(np.array([p0,p1]),4.6+w/s*.9,False);P.stroke(np.array([p0,p1]),4.2,False,col='#D9AE57')
     P.stroke(cr([(ex+nx*21,ey+ny*21),(ex+nx*30+4,ey+ny*30+8),(ex+nx*26+8,ey+ny*26+20)],False),2.8,False,(0,.3),col='#D9AE57');c.restore()
 def d9(t):
+    if t<44: from looks import d9_walk;return d9_walk(t)
     if 72<=t<104: from looks_a import d9_gap;return d9_gap(t-72)
     """the same picture as in the morning. But this time somebody brings something, and somebody takes it"""
     from vrumm2 import plug;from morning import gaplamps
