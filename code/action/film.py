@@ -205,8 +205,9 @@ def s4(t):
     rot=ca*lerp(0,-58,ease(seg(t,3,22))); fl=-1 if ca>=0 else 1; wd=max(.38,abs(ca)); st=1+.35*v
     hb.shadow(p,X,GY+6,460,66); hb.shadow(p,mx,GY+10,620*(1+.3*sa),70,a=.6)
     def mon():
+        bend=.00052*v*(1.0)
         with p.push(mx,my,1,rot=rot):
-            with p.push(0,0,fl*k*wd*st,k*(1-.10*v)):
+            with p.push(0,0,fl*k*wd*st,k*(1-.10*v),warp=(lambda P: np.c_[P[:,0]-.22*v*(P[:,1]+300), P[:,1]+bend*(P[:,0]-120)**2]) if v>.05 else None):
                 q=(np.linalg.inv(p.m[-1])@(p.m[-3]@np.array([X+(1 if ca>=0 else -1)*330*max(.25,abs(ca)),GY-400,1.])))
                 cast.dredger(p,open_=20,claw=(float(np.clip(q[0],240,900)),float(np.clip(q[1],-900,-120)),-rot*.0+math.degrees(math.atan2(0,1))+abs(rot)*1.0),lampdir=-20+30*math.sin(t),guard=20*math.sin(t*1.3))
     def ribbon(front):
@@ -230,7 +231,7 @@ def s4(t):
     else:
         with p.push(X,GY,.92+.05*math.sin(t*2.1)): 
             with p.push(0,0,1.4,rot=0): boot(p)
-            twister(p,t*(40+60*v),1.0+.12*math.sin(t*1.7))
+            twister(p,(A if t<44 else t*1.9)*180/math.pi*1.0+90+t*8,1.0+.07*math.sin(t*1.7),v=v,tick=t//2)
     if t>9 : ribbon(True)
     if sa>=0 and t<44: mon()
     if t<6:
@@ -278,9 +279,9 @@ def lamp(p,lid=0,look=0):
 # ------------------------------------------------------------------ 5  scrap rains
 FALL=[(5,1700,'plate'),(9,560,'leg'),(13,1890,'bucket'),(17,330,'cog'),(20,1600,'leg2'),(26,1340,'lamp')]
 def s5(t):
-    X=1010; sh=0
+    X=1010; sh=0; TINK=17
     for f,x,k in FALL:
-        if f<=t<f+4: sh=max(sh,(16 if k in('bucket','plate') else 9)*(1-(t-f)/4))
+        if k!='cog' and f<=t<f+4: sh=max(sh,(16 if k in('bucket','plate') else 9)*(1-(t-f)/4))
     cam=Cam(1060,930,1.02,985,sh,t); p=cam.open(); hb.shadow(p,X,GY+6,440,64)
     def piece(k):
         if k=='plate':
@@ -309,11 +310,25 @@ def s5(t):
     # Gale stands in the rain of iron and does not care; every hit lifts his shoulders
     j=0
     for f,x,k in FALL:
-        if t>=f: j+=math.exp(-(t-f)*.45)*math.cos((t-f)*1.1)
-    lk=ease(seg(t,28,33)); a=out(seg(t,0,8))
-    with p.push(X,GY,.92*(1+.02*j),.92*(1-.03*j)):
-        boot(p,1.4); cast.gale(p,eye=.05 if t in(21,22,36) else lerp(.62,1,lk),brow=lerp(.5,-.3,lk),mouth=1 if t<32 else 0,na=lerp(-30,-8,a)+2*math.sin(t*.4),nf=lerp(-40,-16,a),nh=-12,fa=lerp(-30,14,a),ff=lerp(0,26,a),fh=20,flap=.5*math.sin(t*.5)+.5*j,head=(20*lk,-8*j+14*lk,3*math.sin(t*.3)+13*lk),prot=5*lk)
-    for f,x,k in (FALL[1],FALL[3],FALL[4],FALL[5]): fall(f,x,k,.92 if k!='lamp' else 1.0)
+        if t>=f and k!='cog': j+=math.exp(-(t-f)*.45)*math.cos((t-f)*1.1)
+    lk=ease(seg(t,29,33)); a=ease(seg(t,8,12)); cl=math.sin(t*1.55)          # first he dusts his hands off
+    th=(t-TINK)*1.25*math.exp(-max(0,t-TINK)*.02) if TINK<=t<TINK+10 else 0; hx=math.cos(th) if TINK<=t<TINK+10 else 1; hx=hx if abs(hx)>.12 else .12
+    tk=math.exp(-(t-TINK)*.5)*math.cos((t-TINK)*1.2) if t>=TINK else 0; fix=ease(seg(t,25,27))*(1-ease(seg(t,28,30)))
+    na=lerp(-26+13*cl,-8,a)-66*fix; nf=lerp(-44-6*cl,-16,a)-62*fix; fa=lerp(38-10*cl,14,a); ff=lerp(92+6*cl,26,a)
+    eye=.05 if t in(TINK+1,TINK+2,36) else 1.15 if TINK+2<t<TINK+9 else lerp(.62,1,lk); brow=lerp(lerp(.5,-.9,seg(t,TINK,TINK+2)),-.3,lk)
+    g=dict(eye=eye,brow=brow,mouth=1 if t<TINK else 3 if t<TINK+7 else 0,flap=.5*math.sin(t*.5)+.5*j,head=(20*lk,-8*j+14*lk+26*tk,3*math.sin(t*.3)+13*lk+(8*math.sin(t*1.4) if TINK<=t<TINK+10 else 0),hx),prot=5*lk)
+    W=lambda P: np.c_[P[:,0]-(.10*lk*-1)*-P[:,1]*np.clip(-P[:,1]/700,0,1.2), P[:,1]]
+    with p.push(X,GY,.92*(1+.02*j),.92*(1-.03*j),warp=W):
+        boot(p,1.4); cast.gale_far(p,fa,ff,20 if t>10 else 40,1,1); cast.gale(p,arms=False,**g); cast.gale_far(p,fa,ff,20 if t>10 else 40,1,2); cast.gale_plate(p,g['flap']); cast.gale_near(p,na,nf,-12 if t>10 else 20)
+    # a cog finds the empty hood
+    if TINK-7<=t<TINK+16:
+        cx,cy=X+22,GY-880*.92
+        if t<TINK: u=(t-TINK+7)/7; x,y=cx,cy-700*(1-u**1.4)
+        else: u=t-TINK; x=cx-31*u; y=min(cy-34*u+2.6*u*u*1.35,GY)
+        if t in(TINK,TINK+1): star(p,cx,cy+20,90+30*(t-TINK),C['lamp'],8,.5,.3)
+        if y<GY or t<TINK+16:
+            with p.push(x,y,.92,rot=t*31): piece('cog')
+    for f,x,k in (FALL[1],FALL[4],FALL[5]): fall(f,x,k,.92 if k!='lamp' else 1.0)
     cam.layer(p,('front',)); return p
 
 # ------------------------------------------------------------------ 6  who was in there

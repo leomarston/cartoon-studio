@@ -1,6 +1,6 @@
 """Drawings that exist only once: Wick's poses and the change."""
 from cast import *
-import re
+import re, random
 _num=re.compile(r'-?\d+(?:\.\d+)?')
 def mix(a,b,t):
     """in-between of two path strings with the same commands"""
@@ -156,26 +156,47 @@ def roll(p, a):
         p.shape("M 10,-70 L 60,-96 L 92,-70 L 84,-30 L 40,-24 Z", C['hair'])
 
 # ------------------------------------------------------------------ the twister
-def twister(p, a, k=1.0, eyes=True):
-    """Gale so fast that only bands are left. a = angle in degrees"""
-    A=math.radians(a); N=9
-    def ring(u):          # u 0 (tip) .. 1 (top): half width, height, sway
-        return 14+300*k*u**1.15, -50-640*u, 26*math.sin(A*1.3+u*5)*u*(1-u)*2
-    for i in range(N-1,-1,-1): pass
-    cs=['storm','storm_l','storm_s','sail','storm','storm_s','red','storm','sail','storm_s']; U=[0,.09,.2,.28,.44,.53,.62,.76,.84,1.0]
-    for i in range(N):
-        u0,u1=U[i],min(U[i+1]+.05,1.03); w0,y0,s0=ring(u0); w1,y1,s1=ring(u1); t=8+34*u1; ph=.5+.5*math.sin(A+i*1.9); sl=22*math.sin(A*.7+i*1.3)*u1
-        q=f"M {s0-w0},{y0+sl*.4} L {s1-w1-10-26*ph},{y1+t*.2+sl} L {s1-w1*.3},{y1-t*.35+sl*.3} L {s1+w1+12+26*(1-ph)},{y1-t*.2-sl} L {s0+w0},{y0+t*.25-sl*.4} L {s0+w0*.1},{y0+t*.6} Z"
-        c=C[cs[i]]; p.shape(q, c, f"M {s0-w0-20},{y0+30} L {s1-w1-60},{y1-40} L {s1-w1*(.7-.5*ph)},{y1-40} L {s0-w0*(.6-.5*ph)},{y0+40} Z", {'storm':C['storm_s'],'sail':C['sail_s'],'red':C['red_s'],'storm_s':'#10161c','storm_l':C['storm']}[cs[i]], w=.85)
-        x=s1+math.sin(A+i)*w1*.5; p.line(f"M {x-w1*.4},{(y0+y1)/2+6} L {x+w1*.4},{(y0+y1)/2-8}", .9, c=C['wind_l'], taper=.1)
-    # the plates of the coat fly out like blades
-    w,y,s=ring(1.0)
-    for j in range(3):
-        B=A+j*2.094; x=math.cos(B); z=math.sin(B)
-        L=w*(1.0+.5*abs(x)); 
-        p.shape(f"M {s+x*w*.5},{y+30+z*20} L {s+x*L*1.25},{y-40+z*34} L {s+x*L*1.65},{y+6+z*40} L {s+x*L*1.2},{y+44+z*40} L {s+x*w*.6},{y+86+z*20} Z", C['sail'] if z>-.2 else C['sail_s'])
-    if eyes and math.cos(A)>-.2:
-        with p.push(s+math.sin(A)*w*.55, y+170, .8*max(.35,math.cos(A)), .8): face(p, 1, 1, 2)
+def twister(p, a, k=1.0, eyes=True, v=0.0, tick=0):
+    """Gale as a storm: a bent funnel, ribbons of coat and cloud climb it in a spiral. a = angle in degrees"""
+    A=math.radians(a); H=690
+    def w(u): return 12+92*k*u+236*k*u**2.1                                             # half width at height u
+    def sw(u): return (46*math.sin(A*.37+u*3.4)*u*(1.15-u)+26*v*math.sin(A*.5)*u)       # the funnel bends
+    def pt(u,th): return (sw(u)+w(u)*math.sin(th), -56-H*u+math.cos(th)*w(u)*.17)
+    r=random.Random(tick); U=np.linspace(0,1,15)
+    # far side of the spiral, seen over the rim
+    rim=[pt(1.0,th) for th in np.linspace(-math.pi,math.pi,25)]
+    L=[(sw(u)-w(u)-(r.uniform(0,20)*u if i%2 else -6*u), -56-H*u) for i,u in enumerate(U)]; R=[(sw(u)+w(u)+(r.uniform(0,20)*u if i%2==0 else -6*u), -56-H*u) for i,u in enumerate(U)]
+    front=[pt(1.0,th) for th in np.linspace(-math.pi/2,math.pi/2,13)]; back_=[pt(1.0,th) for th in np.linspace(math.pi/2,3*math.pi/2,13)]
+    p.fill([(np.array(front+back_+[front[0]]),True)], C['storm_s'])
+    body=[(np.array(L+front+R[::-1]+[L[0]]),True)]
+    p.fill(body, C['storm']); p.fill([(np.array([(x-30,y) for x,y in L]+[(sw(u)-w(u)*.35,-56-H*u) for u in U[::-1]]+[(L[0][0]-30,L[0][1])]),True)], C['storm_s'], clip=body)
+    def band(u0, thick, c, cs, pitch=.30, ink=.85):
+        T=np.linspace(-math.pi/2-.15, math.pi/2+.15, 19); up,dn=[],[]
+        for th in T:
+            u=u0+pitch*(th/math.pi); z=max(0,math.cos(th))**.45; h=thick*(.30+.70*u)*z
+            if u<-.02 or u>1.03: continue
+            x,y=pt(min(max(u,0),1.03),th); up.append((x*1.0,y-h*H*.5)); dn.append((x,y+h*H*.5))
+        if len(up)<4: return
+        q=[(np.array(up+dn[::-1]+[up[0]]),True)]; p.fill(q,c)
+        n=len(up)*4//10; p.fill([(np.array(up[:n]+dn[:n][::-1]+[up[0]]),True)],cs); p.line(q,ink)
+    s=(A/(2*math.pi))*.30
+    B=[(.00,.10,C['sail'],C['sail_s']),(.13,.035,C['wind'],C['wind_s']),(.20,.075,C['red'],C['red_s'])]
+    for n in range(-2,6):
+        for off,th,c,cs in B:
+            u=(n*.30+off+(s%.30)); band(u,th,c,cs)
+    for i in range(6):                                                                       # thin light threads
+        u=(i*.17+s*1.7)%1.0; band(u,.010,C['wind_l'],C['wind_l'],.24,0.01)
+    p.line([(np.array(front),False)],1.2); p.line([(np.array(back_),False)],.9); p.line([(np.array(L),False)],1.0); p.line([(np.array(R),False)],1.0)
+    # torn ends of the coat fly off the rim, bent back by the speed
+    for j_ in range(4):
+        B_=A*1.0+j_*math.pi/2+.4; x,z=math.sin(B_),math.cos(B_)
+        if z<-.35 and v>.3: pass
+        bx,by=pt(.985,B_); l=(150+70*(j_%2))*(1+.5*v)
+        tx,ty=x*l+z*70, -36+z*22
+        p.shape(f"M {bx-10*z},{by-26} Q {bx+tx*.6},{by+ty-34} {bx+tx},{by+ty+10} L {bx+tx*.66},{by+ty+22} L {bx+tx*.80},{by+ty+54} L {bx+10*z},{by+30} Z", C['sail'] if z>-.1 else C['sail_s'], w=.9)
+    if eyes and math.cos(A)>-.1:                                                         # the face comes round once per turn
+        x,y=pt(.70,A if abs(A)<1 else math.asin(max(-1,min(1,math.sin(A))))); 
+        with p.push(x*.92,y,.86*max(.30,math.cos(A)),.86,skew=-.25*math.sin(A)): face(p, 1, 1, 2)
 
 # ------------------------------------------------------------------ what is left of the monster
 def can(p, lid=0):

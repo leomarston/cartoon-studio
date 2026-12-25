@@ -151,7 +151,7 @@ def gale(p, eye=1.0, brow=0.0, patch=1.0, px=0, py=0, prot=0, na=0, nf=0, nh=0, 
         p.line("M -330,-752 L -300,-700 L -250,-670", .8)
     gale_plate(p, flap)
     # ---- the hood is empty: only wind holds it up, the night shows through
-    with p.push(24+head[0],-652+head[1],.84,rot=head[2]):
+    with p.push(24+head[0],-652+head[1],.84*(head[3] if len(head)>3 else 1),.84,rot=head[2]):
         p.fill("M -36,-30 L 20,14 L 100,4 L 134,-40 L 118,20 L 20,40 L -64,20 Z", C['red_s'])
         ho="M -112,-20 L -150,-84 L -236,-112 L -292,-104 L -276,-150 L -306,-186 L -226,-200 L -120,-232 L -20,-234 L 92,-186 L 150,-108 L 160,-40 L 118,14 L 20,34 L -64,18 Z"
         hi="M -24,-158 L -54,-100 L -34,-24 L 26,6 L 94,-4 L 134,-42 L 124,-100 L 66,-150 Z"      # other way round: a hole
