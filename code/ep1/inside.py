@@ -17,7 +17,7 @@ def cuts(t,L):
 lwz=lambda cam:LW*min(1.,1.95/cam[2])
 def begin(cam,t,shade=None,crown=True,light=1.,king_=True): fr=Frame('#000000');fr.world(cam);hall(fr.c,cam,t,sin(t*.052),light,shade);king_ and stagethings(fr.c,crown);return fr,fr.c
 def finish(fr,cam,t,n=42,a=.62,front=True): snow(fr.c,cam,t,n);front and hallfront(fr.c,cam,t);fr.end();vigh(fr.c,a);return fr.arr()
-THIN=dict(btn=0,hide='c',sx=.90)
+THIN=dict(btn=0,hide='c',sx=.74)                              # the thread is used up
 def bunny(c,x,t=0,s=1.,flip=1,y=None,sh=True,w=LW,**k):
     q={**THIN,'thread':t*.09,**k};g=gy(x) if y is None else y;sh and shadow(c,x+24*flip*0+16,g+5,112*s*q['sx'],14*s,SH,.5);return fluff(c,x,g+5,s,w,flip,seed=1,**q)
 def small(c,x,t=0,s=1.,flip=-1,y=None,sh=True,w=LW,**k): g=gy(x) if y is None else y;sh and shadow(c,x+6,g+5,44*s*(1-.3*min(1,k.get('up',0)/60.)),8*s,SH,.5);return mote(c,x,g+5,s,w,flip,seed=2,**k)
@@ -42,7 +42,7 @@ def i1(t):
     for k in range(n,-1,-1):
         r=46*1.42**(k-ph);u=k/float(n);X=cx+(960-cx)*u*1.1;Y=cy+(540-cy)*u*1.1;w=skia.Path();col=mix(mix('#4A4553','#1D1A25',.34+.44*((k+int(t*.55))%2)),'#8E3B3F',red*.55*(1-u*.4));c.drawPath(circle(X,Y,r*1.12,r),fillp(col));Pen(c,3+r*.012).stroke(np.array([(X+r*1.12*cos(a),Y+r*sin(a)) for a in np.linspace(0,2*pi,60,endpoint=False)]),3+r*.012,True,col='#100B14')
     c.drawPath(circle(cx,cy,34,30),fillp('#07040A'));s=KF(t,[(0,.50),(30,1.30,'in'),(36,2.4,'in')]);x=KF(t,[(0,cx),(36,960)]);y=KF(t,[(0,cy+60),(30,820),(36,1160,'in')])
-    c.save();c.translate(x,y);c.rotate(math.degrees(.34*sin(t*.33)));fluff(c,0,0,s,5.4,1,seed=(t//3)%4,**{**THIN,'sx':.84,'sy':1.12},mouth='scream',m=.9+.15*sin(t),eye=(1.2,1.18),pup=.45,look=(.05,.3),brow=(.3,.3),browa=(-.35,.3),earN=(-.12+.12*sin(t*1.3),.1,1.25),earF=(.10+.12*sin(t*1.3+1),-.1,1.25),hN=(-120,-190+8*sin(t*1.5),'open',-.2),hF=(150,-196-8*sin(t*1.5),'open',.2),eN=-.9,eF=.9,fN=(-40,16+8*sin(t),-.3),fF=(56,12-8*sin(t),.3));c.restore()
+    c.save();c.translate(x,y);c.rotate(math.degrees(.34*sin(t*.33)));fluff(c,0,0,s,5.4,1,seed=(t//3)%4,**{**THIN,'sx':.70,'sy':1.12},mouth='scream',m=.9+.15*sin(t),eye=(1.2,1.18),pup=.45,look=(.05,.3),brow=(.3,.3),browa=(-.35,.3),earN=(-.12+.12*sin(t*1.3),.1,1.25),earF=(.10+.12*sin(t*1.3+1),-.1,1.25),hN=(-120,-190+8*sin(t*1.5),'open',-.2),hF=(150,-196-8*sin(t*1.5),'open',.2),eN=-.9,eF=.9,fN=(-40,16+8*sin(t),-.3),fF=(56,12-8*sin(t),.3));c.restore()
     for i in range(16): a=hs(i,3)*2*pi;u=(hs(i,5)-t*.05)%1;r=90+900*u*u;c.drawPath(ribbon([(960+cos(a)*r,540+sin(a)*r*.8),(960+cos(a)*(r+120*u+20),540+sin(a)*(r+120*u+20)*.8)],[2,3+9*u],2),fillp('#E9DCC4',.55))
     if t>=33: c.drawColor(C('#C9584A',(t-32)/4.))
     vigh(c,.7);return fr.arr()
