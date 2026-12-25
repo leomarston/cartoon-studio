@@ -11,9 +11,15 @@ HANDS=dict(
  flat=([(0,-9),(14,-13),(16,-24),(24,-27),(29,-19),(30,-13,0),(48,-13),(62,-9),(63,-1),(50,3,0),(56,8),(46,14),(28,13),(12,12),(0,10)],[[(50,2),(38,1),(32,1)]]))
 def hand(P,x,y,a,kind,mir=1,s=1.,col=FU):
     O,Cs=HANDS[kind];ca,sa=cos(a),sin(a);T=lambda L:[(x+(q[0]*ca-q[1]*mir*sa)*s,y+(q[0]*sa+q[1]*mir*ca)*s,*q[2:]) for q in L];w=P.warp;P.warp=None;X=P.shape(T(O),col);[P.line(T(c_),P.w*.75) for c_ in Cs];P.warp=w;return X
+def band(P,S,w,col=FU,step=2.):
+    """an arm: a band along S that gets narrower inside a tight bend, so that an elbow is round and nothing crosses itself"""
+    X,L=even(cr(S,False,10),step,False);m=len(X)
+    if m<8: P.tube(S,w,col,ends=(False,True));return
+    d=np.gradient(X,axis=0);l=np.hypot(d[:,0],d[:,1])+1e-9;nx,ny=d[:,1]/l,-d[:,0]/l;W=np.interp(np.linspace(0,1,m),np.linspace(0,1,len(w)),np.array(w,float))*.5;pw=lambda V,r:np.convolve(np.pad(V,r,'edge'),np.ones(2*r+1)/(2*r+1),'valid');ka=pw(np.gradient(np.unwrap(np.arctan2(d[:,1],d[:,0])))/step,4);WA=pw(np.minimum(W,.78/np.maximum(-ka,1e-4)),4);WB=pw(np.minimum(W,.78/np.maximum(ka,1e-4)),4)
+    A=np.c_[X[:,0]+nx*WA,X[:,1]+ny*WA];B=np.c_[X[:,0]-nx*WB,X[:,1]-ny*WB];P.c.drawPath(topath(np.vstack([A,B[::-1]])),fillp(col));P.stroke(A,P.w*.9,False,(.05,0.));P.stroke(B,P.w*.9,False,(.05,0.))
 def arm(P,S,H,elbow,kind,rot,mir,s=1.,w=(21,17,15),col=FU,join=True):
     """from the shoulder S to the wrist H, elbow = how far the arm bows"""
-    (x0,y0),(x1,y1)=S,H;dx,dy=x1-x0,y1-y0;d=hypot(dx,dy)+1e-6;nx,ny=-dy/d,dx/d;b=elbow*min(46.,18+.22*d);M=(x0+dx*.45+nx*b,y0+dy*.45+ny*b);ww=P.warp;P.warp=None;A,B=P.tube([(x0,y0),(x0+(M[0]-x0)*.6,y0+(M[1]-y0)*.6),M,(x1+(M[0]-x1)*.42,y1+(M[1]-y1)*.42),(x1,y1)],w,col,ends=(False,True));P.warp=ww;a=atan2(y1-M[1],x1-M[0])+rot;hand(P,x1,y1,a,kind,mir,s,col)
+    (x0,y0),(x1,y1)=S,H;dx,dy=x1-x0,y1-y0;d=hypot(dx,dy)+1e-6;nx,ny=-dy/d,dx/d;b=elbow*min(46.,18+.22*d,8+.52*d);M=(x0+dx*.45+nx*b,y0+dy*.45+ny*b);ww=P.warp;P.warp=None;band(P,[(x0,y0),(x0+dx*.20+nx*b*.66,y0+dy*.20+ny*b*.66),M,(x0+dx*.74+nx*b*.62,y0+dy*.74+ny*b*.62),(x1,y1)],w,col);P.warp=ww;a=atan2(y1-M[1],x1-M[0])+rot;hand(P,x1,y1,a,kind,mir,s,col)
 def foot(P,x,y,a,m=1,s=1.,col=LI):
     ca,sa=cos(a),sin(a);T=lambda L:[(x+(q[0]*m*ca-q[1]*sa)*s,y+(q[0]*m*sa+q[1]*ca)*s,*q[2:]) for q in L];w=P.warp;P.warp=None;P.shape(T([(-24,-4),(-25,-16),(-12,-26),(12,-27),(38,-25),(60,-18),(68,-7),(58,1),(20,2),(-12,2)]),col);P.line(T([(60,-15),(52,-11),(48,-5)]),P.w*.75);P.line(T([(47,-20),(40,-14),(38,-7)]),P.w*.75);P.warp=w
 def ear(P,bx,by,a,bend,L,far=False):
