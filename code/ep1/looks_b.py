@@ -89,4 +89,52 @@ def d8_cheek(t):
         T_=HIT if i<8 else 15 if i<10 else 18;u=t-T_
         if 0<=u<14: vx=13*(hs(i,1)-.5)*2;x_,y_=bx+R*cos(i*1.9)*.9+vx*u,by+R*.6*sin(i*1.9)+(-11-8*hs(i,2))*u+2.2*u*u;y_<1100 and Pen(c,5.).shape(ell(x_,y_,9+9*hs(i,3),8+7*hs(i,4)),'#C08B4F')
     vignette(c,WARM,.55);return fr.arr()
-SHOTS=[('d8_cheek',23),('m8_foot',58),('a7_wall',57)]
+def c13_no(t):
+    """t: 0..18. It has thought about it. It has nothing against cookies. No"""
+    import chase as CH
+    cam=(2850,650,1.13);fr,c=CH.dbeg(cam);q=CH.fs(CH.FY10);x,y=CH.FX10,CH.FY10;s_=CH.ms(CH.MY10);LW=CH.LW
+    k=dict(hd='34',hx=262,hy=-236,hr=.12,look=(.95,-.05),lid=(.30,.30),lida=(0,0),pup=.85,jaw=.03,bag=.64,pole=.05,tail=CH.TAILR,snarl=0.,inside=(CH.BMP,))
+    # up; lids down: no; and round, and the bag comes after it
+    if t>=3: k.update(hx=(236,196,204)[min(2,t-3)],hy=(-270,-316,-304)[min(2,t-3)],hr=(.04,-.12,-.09)[min(2,t-3)])
+    if t>=5: l=(.62,1.02)[min(1,t-5)];k.update(lid=(l,l),look=(.2,.3))
+    if t==10: k.update(hy=-280,hr=.02,lid=(1.02,1.02))                                                       # it ducks for the turn
+    CH.fringe(c,cam,CH.SX0,0.,t,None)
+    if t<11: CH.mon(c,CH.MX10,CH.MY10,s_,1,0,w=LW,**k)
+    elif t<13:                                                   # in between: once from the front, wide
+        u=t-11;CH.shadow(c,CH.MX10,CH.MY10+3,330,22,a=.42);c.save();c.translate(CH.MX10+(40,-34)[u],CH.MY10);c.scale(s_*1.02*(1.12,1.22)[u],s_*1.02*(.97,.94)[u]);mf_(c,t,op=-.24,lid=1.02 if u==0 else .5,look=(-.7,.0),sw=(1.6,-1.8)[u],pup=.85,snarl=0.,sl=-10.);c.restore();[CH.dash(c,CH.MX10+300-40*i,CH.MY10-120-100*i,CH.MX10-320-30*i,CH.MY10-130-100*i,7,'#FFF1D2',.75) for i in range(4)]
+    else:
+        u=t-13;k.update(hd='side',hx=230+(110,56,-20,6,0)[min(4,u)],hy=-215,hr=(.12,.06,-.03,0.,-.02)[min(4,u)],look=(.6,.2),lid=(.44,.44),bagsway=(-.6,-.35,.22,-.08,0.)[min(4,u)],pole=.05+(.5,.3,-.1,.05,.07)[min(4,u)],bag=.74,tail=[(-420,-400),(-700,-160),(-1100,-20),(-2000,-10)]);CH.mon(c,CH.MX10-(0,10,30,40,40)[min(4,u)],CH.MY10,s_,-1,0,w=LW,**k)
+    # he: hopes; hopes a little less; and one ear after the other finds out
+    a=snap(t,[(0,(.02,.0)),(8,(-.75,.55))],.2) if t>=8 else (.02,0.);b_=snap(t,[(0,(.12,.0)),(13,(.95,.75))],.2) if t>=13 else (.12,0.)
+    b=dict(btn=0,mouth='smile' if t<8 else 'flat',look=(.80,-.34) if t<13 else (.92,-.20),eye=(1.10,1.10) if t not in(9,10) else (.05,.05),pup=.7,hN=(152,-122,'flat',-.2),hF=(186,-130,'flat',-.3),eN=.6,eF=-.4,over='F',lean=.14 if t<13 else .09,brow=(.10,.10),browa=(-.30,.25),earN=(-.38+a[0],.5+a[1],1.08 if t<8 else 1.),earF=(.18+b_[0]-.12,.4+b_[1],1.08 if t<13 else 1.),thread=0.)
+    CH.shadow(c,x+4,y+2,150*q/1.3,15,a=.42);fluff(c,x,y,q,LW,-1,seed=1,**b);CH.ck_(c,(x-208*q,y-(172 if t<8 else 160 if t<13 else 148)*q),q,0,-.05)
+    return CH.dend(fr,cam,t)
+def e10_clumps(t):
+    """t: 0..48. Quiet. Then what was in the air remembers that it weighs something: far right, flump. Middle, flump. And the largest one right in front of him"""
+    import escape as ES
+    from night import SNC,SNL,puff
+    T0=min(t+50,97);A=ES.e10_(T0,0.);LAND=((8,1330,2050,1560,1.),(20,640,1420,960,1.12),(32,-160,760,330,1.35))
+    if t<LAND[0][0]: f=A
+    else:
+        B=ES.e10_(T0,1.);m=np.zeros((1080,1920),np.uint8);EDG=[]
+        for T,x0,x1,xc,k in LAND:
+            u=t-T
+            if u<0: continue
+            sp=(.62,1.08,1.)[min(2,u)];a,b=xc-(xc-x0)*sp,xc+(x1-xc)*sp;yy=np.linspace(0,1100,24);W=lambda x,sg,i:[(x+sg*(-46*(1-y/1100.)+22*sin(y*.021+i)+10*sin(y*.047+2*i)),y) for y in yy]
+            P_=np.array(W(a,1,T)+W(b,-1,T+3)[::-1],np.float32);cv2.fillPoly(m,[np.round(P_*16).astype(np.int32)],255,cv2.LINE_AA,4);EDG+=[(W(a,1,T),a),(W(b,-1,T+3),b)]
+        m3=cv2.merge([m]*3);f=cv2.add(cv2.multiply(B,m3,scale=1/255.),cv2.multiply(A,255-m3,scale=1/255.))
+    fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0)
+    if t>=LAND[0][0]:                                            # the rim of a clump, as long as no other one lies beside it
+        for L,x in EDG:
+            if not 0<x<1920: continue
+            x_=lambda y:float(np.interp(y,[q[1] for q in L],[q[0] for q in L]));o=lambda d,y:not(0<=int(x_(y))+d<1920) or m[min(1079,int(y)),int(x_(y))+d]>128
+            S=[q for q in L if q[1]>690 and not(o(26,q[1]) and o(-26,q[1]))];len(S)>3 and Pen(c,4.).stroke(cr(S,False),4.4,False,(.2,.2),col=NIGHT.line)
+    with nlayer(c):
+        for T,x0,x1,xc,k in LAND:
+            u=t-T
+            if -4<=u<0:                                          # comes down as one piece, long from the hurry
+                y=(-60,180,430,640)[u+4];w,h=150*k,230*k;[puff(c,xc+dx*w,y+dy*h,r_*w,.16,i,5.,col='#F0ECF4',sh='#CFC6DA') for i,(dx,dy,r_) in enumerate(((.10,-.78,.52),(-.30,-.40,.66),(.36,-.20,.70),(-.34,.24,.76),(.24,.52,.80)))];[dash(c,xc+d*w,y-h-150,xc+d*w,y-h-20,8,'#E6E1F0',.8) for d in(-.7,-.1,.55)]
+            elif 0<=u<14:
+                for i in range(8): sg=-1 if i%2 else 1;v=1-(1-min(1.,u/9.))**2;puff(c,xc+sg*(120+(300+40*(i//2))*v)*k,770-30*(i//2)*v+34*(i%3),(70+18*(i%3))*k,u/14.,i,5.,col='#F0ECF4',sh='#CFC6DA')
+    return fr.arr()
+SHOTS=[('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]

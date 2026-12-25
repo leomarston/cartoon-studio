@@ -91,26 +91,27 @@ def c7_sofa(t):
     with stand(c,cam,fx+60,fz+110,k=.3,tint=LTD): CH.crumbck(c,30,-92,86,-.3)
     with stand(c,cam,fx-20*pk,fz,k=.3,tint=LTD): c.save();c.scale(1.,.80);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=True,still=.35-.30*pk+snap(t,[(0,0.),(12,.24)],.4),arms=lambda sg:((-186,-236),.9) if sg<0 else ((96,-30),0.));c.restore()
     lens(c,fr,WARM,.7);return fr.arr()
-def monster_away(c,cam,X,Z,t,s=1.2,tint=None,wag=None,hd=None):
+def monster_away(c,cam,X,Z,t,s=1.2,tint=None,wag=None,hd=None,bulge=False,Y=0.):
     """it goes home, seen from behind: the bag last, and in the bag something round with two holes"""
     a=abs(sin(t*.35)) if wag is None else abs(wag);sw=.035*sin(t*.35) if wag is None else .30*wag
     blot(c,cam,X,Z,250*s,110*s)
-    with stand(c,cam,X,Z,k=.25,s=s,tint=tint):
+    with stand(c,cam,X,Z,Y=Y,k=.25,s=s,tint=tint):
         headbehind(c,-46+10*sin(t*.35),-392-6*a,.80,5.,-.2+.2*sin(t*.12),.04*sin(t*.35)) if hd is None else headbehind(c,*hd);P=Pen(c,4.4)
         P.tube([(-30,-400),(-22,-320),(0,-240)],(84,88,92),RU);[P.stroke(cr([(-66+i*5,-376+i*34),(-26+i*4,-366+i*34),(16+i*5,-376+i*34)],False),4.,False,(.1,.1),RUL) for i in range(4)]
         X_=P.shape([(-150,-34),(-160,-130),(-120,-204),(0,-226),(120,-204),(160,-130),(150,-34)],GU);light2(c,X_,GUD,GUL,.45,.6,(14,-16),(-2,6));P.stroke(X_,None,True)
         for sg in(-1,1): P.shape(ell(sg*150,-44,27,48),RU);P.shape(ell(sg*156,-44,13,26),'#EBDDBE',3.4)
         c.rotate(math.degrees(sw));P.stroke(np.array([(36,-150),(66,-640)]),27,False);P.stroke(np.array([(36,-150),(66,-640)]),17,False,col=GUL);P.tube([(66,-640),(70,-700),(34,-744)],(26,30,26),RU)
         B=P.shape([(40,-560,0),(66,-560,0),(104,-470),(146,-330),(150,-200),(96,-104),(20,-92),(-58,-116),(-96,-210),(-78,-340),(-14,-470)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.55,.55,(18,-12),(-7,6));P.stroke(B,None,True);[P.line(L,3.6,(.1,.2),'#6C2A31') for L in([(44,-540),(0,-380),(-24,-150)],[(62,-540),(98,-380),(96,-150)])]
-        bx,by=28+3*sin(t*.35),-232+4*a
-        if wag is not None: [P.line(L,3.6,(.2,.4),'#6C2A31') for L in([(10,-300),(24,-220),(14,-140)],[(66,-330),(74,-240),(58,-150)])];return
+        bx,by=(28+3*sin(t*.35),-232+4*a) if wag is None else (28.,-232.+10*a)
+        if wag is not None and not bulge: [P.line(L,3.6,(.2,.4),'#6C2A31') for L in([(10,-300),(24,-220),(14,-140)],[(66,-330),(74,-240),(58,-150)])];return
         P.shape(ell(bx,by,50,48,18),'#B25A55',4.);P.stroke(cr(ell(bx,by,34,32,18),True),3.4,True,col='#6C2A31');[P.fill(ell(bx+q*11,by+q*5,6,6.4,8),'#6C2A31') for q in(-1,1)];[P.line(L,3.4,(.2,.6),'#6C2A31') for L in([(bx-54,by+12),(bx-84,by+50)],[(bx+54,by+16),(bx+82,by+54)],[(bx,by-52),(bx+6,by-92)])]
 def c14_away(t):
     """t: 0..30. He still holds the cookie out. It isn't wanted; and what goes there is his"""
     import chase as CH
-    cam=Cam((3830,215,-1800),(2300,330,-1130),1340,-3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)));X=2700-34*t
-    with plane(c,floorp(cam)): Pen(c,15.).stroke(cr([(X+60,1130),(X+380,1190),(X+700,1120+20*sin(t*.2)),(X+1100,1210),(X+1700,1180),(X+2600,1300)],False,8),15.,False,col='#2A2630')
-    monster_away(c,cam,X,-1130.,t);u=snap(t,[(0,0.),(12,.5),(20,1.)],.2);ef=snap(t,[(0,0.),(14,.5),(22,1.)],.3);bx,by=1330.,1190.;k=2.15
+    cam=Cam((3830,215,-1800),(2300,330,-1130),1340,-3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)));LU=(2,11,20)                                    # it goes home the way one goes home: a lurch, a stop. In the middle the board that talks
+    G_=snap(t,[(0,0.),(2,.30),(11,.62),(20,.92)],.05);X=2700-1010*G_;mv=max([0]+[(.6,1.,.7,.3)[t-a] for a in LU if 0<=t-a<4]);bk=max([0]+[(.5,1.,.5)[t-a-3] for a in LU if 0<=t-a-3<3]);hop=(0,26,34,10,0)[t-12] if 12<=t<17 else 0
+    with plane(c,floorp(cam)): Pen(c,15.).stroke(cr([(X+60,1130),(X+380,1190),(X+700,1120+0),(X+1100,1210),(X+1700,1180),(X+2600,1300)],False,8),15.,False,col='#2A2630')
+    monster_away(c,cam,X,-1130.,t,wag=.55*mv-.35*bk,hd=(-46-34*mv+20*bk,-392+20*mv-14*bk+(18 if hop else 0),.80,5.,(-.2,.35,-.35)[sum(t>=a for a in LU)-1] if t>=2 else -.2,-.10*mv+.05*bk),bulge=True,Y=hop);u=snap(t,[(0,0.),(12,.5),(20,1.)],.2);ef=snap(t,[(0,0.),(14,.5),(22,1.)],.3);bx,by=1330.,1190.;k=2.15
     CH.crumbck(c,bx-372,by-500+200*u,196,-.1);CH.fback(c,bx,by+20*u,k,5.8,0,cook=False,still=.28+.42*ef,arms=lambda sg:((-126,-150+93*u),.5,'fist') if sg<0 else ((104,-40+10*u),0.))
     lens(c,fr,WARM,.62);return fr.arr()
 def mf_(c,t=0,op=.5,lid=.2,look=(0,.2),sw=0.,pup=1.,y=-250,bag=1.,snarl=1.,sl=52.):
@@ -225,14 +226,24 @@ def f5_back(t):
     CH.fback(c,bx,by,2.2,5.8,0,cook=False,capp=False,still=.62+.16*q,arms=0);c.restore();c.restore()
     lens(c,fr,NIGHT,.72);return fr.arr()
 def f1_snout(t):
-    """t: 0..22. Beside the sleeper's head. It fills half the room, and breathes. Far off in the moonlight somebody very small, with a hook"""
-    from poses import P as PO,blend
+    """t: 6..32. Beside the sleeper's head. It fills half the room. Far off in the moonlight somebody very small, with a hook. A step. Smack, says the mouth. Nobody has taken a step"""
     from fishing import hook
-    v=sin(t*.14);cam=Cam((640,95,-2360),(1760,235,-1150),1190,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);X=2090-8.*t;Z=-1360.;q=.5+.5*sin(t*.52+1.)
-    b=dict(btn=0,hide='ck',mouth='flat',look=(.9,-.1),eye=(1.,1.),earN=(-.5,.4,1.),earF=(.35,.3,1.),hF=(150+44*q,-34,'fist',.3));b=blend(b,PO['creep'],1.,keep=('hF','btn','hide'));b.update(sy=.50+.16*(1-q),sx=1.04+.34*q,bend=.50+.18*(1-q),hN=(46+34*q,-4,'flat',.1),hF=(150+44*q,-40,'fist',.3),fN=(-84-40*q,-2,.5),fF=(-44-34*q,-1,.4),eye=(1.,1.),look=(.9,-.1));b.pop('up',0)
-    blot(c,cam,X,Z,170,50,'#0C0B14',.5)
-    with stand(c,cam,X,Z,k=.3,tint=NT): fluff(c,0,0,1.22,4.6,-1,seed=1,**b);hook(c,-(150+44*q)*1.22-8,-62,.2,1.2)
-    with nlayer(c): c.save();c.translate(-150,760-16*v);c.scale(2.9,2.9*(1+.02*v));HEADS['34'](Pen(c,6.4/2.9,None,1),{**VB,'lid':(1.,1.),'lida':(0,0),'look':(0,0),'jaw':.16+.10*max(0,v),'snarl':0.,'roll':t*.002},0,0,.04-.02*v);c.restore()
+    cam=Cam((640,95,-2360),(1760,235,-1150),1190,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);Z=-1360.
+    ph='low' if t<9 else 'up' if t<12 else 'plant' if t<15 else 'up2' if t<17 else 'ice' if t<25 else 'plant2'
+    X={'low':2070.,'up':2040.,'plant':1960.,'up2':1930.,'ice':1930.,'plant2':1850.}[ph];jaw=(.20,.44,.52,.06,.30,.05,.16)[t-17] if 17<=t<24 else .16
+    b=dict(low=dict(sy=.74,sx=1.10,bend=.30,lean=.12,fN=(-50,0,0.),fF=(44,0,0.),hN=(-96,-40,'rest',.2),hF=(150,-60,'fist',.2),earN=(-.9,.5,1.),earF=(-.5,.5,1.)),
+        up=dict(sy=1.02,sx=.92,bend=.18,lean=.04,fN=(66,-74,-.5),fF=(6,0,0.),hN=(-104,-92,'open',.3),hF=(146,-96,'fist',.1),earN=(-.45,.3,1.05),earF=(-.1,.3,1.05)),
+        plant=dict(sy=.76,sx=1.12,bend=.32,lean=.20,fN=(92,0,0.),fF=(-24,0,0.),hN=(-110,-46,'rest',.2),hF=(156,-52,'fist',.2),earN=(-1.05,.5,1.),earF=(-.7,.5,1.)),
+        up2=dict(sy=1.02,sx=.92,bend=.18,lean=.04,fF=(74,-78,-.5),fN=(6,0,0.),hN=(-104,-92,'open',.3),hF=(146,-96,'fist',.1),earN=(-.45,.3,1.05),earF=(-.1,.3,1.05)),
+        ice=dict(sy=1.14,sx=.84,bend=0.,lean=-.06,fF=(74,-78,-.5),fN=(6,0,0.),hN=(-112,-140,'open',.5),hF=(136,-120,'fist',.0),earN=(-.12,.0,1.14),earF=(.08,.0,1.14)),
+        plant2=dict(sy=.76,sx=1.12,bend=.32,lean=.20,fF=(92,0,0.),fN=(-24,0,0.),hN=(-110,-46,'rest',.2),hF=(156,-52,'fist',.2),earN=(-1.05,.5,1.),earF=(-.7,.5,1.)))[ph]
+    ic=ph=='ice';b.update(btn=0,hide='ck',mouth='grit' if ic else 'flat',look=(.9,-.1),eye=(1.28,1.28) if ic else (1.,1.),pup=.5 if ic else 1.,turn=None);b.pop('turn')
+    if ic and t in(18,20): b['lean']+=.02
+    blot(c,cam,X,Z,150 if ph[:2]!='up' else 110,46,'#0C0B14',.5)
+    with stand(c,cam,X,Z,k=.3,tint=NT): fluff(c,0,0,1.42,4.8,-1,seed=1,**b);hook(c,-b['hF'][0]*1.42*b['sx']-8,(b['hF'][1]-20)*1.42,.2,1.3)
+    dz=10 if t in(18,19) else 0
+    with nlayer(c): c.save();c.translate(-150,760-dz);c.scale(2.9,2.9);HEADS['34'](Pen(c,6.4/2.9,None,1),{**VB,'lid':(1.,1.),'lida':(0,0),'look':(0,0),'jaw':jaw,'snarl':0.,'roll':0.},0,0,.04-.02*(dz>0));c.restore()
+    if t in(20,21,22): [dash(c,900+cos(a)*150,760+sin(a)*110,900+cos(a)*230,760+sin(a)*170,9,'#C9D3EA',.8) for a in(-.6,-.1,.4)]
     lens(c,fr,NIGHT,.72);return fr.arr()
 # ------------------------------------------------------------------ the snow
 def falling(c,t,n=46,seed=5,a=.8,big=1.):
@@ -838,14 +849,14 @@ def l5_who(t):
     """t: 0..44. It has turned round: who's there? We stand where nobody stands. And behind it somebody very small would like to know that too"""
     from shots3 import front
     cam=Cam((1180,330,-2560),(1330,290,-900),1240,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True)
-    lostreal(c,cam,[('knight',2350,-820,1.),('die',2150,-1250,1.),('coin',900,-1300,1.),('coin',1900,-1120,1.),('domino',640,-800,1.)])
+    lostreal(c,cam,[('knight',2560,-820,1.),('die',2420,-1120,1.),('coin',900,-1300,1.),('coin',1900,-960,1.),('domino',1610,-900,1.),('duck',700,-900,1.)])
     # Fluff, behind the knight, as flat as he can, one arm out: come here. And when it looks down: lint
     ph=0 if t<9 else 1 if t<20 else 2 if t<31 else 3;hX,hZ=2190.,-1210.;blot(c,cam,hX,hZ,150,54,'#4A4460',.5)
     from light import hero as LH_,lump as LL_,EA,EB,EL
     with stand(c,cam,hX,hZ,k=.35,tint=NT):
         if ph==3 and t<40: LL_(c,0,0,1.5,4.8,1.)
         else:
-            pop=t>=40;LH_(c,0,0,1.42*(1. if not pop else 1.),4.8,1,(EA,EB,EL),mouth='grit',m=.8,look=(-.9,.25) if not pop else (-.9,-.3),eye=(1.15,1.15),pup=.6,sy=(.80,.72,.84,.62)[ph],sx=(1.06,1.12,1.02,1.16)[ph],lean=(-.10,-.26,-.18,0.)[ph],earF=(-.35-.3*(ph==1),.5,1.),hN=((-130,-56),(-196,-40),(-168,-84),(-98,-30))[ph]+('open',.1),hF=(110,-20,'flat',-.1),eN=.4,eF=-.8)
+            pop=t>=41;LH_(c,0,0,1.42*(1. if not pop else 1.),4.8,1,(EA,EB,EL),mouth='grit',m=.8,look=(-.9,.25) if not pop else (-.9,-.3),eye=(1.15,1.15),pup=.6,sy=(.80,.72,.84,.62)[ph],sx=(1.06,1.12,1.02,1.16)[ph],lean=(-.10,-.26,-.18,0.)[ph],earF=(-.35-.3*(ph==1),.5,1.),hN=((-130,-56),(-196,-40),(-168,-84),(-98,-30))[ph]+('open',.1),hF=(110,-20,'flat',-.1),eN=.4,eF=-.8)
     # Button, far behind. Leans to the left, to the right, stands on tiptoe
     ln=snap(t,[(0,0.),(9,-.34),(20,.38),(31,0.)],.18);tp=snap(t,[(0,0.),(31,1.),(38,0.)],.2);bX,bZ=1830.,-1290.;blot(c,cam,bX,bZ,70,28,'#4A4460',.5)
     with stand(c,cam,bX,bZ,Y=16*tp,k=.35,tint=NT): mote(c,0,0,2.15,4.8,1,seed=2,eye=(1.15,1.15) if t not in(17,18) else (.05,.05),look=(-.8,-.35),tuft=(.15-.9*ln,.45,1.1+.12*tp),lean=ln,hN=(-30,-24-20*tp),hF=(32,-24-20*tp),sy=1+.12*tp)

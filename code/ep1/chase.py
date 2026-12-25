@@ -381,7 +381,7 @@ def c5(t):
 # ------------------------------------------------------------------ 6: pop
 def c6(t):
     """only one thing holds on outside"""
-    PT=46;fr=Frame(WARM.wall2);c=fr.c;k=shk(t,KF(t,[(0,2.),(PT-1,7.)]) if t<PT else 26*math.exp(-(t-PT)*.5));c.save();z=1+.0016*t;c.translate(960+k[0],540+k[1]);c.scale(z,z);c.translate(-960,-540)
+    PT=46;fr=Frame(WARM.wall2);c=fr.c;k=shk(t,KF(t,[(0,2.),(PT-1,7.)]) if t<PT else 26*math.exp(-(t-PT)*.5));c.save();z=1.02 if t<18 else 1.10 if t<34 else 1.20;c.translate(960+k[0],540+k[1]);c.scale(z,z);c.translate(-960,-540)
     for i in range(12): c.drawRect(skia.Rect(-100+i*190,-100,-10+i*190,760),fillp(WARM.wall))
     c.drawPath(topath(np.array([(-100,742),(2100,742),(2100,1200),(-100,1200)])),fillp('#8A5638'));Pen(c,5.).stroke(np.array([(-100,742),(2100,742)]),5.,False,col=WARM.line)
     for i in range(16): u=((t*.10+hs(i,3))%1);y=70+960*hs(i,1);x=1250-1500*u;dash(c,x,y,x-220-120*hs(i,2),y+(560-y)*.06,8,a=.7)
@@ -521,7 +521,7 @@ def c10(t):
 # ------------------------------------------------------------------ 11: down
 def c11(t):
     """one swallow. It goes down the neck, through the machine, and drops into the bag. Plop. There it sits"""
-    PL=36;cam=KF(t,[(0,(2640,590,1.55)),(10,(2620,560,1.55),'io'),(24,(2450,670,1.95),'io'),(PL-2,(2235,640,2.75),'io'),(80,(2228,640,2.95))]);cam=shake(cam,t,6*math.exp(-(t-PL)*.4) if t>=PL else 1.5 if 24<=t<PL else 0);fr,c=dbeg(cam);w=LW*.9
+    PL=36;cam=(2790,455,2.35) if t<11 else (2500,640,1.75) if t<PL-4 else KF(t,[(PL-4,(2500,640,1.75)),(PL-1,(2235,640,2.85)),(90,(2235,640,2.85))]);cam=shake(cam,t,6*math.exp(-(t-PL)*.4) if t>=PL else 1.5 if 24<=t<PL else 0);fr,c=dbeg(cam);w=LW*.9
     H=KF(t,[(0,(176,-226,.0)),(5,(150,-318,-.34),'io'),(9,(146,-326,-.38)),(13,(176,-262,.10),'in'),(17,(170,-272,.05),'out'),(90,(170,-272,.05))]);bl=KF(t,[(8,1.06),(12,.86,'in'),(24,-.05,'lin')]) if 6<=t<25 else None
     k=dict(hd='34',hx=H[0],hy=H[1],hr=H[2],lips=('puff',KF(t,[(0,0.),(3,1.,'out'),(9,1.05),(12,0.,'in'),(60,0.)])) if t<12 else ('sag',KF(t,[(12,.9),(20,.0,'io'),(60,0.)])),look=(.3,-.6) if t<10 else (.6,.2),lid=(.42,.42) if t<8 else (.96,.96) if t<16 else (.40,.40),lida=(0,0),jaw=.0,bag=.62,pole=.05,tail=TAILR,snarl=0.,bulge=bl)
     if 23<=t<PL-2: j=1 if t%2 else -1;k.update(sx=1+.05*j,sy=1-.05*j,lean=.02*j)                 # rattle, rattle
@@ -535,7 +535,7 @@ def c11(t):
     return dend(fr,cam,t)
 def c12(t):
     """he has seen it"""
-    cam=(3150,842,KF(t,[(0,2.55),(40,2.75)]));fr,c=dbeg(cam);x,y=3198.,958.;q=fs(958.)*.98;w=LW*.85;fringe(c,cam,SX0,0.,t);d=KF(t,[(0,0.),(10,0.),(17,1.,'io'),(50,1.)])
+    cam=(3150,842,2.65);fr,c=dbeg(cam);x,y=3198.,958.;q=fs(958.)*.98;w=LW*.85;fringe(c,cam,SX0,0.,t);d=KF(t,[(0,0.),(10,0.),(17,1.,'io'),(50,1.)])
     b=dict(btn=0,mouth='o' if t<10 else 'wobble',m=.55 if t<10 else .7,look=KF(t,[(0,(.65,-.80)),(9,(.65,-.80)),(12,(.80,-.62),'io'),(50,(.80,-.62))]),eye=(bl_(t,9)*1.1,)*2,pup=.5,sy=.62+.10*d,sx=1.17-.06*d,lean=.12-.03*d,bend=.08,earN=(-.25-.95*d,.1+.8*d,1.08),earF=(.15+.75*d,.1+.8*d,1.08),hN=(20,-8,'flat',.1),hF=(204-34*d,-44+34*d,'open',-.1),eN=.5,eF=.35,thread=t*.07,fN=(-46,0,0.),fF=(6,-3,0.),turn=1.15,nod=.30,brow=(.12*d,.12*d),browa=(-.32,.28))
     shadow(c,x+4,y+4,170*q,15,a=.42);fluff(c,x,y,q,w,-1,seed=(t//6)%3,**b);return dend(fr,cam,t)
 # ------------------------------------------------------------------ 13: a fair offer
@@ -544,6 +544,7 @@ def c13(t):
     """my button, there. Your cookie, here. It looks at the cookie. It has nothing against cookies"""
     if 14<=t<36: from looks import c13_front;return c13_front(t-14)
     if 48<=t<88: return offer(t-48)                          # over its snout, down on him
+    if t>=88: from looks_b import c13_no;return c13_no(t-88)    # thank you, no
     cam=cuts(t,[(0,(2850,640,1.10),(2850,642,1.12)),(48,(3010,590,1.46),(3014,594,1.54)),(88,(2850,650,1.12),(2850,652,1.14))]);fr,c=dbeg(cam);q=fs(FY10);y=FY10;x=KF(t,[(0,3560.),(10,FX10,'out')])
     k=dict(hd='34',hx=200,hy=-280+3*sin(t*.2),hr=.05,look=(.9,.10),lid=(.40,.40),lida=(0,0),pup=.85,jaw=.03,bag=.64+.03*sin(t*.2),pole=.05,tail=TAILR,snarl=0.,inside=(BMP,))
     if 14<=t<36: k.update(look=(.85,.25),lid=(.24,.24))
@@ -576,10 +577,10 @@ def c13(t):
 def c14(t):
     if 16<=t<46: from looks import c14_away;return c14_away(t-16)
     if t<46:
-        cam=(2560,600,.84);fr,c=dbeg(cam);X=MX10-(KF(t,[(0,0.),(8,60.,'in'),(46,1330.,'lin')]));k=dict(hd='side',hx=230,hy=-215+4*abs(sin(t*.35)),hr=-.02,look=(.6,.2),lid=(.44,.44),lida=(0,0),jaw=.04,bag=.74+.03*sin(t*.3),bagsway=.08*sin(t*.35),pole=.12,wheel=t*.6,inside=(BMP,),tail=[(-420,-400),(-700,-160),(-1100,-20),(-2000,-10)]);mon(c,X,MY10,ms(MY10),-1,0,w=4.6,**k)
+        cam=(2560,600,.84);fr,c=dbeg(cam);from looks import snap;gx_=snap(t,[(0,40.),(1,190.),(9,400.)],.06);mv=max([0]+[(.5,1.,.5,.2)[t-a] for a in(1,9) if 0<=t-a<4]);X=MX10-gx_;k=dict(hd='side',hx=230+34*mv,hy=-215+16*mv,hr=-.02+.10*mv,look=(.6,.2),lid=(.44,.44),lida=(0,0),jaw=.04,bag=.74,bagsway=-.34*mv+.10*(t in(5,6,13,14)),pole=.12+.22*mv,wheel=gx_*.02,inside=(BMP,),tail=[(-420,-400),(-700,-160),(-1100,-20),(-2000,-10)]);mon(c,X,MY10,ms(MY10),-1,0,w=4.6,**k)
         q=fs(FY10);x,y=FX10,FY10;b=dict(btn=0,mouth='flat',look=(.95,-.1),eye=(bl_(t,20),)*2,pup=.75,hN=(152,-104,'flat',-.2),hF=(186,-114,'flat',-.3),eN=.6,eF=-.4,over='F',lean=.09,earN=(-1.15,.9,1.),earF=(1.0,.9,1.),thread=t*.05);fringe(c,cam,SX0,0.,t);shadow(c,x+4,y+2,150*q/1.3,15,a=.42);fluff(c,x,y,q,LW,-1,seed=(t//8)%3,**b);cp=(x-208*q,y-146*q);crumbck(c,cp[0],cp[1],90*q/BS,-.05);[Pen(c,LW*.9).shape(ellp(cp[0]+sg*62*q,cp[1]+46*q,17*q,15*q),FU) for sg in(-1,1)]
         return dend(fr,cam,t)
-    t-=46;cam=KF(t,[(0,(3350,742,2.0)),(64,(3364,752,2.2))]);fr,c=dbeg(cam);w=LW*.95;q=fs(FY10);x,y=FX10,FY10;fringe(c,cam,SX0,0.,t);u=KF(t,[(0,0.),(6,0.),(18,1.,'in')]);z=math.exp(-(t-18)*.4)*cos((t-18)*1.3) if t>=18 else 0.
+    t-=46;cam=(3356,746,2.1);fr,c=dbeg(cam);w=LW*.95;q=fs(FY10);x,y=FX10,FY10;fringe(c,cam,SX0,0.,t);u=KF(t,[(0,0.),(6,0.),(18,1.,'in')]);z=math.exp(-(t-18)*.4)*cos((t-18)*1.3) if t>=18 else 0.
     b=dict(btn=0,mouth='flat',look=KF(t,[(0,(.95,-.1)),(20,(.9,.2)),(27,(.0,.0),'io'),(31,(-.75,.80),'io'),(70,(-.75,.80))]),eye=(bl_(t,24,48),)*2,pup=.8,hN=(152-60*u,-104+76*u,'flat',.1),hF=(186-60*u,-114+80*u,'rest',.1),eN=.6,eF=-.6,over='F' if u<1 else '',lean=.09*(1-u),bend=KF(t,[(18,0.),(32,.10,'io')]),earN=(-1.15,.9+.15*z,1.),earF=KF(t,[(0,(1.0,.9,1.)),(36,(1.0,.9,1.)),(42,(1.55,1.1,1.),'in')]),brow=(.08,.08),browa=(-.34,.30),thread=t*.09,turn=1.)
     if t>=28: a=KF(t,[(28,(92,-28,.1)),(36,(8,-78,-.9),'io')]);b.update(hN=(a[0]-(10 if t<36 else 0),a[1],'flat',a[2]-1.2),eN=1.1)
     shadow(c,x+4,y+2,150*q/1.3,15,a=.42);cx_=x-(208-20*u)*q;cy_=y-146*q+(146-78)*q*u-5*abs(z)*(t>=18)

@@ -103,14 +103,14 @@ def l3(t):
 # ------------------------------------------------------------------ 4: a very small sound
 ROAR=(36,54)
 def l4(t):
-    cam=KF(t,[(0,(1306,890,3.9)),(30,(1306,884,4.2),'io'),(36,(1306,882,4.2)),(39,(1306,880,4.55),'out'),(54,(1306,880,4.5)),(62,(1306,882,4.4))]);w=LW*.56;fr,c=nbegin(cam,1.);x=KF(t,[(0,1352.),(10,1310.,'io'),(200,1306.)]);ro=ROAR[0]<=t<ROAR[1]
+    cam=(1306,887,4.05) if t<36 else (1306,880,(4.8,4.65,4.55)[min(2,t-36)]);w=LW*.56;fr,c=nbegin(cam,1.);x=KF(t,[(0,1352.),(10,1310.,'io'),(200,1306.)]);ro=ROAR[0]<=t<ROAR[1]
     q=dict(eye=(bl(t,20),)*2,look=KF(t,[(0,(-.6,-.1)),(12,(-.6,-.1)),(17,(-.35,-.98),'io')]),tuft=(.1,.5,1.05),hN=(-30,-22),hF=(32,-22))
     if t<10: a=t*1.05;q.update(fN=(-13+12*sin(a),-8*max(0,cos(a))),fF=(17-12*sin(a),-8*max(0,-cos(a))),up=2*abs(sin(a)))
     if 22<=t<36: u=ez('io',(t-22)/13.);q.update(sy=1+.24*u,sx=1-.06*u,puff=1.5*u,eye=(.5,.5),slant=(.5*u,-.5*u),tuft=(.1-.5*u,.5-.9*u,1.05),hN=(-30-18*u,-22-18*u),hF=(32+18*u,-22-18*u),lean=.10*u)
     if ro: j=sin(t*1.48);q.update(sy=1.06+.03*j,sx=1.10,eye=(1.42,1.42),slant=(.7,-.7),look=(-.2,-.6),tuft=(-.05+.1*j,0.,1.5),hN=(-52,-70+3*j),hF=(56,-72-3*j),lean=-.16,puff=.6,rot=.02*j,fN=(-24,0),fF=(28,-1))
     if t>=54: q.update(hN=(-26,-22),hF=(28,-22),tuft=(.15,.4,1.1),look=(-.35,-.95),lean=.05)                                              # so. What do you say now
     with nlayer(c):
-        things(c);z=.29+.01*sin(t*.16);c.drawPath(hoodshade(1322,930,z,1.15),fillp('#0B0A1C',.42));shadow(c,x+6,G+8,50,8,'#2A2640',.5);mote(c,x,G+8,1.2,w,-1,seed=2,**q)
+        things(c);z=.29;c.drawPath(hoodshade(1322,930,z,1.15),fillp('#0B0A1C',.42));shadow(c,x+6,G+8,50,8,'#2A2640',.5);mote(c,x,G+8,1.2,w,-1,seed=2,**q)
         if ro:
             for i,a in enumerate((-2.75,-2.35,-1.95)): d=62+6*((t//2)%2);dash(c,x+cos(a)*d,G-44+sin(a)*d,x+cos(a)*(d+20),G-44+sin(a)*(d+20),3.4,'#F6F2FA')
     return nend(fr,cam,t,1.,26)
@@ -126,10 +126,10 @@ def l5(t):
     if bk: u=KF(t,[(26,0.),(32,1.,'out'),(62,1.),(70,0.,'in')]);k.update(hd='back',hx=130-50*u,hy=-292-6*u,hr=-.02,nd=-.2,look=KF(t,[(26,(.9,.2)),(38,(.9,.2)),(43,(.4,.95),'io'),(50,(.4,.95)),(55,(.95,-.2),'io')]),lid=(.0,.0),lida=(-.1,-.1),pup=.8,nk=1.2)
     if t>=70: u=KF(t,[(70,0.),(76,1.,'out')]);k.update(hx=150+50*u,hy=-292+30*u,hr=.04+.22*u,look=KF(t,[(70,(-.4,.1)),(76,(.55,.95),'io')]),lid=(.04,.30) if t>=80 else (.05,.05),lida=(-.12,.10),jaw=.06)
     with nlayer(c):
+        things(c,False)
         if t>=70:                                                # he is still there: lint, one eye, and then an arm after it
             X3=1548.;shadow(c,X3,G+2,140,13,'#4A4460',.5)
-            if t<75: lump(c,X3,G,1.12,LW,1.)
-            else: r_=(.4,1.12,.94,1.)[min(3,t-75)];hero(c,X3,G,1.12,LW,1,EAR,mouth='grit',m=.8,look=(-.9,.1),eye=(1.15,1.15),pup=.6,sy=.84,sx=1.06,lean=-.20*r_,earF=(-.45,.5,1.),hN=(-98-94*r_,-36-24*r_,'open',.1),hF=(122,-24,'flat',-.1),eN=.4,eF=-.8)
+            r_=(.3,1.12,.94,1.)[min(3,t-78)] if t>=78 else .0;hero(c,X3,G,1.12,LW,1,EAR,mouth='grit',m=.8,look=(-.9,.1),eye=(1.15,1.15),pup=.6,sy=.84,sx=1.06,lean=-.20*r_,earF=(-.45,.5,1.),hN=(-98-94*r_,-36-24*r_,'open',.1),hF=(122,-24,'flat',-.1),eN=.4,eF=-.8)
         shadow(c,470,962,330,24,'#4A4460',.5);big(c,420,960,1.62,t,**k);q=dict(eye=(bl(t,18,84),)*2,look=(-.5,-.95),tuft=(.12,.45,1.1),hN=(-28,-22),hF=(30,-22));z=KF(t,[(42,0.),(48,1.,'io'),(64,1.),(70,0.,'io')])
         q.update(lean=.34*z,look=(-.5-.4*z,-.95+.75*z),sy=1+.08*z,tuft=(.12+.5*z,.45,1.1));shadow(c,1306,970,50,8,'#4A4460',.5);mote(c,1300,970,1.2,LW,-1,seed=2,**q)       # it also wants to know who's there
     return nend(fr,cam,t,1.,60)
@@ -257,9 +257,9 @@ def l9(t):
 # ------------------------------------------------------------------ 10: thirty years
 def l10(t): return l10_(float(np.interp(t,(0,22,28,36,62),(8,38,46,58,106))))
 def l10_(t):
-    cam=KF(t,[(0,(1660,330,1.25)),(110,(1640,336,1.32))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);lintfall(c,cam,t,26,sp=.6);nair(c,cam,t);fr.end();nvig(c,.5);f=lit_(fr.arr(),[[(2000,-60),(2000,1140),(-60,1140),(-60,960),(900,-60)]])
-    u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(62,.55),(84,1.,'lin'),(200,1.)]);z=1.92+.0012*t
-    fr=over(f,(960,540,1.),lambda c:HU.ringon(c,950,566+4*sin(t*.07),z,u),'#FDF3E6');c=fr.c;lintfall(c,(960,540,1.),t+300,10,seed=4,sp=.5,col='#FFF0DC');return fr.arr()
+    cam=(1650,333,1.29);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);lintfall(c,cam,t,26,sp=.6);nair(c,cam,t);fr.end();nvig(c,.5);f=lit_(fr.arr(),[[(2000,-60),(2000,1140),(-60,1140),(-60,960),(900,-60)]])
+    u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(62,.55),(84,1.,'lin'),(200,1.)]);z=1.96
+    fr=over(f,(960,540,1.),lambda c:HU.ringon(c,950,566,z,u),'#FDF3E6');c=fr.c;lintfall(c,(960,540,1.),t+300,10,seed=4,sp=.5,col='#FFF0DC');return fr.arr()
 # ------------------------------------------------------------------ 11: twice
 ROT_=[-24.]
 PT=[(0,0.),(6,0.),(15,1.,'in'),(17,1.),(23,.52,'out'),(29,1.,'in'),(60,1.),(74,.0,'io'),(90,-.6)]

@@ -258,8 +258,11 @@ def things10(c,t,k):
         else:
             z=math.exp(-(t-54)*.06);ring(c,x,y-14*z,1.1,.7*z*sin((t-54)*.9),4.6,False);ring(c,x,y-14*z,1.1,.7*z*sin((t-54)*.9),4.6,True)
 def e10(t):
+    if 50<=t<98: from looks_b import e10_clumps;return e10_clumps(t-50)   # three clumps, each of them lands
+    return e10_(t)
+def e10_(t,kk=None):
     if t>=98: from acts2 import e10_front;return e10_front(t-98)     # one flake, and it takes its time
-    k=KF(t,[(20,0.),(120,1.)]);k_=shk(t,26*math.exp(-t*.10));cam=cuts(t,[(0,(1540,430,.50),(1512,444,.527)),(98,(400,560,2.05),(404,556,2.16))]);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr,c=nbegin(cam,k)
+    k=0. if kk is None else kk;k_=shk(t,26*math.exp(-t*.10));cam=cuts(t,[(0,(1540,430,.50),(1512,444,.527)),(98,(400,560,2.05),(404,556,2.16))]);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr,c=nbegin(cam,k)
     with nlayer(c):
         rec=math.exp(-t*.09);j=KF(t,[(0,1.15),(10,.9),(18,.06,'io')]);ld=KF(t,[(0,1.),(20,1.),(26,.35,'out'),(200,.35)]);lk=KF(t,[(26,(.2,0.)),(44,(.8,-.4),'io'),(66,(.8,-.4)),(76,(-.9,.3),'io'),(97,(-.9,.3)),(98,(.9,.35)),(103,(.9,.35)),(108,(.5,-.85),'io'),(114,(-.2,-.75)),(120,(.25,-.35)),(124,(0.,-.05)),(131,(0.,-.05)),(134,(.0,-.95),'io'),(200,(.0,-.95))])
         if t>=104: ld=KF(t,[(104,.35),(108,.10,'io'),(123,.10),(125,1.,'in'),(129,1.),(132,.30,'io'),(139,.30),(140,1.),(142,1.),(144,.26),(200,.26)])

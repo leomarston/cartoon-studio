@@ -117,7 +117,9 @@ def grip(P,x,y,s,sg):
 def offer(t):
     """40 frames, over its snout and down. A deep bow, the cookie held out as far as arms go. 14 to 26 it sniffs, 29 it looks at him"""
     from vrumm2 import EN,ENL,END,GU,GUL,GUD,CR
-    sn=max(0.,sin((t-14)*1.6)) if 14<=t<26 else 0.;pull=KF(t,[(12,0.),(15,1.,'out'),(25,1.),(28,0.,'io')]);fr=Frame('#000000');c=fr.c;z=1.02+.0010*t;c.save();c.translate(960,540);c.scale(z,z);c.rotate(-3.2);c.translate(-960,-540)
+    from looks import snap
+    sn=max([0.]+[(.6,1.,.5,.15)[t-a] for a in(15,19,23) if 0<=t-a<4]);pull=snap(t,[(0,0.),(13,1.),(27,0.)],.10);hope=snap(t,[(0,0.),(30,1.)],.16);fr=Frame('#000000');c=fr.c;z=1.04;                       # held out; sniffed at, three times; and hope
+    c.save();c.translate(960,540);c.scale(z,z);c.rotate(-3.2);c.translate(-960,-540)
     # the floor from above, boards run away from us; the rug, the light
     c.drawRect(skia.Rect(-120,-120,2040,1200),fillp(WARM.fl));vx,vy=960.,-1900.;bx=lambda i,y:vx+(i*255-1100)*(y-vy)/(1080.-vy)
     for i in range(-1,11): c.drawPath(topath(np.array([(bx(i,-120),-120),(bx(i+1,-120),-120),(bx(i+1,1200),1200),(bx(i,1200),1200)])),fillp((WARM.fl,WARM.fl3,WARM.fl2)[int(3*hs(i,7))%3]))
@@ -129,24 +131,24 @@ def offer(t):
     # its shadow lies over him already
     c.drawPath(topath(cr([(470,1200),(520,760),(640,430-24*pull),(830,300-30*pull),(1080,300-30*pull),(1290,430-24*pull),(1410,760),(1470,1200)],True)),fillp('#2A1512',.40))
     # ---- he. Rump, tail and feet behind, then the back, then the head on the floor between the arms
-    X,Y=960+5*sin(t*.5)*(t>26),0.;jy=-10*pull+3*sn*9;P=Pen(c,7.,None,1);sh_=1+.012*sin(t*.35)
+    X,Y=960.,0.;jy=-26*pull+27*sn-34*hope;P=Pen(c,7.,None,1);sh_=1.
     c.drawPath(topath(cr([(X+250*cos(a)+20,250+170*sin(a)+20) for a in np.linspace(0,2*pi,24,endpoint=False)],True)),fillp('#2A1512',.42))
     for sg in(-1,1): P.shape([(X+sg*120,120),(X+sg*150,66),(X+sg*196,56),(X+sg*230,92),(X+sg*232,150),(X+sg*196,192),(X+sg*140,186)],LI);[P.line([(X+sg*a,66+b),(X+sg*(a+4),92+b)],5.,(.2,.5)) for a,b in((178,0),(202,12))]
     B=fur(P,c,[(X-180,330),(X-206,240,.19),(X-190,140,-.30),(X-116,70,.18),(X,46,.17),(X+116,70,.19),(X+186,140,-.32),(X+206,240,.18),(X+180,330,.16),(X+60,392,.05),(X-60,392,.05)],.12,d=(-34,-26),rim=(7,9));[tick(P,X+a,b,1.5,r) for a,b,r in((-110,170,.2),(90,150,-.2),(130,250,.4),(-140,270,0.),(10,120,.1))]
     P.shape([(X-34,96),(X-46,60),(X-30,30),(X-10,8,0),(X+10,30),(X+40,34),(X+50,66),(X+34,98),(X,108)],LI)
     # ears: laid back and down, as low as he can get
     for sg in(-1,1):
-        w_=8*sin(t*.4+sg)-22*pull;P.shape([(X+sg*70,360),(X+sg*150,300+w_*.3),(X+sg*262,286+w_*.7),(X+sg*372,318+w_),(X+sg*452,392+w_,0),(X+sg*350,398+w_*.7),(X+sg*220,400+w_*.4),(X+sg*110,420)],FU);P.fill([(X+sg*130,352+w_*.2),(X+sg*250,318+w_*.6),(X+sg*352,342+w_*.9),(X+sg*430,384+w_),(X+sg*330,380+w_*.7),(X+sg*200,382+w_*.3)],PK)
+        w_=-22*pull-120*hope;P.shape([(X+sg*70,360),(X+sg*150,300+w_*.3),(X+sg*262,286+w_*.7),(X+sg*372,318+w_),(X+sg*452,392+w_,0),(X+sg*350,398+w_*.7),(X+sg*220,400+w_*.4),(X+sg*110,420)],FU);P.fill([(X+sg*130,352+w_*.2),(X+sg*250,318+w_*.6),(X+sg*352,342+w_*.9),(X+sg*430,384+w_),(X+sg*330,380+w_*.7),(X+sg*200,382+w_*.3)],PK)
     # arms, past the head, straight out to us
     cx,cy=X,704+jy;R=176
     for sg in(-1,1): P.tube([(X+sg*150,372),(X+sg*214,470),(cx+sg*(R+22),cy-34)],(62,60,58),FU,ends=(False,False))
     H=fur(P,c,[(X-150,520),(X-190,452,-.30),(X-176,382,.20),(X-140,330,.18),(X-70,298,.15),(X,288,.12),(X+70,298,.15),(X+140,330,.18),(X+176,382,.20),(X+190,452,-.30),(X+150,520,.20),(X+60,574,.12),(X-60,574,.12)],.12,d=(-24,-18),rim=(6,8))
     P.fill([(X-112,300),(X-60,268),(X,258),(X+60,268),(X+112,300),(X+104,336),(X+40,330),(X-40,330),(X-104,336)],FU);[tick(P,X+a,b,1.3,q) for a,b,q in((-104,306,.5),(-66,280,.2),(66,282,-.2),(108,308,-.6))]          # no line between head and back: it's one piece of lint
-    up_=KF(t,[(0,(.0,.30)),(26,(.0,.30)),(29,(.0,-.20),'io'),(40,(.0,-.20))]);eyes2(P,c,X,436,1.42,up_,(1.,1.) if t not in(8,9,31,32) else (.05,.05),1.);muzzle(P,c,X,528,1.10,.84,0.,True)
+    up_=snap(t,[(0,(.0,.30)),(13,(.0,.62)),(28,(.0,-.24))],.1);eyes2(P,c,X,436,1.42,up_,(1.,1.) if t not in(8,9,31,32) else (.05,.05),1.);muzzle(P,c,X,528,1.10,.84,0.,True)
     c.save();c.translate(X-4,330);c.scale(1.5,1.5);c.translate(-X,-330);CP=Pen(c,4.6);n=13;CP.shape([(X+q*cos(a),318+q*.66*sin(a),0) if i%2 else (X+(q+7)*cos(a),318+(q+7)*.66*sin(a)) for i in range(2*n) for a,q in((i*pi/n,44),)],CA);CP.shape([(X+31*cos(a),311+18*sin(a)) for a in np.linspace(0,2*pi,16,endpoint=False)],CAL,3.6);c.restore()
     # the button isn't there. A hole, two threads
-    P.fill([(X-150+24*cos(a),470+19*sin(a)) for a in np.linspace(0,2*pi,12,endpoint=False)],FUD);[P.line([(X-150+q,470),(X-158+q*2,494+4*sin(t*.3+q)),(X-150+q*3,520)],5.,(0,.4),'#C9A24A') for q in(-7,7)]
-    cookie(c,cx,cy,R,.3+.03*sin(t*.5)*(t<14)+.05*sn,8.,.93)
+    P.fill([(X-150+24*cos(a),470+19*sin(a)) for a in np.linspace(0,2*pi,12,endpoint=False)],FUD);[P.line([(X-150+q,470),(X-158+q*2,494),(X-150+q*3,520)],5.,(0,.4),'#C9A24A') for q in(-7,7)]
+    cookie(c,cx,cy,R,.3+.05*sn,8.,.93)
     P=Pen(c,7.);[grip(P,cx+sg*(R+6),cy-20,1.35,sg) for sg in(-1,1)]
     # it smells good. That much one can say
     tipy=880-44*pull-10*sn
@@ -158,7 +160,7 @@ def offer(t):
     P.shape([(560,1240,0),(600,1080),(700,960),(820,890),(960,872),(1100,890),(1220,960),(1320,1080),(1360,1240,0)],'#2B2732')
     for i in range(9): a=-2.55+i*.245;x,y=960+330*cos(a)*.98,1080+214*sin(a);P.shape([(x-20,y+16,0),(x-12+20*cos(a),y-10+12*sin(a)),(x+36*cos(a),y+30*sin(a),0),(x+14+20*cos(a),y-6+12*sin(a)),(x+22,y+16,0)],CR,5.)
     Q=P.shape([(600,1240,0),(640,1090),(740,980),(850,922),(960,906),(1070,922),(1180,980),(1280,1090),(1320,1240,0)],EK);B=topath(Q);q=skia.Op(B,shift(B,0,16),skia.kDifference_PathOp);c.drawPath(q,fillp('#6FB0A6',.75));P.line([(960,930),(956,1000),(960,1100)],6.,(.3,.3),EKD);[P.line([(960+sg*70,980),(960+sg*120,1010),(960+sg*150,1060)],7.,(.4,.5)) for sg in(-1,1)]
-    tl=KF(t,[(26,0.),(29,1.,'io'),(40,1.)])
+    tl=snap(t,[(0,0.),(28,1.)],.14)
     for sg,r in((-1,168),(1,150)):
         x,y=960+sg*(330-16*tl),1010-26*tl-(10 if sg<0 else 0);P.shape([(x-48,y+60,0),(x+48,y+60,0),(x+70-sg*30,1240,0),(x-70-sg*30,1240,0)],GUD);P.shape([(x+r*cos(a),y+r*.98*sin(a)) for a in np.linspace(0,2*pi,24,endpoint=False)],GU);P.shape([(x+r*.70*cos(a)+8,y+r*.66*sin(a)+10) for a in np.linspace(0,2*pi,22,endpoint=False)],GUD,6.);E=topath(np.array([(x+r*cos(a),y+r*.98*sin(a)) for a in np.linspace(0,2*pi,40,endpoint=False)]));q=skia.Op(E,shift(E,3,14),skia.kDifference_PathOp);c.drawPath(q,fillp('#F3D14F',.9));[P.line([(x+(q_-1)*34,y+30),(x+(q_-1)*34+3,y+64)],6.,(.2,.2),INK) for q_ in range(3)]
     c.restore();c.restore();vignette(c,WARM,.6);return fr.arr()

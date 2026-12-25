@@ -8,11 +8,11 @@ LW=4.8
 def hook(c,x,y,a=0.,s=1.,w=LW): P=Pen(c,w*.8);X=cr(R_([(0,-26),(8,-20),(9,4),(2,20),(-10,18),(-12,4),(-8,-4)],a,x,y,s),False,6);P.stroke(X,4.2*s+P.w*1.2,False);P.stroke(X,4.2*s,False,col='#D8D2C4')
 def lampclose(t):
     """one lamp. In the glass: the window, and somebody who would rather be a plant"""
-    fr=Frame('#35334B');c=fr.c;z=1.02+.0011*t;c.save();c.translate(960,540);c.scale(z,z);c.translate(-960,-540)
+    fr=Frame('#35334B');c=fr.c;z=1.05;c.save();c.translate(960,540);c.scale(z,z);c.translate(-960,-540)
     for i in range(9): c.drawRect(skia.Rect(-60+i*240,-60,60+i*240,1200),fillp('#3D3B55'))
     for x in(-140,470,1330,1700): c.drawPath(topath(np.array([(x+130,-80),(x+430,-80),(x+210,430),(x-90,430)])),fillp('#5A6582',.75))
     with nlayer(c):
-        P=Pen(c,9.,None,2);cx,cy,R=900.,560.,400.;br=6*sin(t*.10)
+        P=Pen(c,9.,None,2);cx,cy,R=900.,560.,400.;br=0.
         P.shape([(-80,1160,0),(-60,1010+br),(420,940+br),(1000,915+br),(1560,940+br),(1990,1010+br),(2000,1160,0)],EN);[P.line([(1320+q*60,1010+q*18+br),(1420+q*66,985+q*12+br),(1540+q*70,1000+q*14+br)],7.,(.2,.4)) for q in(0,1,2)]
         def lamp(cx,cy,R,op,pl,pr,near):
             P.shape([(cx-R*.40,cy+R*.86),(cx+R*.40,cy+R*.86),(cx+R*.46,cy+R*1.34),(cx-R*.46,cy+R*1.34)],GU);P.shape(ellp(cx,cy,R*1.13,R*1.13,26),GU);P.fill([(cx+cos(a)*R*1.09,cy+sin(a)*R*1.09) for a in np.linspace(.2,2.5,14)]+[(cx+cos(a)*R*.98,cy+sin(a)*R*.98) for a in np.linspace(2.5,.2,14)],GUD);X=P.shape(ellp(cx,cy,R,R,26),LA)
