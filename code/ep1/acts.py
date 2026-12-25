@@ -136,7 +136,12 @@ def a2_search(t):
         k=step(t,[(40,0.),(42,1.12),(44,1.),(50,1.)]);d=step(t,[(40,0.),(50,.55),(52,1.1),(54,1.)]);b=dict(base,mouth='flat',eye=(1.15-.35*d,1.15-.35*d) if t<46 or t>=48 else (.05,.05),pup=1.,hN=(-78+4*d,-60*(1-k)-30-6*d,'rest',.2),hF=(94-6*d,-60*(1-k)-34-6*d,'rest',-.1),eN=.8,eF=-.8,look=(0.-.1*d,.2+.6*d),sy=1.04-.12*k+.0*d-.03*d,sx=.94,earN=(-.2-.60*k,.1+.8*k,1.),earF=(.2+.46*k,.1+.8*k,.98),turn=None if t>=52 else .3,stance=1. if t>=52 else 0.)
         if t>=52: b.pop('fN');b.pop('fF')
     EV=[(4,-60,-110,-1.4),(6,60,-120,1.2),(10,10,-240,.5),(12,-30,-250,-.8),(18,-130,-180,-1.2),(20,-150,-150,-.4),(26,-110,-120,-.9),(28,-96,-100,.3),(33,-110,-170,-1.5),(33,120,-170,1.6),(35,-60,-200,-.7),(35,70,-200,.8),(37,0,-210,.2),(39,-100,-120,-.5),(39,110,-120,.6)]
-    I.flakes(c,[(a,X-x*1.15,FY+y*1.15,-vx,11+4*hs(i,1)) for i,(a,x,y,vx) in enumerate(EV)],t,life=44)
+    for i,(a,x,y,vx) in enumerate(EV):                           # it is lint, but it does fall: up a little, down, one small hop, and it lies
+        u=t-a
+        if 0<=u<24:
+            fx,fy=X-x*1.15-vx*2.6*min(u,16),FY+y*1.15-7.5*u+.95*u*u;fl_=FY+6+22*hs(i,8)
+            if fy>fl_: fy=fl_-(10 if 1<=int(u)%4<3 and u<16 else 0)
+            lintbit(c,fx,fy,(11+4*hs(i,1))*1.15,.5*u*(1 if vx>0 else -1) if fy<fl_-1 else i,3.,i)
     n=sum(t>=a+24 for a,*_ in EV);trail(c,n,X-190,X+200,9)
     cp=None if not 8<=t<16 else step(t-8,[(0,(-30,-236,.0)),(2,(-60,-286,-.5)),(4,(-56,-276,-.4))]);capon=not 8<=t<16
     hin(c,X,w=w,thread=.0,**{**b,'hide':'k' if 0 else 'ck'}) if not capon else hin(c,X,w=w,thread=0.,**{**b,'hide':b.get('hide','k')})
@@ -285,7 +290,7 @@ def e12_pump(t):
 # ================================================================ morning
 def m3_start(t):
     """t 0..20. Out of bed: he doesn't walk, he falls out, and looks up at once"""
-    import morning as MO;cam=(810,668,1.52);w=LWZ(cam)*1.04;fr,c,PL=MO.den(0,cam,things=MO.ALL+('clip','button'),cap_=True);bedback(c);bedfront(c,up=.1);r=jump(t,[(0,560.,870.,120,4,0)],560.);v=t-4
+    import morning as MO;cam=(810,668,1.52);w=LWZ(cam)*1.04;fr,c,PL=MO.den(0,cam,things=MO.ALL+('clip','button'),cap_=True);bedback(c);bedfront(c,up=step(t,[(0,2.3),(2,1.7),(4,.7),(6,-.15),(8,.1)]));r=jump(t,[(0,560.,870.,120,4,0)],560.);v=t-4
     b=dict(MO.SAG,mouth='flat',eye=(.75,.7),look=(.5,-.1),hN=(-100,-40,'rest',.2),hF=(120,-44,'rest',-.1),eN=.8,eF=-.8,hide='ck',earN=(-.45,.9,1.),earF=(.38,.8,.98))
     if t<4: b.update(sy=1.12,sx=.92,lean=.22,hN=(-110,-150,'open',0.),hF=(150,-110,'open',.2),eN=-.5,eF=.4,fN=(-70,20,-.5),fF=(50,22,.2),eye=(.05,.05),earN=(-1.2,.0,1.05),earF=(-.6,.1,1.05),mouth='o',m=.5)
     else: S=step(v,[(0,(.52,1.45)),(2,(.62,1.32)),(4,(1.0,1.0)),(6,(.90,1.08)),(8,(.94,1.05))]);b.update(sy=S[0]*.95,sx=S[1]*1.02,eye=(.05,.05) if v<4 or v in(8,9) else (.75,.7),earN=(1.1,.9,1.) if v<4 else (-.2,.6,1.) if v<6 else (-.55,.9,1.),earF=(1.3,.8,1.) if v<4 else (.5,.6,1.) if v<6 else (.38,.8,.98),look=(.5,-.1) if v<10 else (-.45,-1.),nod=0. if v<10 else .3)
