@@ -90,8 +90,6 @@ def i4(t):
     kx,ky=-40,gy(-40)+8;shadow(c,kx-20,ky+2,96,12,SH,.5);T=lambda q:R_([q],.03,kx,ky,.98)[0];fx_=1;ry=-192+30*sl;ra=-.10+.22*sl*(1 if t<62 else 1)
     c.save();c.translate(2*kx,0);c.scale(-1,1);ring(c,*T((-6,ry-4)),1.03,ra,4.6,False);knight(c,kx,ky,.98,.03);ring(c,*T((-6,ry)),1.03,ra,4.6,True);c.restore()
     bunny(c,x,t,flip=-1,**b)
-    if t>=78:                                                    # a golden spot of light wanders over him
-        u=ez('io',(t-78)/10.);X=430-190*u+6*sin(t*.4);c.save();p=circle(X,-150,34,38);[p:=skia.Op(p,circle(X+q,-150,5,9),skia.kDifference_PathOp) for q in(-10,10)];c.drawPath(p,skia.Paint(AntiAlias=True,Color=C('#F6C65A',.62)));c.restore()
     flakes(c,[(30,190,-150,-.6,9),(66,270,-120,.7,9)],t);return finish(fr,cam,t,30)
 # ------------------------------------------------------------------ 5: up the hill
 def star(c,x,y,r,t,col='#F9E7B0'):
@@ -162,8 +160,8 @@ def i8(t):
     if 30<=t<50: b.update(hN=(-52,-96,'point',.4),eN=1.2)                                                      # here something is missing
     if 50<=t<78: a=KF(t,[(50,(92,-60)),(57,(112,-66),'back'),(78,(112,-66))]);b.update(hF=(a[0],a[1],'point',.25+.04*sin(t*.5)),eF=-.3)
     if 60<=t<92: q.update(look=KF(t,[(60,(.8,-.6)),(66,(.1,.9),'io'),(74,(.1,.9)),(78,(.8,-.6),'io')]),hF=KF(t,[(62,(34,-22)),(68,(16,-34),'io'),(76,(16,-34)),(200,(16,-34))])if t<88 else None,puff=KF(t,[(74,0.),(80,1.3,'back'),(90,.3)]),tuft=(.1,.3,1.15))      # this? mine!
-    if t>=92: a=KF(t,[(92,(110,-50,.2)),(104,(146,-34,.25),'io'),(200,(146,-34,.25))]);b.update(hF=(a[0],a[1],'flat',a[2]),eF=-.5,brow=(.05,.05),browa=(-.35,.35))
-    if t>=106: k=KF(t,[(106,0.),(116,1.,'io')]);q.update(hF=(30+20*k,-24-6*k),hN=(-10+44*k,-22-6*k),lean=.10*k,look=(.8,-.75))
+    if t>=92: a=KF(t,[(92,(104,-44,.1)),(104,(104,-16,-1.2),'io'),(200,(104,-16,-1.2))]);b.update(hF=(a[0],a[1],'flat',a[2]),eF=-.5,brow=(.05,.05),browa=(-.35,.35))
+    if t>=106: k=KF(t,[(106,0.),(116,1.,'io')]);q.update(hF=(30+20*k,-20+7*k),hN=(-10+42*k,-20+9*k),lean=.10*k,look=(.8,-.75))
     bunny(c,FX,t,w=w,**b);small(c,MX2,t,w=w,**q);flakes(c,[(4,FX+146,gy(FX)-118,.9,11),(44,FX-90,gy(FX)-120,-.5,10),(96,FX+60,gy(FX)-170,.5,10),(112,FX-70,gy(FX)-60,-.5,9)],t);return finish(fr,cam,t,30)
 # ------------------------------------------------------------------ 9: he takes it
 def i9(t):
@@ -179,7 +177,7 @@ def i9(t):
     return finish(fr,cam,t,16,front=False)
 # ------------------------------------------------------------------ 10: nobody there any more
 def i10(t):
-    x=MX2;g=gy(x)+5;cam=KF(t,[(0,(1424,-404,2.7)),(150,(1428,-398,3.0))]);fr,c=begin(cam,t,king_=False)
+    x=MX2;g=gy(x)+5;cam=KF(t,[(0,(1424,-404,2.7)),(180,(1430,-396,3.1))]);fr,c=begin(cam,t,king_=False)
     sr=KF(t,[(6,0.),(14,-.16,'io'),(26,-.16),(36,.18,'io'),(48,.18),(54,0.,'io')]);q=dict(button=False,rot=sr,tuft=(.35-1.6*sr+.03*sin(t*.12),.8,1.),sy=1+.012*sin(t*.14))
     if 54<=t<82: k=KF(t,[(54,0.),(60,1.,'io'),(78,1.),(82,0.)]);j=3*sin(t*.8);q.update(hN=(-30+24*k,-22-16*k+j*k),hF=(34-24*k,-22-16*k-j*k),tuft=(.5,1.2,.95))    # feels for it
     f=KF(t,[(84,0.),(98,.30,'io'),(104,.28),(122,1.,'io')]);fl=KF(t,[(110,0.),(128,1.,'io')]);q.update(sy=q['sy']*(1-.52*f),sx=1+.42*f,heap=f,tuft=(q['tuft'][0]+.9*f+.55*fl,q['tuft'][1]+.9*f,1-.15*f) if t>=84 else q['tuft'],sway=1.6*f,fN=(-13-14*f,2*f),fF=(17+14*f,1+2*f))
@@ -188,7 +186,7 @@ def i10(t):
     flakes(c,[(88,x+34,g-30,.35,5),(100,x-40,g-26,-.35,5.5),(116,x+50,g-18,.3,4.5)],t,life=80);return finish(fr,cam,t,14,front=False)
 # ------------------------------------------------------------------ 11: whole again
 def i11(t):
-    cam=KF(t,[(0,(FX+46,-478,1.95)),(70,(FX+50,-478,2.0)),(100,(FX+80,-476,1.86),'io'),(112,(FX+80,-476,1.88)),(136,(FX+34,-468,2.55),'io'),(160,(FX+34,-468,2.62))]);fr,c=begin(cam,t,king_=False);on=t>=52;pl=KF(t,[(51,0.),(54,1.3,'out'),(58,.8),(62,1.05),(66,1.)]) if on else 0.
+    cam=cuts(t,[(0,(FX+66,-470,1.95),(FX+70,-470,2.05)),(72,(640,-1010,.40),(660,-1000,.41)),(110,(FX+60,-468,2.1),(FX+44,-466,2.75))]);wide=72<=t<110;fr,c=begin(cam,t,king_=wide);on=t>=52;pl=KF(t,[(51,0.),(54,1.3,'out'),(58,.8),(62,1.05),(66,1.)]) if on else 0.
     b=dict(btn=19. if on else 0,sx=.90+.10*pl,sy=1+.012*sin(t*.12)+.06*max(0,pl-1),mouth='flat',eye=(bl(t,20,88),)*2,look=(.55,.3),earN=(-.5,.5,1.),earF=(.36,.4,1.),hN=(-98,-36,'rest',.2),hF=(112,-104,'fist',-.3),eN=.8,eF=-.7);g=gy(FX)+5
     if t<52:
         ru=KF(t,[(22,0.),(26,1.,'io'),(40,1.),(44,0.)]);bx_,by_=KF(t,[(0,(118,-130)),(8,(108,-120),'io'),(20,(108,-120)),(26,(44,-54),'io'),(40,(44,-54)),(46,(-10,-108),'io'),(50,(-32,-104)),(200,(-32,-104))]);bx_+=9*sin(t*1.1)*ru;by_+=5*cos(t*1.1)*ru;b.update(hF=(bx_+30,by_+18,'fist',2.4 if t>22 else 2.0),eF=-.9,over='F',look=(.45,.35) if t<22 else (.0,.8) if t<42 else (-.5,.7),mouth='o' if 10<t<20 else 'flat',m=.45,puff=.9 if 8<t<12 else 0.)
@@ -196,10 +194,12 @@ def i11(t):
     bw=KF(t,[(74,0.),(82,1.,'io'),(92,1.),(100,0.,'io')])
     if bw>0: b.update(bend=.60*bw,look=(.5,.45+.4*bw),eye=(1-.95*bw if bw>.6 else 1.,)*2,hN=(-98+112*bw,-36-34*bw,'flat',.2),hF=(120+24*bw,-40-14*bw,'open',.2*bw),earN=(-.28+.9*bw,.3+.6*bw,1.),earF=(.20+.85*bw,.2+.6*bw,1.))
     if t>=100: w_=ez('io',(t-118)/14.);b.update(look=(.9,.55),earN=(-.28-.7*w_,.2+.8*w_,1.),earF=(.20+.55*w_,.2+.8*w_,1.),mouth='smile' if t<122 else 'flat',lid=(.22*w_,)*2,lida=(-.12*w_,)*2,brow=(.02,.02),browa=(-.3*w_,.3*w_))
-    bunny(c,FX,t,w=lwz(cam),**b)
+    if wide: b.update(btn=26.)
+    small(c,MX2,t,y=gy(MX2)+3,w=lwz(cam)*(1. if not wide else 1.6),button=False,sy=.48,sx=1.42,heap=1.,fN=(-27,2),fF=(31,3),tuft=(1.8,1.7,.85))
+    bunny(c,FX,t,w=lwz(cam)*(1. if not wide else 1.6),**b)
     if t<52: P=Pen(c,3.4);button(P,FX+bx_,g+by_,19.,.4+.1*sin(t*.3),None,w=3.4)
     if 52<=t<58: [dash(c,FX-32+cos(a)*46,g-104+sin(a)*46,FX-32+cos(a)*(74+6*(t-52)),g-104+sin(a)*(74+6*(t-52)),6,'#F6E3A8') for a in np.linspace(0,2*pi,9)[:-1]]
-    return finish(fr,cam,t,26)
+    return finish(fr,cam,t,26 if not wide else 90)
 # ------------------------------------------------------------------ 12: he gives it back
 def i12(t):
     cam=cuts(t,[(0,(1370,-440,1.86),(1372,-438,1.92)),(27,(1300,-442,2.7),(1302,-440,2.8)),(56,(1384,-420,2.2),(1390,-416,2.3)),(88,(1424,-390,3.3),(1426,-390,3.5)),(135,(1374,-438,1.90),(1378,-430,2.10))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);X=FX+KF(t,[(0,0.),(14,44.,'io'),(200,44.)]);g=gy(X)+5;mg=gy(MX2)+5;off=t>=52;kn=KF(t,[(12,0.),(24,1.,'io'),(136,1.),(148,.35,'io')])
@@ -207,10 +207,11 @@ def i12(t):
     if t<14: b.update(walk(t,.5,16,30));b['hF']=(116,-40,'rest',0.)
     if 28<=t<42: b['look']=(-.35,.75)                              # looks at his button
     bx,by=MX2-X-5,-22.
-    if 40<=t<52: a=KF(t,[(40,(112,-40)),(48,(-6,-92),'io'),(52,(-8,-94))]);b.update(hF=(a[0],a[1],'fist',2.4),eF=-.9,over='F',look=(-.35,.75))
-    if 52<=t<90: a=KF(t,[(52,(-8,-94)),(58,(60,-120),'out'),(72,(bx-34,by-12),'io'),(78,(bx-32,by-8)),(84,(bx-32,by-8)),(90,(120,-34),'io')]);b.update(hF=(a[0],a[1],'flat' if t>64 else 'fist',.35),eF=-.7,over='F' if t<62 else '',look=(.5,.6))
-    if t>=90: b.update(look=(.8,.7),lid=KF(t,[(100,(.15,.15)),(106,(0.,0.))]),brow=KF(t,[(100,(.03,.03)),(106,(.4,.4),'out'),(140,(.1,.1))]),earN=KF(t,[(104,(-1.0,1.0,1.)),(112,(-.42,.2,1.05),'back')]),earF=KF(t,[(104,(.8,1.0,1.)),(112,(.26,.2,1.05),'back')]))
-    if t>=88 and t<172: b['hF']=KF(t,[(88,(118,-34,'rest',.2)),(200,(118,-34,'rest',.2))]) if 0 else (96+10*max(0,1-(t-88)/8.),-28,'rest',.1);b['eF']=-.8
+    B=KF(t,[(52,(-34.,-104.)),(59,(34.,-88.),'io'),(63,(44.,-80.)),(74,(bx-2.,by-6.),'io'),(200,(bx-2.,by-6.))])
+    if 40<=t<68: a=KF(t,[(40,(-98,-34)),(47,(-54,-96),'io'),(52,(-52,-100)),(59,(16,-82),'io'),(61,(16,-82)),(68,(-98,-34),'io')]);b.update(hN=(a[0],a[1],'fist',-.4),eN=.9,look=(-.35,.6) if t<54 else (.4,.6))
+    if 52<=t<106: a=KF(t,[(52,(120,-34)),(59,(62,-78),'io'),(63,(70,-72)),(74,(bx-30,by-4),'io'),(99,(bx-30,by-4+.6*sin(t*1.7))),(106,(96,-28),'io')]);b.update(hF=(a[0],a[1],'fist' if t<69 else 'flat' if t<102 else 'rest',2.3 if t<69 else -1.25 if t<102 else .1),eF=-.9 if t<69 else -.5,over='F' if t<70 else '',look=b['look'] if t<62 else (.6,.7))
+    if t>=90: b.update(look=(.6,.75) if t<98 else (.8,.7),lid=KF(t,[(100,(.15,.15)),(106,(0.,0.))]),brow=KF(t,[(100,(.03,.03)),(106,(.4,.4),'out'),(140,(.1,.1))]),earN=KF(t,[(104,(-1.0,1.0,1.)),(112,(-.42,.2,1.05),'back')]),earF=KF(t,[(104,(.8,1.0,1.)),(112,(.26,.2,1.05),'back')]))
+    if t>=106 and t<172: b['hF']=(96,-28,'rest',.1);b['eF']=-.8
     if t>=118: b.update(mouth='smile')
     if t>=150: b.update(mouth='laugh',m=.6,eye=(.05,.05),sy=1+.03*sin(t*.7),bend=.10)
     # the little one: a heap; a heap with a face; somebody
@@ -225,6 +226,6 @@ def i12(t):
     front_ or bunny(c,X,t,w=w,**b);r_=q.pop('rot',0.);x=MX2+dx
     if abs(r_)>.6: shadow(c,x+6,mg,44,8,SH,.5);c.save();c.translate(x,mg-30);c.rotate(-math.degrees(r_));mote(c,0,30,1.,w*.9,-1,seed=2,**q);c.restore()
     else: small(c,x,t,rot=r_,y=mg-5,w=w*.9,**q)
-    if 52<=t<78: a=b['hF'];button(Pen(c,w*.7),X+a[0]+KF(t,[(52,-6.),(64,30.),(78,32.)]),g+a[1]+KF(t,[(52,-6.),(64,4.),(78,-4.)]),19.5,.4,None,w=w*.7)
+    if 52<=t<78: button(Pen(c,w*.7),X+B[0],g+B[1],19.5,.4,None,w=w*.7)
     flakes(c,[(56,X-70,g-150,-.6,11),(60,X+60,g-170,.5,9),(66,X-90,g-90,-.8,10)],t);return finish(fr,cam,t,30)
-SHOTS=[('i1',36),('i2',70),('i3',176),('i4',100),('i5',96),('i6',122),('i7',190),('i8',132),('i9',104),('i10',156),('i11',156),('i12',196)]
+SHOTS=[('i1',36),('i2',70),('i3',176),('i4',100),('i5',96),('i6',122),('i7',190),('i8',132),('i9',104),('i10',180),('i11',156),('i12',196)]
