@@ -12,7 +12,7 @@ def front(c,q,x=0.,y=0.):
     r=T(ER);I.fill(r,G);I.fill(T(ERI),'#A98F8C');I.line(r);e,ei=(EA,EAI) if q['ear']=='arch' else (EU,EUI);e=T(e);I.fill(e,G);I.fill(T(ei),'#B79D98');I.line(e)
     j=q['jaw'];o=[(a[0],a[1]+(j if a[1]>-30 and abs(a[0])<110 else 0))+tuple(a[2:]) for a in FO];m=[(a[0],a[1]+(j if a[1]>-40 else 0)) for a in FM];o=T(o);I.fill(o,G);I.clip(o,lambda:(I.fill(T([(60,-330,0),(92,-250),(96,-160),(100,-60),(60,20+j),(60,60+j,0),(220,60+j,0),(220,-330,0)]),GS),I.fill(T(m),GL)));I.line(o,closed=True)
     I.ticks([(*p[:2],a) for p,a in zip(T([(-108,-60),(-88,-28),(-112,-190),(104,-200),(106,-60)]),(1.1,.9,1.5,1.7,2.1))],14,3.,GT)
-    p=T([(-122,-214,0),(-74,-230,0),(-68,-206,0),(-116,-190,0)]);I.fill(p,'#DDB892');I.line(p,2.8,closed=True)
+    if q.get('plaster',PL[0]): p=T([(-122,-214,0),(-74,-230,0),(-68,-206,0),(-116,-190,0)]);I.fill(p,'#DDB892');I.line(p,2.8,closed=True)
     for i,(ex,a) in enumerate(((-42,43),(44,41))):
         b=46;k=q['pop'];E=T([(ex+a*k*cos(t),-206-(k-1)*30+b*k*sin(t)) for t in np.linspace(0,2*pi,16,endpoint=False)]);I.fill(E,'#F4F0E3');L=q['lid'][i];sg=1 if i==0 else -1
         if L>=.95: I.fill(E,GS);I.line(E,3.2,closed=True);I.line(T([(ex-a*.95,-200),(ex-a*.35,-184),(ex+a*.35,-184),(ex+a*.95,-200)]),5.4,(.5,.5));continue
