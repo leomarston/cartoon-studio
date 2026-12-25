@@ -17,6 +17,9 @@ def lint(S,n=17,seed=0,wisp=(),h=.27,sway=0.):
         if i in wi: O[-1:]=[(*q_(b+l*.10,o*.5+wi[i]),0),(*q_(b-l*.04,o*.30),0)]
     return O
 def R2(L,x,y,a,s=1.,mir=1): ca,sa=cos(a)*s,sin(a)*s;return [(x+q[0]*ca-q[1]*mir*sa,y+q[0]*sa+q[1]*mir*ca,*q[2:]) for q in L]
+def flap(P,S,k=1.):
+    """an ear pulled down over the face: one sees its back, rounded where it folds, and one crease"""
+    X,d,nx,ny,W,WA,WB,m=ribbon(S,[0,.05,.14,.32,.52,.72,.88,1.],[8,19,27,31,30,25,16,9],k);A=np.c_[X[:,0]+nx*W,X[:,1]+ny*W];B=np.c_[X[:,0]-nx*W,X[:,1]-ny*W];pk=[int(v) for v in np.linspace(0,m-1,8)];O=[tuple(A[i]) for i in pk]+[tuple(B[i]) for i in pk[::-1]];Z=P.shape(O,FU);p_=topath(Z);P.c.save();P.c.clipPath(p_,doAntiAlias=True);q=skia.Op(p_,shift(p_,10,-8),skia.kDifference_PathOp);q and P.c.drawPath(q,fillp('#6B5796',.42));P.c.restore();P.stroke(Z,None,True);P.line([tuple(X[int(m*v)]) for v in(.30,.5,.68,.84)],P.w*.7,(.4,.6))
 def ribbon(S,wt,wv,k=1.,step=2.5):
     """the two edges of a band along S; inside a tight bend it gets narrower, so nothing crosses itself"""
     X,L=even(cr(S,False,10),step,False);m=len(X);t=np.linspace(0,1,m);W=np.interp(t,wt,wv)*k;d=np.gradient(X,axis=0);l=np.hypot(d[:,0],d[:,1])+1e-9;nx,ny=d[:,1]/l,-d[:,0]/l;pw=lambda V,r:np.convolve(np.pad(V,r,'edge'),np.ones(2*r+1)/(2*r+1),'valid')
@@ -44,6 +47,10 @@ def grip(P,x,y,a,mir=1,s=1.,part=0,col=FU):
     if part:
         for v in(13,1,-11): P.shape(R2([(12,v-6),(22,v-7),(33,v-6),(39,v),(33,v+6),(22,v+7),(12,v+6),(9,v)],x,y,a,s,mir),col,P.w*.85)
         P.shape(R2([(2,-13),(12,-21),(24,-24),(33,-20),(32,-13),(22,-13),(12,-9),(4,-6)],x,y,a,s,mir),col,P.w*.85)
+def fingers(c,x,y,w,s=1.,a=0.,n=3,mir=1,col=FU):
+    """what of a hand lies in front of the thing it holds: three fingers and the thumb"""
+    P=Pen(c,w)
+    for i in range(n): q=(i-(n-1)/2.)*12.5;P.shape(R2([(-15,q-6.5),(-2,q-7.5),(11,q-6.5),(17,q),(11,q+6.5),(-2,q+7.5),(-15,q+6.5),(-19,q)],x,y,a,s,mir),col,w*.85)
 def sfoot(P,x,y,a,m=1,s=1.,sole=False):
     if not sole: P.shape(R2([(-24*m,-4),(-25*m,-16),(-12*m,-26),(12*m,-27),(38*m,-25),(60*m,-18),(68*m,-7),(58*m,1),(20*m,2),(-12*m,2)],x,y,a,s),LI);P.line(R2([(60*m,-15),(52*m,-11),(48*m,-5)],x,y,a,s),P.w*.75);P.line(R2([(47*m,-20),(40*m,-14),(38*m,-7)],x,y,a,s),P.w*.75)
     else: P.shape(R2([(-19,2),(-23,-20),(-20,-44),(-14,-56),(-4,-61),(8,-60),(17,-53),(22,-38),(22,-16),(16,2)],x,y,a,s),LI);[P.fill(R2([(q+4.6*cos(v),r+5.4*sin(v)) for v in np.linspace(0,2*pi,9,endpoint=False)],x,y,a,s),'#C9A9BE') for q,r in((-11,-45),(0,-50),(11,-44))];P.fill(R2([(-9,-14),(-10,-26),(0,-32),(10,-26),(9,-14),(0,-9)],x,y,a,s),'#C9A9BE')
@@ -88,7 +95,7 @@ ORDER=('hair','legF','earF','armF','body','spot','clip','face','cap','earN','leg
 def special(c,x,y,D,s=1.,w=4.6,flip=1,extra=None,shade=1.):
     """extra = {name of a layer: function(P)} drawn just before that layer, e.g. the thing in his hand"""
     c.save();c.translate(x,y-D.get('up',0.)*s);c.rotate(math.degrees(D.get('rot',0.)));c.scale(s*flip*D.get('sx',1.),s*D.get('sy',1.));D.get('lean') and c.skew(-D['lean'],0);P=Pen(c,w/s,None,D.get('seed',0));ex=extra or {};out={}
-    def ear_(k): q=D.get(k);q and sear(P,q,D.get('ek',1.))
+    def ear_(k): q=D.get(k);q and (flap if D.get('flap') else sear)(P,q,D.get('ek',1.))
     def arm_(k,hk):
         S=D.get(k)
         if S: a=sarm(P,S,D.get('aw',(23,18,16)));kd,ro,mi,hs_=D[hk];out[k]=(*S[-1],a+ro);shand(P,*S[-1],a+ro,kd,mi,hs_)
@@ -128,11 +135,11 @@ def special(c,x,y,D,s=1.,w=4.6,flip=1,extra=None,shade=1.):
 D={}
 # he has taken it, and it fell to bits. A tight ball; both ears pulled down over the eyes like a hood, held fast under the chin
 D['grief']=dict(S=[(-98,-34),(-98,-84),(-74,-128),(-26,-150),(34,-148),(80,-122),(98,-76),(88,-30),(48,-6),(-14,-2),(-66,-6)],n=17,seed=2,wisp=((2,13),(14,16),(16,12)),h=.25,belly=[(-6,-30),(10,-50),(44,-52),(74,-40),(74,-14),(40,-4),(6,-10)],
- eF=[(56,-134),(64,-164),(94,-160),(108,-124),(104,-88),(94,-54)],eN=[(-4,-136),(-10,-170),(20,-180),(36,-144),(32,-98),(18,-58)],ey=None,mz=(62,-74,.04,.90,.82,.78),mouth='wobble',m=1.1,br=None,
+ flap=True,eF=[(62,-160),(84,-150),(96,-124),(100,-96),(96,-66),(92,-46)],eN=[(-6,-162),(12,-154),(24,-126),(28,-98),(24,-72),(16,-50)],ey=None,mz=(62,-74,.04,.90,.82,.78),mouth='wobble',m=1.1,br=None,
  aF=[(96,-66),(124,-52),(124,-34),(102,-46)],hF=('grip',.5,-1,.90),aN=[(-54,-80),(-64,-46),(-34,-24),(4,-46)],hN=('grip',-.05,1,1.),lF=((66,-20),(84,-14),(80,2,-.06,1,.94)),lN=((-10,-18),(6,-12),(4,5,.04,1,1.)),
  spot=(-56,-94,.7,19.),clip=(-84,-52,-.5,1.),hair=[(-46,-136),(-74,-156),(-108,-140),(-118,-108)],fuzz=[[(-84,-92),(-74,-86),(-70,-76)],[(-40,-128),(-32,-120),(-32,-110)],[(-66,-26),(-54,-24),(-46,-16)]],
  order=('hair','legF','body','spot','clip','legN','earF','earN','face','armF','armN'))
-D['peek']={**D['grief'],'eN':[(-10,-138),(-44,-170),(-30,-204),(4,-190),(8,-138),(-4,-78)],'ey':[(34,-116,25,31,.05,1.,.85,.50,.14,-.14,.10),None],'aN':[(-54,-80),(-80,-48),(-54,-34),(-18,-62)],'br':[(30,-162,22,-.30,0.),None],'order':('hair','legF','body','spot','clip','legN','earF','face','earN','armF','armN')}
+D['peek']={**D['grief'],'eN':[(-2,-160),(-20,-164),(-42,-150),(-54,-124),(-54,-94),(-46,-66)],'ey':[(36,-114,25,31,.05,1.,.85,.50,.14,-.14,.10),None],'aN':[(-54,-80),(-84,-40),(-70,-26),(-46,-52)],'br':[(32,-160,22,-.30,0.),None],'order':('hair','legF','body','spot','clip','legN','earF','face','earN','armF','armN')}
 # dusk. Nothing fits. Chin on one arm, everything hangs
 D['slump']=dict(S=[(-118,-12),(-128,-52),(-98,-94),(-44,-110),(14,-112),(66,-106),(108,-80),(120,-42),(104,-12),(50,-2),(-30,0),(-90,-2)],n=18,seed=4,wisp=((10,14),(12,18),(14,12)),h=.24,belly=[(20,-20),(40,-34),(90,-30),(104,-14),(60,-4),(24,-6)],
  eN=[(4,-104),(-22,-136),(-72,-140),(-118,-106),(-142,-56),(-150,-12)],eF=[(64,-100),(84,-134),(126,-134),(154,-96),(164,-44),(160,-8)],ey=[(44,-68,28,30,.0,1.,.35,.85,.50,.10,0),(90,-66,19,24,.0,1.,.35,.85,.50,-.10,0)],mz=(82,-28,.10,.95,1.04,.92),mouth='sad',m=1.,br=[(40,-112,24,-.28,.1),(94,-104,16,.28,.1)],
@@ -180,8 +187,8 @@ D['pullB']={**_pu,'S':[(-68,-14),(-124,-44),(-154,-88),(-148,-140),(-110,-176),(
 # one leg over the fence
 D['climb']=dict(S=[(-62,-62),(-84,-104),(-72,-152),(-34,-184),(18,-188),(62,-164),(80,-122),(72,-80),(40,-52),(-14,-46)],n=17,seed=11,wisp=((1,16),(3,13),(15,14)),h=.25,belly=[(2,-58),(14,-80),(44,-84),(70,-72),(60,-54),(28,-46)],
  eN=[(-20,-180),(-54,-214),(-102,-222),(-150,-202)],eF=[(24,-184),(8,-226),(-32,-254),(-86,-258)],ey=[(26,-138,27,35,.10,1.1,.90,.35,0,0,0),(72,-140,18,29,.10,1.1,.90,.35,0,0,0)],mz=(74,-100,.08,.98,1.,.92),mouth='wobble',m=.9,br=[(20,-184,24,-.22,.2),(76,-182,15,.16,.2)],
- aF=[(66,-124),(112,-160),(116,-222)],hF=('fist',-.2,1,1.),aN=[(-46,-116),(-98,-108),(-132,-142)],hN=('open',.1,-1,1.),lF=((24,-62),(78,-100),(96,-66,.10,1,1.)),lN=((-34,-62),(-52,-32),(-36,-2,.0,1,1.)),spot=(-34,-118,.85,-1.),clip=(-56,-74,-.5,1.),hair=[(-48,-168),(-80,-196),(-116,-190),(-128,-164)],fuzz=[[(-66,-124),(-56,-116),(-54,-104)],[(-40,-72),(-28,-68),(-20,-58)]],cap=None,
- order=('hair','legN','earF','armF','body','spot','clip','face','earN','legF','armN'))
+ aF=[(66,-124),(112,-160),(116,-222)],hF=('fist',-.2,1,1.),aN=[(-46,-116),(-98,-108),(-132,-142)],hN=('open',.1,-1,1.),lF=((6,-52),(60,-54),(98,-32,.06,1,1.)),lN=((-34,-62),(-52,-32),(-36,-2,.0,1,1.)),spot=(-34,-118,.85,-1.),clip=(-56,-74,-.5,1.),hair=[(-48,-168),(-80,-196),(-116,-190),(-128,-164)],fuzz=[[(-66,-124),(-56,-116),(-54,-104)],[(-40,-72),(-28,-68),(-20,-58)]],cap=None,
+ order=('hair','legN','earF','armF','body','spot','clip','legF','face','earN','armN'))
 # flat on his belly, chin in both hands, feet in the air: he has never seen anything like it
 _be=dict(n=19,seed=12,wisp=((1,14),(3,16),(17,12)),h=.24,mouth='smile',m=1.,cap=None,fuzz=[[(-108,-58),(-98,-52),(-94,-42)],[(-58,-74),(-50,-66),(-50,-56)],[(-20,-40),(-8,-38),(0,-30)]],clip=(-70,-34,-1.2,.95),spot=(18,-84,.9,-1.),order=('hair','legF','legN','earF','armF','body','spot','clip','face','earN','armN'),belly=[(24,-14),(40,-34),(74,-40),(104,-30),(106,-14),(70,-6)])
 D['bellyA']={**_be,'S':[(-132,-14),(-140,-46),(-108,-74),(-52,-82),(0,-104),(34,-140),(80,-156),(118,-134),(130,-92),(112,-46),(66,-12),(-30,-4)],'eN':[(38,-146),(20,-196),(14,-244),(28,-292)],'eF':[(84,-152),(96,-198),(124,-236),(166,-254)],
