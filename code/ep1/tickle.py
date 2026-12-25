@@ -12,27 +12,29 @@ def uvula(c,x,y,L,a,sq=0.,w=6.,k=0.,face=False):
 def throat(c):
     """behind it, it goes down"""
     c.drawPath(topath(cr(ellp(300,470,250,300,20),True)),fillp('#1A0A14'));c.drawPath(topath(cr(ellp(290,500,180,230,20),True)),fillp('#0E050B'))
+TT=(28,40,44,50,53,56,58)                                      # once. Look. Twice. And then there is no holding back
 def tickle(t):
-    fr=Frame('#000000');c=fr.c;tk=KF(t,[(28,0.),(32,1.,'io'),(60,1.),(66,0.,'io')]);tr=KF(t,[(27,0.),(30,.5,'out'),(36,.25),(60,1.,'in'),(80,1.)]);op=KF(t,[(0,0.),(56,0.),(76,.42,'io')])
+    to=1. if any(T<=t<T+2 for T in TT) else 0.;sn=1. if to else -1. if any(T+2<=t<T+4 for T in TT) else 0.
+    fr=Frame('#000000');c=fr.c;tk=KF(t,[(28,0.),(32,1.,'io'),(60,1.),(66,0.,'io')]);tr=KF(t,[(27,0.),(30,.5,'out'),(34,.1),(41,.1),(44,.6,'out'),(48,.3),(51,.5),(60,1.,'in'),(80,1.)]);op=KF(t,[(0,0.),(56,0.),(76,.42,'io')])
     z=cuts(t,[(0,(700,560,1.34),(690,556,1.42)),(20,(590,560,1.62),(580,556,1.76)),(56,(760,560,1.16),(780,560,1.12))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,12*tr*(t>=27)*(.4+.6*(t>=44)),op,back_=False);jx=(hs(t,5)-.5)*14*tr*(t>=27)
     with nlayerw(c):
         ph=t*1.55;X=KF(t,[(0,880.),(9,742.,'io'),(70,742.),(78,790.,'io')]);s=1.32;g=ty(X)+30
         # it hangs there and thinks of nothing. Then it is tickled
-        sw=.10*sin(t*.12) if t<28 else .10*sin(t*.12)*(1-tk)+tk*(.12+.10*sin(ph))+.0;ux,uy=uvula(c,330+jx,190,250,sw*(-1 if t<28 else -1),KF(t,[(27,0.),(30,.75,'out'),(35,.15,'io'),(39,.6,'out'),(44,.2,'io'),(60,.55),(80,.35)]),6.,.35*tk*sin(ph+.6))
+        sw=.10*sin(t*.12) if t<28 else tk*(.08+.20*to-.06*(sn<0))+.05*(1-tk);ux,uy=uvula(c,330+jx,190,250,sw*(-1 if t<28 else -1),KF(t,[(27,0.),(30,.80,'out'),(34,.62),(38,.10,'io'),(40,.0),(42,.75,'out'),(46,.85),(49,.45),(51,.8,'out'),(60,.6),(80,.35)]),6.,.42*tk*sn)
         b=dict(mouth='flat',eye=(bl(t,4),)*2,look=KF(t,[(0,(.7,.5)),(5,(.95,-.55),'io'),(20,(.95,-.55)),(24,(.95,-.2))]),earN=(-.45,.4,1.),earF=(.35,.3,1.),hN=(-98,-36,'rest',.2),hF=(118,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+.012*sin(t*.12),turn=KF(t,[(0,1.),(6,1.5,'io'),(13,1.5),(16,.15,'io'),(20,.15),(24,1.7,'io'),(60,1.7),(64,.9,'io')]),nod=KF(t,[(0,0.),(6,.55,'io'),(13,.55),(16,0.,'io'),(24,.25,'io'),(60,.25),(64,0.)]))
         if t<9: a=t*.7;b.update(fN=(-20+30*cos(a),-3-24*max(0,sin(a)),0.),fF=(40-30*cos(a),-3-24*max(0,-sin(a)),0.))
         if 13<=t<20: b.update(mouth='smirk',look=(0.,-.05),lid=(.36,.36),lida=(.05,-.05),brow=(.02,.35),browa=(.1,-.1))      # he has an idea
         if 20<=t<64:                                             # the tip of an ear is made for this
-            q=ez('io',(t-20)/7.);b.update(earF=(.35+(1.10+.08*sin(ph))*q,.3-(.55-.45*sin(ph+.5))*q,1.+.74*q),lean=.10*q,mouth='smirk' if t<60 else 'o',eye=(1.,1.) if t<40 or t%12>2 else (.05,.05),lid=(.30,.30) if t<56 else (0,0),lida=(.05,-.05),hN=(-90,-60,'open',.3))
+            q=ez('io',(t-20)/7.);b.update(earF=(.35+(1.04+.16*sn+.02)*q,.3-(.50-.55*to)*q,1.+(.70+.10*to)*q),lean=.10*q,mouth='smirk' if t<60 else 'o',eye=(1.,1.),lid=(.30,.30) if t<56 else (0,0),lida=(.05,-.05),hN=(-90,-60,'open',.3));32<=t<39 and b.update(turn=.25,look=(-.75,.5),mouth='smirk')      # did you see that?
         if t>=58: b.update(look=KF(t,[(58,(.9,-.2)),(63,(-.8,-.3),'io')]),eye=(1.18,1.18),lid=(0,0),mouth='o',m=.6,earN=(-.1,-.1,1.12),earF=KF(t,[(58,(1.4,0.,1.2)),(64,(.1,.1,1.12),'back')]),brow=(.3,.3),browa=(-.3,.3))
         c.save();c.translate(700,ty(700)+4);c.rotate(1.1);bigsock(c,0,0,.62,6.);c.restore();shadow(c,X-20,g,130,14,'#12060C',.5);fluff(c,X,g-4*abs(sin(t*.7))*(t<9),s,5.6,-1,seed=1,**{**THIN,'thread':t*.09,**b})
         # the sock they came in lies behind; the little one sits where it sat, and it saw the thing first
-        mx=560;q=dict(eye=(bl(t,11),)*2,look=(-.7,-.8),tuft=(.2,.6,1.05),hF=(46,-66) if t<16 else None,lean=.10 if t<16 else 0.);u=abs(sin(t*.55))*(40<=t<58)
+        mx=560;q=dict(eye=(bl(t,11),)*2,look=(-.7,-.8),tuft=(.2,.6,1.05),hF=(46,-66) if t<16 else None,lean=.10 if t<16 else 0.);u=1. if any(T+1<=t<T+4 for T in(40,46,52)) else 0.
         if t>=30: q.update(look=(-.8,-.5),eye=(1.15,1.15) if t%14>1 else (.05,.05))
         if 40<=t<58: q.update(hN=(-40,-60),hF=(44,-62),up=26*u,tuft=(.2-.4*u,.6,1.15))
         if t>=58: q.update(look=(.8,-.4),eye=(1.3,1.3),tuft=(-.2,-.2,1.25),hN=(-34,-50),hF=(36,-52))
         duck(c,mx+92,ty(mx+92)+34,.60,0,1.);shadow(c,mx+8,ty(mx)+40,58,9,'#12060C',.5);mote(c,mx,ty(mx)+40,s,5.2,-1,seed=2,**q)
-        if 28<=t<60:                                             # what it feels
+        if 28<=t<60 and sn!=0:                                             # what it feels
             for i in range(4): a=-.7+i*.5+.1*sin(t+i);r0=86+8*((t+i)%3);dash(c,ux+cos(a)*r0,uy+sin(a)*r0,ux+cos(a)*(r0+34),uy+sin(a)*(r0+34),7,'#F6E3A8',.9)
     c.restore();vigh(c,.7);return fr.arr()
 def cling(t):
