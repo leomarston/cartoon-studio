@@ -462,4 +462,42 @@ def f2_heap(t):
     th([F,((F[0]+B[0])/2,(F[1]+B[1])/2+26*(1-min(1,e))),B],8.+6*max(0,e))
     c.saveLayer(None,skia.Paint(ColorFilter=NT));P=Pen(c,6.2);P.tube([S_,((S_[0]+B[0])/2+26,(S_[1]+B[1])/2-34),B],(40,54+10*e,40*k),FU,ends=(True,False));hand(P,B[0],B[1],.15+.5*e,'fist',1,1.55*k,FU);c.restore()
     lens(c,fr,NIGHT,.7);return fr.arr()
-SHOTS=[('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def hoodtop(c,x,y,rot,s,w=7.,jaw=.0,ld=.3):
+    """its head from the ceiling, looking the way of rot (0 = to the right)"""
+    c.save();c.translate(x,y);c.rotate(math.degrees(rot));c.scale(s,s*(1 if cos(rot)>=0 else -1));P=Pen(c,w/s);H=[(-250,-96),(-210,-168),(-60,-206),(130,-196),(270,-140),(338,-50),(338,50),(270,140),(130,196),(-60,206),(-210,168),(-250,96)]
+    P.shape([(u*1.035+4+40*jaw,v*1.03) for u,v in H],GUD,6./s)
+    for i in range(9): a=-1.05+i*2.1/8;r=(334*cos(a)*.86+66,206*sin(a)*1.02);q=lambda u,v:(r[0]+cos(a)*u-sin(a)*v,r[1]+sin(a)*u+cos(a)*v);P.shape([(*q(-30,-19),0),(*q(-30,19),0),(*q(38+4*(i%2),0),0)],'#EBDDBE',5./s)
+    X=P.shape(H,EN);light2(c,X,END,ENL,.4,.7,(10,-24),(-4,9));P.stroke(X,None,True)
+    for sg in(-1,1):
+        r=84 if sg<0 else 74;P.shape(ell(70,sg*88,r+6,r+4),GU);P.shape(ell(84,sg*88,r*.80,r*.84),'#F2C73E');P.fill(ell(120,sg*88,20,26),INK);S=P.shape([(84-r*.80,sg*88,0),(84-r*.7,sg*88-r*.6),(84-r*.1,sg*88-r*.84),(84+r*(.0+ld),sg*88-r*.72,0),(84+r*(.12+ld),sg*88),(84+r*(.0+ld),sg*88+r*.72,0),(84-r*.1,sg*88+r*.84),(84-r*.7,sg*88+r*.6)],EN)
+    [P.line(L,5./s,(.2,.4)) for L in([(214,-80),(240,-40),(242,4)],[(-150,-120),(-100,-134),(-50,-128)],[(-160,110),(-108,126),(-54,122)])];c.restore()
+def c4_top(t):
+    """t: 28..62 of the shot. From the ceiling: two who don't want to wake him go round each other, and round the one plank that talks"""
+    import chase as CH;from angles import fluff_top
+    N0,n,per=22,5,8;d,h,_,f=CH.tiptoe(t,N0,n,per);d2,h2,ft,f2=CH.tiptoe(t,N0+4,n,per);fr=Frame('#8A5638');c=fr.c;c.save();c.translate(960,540);c.rotate(-6);c.translate(-960,-540);W_=196
+    for i in range(-3,14): x=i*W_-60;c.drawRect(skia.Rect(x,-500,x+W_,1700),fillp(('#95603C','#8A5638','#A26A43')[i%3]));Pen(c,4.).stroke(np.array([(x,-500),(x,1700)],float),4.,False,col='#4A2B22');[c.drawRect(skia.Rect(x,y-2,x+W_,y+3),fillp('#4A2B22')) for y in(140+431*(i%3),980+97*(i%4))]
+    for a,b in((180,640),(720,1180)): c.drawPath(topath(np.array([(a,-420),(b,-420),(b+300,1500),(a+300,1500)])),fillp('#E2B26A',.55))
+    c.drawPath(topath(np.array([(60,560),(1500,560),(1508,600),(68,600)])),fillp('#95603C',.95))
+    # the plank
+    P=Pen(c,6.);Q=[(842,290,0),(1034,284,0),(1040,690,0),(848,696,0)];c.drawPath(topath(np.array([(a+14,b+16) for a,b,_ in Q])),fillp('#241318',.5));X=P.shape(Q,'#C58B55');[P.fill(ell(a,b,7,7),'#4A2B22') for a,b in((874,326),(1004,322),(876,658),(1008,654))];[P.line(L,3.6,(.2,.4),'#8A5638') for L in([(900,370),(906,480),(896,580)],[(970,340),(962,440),(972,540)])]
+    MX=1500-1230*d;MY=290-90*sin(pi*min(1,max(0,d)));X=330+1220*d2;Y=690+110*sin(pi*min(1,max(0,d2)));SD='#241318'
+    dx,dy=X-MX,Y-MY;lookm=math.atan2(dy,dx) if dx>0 else math.atan2(dy,dx);am=pi-.55*max(-1.,min(1.,(pi-lookm)));rh=math.atan2(-(MX-X),MY-Y);rh=rh-2*pi if rh>0 else rh;rh=-pi/2+.75*(rh+pi/2);nod=.10*sin(pi*(t-34)/14.) if 34<=t<48 else 0.
+    up=.035*h;U2=.06*h2
+    # shadows, away from the window
+    sh=lambda L:c.drawPath(topath(np.array(L)),fillp(SD,.42))
+    c.save();c.translate(58+40*h,74+50*h);c.translate(MX,MY);c.rotate(math.degrees(am));sh([(-190,-90),(-60,-150),(200,-120),(262,0),(200,120),(-60,150),(-190,90)]);c.restore();sh([(X+46+30*h2+100*cos(a),Y+62+40*h2+92*sin(a)) for a in np.linspace(0,2*pi,24,endpoint=False)])
+    # what comes behind it: cord, bag, motor, neck. It is still where the head was a step ago
+    bx,by=MX+470+30*sin(t*.4)*0,MY+10-40*d;sh([(bx+60+190*cos(a),by+80+110*sin(a)) for a in np.linspace(0,2*pi,20,endpoint=False)])
+    C=cr([(bx+260,by+10),(bx+420,by-110+30*sin(d*5)),(bx+640,by-30),(bx+900,by-190),(2300,60)],False,8);Pen(c,1.).stroke(C,16.,False,col='#2A2630')
+    P=Pen(c,6.4);P.tube([(bx-90,by),(MX+230,MY+18-14*h),(MX+90,MY)],(84,88,92),RU);[P.line([(MX+160+i*42,MY-44+8*(i%2)),(MX+150+i*42,MY),(MX+162+i*42,MY+46)],5.,(.15,.15),RUL) for i in range(5)]
+    for sg in(-1,1): P.shape([(bx-70,by+sg*104-16,0),(bx+50,by+sg*104-16,0),(bx+50,by+sg*104+16,0),(bx-70,by+sg*104+16,0)],RU)
+    X_=P.shape([(bx-130,by-60),(bx-90,by-104),(bx+80,by-104),(bx+110,by),(bx+80,by+104),(bx-90,by+104),(bx-130,by+60)],GU);light2(c,X_,GUD,GUL,.45,.6,(6,-20),(-2,8));P.stroke(X_,None,True)
+    B=P.shape([(bx+10,by-52),(bx+120,by-96),(bx+250,by-70),(bx+290,by),(bx+250,by+70),(bx+120,by+96),(bx+10,by+52),(bx-20,by)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.55,(4,-18),(-2,7));P.stroke(B,None,True);P.line([(bx+20,by-6),(bx+130,by-14),(bx+270,by-4)],4.,(.1,.2),'#6C2A31')
+    hoodtop(c,MX,MY,am-nod,.74*(1+up),6.4,.0,.3)
+    # him: a cookie with ears and feet
+    c.save();sg=1 if ft else -1;fluff_top(c,X,Y,5.8,98,92,-.35+.3*h2,rh,True,1.12*(1+U2),0.)
+    c.restore();g=lambda a,r:(X+cos(rh+a)*r*(1+U2),Y+sin(rh+a)*r*(1+U2));CH.crumbck(c,X,Y,104*(1+U2),rh)
+    P=Pen(c,5.6);[P.shape(ell(*g(a,100),27,24),FU) for a in(0.,pi)]
+    if h>0 and f>.3: [Pen(c,5.).stroke(np.array([(MX+cos(a)*r*1.4,MY+sin(a)*r) for a in np.linspace(q,q+.6,6)]),5.,False,(.4,.4),col='#FFF4DC') for r in(210,) for q in(.4,2.2)]
+    c.restore();nvig(c,.55);return fr.arr()
+SHOTS=[('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

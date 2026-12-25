@@ -174,6 +174,7 @@ def tiptoe(t,T0,n,per):
 HOLD=(78,22)
 def c4(t):
     """... and then a look, a second too long. Both know"""
+    if 28<=t<62: from looks import c4_top;return c4_top(t)
     if 76<=t<106: from looks import c4_under;return c4_under(t-76)
     a,n=HOLD;return c4_(t,-1) if t<a else c4_(a,t-a) if t<a+n else c4_(t-n+2,-1)
 def c4_(t,ho=-1):
