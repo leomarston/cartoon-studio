@@ -2,13 +2,14 @@
 import sys,os;_d=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[_d,os.path.join(_d,'..','ep1'),os.path.join(_d,'..','chase2'),os.path.join(_d,'..','ink')]
 from shoes import *
 from looks import mf_
+from blink import face
 SAG=('sag',1.)
 def p1(v):
     """v 0..46. A perfect room. He rolls one step nearer. They go one step back. He sees that"""
     cam=Cam((-260,190,-2500),(330,330,-900),1060,2);fr=Frame(WARM.deep);c=fr.c;room3(c,cam,WARM,x0=-3000.,left=None,z0=-9000.,rug=False)
     Z,hop,op,lid,lk,y=step(v,[(0,(-820.,0.,.05,.10,(-.25,.45),-250)),(8,(-820.,0.,.05,.02,(-.25,.45),-262)),(12,(-900.,46.,.05,.05,(-.25,.5),-256)),(14,(-980.,0.,.05,.05,(-.25,.5),-236)),(16,(-980.,0.,.05,.05,(-.25,.5),-250)),(24,(-980.,0.,.02,.30,(-.25,.55),-246)),(28,(-980.,0.,.02,.48,(-.05,.95),-226)),(34,(-900.,0.,.02,.50,(.0,1.),-214)),(36,(-840.,0.,.02,.52,(.0,1.),-206))])
     blot(c,cam,560,Z-40,380,150,a=.5)
-    with stand(c,cam,560,Z,Y=hop,k=.25,s=1.25): mf_(c,v,op=0.,lid=lid,look=lk,sw=0.,pup=1.,y=y,snarl=.0,bag=.9,sl=6.)
+    with stand(c,cam,560,Z,Y=hop,k=.25,s=1.25): face(c,0,y+250,1.,-.2,((1-lid,lk,1.),(1-lid,lk,1.)))
     if 14<=v<22: [(lambda q:puffy(c,q[0],q[1],34+3*i,(v-14)/8.,i))(cam.p(560+g*(300+16*(v-14)),30,Z-60)) for i,g in enumerate((-1,1))]
     bk=step(v,[(0,0.),(16,-60.),(18,-130.),(20,-120.)]);st=step(v,[(0,-.25),(12,-.4),(16,1.3),(24,.9)]);hold=v>=16
     for who,x in(('f',-150.),('m',-420.)):
@@ -37,8 +38,8 @@ def floortop(c):
     c.drawPath(topath(np.array([(420,-20),(1180,-20),(1560,1100),(800,1100)])),fillp('#DDA45C',.55))
 def p4(v):
     """v 0..112. From above: one after the other, in a row, by size, quicker and quicker. The key lies crooked. He goes back for that. He doesn't look at them once"""
-    fr=Frame('#9A6440');c=fr.c;floortop(c);TT=(8,24,38,50,60,69);YL=560.
-    done=sum(v>=t for t in TT);kx=step(v,[(0,-.32),(92,-.12),(94,.05),(96,0.)])
+    fr=Frame('#9A6440');c=fr.c;c.save();c.translate(960,540);c.scale(1.5,1.5);c.translate(-1130,-548);floortop(c);TT=(8,24,38,50,60,69);YL=560.
+    done=sum(v>=t for t in TT);kx=step(v,[(0,-.50),(92,-.20),(94,.07),(96,0.)])
     for i,(k,x,a,s) in enumerate(ROW[:done]):
         r=a+(kx if k=='key' else 0);y=YL;s=s*1.28;d=v-TT[i];pop=1.+(.10 if d<2 else -.05 if d<4 else 0.);c.save();c.translate(x+22,y+26);c.rotate(math.degrees(r));c.restore();c.drawPath(topath(ellp(x+16,y+30,(170,120,70,44,40,40)[i],22,20)),fillp('#3A1D14',.35));thing(c,k,x,y,r,s*pop,5.5)
         d<8 and [puffy(c,x+g*((180,130,80,56,50,50)[i]+7*d),y+20,14,d/8.,j) for j,g in enumerate((-1,1))]
@@ -48,8 +49,8 @@ def p4(v):
     x,y,r=step(v,KEY);c.save();c.translate(x,y);c.rotate(90+math.degrees(r)*-1);c.scale(.92,.92);CD.hoodtop(c,0,0,1.,7.);c.restore()
     if 92<=v<98: hits(c,800,YL-60,60,110,(-2.3,-1.57,-.8),8)
     # and at the edge, two who watch
-    from angles import fluff_top;pk=step(v,[(0,60.),(28,20.),(30,0.),(92,-14.),(94,-10.)]);fluff_top(c,1700,1040+pk,7.,rot=2.5,s=1.15,sw=(0.,.12)[(v//20)%2]);from above import fuzz;Q=Pen(c,6.);mx,my=1470.,1050.+pk*.7;fuzz(Q,mx,my,48,44,10,3,(2,5,8),FU,.2);a=-1.35+(0,.2)[(v//26)%2];Q.shape([(mx-10,my-8),(mx+30*cos(a)-8,my+30*sin(a)-6),(mx+76*cos(a),my+76*sin(a),0),(mx+34*cos(a)+10,my+34*sin(a)+8),(mx+8,my+8)],FU)
-    vignette(c,WARM,.5);return fr.arr()
+    from angles import fluff_top;pk=step(v,[(0,60.),(28,20.),(30,0.),(92,-14.),(94,-10.)]);fluff_top(c,1640,884+pk,7.,rot=2.5,s=1.15,sw=(0.,.12)[(v//20)%2]);from above import fuzz;Q=Pen(c,6.);mx,my=1400.,890.+pk*.7;fuzz(Q,mx,my,48,44,10,3,(2,5,8),FU,.2);a=-1.35+(0,.2)[(v//26)%2];Q.shape([(mx-10,my-8),(mx+30*cos(a)-8,my+30*sin(a)-6),(mx+76*cos(a),my+76*sin(a),0),(mx+34*cos(a)+10,my+34*sin(a)+8),(mx+8,my+8)],FU)
+    c.restore();vignette(c,WARM,.5);return fr.arr()
 def p5(v):
     """v 0..52. A hand that holds on. One finger, one more. It lets go"""
     cam=(1660,800,2.10);w=lwz(cam);fr,c=room(cam);X=1830.;M=step(v,[(0,1610.),(30,1580.),(32,1540.),(38,1506.),(40,1470.)]);up_=step(v,[(0,0.),(30,12.),(32,0.),(38,12.),(40,0.)])
