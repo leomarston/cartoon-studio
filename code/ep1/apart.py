@@ -58,8 +58,8 @@ SH_X=1130.
 REST=((SH_X+205,FY-20,1.55,1.05),(SH_X+101,FY-24,4.45,1.0))      # where cork and thimble stay lying
 @tl(((0,0),(20,26),(30,38),(34,48),(42,58),(46,68),(54,80),(58,90),(96,140),(106,152),(112,157)))
 def a2(t):
-    if t<38: from looks_a import a2_tie;return a2_tie(t)
-    if 44<=t<70: from looks_a import a2_back;return a2_back(t-44)
+    if t<44: from looks_a import a2_tie;return a2_tie(t*37/43.)
+    if 44<=t<80: from looks_a import a2_back;return a2_back((t-44)*.72)
     """a dam, and he has only two hands"""
     cam=cuts(t,[(0,(1150,800,3.0),(1150,798,3.1)),(44,(1130,770,2.15),(1130,768,2.3))]);fr,c,PL=home(t,cam,sl=-110.,lc='#D08048',fc=('#DE9A55','#BC7444'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;b=dict(LOOSE,mouth='flat',look=(-.75,.5),eye=(1.,1.),hN=(-86,-34,'rest',.2),hF=(112,-36,'rest',-.1),eN=.8,eF=-.8,thread=t*.07);kn=None
     st=(-34,-104)
