@@ -203,7 +203,7 @@ def m6(t):
     if 27<=t<57: return heels(t)                              # by B: from the floor, behind the heel
     if t>=184: from acts import m6_run;return m6_run(t-184)     # the legs are off already, the rest is still thinking
     if t<148:
-        x=xs(t);cx=KF(t,[(0,xs(0)+120),(10,xs(10)+190),(30,xs(30)+230),(58,xs(58)+230),(76,X1+300,'out'),(148,X1+294)]);cam=(cx,692,KF(t,[(0,1.0),(80,1.04),(148,1.12)]));fr,c=day(cam);w=lwz(cam)
+        x=xs(t);cx=KF(t,[(0,xs(0)+120),(10,xs(10)+190),(30,xs(30)+230),(58,xs(58)+230),(76,X1+300,'out'),(148,X1+294)]);cam=(cx,692,1.0) if t<104 else (X1+560,782,1.95);fr,c=day(cam);w=lwz(cam)
         if t<T1: k=dict(step=max(1e-3,t/PER))
         elif t<T2: k=dict(halt=max(1e-3,(t-T1)/15.))
         else: k=dict(scratch=(t-88)/52. if 88<t<140 else 0.)
