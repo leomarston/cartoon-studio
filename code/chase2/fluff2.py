@@ -2,7 +2,7 @@
 import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ink'))
 from ink import *
 FU,FUD='#A596C4','#7F6FA3';LI='#E6DDEE';PK,PKD='#7B689D','#5A4368';CA,CAL,CAD='#3F86B5','#7DB9DC','#27587E';MO,TO='#5A1628','#D8596B';WH='#FBF7EE'
-BASE=dict(bend=0.,sx=1.,sy=1.,taper=.10,lean=0.,up=0.,rot=0.,earN=(-.30,.45,1.),earF=(.16,.35,.96),eye=(1.,1.),es=1.,look=(.15,.1),pup=1.,lid=(0.,0.),lida=(0.,0.),low=(0.,0.),brow=(0.,0.),browa=(0.,0.),browk=0.,mouth='smile',m=1.,puff=0.,chew=0.,hN=(-86,-26,'rest',0.),hF=(112,-34,'rest',0.),eN=1.,eF=-1.,fN=(-26,0,0.),fF=(44,-3,0.),legs=True,cap=(0,0,0.),thread=0.,sway=0.,hide='',shad=False,over='',btn=11.)
+BASE=dict(bend=0.,sx=1.,sy=1.,taper=.10,lean=0.,up=0.,rot=0.,earN=(-.30,.45,1.),earF=(.16,.35,.96),eye=(1.,1.),es=1.,look=(.15,.1),pup=1.,lid=(0.,0.),lida=(0.,0.),low=(0.,0.),brow=(0.,0.),browa=(0.,0.),browk=0.,mouth='smile',m=1.,puff=0.,chew=0.,hN=(-86,-26,'rest',0.),hF=(112,-34,'rest',0.),eN=1.,eF=-1.,fN=(-26,0,0.),fF=(44,-3,0.),legs=True,cap=(0,0,0.),thread=0.,sway=0.,hide='',shad=False,over='',btn=11.,turn=None,nod=None,stance=1.)
 HANDS=dict(
  open=([(0,-9),(9,-13),(13,-26),(18,-37),(27,-37),(28,-26),(27,-17,0),(40,-24),(55,-29),(62,-23),(56,-15),(41,-9,0),(58,-8),(69,-1),(60,7),(41,5,0),(53,12),(58,21),(49,26),(33,19),(16,15),(0,10)],[[(12,-6),(18,2),(17,10)]]),
  fist=([(0,-9),(9,-17),(24,-20),(37,-13),(42,0),(38,13),(24,19),(9,15),(0,10)],[[(41,-3),(33,-4),(26,-3)],[(41,6),(33,6),(27,6)],[(14,-15),(24,-9),(28,-1),(20,2)]]),
@@ -35,25 +35,59 @@ FUZZ=[([(-78,-120),(-68,-112),(-66,-100)],),([(-70,-86),(-58,-80),(-54,-68)],),(
 def clip_(P,x,y,a,s=1.):
     """a paper clip that has been in there for years"""
     ca,sa=cos(a),sin(a);X=cr([(x+(q[0]*ca-q[1]*sa)*s,y+(q[0]*sa+q[1]*ca)*s) for q in((-6,14),(-8,-14),(0,-22),(9,-14),(9,18),(2,26),(-5,20),(-4,-8),(1,-12),(4,-8),(4,12))],False,6);P.stroke(X,3.2+P.w*1.3,False);P.stroke(X,3.2,False,col='#C9C3B4')
+# ---- the head turns. turn: 1 the usual three-quarter view, 0 straight at us, -1 three quarters the other way, 2.3 profile. nod: 1 up, -1 chin on the chest. stance 0: he stands facing us
+YAW=24.
+def _i(t,*q): return float(np.interp(t,[a for a,_ in q],[b for _,b in q]))
+def onball(t,x0,R=100.):
+    """something that sits on the ball at x0 in the usual view: where it is now and how narrow"""
+    a0=math.asin(x0/R);a=a0+math.radians(YAW*(t-1));return (R*sin(a) if abs(a)<pi/2 else R*(1 if a>0 else -1)),max(0.,cos(a))/cos(a0),a
+def nose_x(t): return 147.*sin(math.radians(YAW*min(2.6,abs(t))))+.21*min(1.,abs(t))
+def muzzle_map(t,nod):
+    a=abs(t);sg=1 if t>=0 else -1;nx=nose_x(a);wn=(50+17.2*sin(math.radians(YAW*a)))/57.;wf=50*max(.10,cos(math.radians(min(85.,YAW*a*1.35))))/42.216;wf=wf if a!=1 else 1.;wn=wn if a!=1 else 1.;nx=nx if a!=1 else 60.
+    def T(L): return [(sg*(nx+(q[0]-60)*(wn if q[0]<60 else wf)),q[1]-32*nod,*q[2:]) for q in L]
+    return T
+def eye_at(t,i):
+    if t==1: return ((14,28.),(62,18.5))[i]
+    a=math.radians(YAW*t+(-15,15)[i]);return 100*sin(a)-(1.6,.9)[i]*max(-1,min(1,t)),28.4*max(0.,cos(a))**1.6
+# ---- he turns his head to what he looks at: the eyes go first, the head follows, the ears come last. CLK is set by the renderer: [shot, frame, how many times drawn in this frame]
+CLK=[None,0,0];_ST={};AUTO=[True]
+def head(p,flip):
+    if not AUTO[0]: p['turn']=1. if p['turn'] is None else p['turn'];p['nod']=p['nod'] or 0.;return 0.
+    lx,ly=p['look'];free=p['turn'] is None and not p['over'];T=(_i(lx,(-1,-.45),(-.5,.32),(0,.88),(.35,1.),(1,1.45)) if free else 1. if p['turn'] is None else p['turn']);N=(_i(ly,(-1,.42),(0,0),(.35,-.08),(1,-.5)) if free else 0.) if p['nod'] is None else p['nod']
+    key=CLK[2];CLK[2]+=1;o=_ST.get(key);v=0.
+    if CLK[0] is not None:
+        if o and o[0]==CLK[0] and o[1]==CLK[1]-1:
+            t0,n0=o[2],o[3]
+            if o[4]!=flip: t0=-t0                                # he has turned round: the head comes after, past us
+            a=.36 if free else .5;v=(T-t0)*a;T=t0+v;N=n0+(N-n0)*.34
+        _ST[key]=(CLK[0],CLK[1],T,N,flip)
+    if abs(T-1)<.012: T=1.
+    if abs(N)<.012: N=0.
+    p['turn'],p['nod']=T,N
+    if free: p['look']=(max(-1,min(1,lx-.30*(T-1))),max(-1,min(1,ly+.35*N)))
+    return v
 def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
-    p={**BASE,**k};c.save();c.translate(x,y-p['up']*s);c.rotate(math.degrees(p['rot']));c.scale(s*flip,s);W=bender(p['bend'],210.,0.,p['sx'],p['sy'],p['taper']*-1,p['lean']);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);lo=at(0,-20)
+    p={**BASE,**k};v_=head(p,flip)
+    if abs(v_)>.02: p['earN']=(p['earN'][0]-.55*v_,p['earN'][1]-.8*v_,p['earN'][2]);p['earF']=(p['earF'][0]-.55*v_,p['earF'][1]-.8*v_,p['earF'][2])
+    c.save();c.translate(x,y-p['up']*s);c.rotate(math.degrees(p['rot']));c.scale(s*flip,s);W=bender(p['bend'],210.,0.,p['sx'],p['sy'],p['taper']*-1,p['lean']);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);lo=at(0,-20)
     # behind
-    ts=p['thread']
+    ts=p['thread'];tn,nd,stc=p['turn'],p['nod'],p['stance'];eb_=(_i(tn,(-1,-34),(0,-31),(1,-22),(2.3,-9)),_i(tn,(-1,22),(0,31),(1,34),(2.3,24)))
     def leg(f,hx,m): (h:=at(hx,-22));P.warp=None;P.tube([(h[0],h[1]),((h[0]+f[0])/2+4,(h[1]+f[1]-18)/2),(f[0]-6*m,f[1]-16)],(22,19,18),FU,ends=(False,False));P.warp=W;foot(P,*f,m)
-    if p['legs']: leg(p['fF'],42,1);'L' in p['over'] or leg(p['fN'],-26,1)
-    P.line([(-40,-190),(-66,-226),(-104,-232),(-128,-206),(-112,-186)],P.w*.62,(.0,.35));ear(P,34,-196,*p['earF'],far=True)
+    if p['legs']: leg(p['fF'],42 if stc==1 else 36,1);'L' in p['over'] or leg(p['fN'],-26 if stc==1 else -36,1 if stc>.5 else -1)
+    P.line([(-40,-190),(-66,-226),(-104,-232),(-128,-206),(-112,-186)],P.w*.62,(.0,.35));ear(P,eb_[1],-196+6*nd,*p['earF'],far=True)
     hF,hN=p['hF'],p['hN'];back=p['over']
-    if 'F' not in back: arm(P,at(80,-86),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
+    if 'F' not in back: arm(P,at(80 if stc==1 else 84,-86),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
     if 'n' in back: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
-    'e' in p['hide'] or ear(P,-22,-198,*p['earN'])
+    'e' in p['hide'] or ear(P,eb_[0],-198+6*nd,*p['earN'])
     # the ball
-    B=P.shape(body(p['sway'],seed),FU);P.fill([(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;'k' in p['hide'] or clip_(P,*at(-70,-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(-34,-104)
-    if p['btn']>0:
-        r_=p['btn'];P.shape([(bx_+r_*cos(a),by_+r_*sin(a)) for a in np.linspace(0,2*pi,10 if r_<12 else 16,endpoint=False)],'#C9A24A',P.w*.7)
-        if r_>=12: P.stroke(cr([(bx_+r_*.70*cos(a),by_+r_*.70*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],True),P.w*.45,True,col='#8E6528')
-        [P.fill([(bx_+dx_*r_/11.+2.1*r_/11.*cos(a),by_+dy_*r_/11.+2.1*r_/11.*sin(a)) for a in np.linspace(0,2*pi,8,endpoint=False)],INK) for dx_,dy_ in((-3,-3),(3,3))]
+    B=P.shape(body(p['sway'],seed),FU);tp_=0. if tn==1 else 86*(sin(math.radians(YAW*tn))-sin(math.radians(YAW)));P.fill([(q[0]+tp_,q[1]-16*nd,*q[2:]) for q in[(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)]],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;ck=onball(tn,-70.);bk=onball(tn,-34.);'k' in p['hide'] or ck[2]<-1.35 or clip_(P,*at(ck[0],-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(bk[0],-104-12*nd);bw_=1. if tn==1 else max(.0,min(1.06,bk[1]))
+    if bk[2]<-1.38: pass                                         # round the corner
+    elif p['btn']>0:
+        r_=p['btn'];P.shape([(bx_+r_*bw_*cos(a),by_+r_*sin(a)) for a in np.linspace(0,2*pi,10 if r_<12 else 16,endpoint=False)],'#C9A24A',P.w*.7)
+        if r_>=12: P.stroke(cr([(bx_+r_*.70*bw_*cos(a),by_+r_*.70*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],True),P.w*.45,True,col='#8E6528')
+        [P.fill([(bx_+(dx_*r_/11.+2.1*r_/11.*cos(a))*bw_,by_+dy_*r_/11.+2.1*r_/11.*sin(a)) for a in np.linspace(0,2*pi,8,endpoint=False)],INK) for dx_,dy_ in((-3,-3),(3,3))]
     else:                                                        # two loose threads and a dent where it was
-        P.fill([(bx_+13*cos(a),by_+10*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)],FUD);[P.line([(bx_+q,by_),(bx_+q*3-6,by_+12+3*sin(ts+q)),(bx_+q*2.2-10,by_+30),(bx_+q*4-6,by_+42+4*sin(ts+q))],P.w*.7,(.0,.4),'#C9A24A') for q in(-3,4)]
+        P.fill([(bx_+13*bw_*cos(a),by_+10*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)],FUD);[P.line([(bx_+q,by_),(bx_+q*3-6,by_+12+3*sin(ts+q)),(bx_+q*2.2-10,by_+30),(bx_+q*4-6,by_+42+4*sin(ts+q))],P.w*.7,(.0,.4),'#C9A24A') for q in(-3,4)]
     P.warp=W
     face(P,c,p,B)
     if 'c' not in p['hide']: cap(P,c,p,W,at)
@@ -61,24 +95,27 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
         f=p['fN'];h=at(-52,-26);P.warp=None;P.tube([h,(h[0]*.4+f[0]*.6-34,h[1]*.45+f[1]*.55+6),(f[0]-2,f[1]-10)],(24,22,19),FU,ends=(False,False));foot(P,*f,1);P.warp=W
     if 'F' in back: arm(P,at(92,-58),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
     if 'n' not in back:
-        S=at(-46,-88);arm(P,S,hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
+        S=at(-46 if stc==1 and tn>=1 else -78 if stc!=1 else _i(tn,(-1,-82),(0,-70),(1,-46)),-88);arm(P,S,hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
     c.restore();return at
 def cap(P,c,p,W,at):
-    ox,oy,r=p['cap'];b=at(2,-212);t=at(2,-222);an=atan2(t[1]-b[1],t[0]-b[0])+pi/2+r;ca,sa=cos(an),sin(an);T=lambda L:[(b[0]+ox+q[0]*ca-q[1]*sa,b[1]+oy+q[0]*sa+q[1]*ca,*q[2:]) for q in L];P.warp=None;n=9;z=[]
+    ox,oy,r=p['cap'];cx_=2 if p['turn']==1 else _i(p['turn'],(-1,-2),(1,2));up_=max(0.,p['nod']);dn_=max(0.,-p['nod']);b=at(cx_-22*up_*p['turn']+8*dn_*p['turn'],-212+4*up_+5*dn_);r=r-.30*up_*p['turn']+.10*dn_*p['turn'];t=at(cx_-22*up_*p['turn']+8*dn_*p['turn'],-222+4*up_+5*dn_);an=atan2(t[1]-b[1],t[0]-b[0])+pi/2+r;ca,sa=cos(an),sin(an);T=lambda L:[(b[0]+ox+q[0]*ca-q[1]*sa,b[1]+oy+q[0]*sa+q[1]*ca,*q[2:]) for q in L];P.warp=None;n=9;z=[]
     for i in range(n+1):
         t=pi-pi*i/n;z.append((41*cos(t),4+12*sin(t),.0));
         if i<n: t2=pi-pi*(i+.5)/n;z.append((43*cos(t2),9+13*sin(t2)))
     P.shape(T([(-31,-15),(-40,-2)]+z+[(40,-2),(31,-15),(16,-23),(-16,-23)]),CA)
     [P.line(T([(38*cos(pi-pi*i/n),6+11*sin(pi-pi*i/n)),(31*cos(pi-pi*i/n),-6+8*sin(pi-pi*i/n))]),P.w*.55,(0.,.5)) for i in range(1,n)];e=[(29*cos(a),-15+8.5*sin(a)) for a in np.linspace(0,2*pi,12,endpoint=False)];P.shape(T(e),CAL,P.w*.6);P.warp=W
 def face(P,c,p,B):
-    es=p['es'];kind=p['mouth'];m=p['m'];pf=p['puff']
+    es=p['es'];kind=p['mouth'];m=p['m'];pf=p['puff'];tn,nd=p['turn'],p['nod'];M=muzzle_map(tn,nd);MS=lambda L,*a:P.shape(M(L),*a);ML=lambda L,*a:P.line(M(L),*a);MF=lambda L,*a:P.fill(M(L),*a)
     # eyes: two tall ovals leaning on each other
     E=[]
     for i,(ex,ey,rx,ry) in enumerate(((14,-147,28.,38),(62,-150,18.5,31))):
         o=p['eye'][i]
+        if tn!=1: ex,rx=eye_at(tn,i);ry=22+16*(rx/28.)**.6 if rx>3 else 0.
+        ey-=(17 if nd>0 else 25)*nd;ry*=1-.12*abs(nd)
         if .14<=o<.66: p['lid']=tuple(max(p['lid'][j],1-o) if j==i else p['lid'][j] for j in(0,1));o=1.                # half shut is a lid, not a squeezed eye
         k=es*(1. if o<=1 else o);ry2=ry*(o if o<1 else 1.)*es*(o if o>1 else 1.);rx2=rx*(1+.18*(es-1))*(1+.10*max(0,1-o));E.append((ex+(-3 if i==0 else 3)*(es-1)*3,ey-(es-1)*20-max(0,o-1)*20,rx2,ry2,o,i))
-    for ex,ey,rx,ry,o,i in E[::-1]:
+    for ex,ey,rx,ry,o,i in (E[::-1] if tn>=0 else E):
+        if rx<6.5: continue                                      # round the corner
         if o<.14: P.line([(ex-rx*.95,ey+8),(ex-rx*.3,ey-3),(ex+rx*.35,ey-3),(ex+rx*.95,ey+7)],P.w*1.25,(.25,.25));P.line([(ex-rx*.5,ey+16),(ex,ey+13),(ex+rx*.5,ey+16)],P.w*.6,(.5,.5));continue
         O=[(ex+rx*cos(a)*(1+(.07 if i==0 else -.10)*sin(a)),ey+ry*sin(a)*(1+(.0 if i==0 else .06)*cos(a))) for a in np.linspace(0,2*pi,14,endpoint=False)];X=P.shape(O,WH,P.w*.85);lk=p['look'];pr=(10.2 if i==0 else 8.2)*p['pup'];px,py=ex+lk[0]*(rx-pr*.75),ey+lk[1]*(ry-pr*1.2)
         def pup():
@@ -91,27 +128,29 @@ def face(P,c,p,B):
     # muzzle
     ch=5*sin(p['chew']) if kind=='chew' else 0;ny=-112+(-3 if kind in('scream','laugh') else 0)+ch*.4;drop=dict(scream=46,laugh=30,o=10,gulp=4).get(kind,0)*m
     if kind in('scream','laugh'):
-        h=52*m if kind=='scream' else 34*m;Z=P.shape([(14,-92),(34,-98),(58,-99),(84,-95),(99,-88),(97,-70+h*.15),(90,-76+h*.8),(72,-72+h),(46,-72+h),(24,-78+h*.8),(12,-74+h*.15)],MO)
-        def ins(): P.shape([(26,-70+h*.78),(40,-78+h*.62),(56,-73+h*.66),(72,-79+h*.62),(88,-70+h*.8),(76,-60+h),(40,-60+h)],TO,P.w*.6);P.line([(57,-73+h*.68),(56,-68+h*.9)],P.w*.6,(0,.5))
+        h=52*m if kind=='scream' else 34*m;Z=MS([(14,-92),(34,-98),(58,-99),(84,-95),(99,-88),(97,-70+h*.15),(90,-76+h*.8),(72,-72+h),(46,-72+h),(24,-78+h*.8),(12,-74+h*.15)],MO)
+        def ins(): MS([(26,-70+h*.78),(40,-78+h*.62),(56,-73+h*.66),(72,-79+h*.62),(88,-70+h*.8),(76,-60+h),(40,-60+h)],TO,P.w*.6);ML([(57,-73+h*.68),(56,-68+h*.9)],P.w*.6,(0,.5))
         P.clip(Z,ins)
-    elif kind=='o': P.shape([(58+13*m*cos(a),-66+17*m*sin(a)) for a in np.linspace(0,2*pi,12,endpoint=False)],MO)
-    elif kind=='gulp': P.shape([(60+6*m*cos(a),-72+7*m*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)],MO)
+    elif kind=='o': MS([(58+13*m*cos(a),-66+17*m*sin(a)) for a in np.linspace(0,2*pi,12,endpoint=False)],MO)
+    elif kind=='gulp': MS([(60+6*m*cos(a),-72+7*m*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)],MO)
     tx,ty=60,-80+ch*.6+(2 if kind in('scream','laugh') else 0)
-    if kind not in('flat','gulp','o','wobble','grit'): P.shape([(tx-15,ty-6),(tx-17,ty+15),(tx-10,ty+20),(tx-2,ty+18,0),(tx-1,ty-6)],WH,P.w*.75);P.shape([(tx-1,ty-6),(tx-1,ty+18,0),(tx+7,ty+19),(tx+12,ty+14),(tx+12,ty-6)],WH,P.w*.75)
+    if kind not in('flat','gulp','o','wobble','grit'): MS([(tx-15,ty-6),(tx-17,ty+15),(tx-10,ty+20),(tx-2,ty+18,0),(tx-1,ty-6)],WH,P.w*.75);MS([(tx-1,ty-6),(tx-1,ty+18,0),(tx+7,ty+19),(tx+12,ty+14),(tx+12,ty-6)],WH,P.w*.75)
     a,b=pf*14,(ch if kind=='chew' else 0);wd=8 if kind in('scream','laugh','smile') else 0
     far=[(62,-106),(78,-109),(94,-102),(101+a*.6,-90-b),(97+a*.6,-78+b*.4),(82,-74),(66,-80)];near=[(58,-104),(40,-109),(18-wd*.3,-104),(3-a-wd,-91+b),(6-a-wd,-77+b),(22,-70+b*.5),(46,-74),(60,-82)]
-    X=cr(far+[(0,0)],False);P.shape(far,LI,P.w*.85);P.shape(near,LI,P.w*.9);P.fill([(50,-101),(66,-101),(66,-83),(50,-83)],LI);P.line([(59,-98),(60,-88),(61,-81)],P.w*.75,(.1,.2))
-    [P.fill([(q+2*cos(a_),r+2*sin(a_)) for a_ in np.linspace(0,2*pi,6,endpoint=False)],FUD) for q,r in((26,-92),(35,-87),(27,-83),(84,-91),(79,-86))]
-    if kind=='smile': P.line([(6-wd,-86),(-1-wd,-92),(-7-wd,-91)],P.w*.9,(.2,.4));P.line([(8,-74),(24,-62),(42,-62)],P.w*.8,(.5,.3))
-    if kind=='smirk': P.line([(4,-84),(-8,-94),(-15,-92)],P.w*1.05,(.2,.4));P.line([(6,-76),(18,-64),(40,-63)],P.w*.85,(.4,.4))
-    if kind=='flat': P.line([(42,-64),(58,-61),(74,-64)],P.w*1.05,(.3,.3))
-    if kind=='wobble': P.stroke(P.pts([(34+i*6,-64+(4.5*m if i%2 else -4.5*m)) for i in range(9)],False),P.w,False)
+    X=cr(far+[(0,0)],False);MS(far,LI,P.w*.85);MS(near,LI,P.w*.9);MF([(50,-101),(66,-101),(66,-83),(50,-83)],LI);ML([(59,-98),(60,-88),(61,-81)],P.w*.75,(.1,.2))
+    [MF([(q+2*cos(a_),r+2*sin(a_)) for a_ in np.linspace(0,2*pi,6,endpoint=False)],FUD) for q,r in((26,-92),(35,-87),(27,-83),(84,-91),(79,-86))]
+    if kind=='smile' and abs(tn)<.5: ML([(114+wd,-86),(121+wd,-92),(127+wd,-91)],P.w*.9,(.2,.4))
+    if kind=='smile': ML([(6-wd,-86),(-1-wd,-92),(-7-wd,-91)],P.w*.9,(.2,.4));ML([(8,-74),(24,-62),(42,-62)],P.w*.8,(.5,.3))
+    if kind=='smirk': ML([(4,-84),(-8,-94),(-15,-92)],P.w*1.05,(.2,.4));ML([(6,-76),(18,-64),(40,-63)],P.w*.85,(.4,.4))
+    if kind=='flat': ML([(42,-64),(58,-61),(74,-64)],P.w*1.05,(.3,.3))
+    if kind=='wobble': P.stroke(P.pts(M([(34+i*6,-64+(4.5*m if i%2 else -4.5*m)) for i in range(9)]),False),P.w,False)
     if kind=='grit':
-        Z=P.shape([(26,-72),(58,-76),(92,-72),(94,-54),(60,-50),(24,-54)],WH);P.clip(Z,lambda:([P.line([(q,-80),(q-1,-46)],P.w*.6,(0,0)) for q in(36,47,58,69,80)],P.line([(20,-62),(60,-64),(98,-62)],P.w*.6,(0,0))))
-    if kind=='chew': P.line([(30,-68+b),(46,-64+b),(60,-67)],P.w*.9,(.3,.3));pf and P.line([(-8-a,-96),(-14-a,-86),(-10-a,-76)],P.w*.7,(.4,.4))
-    P.shape([(46,ny-7),(60,ny-11),(74,ny-7),(69,ny+3),(60,ny+8),(51,ny+3)],PKD,P.w*.8)
+        Z=MS([(26,-72),(58,-76),(92,-72),(94,-54),(60,-50),(24,-54)],WH);P.clip(Z,lambda:([ML([(q,-80),(q-1,-46)],P.w*.6,(0,0)) for q in(36,47,58,69,80)],ML([(20,-62),(60,-64),(98,-62)],P.w*.6,(0,0))))
+    if kind=='chew': ML([(30,-68+b),(46,-64+b),(60,-67)],P.w*.9,(.3,.3));pf and ML([(-8-a,-96),(-14-a,-86),(-10-a,-76)],P.w*.7,(.4,.4))
+    MS([(46,ny-7),(60,ny-11),(74,ny-7),(69,ny+3),(60,ny+8),(51,ny+3)],PKD,P.w*.8)
     # brows
     for (ex,ey,rx,ry,o,i) in E:
+        if rx<6.5: continue
         bh,ba=p['brow'][i],p['browa'][i]
         if bh or ba or p['browk']: by=ey-ry-9-24*bh;L=[(ex-rx*.95,by+5-ba*rx*.95),(ex-rx*.1,by-6+p['browk']*8),(ex+rx*.95,by+5+ba*rx*.95)];P.stroke(P.pts(L,False),P.w*2.1,False,(.35,.45))
 if __name__=='__main__':
