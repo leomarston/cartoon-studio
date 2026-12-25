@@ -4,6 +4,8 @@ import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__f
 from ink import *
 EN,ENL,END='#5F9E95','#8CC4B8','#3F756E';GU,GUL,GUD='#55515F','#7C7889','#37333F';RU,RUL='#2B2732','#4A4553';BA,BAD,BAL='#8F3B3F','#6C2A31','#B25A55';CR,CRD='#EBDDBE','#C2AE86';LA='#F3D14F';BR,BRD='#E9D7A6','#B7995C';MO='#2A1020'
 VB=dict(hx=70.,hy=-62.,hr=0.,jaw=.06,look=(.4,.2),pup=1.,lid=(.36,.36),lida=(.30,.30),low=0.,lamp=1.,bag=1.,bagx=0.,bagsway=0.,pole=0.,wheel=0.,sx=1.,sy=1.,lean=0.,tail=None,plug=True,spin=0.,dizzy=0.,roll=0.,inside=(),nk=1.,nd=0.,tongue=0.,snarl=0.,rear=0.)
+HS=1.16                                                      # the head is the biggest thing about him
+BSC=.84
 def rot(L,a,ox=0,oy=0,s=1.): ca,sa=cos(a),sin(a);return [(ox+(q[0]*ca-q[1]*sa)*s,oy+(q[0]*sa+q[1]*ca)*s,*q[2:]) for q in L]
 def ell(x,y,rx,ry=None,n=12,a=0.): ry=rx if ry is None else ry;return rot([(rx*cos(t),ry*sin(t)) for t in np.linspace(0,2*pi,n,endpoint=False)],a,x,y)
 def wheel(P,x,y,r,a):
@@ -18,20 +20,20 @@ def eye(P,p,x,y,r,i,far):
         if p['dizzy']: P.fill(ell(x,y,r),'#FBEFC0');P.stroke(np.array([(x+cos(t+p['spin'])*t*r/11.,y+sin(t+p['spin'])*t*r/11.) for t in np.linspace(.4,11,46)]),P.w*.9,False);return
         if p['lamp']<=.5: P.line([(x-r*.5,y-r*.1),(x-r*.1,y-r*.55)],P.w*1.2,(.3,.3),GUL);return
         pr=r*.30*p['pup'];px,py=x+lk[0]*(r-pr),y+lk[1]*(r-pr*1.2)
-        if pr>.8: P.fill(ell(px,py,pr*.85,pr*1.35),INK);P.fill(ell(px+pr*.28,py-pr*.6,pr*.26,pr*.36),'#FBF7EE')
+        if pr>.8: P.fill(ell(px,py,pr*.85,pr*1.35),INK);0
         l,la=p['lid'][i],p['lida'][i]
         if l: yy=y-r+2*r*l;q=[(x-r*1.6,y-r*1.8,0),(x+r*1.6,y-r*1.8,0),(x+r*1.6,yy+la*r*1.6,0),(x,yy-3),(x-r*1.6,yy-la*r*1.6,0)];P.fill(q,END);P.line([q[4][:2],q[3],q[2][:2]],P.w*1.15,(0,0))
         if p['low']: yy=y+r-2*r*p['low'];q=[(x-r*1.6,y+r*1.8,0),(x+r*1.6,y+r*1.8,0),(x+r*1.6,yy+4,0),(x,yy-6),(x-r*1.6,yy+4,0)];P.fill(q,END);P.line([q[4][:2],q[3],q[2][:2]],P.w,(0,0))
     P.clip(X,ins)
 def head(P,p,x,y,a):
     """hinge at (x,y); the hood reaches 300 to the right"""
-    j=p['jaw'];op=-.62*j;U=lambda L:rot(L,a+op*.62,x,y);D=lambda L:rot(L,a-op*.55,x,y);c=P.c;sn=p['snarl']
+    j=p['jaw'];op=-.62*j;hz=lambda L:[(q[0]*HS,q[1]*HS,*q[2:]) for q in L];U=lambda L:rot(hz(L),a+op*.62,x,y);D=lambda L:rot(hz(L),a-op*.55,x,y);c=P.c;sn=p['snarl']
     # inside of the mouth
     ub,db=U([(286,4)])[0],D([(280,16)])[0]
     I_=P.shape([(*U([(-6,8)])[0],0),(*U([(120,10)])[0],),(*U([(282,6)])[0],0),((ub[0]+db[0])/2-26*min(1,j*2),(ub[1]+db[1])/2),(*D([(276,14)])[0],0),(*D([(120,14)])[0],),(*D([(-6,12)])[0],0)],MO)
     def ins():
         if j>.12:                                            # the roller with its spiral of bristles: a tongue
-            m=((U([(118,10)])[0][0]+D([(118,14)])[0][0])/2,(U([(118,10)])[0][1]*.35+D([(118,14)])[0][1]*.65));r=16+34*min(1,j);P.shape(ell(m[0],m[1],r*1.9,r*.86,a=a+.05),'#A5323F',P.w*.8)
+            m=((U([(118,10)])[0][0]+D([(118,14)])[0][0])/2,(U([(118,10)])[0][1]*.35+D([(118,14)])[0][1]*.65));r=(16+34*min(1,j))*HS;P.shape(ell(m[0],m[1],r*1.9,r*.86,a=a+.05),'#A5323F',P.w*.8)
             for i in range(7): t=(i/7.+p['roll'])%1;q=-r*1.8+t*r*3.6;hh=r*.80*math.sqrt(max(0,1-(q/(r*1.9))**2));P.stroke(np.array(rot([(q-7,-hh),(q+3,0),(q+9,hh)],a+.05,*m)),P.w*1.1,False,col=BR)
     P.clip(I_,ins)
     # comb teeth
@@ -42,26 +44,26 @@ def head(P,p,x,y,a):
     # hood
     H=P.shape(U([(-34,-6),(-46,-52),(-16,-104),(44,-130),(112,-128),(180,-102),(244,-58),(290,-20),(300,2),(284,14),(140,14),(-10,20)]),EN)
     P.clip(H,lambda:(P.fill(U([(-60,-14),(60,-22),(180,-16),(320,-14,0),(320,40,0),(-60,40,0)]),END),P.shape(U([(206,-96),(222,-86),(178,-26),(150,-14),(150,-30),(176,-52)]),CR,P.w*.7) if 0 else None))
-    P.stroke(cr(U([(-42,-14),(60,-22),(180,-16),(294,-12)]),False),P.w*.8,False,(.05,.1));P.line(U([(8,-100),(52,-116),(100,-114)]),P.w*1.6,(.5,.5),ENL);P.line(U([(196,-70),(226,-52),(250,-34)]),P.w*.9,(.3,.4));P.line(U([(182,-58),(212,-40),(236,-24)]),P.w*.9,(.3,.4))
+    P.stroke(cr(U([(-42,-14),(60,-22),(180,-16),(294,-12)]),False),P.w*.8,False,(.05,.1));P.line(U([(196,-70),(226,-52),(250,-34)]),P.w*.9,(.3,.4));P.line(U([(182,-58),(212,-40),(236,-24)]),P.w*.9,(.3,.4))
     P.stroke(cr(U([(-34,-6),(-46,-52),(-16,-104),(44,-130),(112,-128),(180,-102),(244,-58),(290,-20),(300,2),(284,14)]),False),P.w,False,(0,0))
-    if sn: [P.line(U([(230-i*22,-44-i*6),(238-i*22,-56-i*7),(250-i*22,-58-i*6)]),P.w*.8,(.4,.4)) for i in range(3)]
+    if sn: [P.line(U([(176+i*26,-92+i*15),(190+i*26,-100+i*17),(206+i*26,-92+i*18)]),P.w*.95,(.4,.4)) for i in range(3)]
     # hinge
-    P.shape(ell(x,y+4,22),GUL,P.w*.9);P.line([(x-9,y-2),(x+9,y+11)],P.w*.9,(0,0))
+    P.shape(ell(x,y+4,25),GUL,P.w*.9);P.line([(x-10,y-2),(x+10,y+11)],P.w*.9,(0,0))
     # lamps on stalks
-    for i,(ex,ey,r) in ((1,(132,-164,33)),(0,(66,-172,42))): q=U([(ex,ey)])[0];b=U([(ex+2,ey+r+22)])[0];P.tube([q,b],(24,34),GU,ends=(False,True));eye(P,p,q[0],q[1],r,i,i==1)
+    for i,(ex,ey,r) in ((1,(132,-164,33)),(0,(66,-172,42))): q=U([(ex,ey)])[0];b=U([(ex+2,ey+r+22)])[0];P.shape([(q[0]-12,q[1]),(q[0]+12,q[1]),(b[0]+18,b[1]+3),(b[0],b[1]+10),(b[0]-18,b[1]+3)],GU,P.w*.9);eye(P,p,q[0],q[1],r*HS,i,i==1)
     return U,D
 def cub(a,b,c,d,n=11): return [tuple((1-t)**3*a[k]+3*t*(1-t)**2*b[k]+3*t*t*(1-t)*c[k]+t**3*d[k] for k in(0,1)) for t in (i/(n-1) for i in range(n))]
 def neck(P,A,B,a,k=1.,nd=0.,bulge=None):
     """ribbed rubber from the motor to the back of the hood"""
-    D=hypot(B[0]-A[0],B[1]-A[1]);L=max(34.,D*.42)*k;Q=cub(A,(A[0]+L*.7,A[1]-L*.55),(B[0]-cos(a+nd)*L,B[1]-sin(a+nd)*L),B);n=len(Q);W=[84-14*sin(pi*i/(n-1)) for i in range(n)]
+    D=hypot(B[0]-A[0],B[1]-A[1]);L=max(34.,D*.42)*k;Q=cub(A,(A[0]+L*.7,A[1]-L*.55),(B[0]-cos(a+nd)*L,B[1]-sin(a+nd)*L),B);n=len(Q);W=[78-12*sin(pi*i/(n-1)) for i in range(n)]
     if bulge is not None: W=[w*(1+.9*math.exp(-((i/(n-1)-bulge)/.10)**2)) for i,w in enumerate(W)]
     X=P.pts(Q,False,6);Y,l=even(X,5.,False);m=len(Y);P.tube(Q,W,RU,ends=(True,True));d=np.gradient(Y,axis=0);ln=np.hypot(d[:,0],d[:,1])+1e-9;nx,ny=d[:,1]/ln,-d[:,0]/ln;w=np.interp(np.linspace(0,1,m),np.linspace(0,1,n),W)*.5;c_=max(3,int(l/25))
     for i in range(1,c_): j=int(m*i/c_);q=[(Y[j][0]+nx[j]*w[j],Y[j][1]+ny[j]*w[j]),(Y[j][0]+d[j][0]/ln[j]*9,Y[j][1]+d[j][1]/ln[j]*9),(Y[j][0]-nx[j]*w[j],Y[j][1]-ny[j]*w[j])];P.stroke(cr(q,False),P.w*.8,False,(.1,.1),RUL)
 def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
-    p={**VB,**k};c.save();c.translate(x,y);c.rotate(math.degrees(rotb));c.scale(s*flip,s);P=Pen(c,w/s,None,seed);sx,sy,ln=p['sx'],p['sy'],p['lean'];B=lambda L:[(q[0]*sx-ln*q[1],q[1]*sy,*q[2:]) for q in L]
+    p={**VB,**k};c.save();c.translate(x,y);c.rotate(math.degrees(rotb));c.scale(s*flip,s);P=Pen(c,w/s,None,seed);sx,sy,ln=p['sx'],p['sy'],p['lean'];B=lambda L:[(q[0]*sx*BSC-ln*q[1]*BSC,q[1]*sy*BSC,*q[2:]) for q in L]
     # pole and grip
     pb=p['pole'];S=[];a0=-pi/2-.30;px,py=B([(-70,-150)])[0]
-    for i in range(9): S.append((px,py));a_=a0-pb*(i/8.)**1.2;px+=cos(a_)*50;py+=sin(a_)*50
+    for i in range(9): S.append((px,py));a_=a0-pb*(i/8.)**1.2;px+=cos(a_)*45;py+=sin(a_)*45
     top=S[-1];ta=atan2(S[-1][1]-S[-2][1],S[-1][0]-S[-2][0])
     if p['tail'] is not None: cablep(P,[top]+[tuple(q) for q in p['tail']]);p['plug'] and plug(P,*p['tail'][-1][:2],atan2(p['tail'][-1][1]-p['tail'][-2][1],p['tail'][-1][0]-p['tail'][-2][0]))
     # bag: hangs from the pole, breathes
@@ -77,12 +79,12 @@ def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
     P.clip(X,ins);P.shape(rot([(-13,-13),(3,-13),(7,-2),(7,9),(-13,11)],0,*G(.50,b(76))),BAL,P.w*.7);[P.line([(G(.50,b(76))[0]+q,G(.50,b(76))[1]-13),(G(.50,b(76))[0]+q-1,G(.50,b(76))[1]-19)],P.w*.6,(0,0)) for q in(-9,-2,4)]
     q=S[6];P.tube([(q[0]-nx*14,q[1]-ny*14),(q[0]+nx*20,q[1]+ny*20)],(13,13),GU);P.tube([S[7],top,(top[0]+cos(ta)*34,top[1]+sin(ta)*34),(top[0]+cos(ta-.5)*72,top[1]+sin(ta-.5)*72)],(22,26,26,22),RU)
     # motor
-    wheel(P,*B([(46,-22)])[0],22,p['wheel']*1.8)
-    hx,hy,hr=p['hx'],p['hy'],p['hr'];neck(P,B([(38,-104)])[0],(hx-22*cos(hr)+44*sin(hr),hy-22*sin(hr)-44*cos(hr)),hr,p['nk'],p['nd'],p.get('bulge'))
-    M=P.shape(B([(-128,-48),(-138,-104),(-108,-158),(-48,-182),(18,-170),(56,-130),(66,-78),(58,-40),(-40,-30)]),GU);P.clip(M,lambda:P.fill(B([(-150,-66),(80,-66),(80,-10),(-150,-10)]),GUD));P.line(B([(-104,-132),(-74,-158),(-38,-166)]),P.w*1.5,(.5,.5),GUL)
+    wheel(P,*B([(46,-22)])[0],22*BSC,p['wheel']*1.8)
+    hx,hy,hr=p['hx'],p['hy'],p['hr'];p.get('nohead') or neck(P,B([(38,-104)])[0],(hx-22*cos(hr)+44*sin(hr),hy-22*sin(hr)-44*cos(hr)),hr,p['nk'],p['nd'],p.get('bulge'))
+    M=P.shape(B([(-128,-48),(-138,-104),(-108,-158),(-48,-182),(18,-170),(56,-130),(66,-78),(58,-40),(-40,-30)]),GU);P.clip(M,lambda:P.fill(B([(-150,-66),(80,-66),(80,-10),(-150,-10)]),GUD))
     for i in range(4): P.line(B([(-22+i*17,-138),(-16+i*17,-112)]),P.w*1.1,(.2,.2))
-    P.stroke(cr(B([(-137,-72),(-40,-64),(64,-70)]),False),P.w*.8,False,(.05,.05));wheel(P,*B([(-74,-46)])[0],47,p['wheel'])
-    U,D=head(P,p,hx,hy,hr);c.restore();return U,D
+    P.stroke(cr(B([(-137,-72),(-40,-64),(64,-70)]),False),P.w*.8,False,(.05,.05));wheel(P,*B([(-74,-46)])[0],47*BSC,p['wheel'])
+    U,D=(None,None) if p.get('nohead') else head(P,p,hx,hy,hr);c.restore();return U,D
 if __name__=='__main__':
     T=[(-330,-380),(-420,-160),(-520,-24),(-800,-14)]
     POS=[dict(tail=T,lamp=0,lid=(0,0),jaw=.0,bag=.45),dict(tail=T,hx=150,hy=-330,hr=.42,jaw=.75,bag=1.15,pole=-.25,look=(.6,.5),snarl=1.,lean=.10),
