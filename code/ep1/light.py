@@ -16,9 +16,13 @@ def hero(c,x,y,s,w,flip=1,ear_=EAR,**k):
     else: c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);f();c.restore()
 def snowcap(c,x,y,s,a=0.,w=3.2,col=None): c.save();c.translate(x,y);c.rotate(math.degrees(a));c.scale(s,s);Pen(c,w/s).shape([(-36,4),(-25,-16),(-4,-26),(21,-16),(36,4),(0,10)],col or SNL);c.restore()
 def under_(c,X,a=.46,col='#0B0A1C'): c.drawPath(topath(np.array(X,float)),fillp(col,a))
-def hoodshade(x,y,s):
-    """what falls over them: a hood with two lamps on it"""
-    P_=skia.Path();P_.addPath(topath(cr([(x-2600*s,y+300*s),(x-2600*s,y-240*s),(x-900*s,y-200*s),(x-420*s,y-420*s),(x-60*s,y-330*s),(x+150*s,y-60*s),(x+190*s,y+120*s),(x+120*s,y+300*s)],True)));[P_.addPath(topath(cr(ellp(x+q*s,y-r_*s,95*s,105*s),True))) for q,r_ in((-430,470),(-215,440))];return skia.Simplify(P_)
+def hoodshade(x,y,s,gap=1.):
+    """what falls over them: not a hood with two lamps on it, but him, from the side, with his mouth open"""
+    g=lambda q:40+(q-40)*gap;U=[(-2600,-90),(-1500,-190),(-1060,-150),(-820,-250),(-620,-400),(-400,-440),(-170,-396),(40,-300),(180,-190),(236,-104),(228,-58,0),(176,18,0),(148,-46,0),(92,40,0),(52,-34,0),(-14,66,0),(-58,-10,0),(-130,84,0),(-176,16,0),(-250,92,0),(-300,60,0)]
+    L=[(-300,96,0),(-246,g(150),0),(-206,g(86),0),(-150,g(188),0),(-104,g(112),0),(-46,g(214),0),(4,g(132),0),(64,g(228),0),(116,g(150),0),(172,g(226),0),(214,g(214)),(222,g(268)),(170,g(330)),(120,1400,0),(-2600,1400,0)]
+    P_=topath(cr([(x+q[0]*s,y+q[1]*s,*q[2:]) for q in U+L],True,6));P_=skia.Path(P_)
+    for q,r_,R in((-452,560,118),(-196,486,70)): P_=skia.Op(P_,topath(cr(ellp(x+q*s,y-r_*s,R*s,R*1.04*s,24),True)),skia.kUnion_PathOp);P_=skia.Op(P_,topath(np.array([(x+(q-R*.30)*s,y-(r_-R*.7)*s),(x+(q+R*.30)*s,y-(r_-R*.7)*s),(x+(q+R*.42)*s,y-330*s),(x+(q-R*.42)*s,y-330*s)])),skia.kUnion_PathOp)
+    return skia.Simplify(P_)
 def things(c,ring_=True): RINGTHERE[0]=ring_;things10(c,400,1.);RINGTHERE[0]=True
 # lamplight: the snow turns yellow, but violet stays violet and green stays green
 WM=np.array([[1.221, -0.042, -0.036, 33.729], [0.064, 1.024, 0.014, 10.934], [-0.282, -0.268, 1.316, -3.182]],np.float32)
@@ -51,9 +55,9 @@ def l2(t):
         things(c);under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.40)
         c.save();loom(c,900,900,-.00030);j=.18+.10*u+.42*ez('io',(t-52)/14.)
         big(c,640,1000,2.02,t,hx=170+22*u,hy=-318+10*u+6*sin(t*.16),hr=.30+.05*u,jaw=j,bag=-.08-.16*g,bagsway=.04*sin(t*.9)*g,lean=.10,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)]);c.restore()
-        X=1610;s=.86;w=4.6;q=dict(eye=(1.2,1.2),look=(-.8,-.9),tuft=(-.1,.2,1.2),hN=(-30,-20),hF=(32,-22));tr=2.2*sin(t*1.45)
+        X=1610;s=1.;w=4.6;q=dict(eye=(1.2,1.2),look=(-.8,-.9),tuft=(-.1,.2,1.2),hN=(-30,-20),hF=(32,-22));tr=2.2*sin(t*1.45)
         shadow(c,X-10,G+2,110*s,12,'#4A4460',.5);
-        e=dict(DR_['cower']);o=bl(t,30);e['ey']=[(*v[:5],v[5]*o,*v[6:]) for v in e['ey']];e['aF']=[(38,-84),(92,-92+3*sin(t*1.46)),(98,-142-10*u)];e['sy']=1-.05*u;special(c,X+tr*.4,G,e,s*1.06,w,-1,extra=dict(legN=lambda P:sear(P,[(30,-30),(78,-42+2*sin(t*1.45)),(128,-32+3*sin(t*1.45)),(176,-6)],.95)));shadow(c,X+92,G+6,44,7,'#4A4460',.5);mote(c,X+88,G+7,s*1.12,w,-1,seed=2,**q)
+        e=dict(DR_['cower']);o=bl(t,30);e['ey']=[(*v[:5],v[5]*o,*v[6:]) for v in e['ey']];e['aF']=[(38,-84),(92,-92+3*sin(t*1.46)),(98,-142-10*u)];e['sy']=1-.05*u;special(c,X+tr*.4,G,e,s*1.06,w,-1,extra=dict(legN=lambda P:sear(P,[(30,-30),(78,-42+2*sin(t*1.45)),(128,-32+3*sin(t*1.45)),(176,-6)],.95)));shadow(c,X+92,G+6,44,7,'#4A4460',.5);mote(c,X+100,G+7,s*1.12,w,-1,seed=2,**q)
     under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.0)
     return nend(fr,cam,t,1.,60)
 # ------------------------------------------------------------------ 3: he spreads his arms. That doesn't help
@@ -95,7 +99,7 @@ def l4(t):
     if ro: j=sin(t*1.48);q.update(sy=1.06+.03*j,sx=1.10,eye=(1.42,1.42),slant=(.7,-.7),look=(-.2,-.6),tuft=(-.05+.1*j,0.,1.5),hN=(-52,-70+3*j),hF=(56,-72-3*j),lean=-.16,puff=.6,rot=.02*j,fN=(-24,0),fF=(28,-1))
     if t>=54: q.update(hN=(-26,-22),hF=(28,-22),tuft=(.15,.4,1.1),look=(-.35,-.95),lean=.05)                                              # so. What do you say now
     with nlayer(c):
-        things(c);z=.29+.01*sin(t*.16);c.save();c.clipRect(skia.Rect(900,700,1700,1010));c.drawPath(hoodshade(1322,936,z),fillp('#0B0A1C',.42));c.restore();shadow(c,x+6,G+8,50,8,'#2A2640',.5);mote(c,x,G+8,1.2,w,-1,seed=2,**q)
+        things(c);z=.29+.01*sin(t*.16);c.drawPath(hoodshade(1322,930,z,1.15),fillp('#0B0A1C',.42));shadow(c,x+6,G+8,50,8,'#2A2640',.5);mote(c,x,G+8,1.2,w,-1,seed=2,**q)
         if ro:
             for i,a in enumerate((-2.75,-2.35,-1.95)): d=62+6*((t//2)%2);dash(c,x+cos(a)*d,G-44+sin(a)*d,x+cos(a)*(d+20),G-44+sin(a)*(d+20),3.4,'#F6F2FA')
     return nend(fr,cam,t,1.,26)
@@ -153,9 +157,9 @@ def lump(c,x,y,s,w,u=1.,peek=0.,look=(0,0),leg=0.,seed=1,t=0):
     a['ey']=[(-14,-38-16*peek,27,30+4*peek,0,1.06*peek,*look,0,0,0),(38,-40,20,26,0,0,0,0,0,0,0)]
     if leg>0:                                                    # one of us itches. The other one can't help it
         r_=sin(t*.80);h=leg;a['lF']=((112,-26),(150-10*h,-20-44*h),(190-104*h+7*r_*h,2-88*h-5*r_*h,-.10-2.55*h+.16*r_*h,1,.85))
-    ex=dict(legF=lambda P:ear(P,112,-10,e[0],e[1],.98),spot=lambda P:leg>.3 and None)
+    ex=dict(legF=lambda P:ear(P,112,-10,e[0],e[1],.86),spot=lambda P:leg>.3 and None)
     if leg>0: a['order']=('earN','armF','body','spot','clip','face','armN','legF')
-    c.save();special(c,x,y,a,s,w,1,extra=dict(earN=lambda P:ear(P,112,-10,e[0],e[1],.98)));c.restore()
+    c.save();special(c,x,y,a,s,w,1,extra=dict(earN=lambda P:ear(P,112,-10,e[0],e[1],.86)));c.restore()
 def lump0(c,x,y,s,w,u=1.,peek=0.,look=(0,0),leg=0.,seed=1,t=0):
     """on the way there"""
     c.save();c.translate(x,y);c.scale(s,s);W=w/s;P=Pen(c,W,None,seed)
@@ -242,7 +246,7 @@ def l11(t):
     cam=KF(t,[(0,(850,700,1.36)),(84,(850,696,1.42))]);fr,c=nbegin(cam,1.);u=KF(t,PT);hit=sum(math.exp(-(t-T)*.42)*cos((t-T)*.9) for T in(15,29) if t>=T);pr=.012 if u>.95 else 0.
     with nlayer(c): things(c,False);parked(c,t,hy=-66+(7*hit+4*(u>.95)),hr=.03*hit+pr,pole=.05*hit,bagsway=.08*hit);[puff(c,1010+q_,650+6*k_,46,(t-T)/13.,3+k_,4.,col='#E4DEEA',sh=SNC) for T in(15,29) for k_,q_ in enumerate((-70,96)) if 0<=t-T<13]
     f=door(nend(fr,cam,t,1.,34),cam);px,py=1004,664+10*hit*1.0+(4 if u>.95 else 0)
-    def him(c): c.save();c.translate(px,py);c.rotate(ROT_[0]);c.translate(-px,-py);v=max(0.,u);HU.pat(c,px+(0 if u>=0 else -u*900),py+(0 if u>=0 else u*500),1.02,v,w=4.6);c.restore()
+    def him(c): c.save();c.translate(px,py);c.rotate(ROT_[0]);c.translate(-px,-py);v=max(0.,u);HU.pat(c,px+(0 if u>=0 else -u*900),py+(0 if u>=0 else u*900),1.02,v,w=4.6);c.restore()
     return over(f,cam,him).arr()
 # ------------------------------------------------------------------ 12: and dark again
 def parked(c,t,**k): shadow(c,610,962,300,20,'#4A4460',.5);return big(c,560,960,1.62,t,**{**PARK,**k})
