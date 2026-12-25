@@ -192,9 +192,10 @@ def e9(t):
                     looseeyes(c,x-30,y+30*e2*.3,1.6+.08*e2,(.9,0.) if e2<4 else (0.,0.),0.,apart=60+16*e2)
                 s=.14+.05*e**1.3;c.save();c.translate(1000+52*e,790-20*e);c.rotate(e*16);mote(c,0,36*s,s*1.3,LW*1.1,1,seed=2,eye=(1.25,1.25),look=(0,0),hN=(-44,-62),hF=(48,-64),tuft=(-.2,-.2,1.2));c.restore()
         with nlayer(c):
-            for i in range(20):
-                q=d-29-i*.45
-                if q>0: a=hs(i,1)*2*pi;puff(c,960+cos(a)*q*(20+40*hs(i,2)),640+sin(a)*q*(12+26*hs(i,2)),90+q*q*3.2*(.6+.8*hs(i,3))+q*16,.16+.012*min(q,8),i,5.,col='#F0ECF4',sh='#CFC6DA')
+            for ln in(1,0):                                          # one cloud: only its rim is a line, inside there are only edges of shadow
+                for i in range(20):
+                    q=d-29-i*.45
+                    if q>0: a=hs(i,1)*2*pi;puff(c,960+cos(a)*q*(20+40*hs(i,2)),640+sin(a)*q*(12+26*hs(i,2)),90+q*q*3.2*(.6+.8*hs(i,3))+q*16,.16+.012*min(q,8),i,5.*ln,col='#F0ECF4',sh='#CFC6DA')
         d>40 and c.drawColor(C(SNL,min(1,(d-40)/6.)))
     return fr.arr()
 def tuftball(c,x,y,s,rot,i=0):
@@ -239,7 +240,7 @@ def e10(t):
         if t>=102:                                               # one flake, and it takes its time: the only thing he does after the biggest sneeze of his life
             lx,ly,lr=424,436,72;fx,fy=KF(t,[(102,(560,250)),(108,(500,300),'io'),(114,(392,344),'io'),(120,(452,392),'io'),(124,(426,430),'io'),(200,(426,430))]);z=1.
             if t>=124: fy=ly+KF(t,[(124,-4.),(129,-4.),(132,-46.,'io'),(139,-46.),(140,-10.),(142,-10.),(144,-52.),(200,-52.)]);z=1.12
-            c.save();c.translate(fx,fy);c.rotate(18*sin(t*.35)*(t<124));c.scale(1.6*z,1.6/z);P=Pen(c,3.);P.shape([(-17,2,0),(-9,-4),(-7,-11),(0,-7),(6,-12),(9,-5),(18,-3,0),(10,3),(8,11),(1,7),(-7,10),(-9,4)],'#F4F0F8',2.6);c.restore()
+            c.save();c.translate(fx,fy);c.rotate(18*sin(t*.35)*(t<124));c.scale(1.6*z,1.6/z);P=Pen(c,3.);P.shape([(-15,3),(-13,-4),(-8,-4),(-7,-10),(-1,-8),(3,-12),(7,-7),(12,-7),(12,-2),(16,2),(11,5),(9,9),(3,7),(-2,11),(-6,7),(-11,8)],'#F4F0F8',2.4);P.stroke(cr([(9,-6),(17,-14),(28,-13),(33,-4)],False),1.7,False,(.0,.4));c.restore()
         for i in range(16):
             u=(t-i*.5)/34.;0<u<1 and puff(c,820+3300*(1-(1-u)**2.2)*(.35+.65*hs(i,1)),640+(hs(i,2)-.5)*520*u+120*u,130+190*hs(i,3),u,i,5.,col='#F0ECF4',sh='#CFC6DA')
     near=nend(fr,cam,t,k,int(60+260*min(1,t/16.)))
