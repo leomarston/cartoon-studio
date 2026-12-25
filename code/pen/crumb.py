@@ -99,10 +99,11 @@ def mo(c,q):
      for x,y,r in((1022,842,4),(986,852,5),(1060,868,4),(1044,884,5),(1300,842,5),(1330,848,4)): crb(I,x,y,r)
 # ================================================================== the big one
 K0=dict(dx=0.,j=0.,lid=.0,px=0.,py=0.,chk=0.,drop=1.,part=None,hy=0.)
+TPE=[True]
 def cc(c,q):
     q={**K0,**q};I=Pen(c,4.2,sd({k:v for k,v in q.items() if k!='part'}));T_,TS,TL='#64897E','#4B6B66','#E3D9BE';dx,J,pt=q['dx'],q['j'],q['part'];R=lambda a,x0,y0:(lambda P:[(x0+(p[0]-x0)*cos(a)-(p[1]-y0)*sin(a)+dx,y0+(p[0]-x0)*sin(a)+(p[1]-y0)*cos(a)+q['hy'])+tuple(p[2:]) for p in P]);U=R(.62*J,2020,850);D=R(-.30*J,2020,880);N=R(0,0,0);ck=q['chk']
     if pt in(None,'low'):
-        sh=[(1500+dx,936,0),(2600,900,0),(2600,1000,0),(1560+dx,980,0)];I.fill(sh,'#7E5B4E',a=.55)
+        if q.get('shadow',True): sh=[(1500+dx,936,0),(2600,900,0),(2600,1000,0),(1560+dx,980,0)];I.fill(sh,'#7E5B4E',a=.55)
         tb=[(2040,800),(2200,830),(2400,800),(2600,820)];limb(I,[(x+dx,y+q['hy']) for x,y in tb],(120,110,110,110),'#4A4752',('#35323C',-1));[I.line([(x+dx,770+q['hy']),(x+14+dx,820+q['hy']),(x+4+dx,872+q['hy'])],3.,(.3,.3)) for x in range(2120,2560,44)]
         lo=[(1520,878,0),(1548,908+ck*8),(1640,930+ck*14),(1960,946+ck*6),(2060,920,0),(2060,860,0)];I.fill(D(lo),'#37353F');I.fill(D([(1548,908+ck*8),(1640,930+ck*14),(1960,946+ck*6,0),(1960,930+ck*6,0),(1650,914+ck*12),(1560,896+ck*6)]),'#55525F');I.line(D([(1520,876),(1548,908+ck*8),(1640,930+ck*14),(1960,946+ck*6),(2060,920)]))
         if J>.05: I.fill(D([(1530,878,0),(2050,862,0),(2050,900,0),(1600,900,0)]),'#5A2A35');tg=D([(1590,884),(1660,868),(1800,866),(1900,880),(1900,900,0),(1620,900,0)]);I.fill(tg,'#C26A72');I.line(tg[:4],3.4)
@@ -118,7 +119,7 @@ def cc(c,q):
     if q['drop']>0: g=q['drop'];x,y=N([(1500,868)])[0];I.line([(x,y),(x-2,y+30*g),(x+2,y+76*g)],3.2,(.4,.2),'#8FB0B5');dr=[(x+2,y+68*g),(x+10,y+88*g),(x+2,y+98*g),(x-6,y+88*g)];I.fill(dr,'#C5D8D6');I.line(dr,2.8,closed=True)
     sk_=U([(1738,712,0),(1744,676,0),(1800,668,0),(1808,704,0)]);I.fill(sk_,'#8E8A92');I.line(sk_[:2]);I.line(sk_[2:]);can=U([(1752,572,0),(1842,560),(1872,600),(1872,664),(1842,694),(1756,694,0)]);I.fill(can,'#77737D');I.line(can);O=U([(1742+50*cos(t),632+66*sin(t)) for t in np.linspace(0,2*pi,18,endpoint=False)]);I.fill(O,'#B9B4AF');I.line(O,closed=True);Oi=U([(1738+38*cos(t),632+53*sin(t)) for t in np.linspace(0,2*pi,18,endpoint=False)]);I.fill(Oi,'#EFD27A')
     ly=620+q['lid']*50;p=U([(1712+q['px'],642+q['py'])])[0];c.save();c.clipPath(path(spl(Oi,True)),doAntiAlias=True);c.drawCircle(float(p[0]),float(p[1]),7,skia.Paint(AntiAlias=True,Color=col(INK)));I.fill(U([(1680,560,0),(1800,560,0),(1800,ly+9,0),(1680,ly-9,0)]),TS);I.line(U([(1690,ly-8),(1790,ly+8)]),4.8,(1,1),wob=0);c.restore();I.line(Oi,4.,closed=True)
-    tp=U([(1846,590,0),(1884,584,0),(1890,618,0),(1850,622,0)]);I.fill(tp,'#D9CFA8');I.line(tp,2.8,closed=True)
+    if q.get('tape',TPE[0]): tp=U([(1846,590,0),(1884,584,0),(1890,618,0),(1850,622,0)]);I.fill(tp,'#D9CFA8');I.line(tp,2.8,closed=True)
 # ================================================================== who does what, drawing by drawing
 N=132
 def seg(d,K):
