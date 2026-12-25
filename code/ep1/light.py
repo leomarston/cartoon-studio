@@ -110,6 +110,7 @@ def l4(t):
 # ------------------------------------------------------------------ 5: who, me?
 def l5(t):
     if t<26: from looks import l5_under;return l5_under(t)
+    if t<70: from looks import l5_who;return l5_who(t-26)          # who is there?
     cam=cuts(t,[(0,(700,500,1.06),(706,500,1.09))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.)
     bk=26<=t<70;k=dict(hd='34',hx=200,hy=-262,hr=.24,jaw=.10,snarl=0.,lid=(.10,.10),lida=(0,0),look=(.55,.95),pup=.9,bag=-.05,lean=.06)
     if 12<=t<16: k.update(lid=(1.,.10))
@@ -299,6 +300,7 @@ def l8b(t): from stroke import shake;return shake(t)
 def l14s(t): return l14(t)
 def l15s(t):
     if 26<=t<52: from looks import l15_nose;return l15_nose(t-26)
+    if 104<=t<142: from looks import l15_ring;return l15_ring(t-104)
     from stroke import stroke;return stroke(t)
 def l16(t): from stroke import wag;return wag(t)
 SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',92),('l10',62),('l11',84),('l12',34),('l13',58),('l14s',22),('l15s',142),('l16',40)]

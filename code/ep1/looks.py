@@ -521,10 +521,10 @@ def f7_cave(t):
     with nlayer(c):                                              # breath, warm: it moves the lint on the floor
         for k in range(3): u=((t*1.1+k*12)%36)/36.;Q=cam.p(X+90+380*u,24,Z-260-520*u);c.drawPath(ribbon([(Q[0]-130-60*u+30*i*(1+u),Q[1]-6*sin(i*1.1+k)) for i in range(9)],[1,3,5,6,6,6,5,3,1],3),fillp('#C9D3EA',.34*sin(pi*u)))
     lens(c,fr,NIGHT,.75);return fr.arr()
-def d1_nest(t):
-    """t: 0..24. That's how they slept, from the ceiling: a ring of monster, and in the ring two bits of lint. Then a crack of light wakes the ring"""
-    from dawn import dw;from angles import fluff_top,fuzz
-    fr=Frame(SNC);c=fr.c;c.save();c.translate(960,540);c.rotate(-5);c.translate(-960,-540);SD='#4A4460';br=sin(t*.26);go=0.;ld=KF(t,[(0,1.02),(17,1.02),(19,.52,'out'),(30,.45)])
+def nesttop(t,go,ld,tw,cl=1.,er=.10,br=0.):
+    """the ring from the ceiling. go: how far the back end is still away; cl: how far the cord has come round; er: his ears; ld: its lids"""
+    from angles import fluff_top,fuzz
+    fr=Frame(SNC);c=fr.c;c.save();c.translate(960,540);c.rotate(-5);c.translate(-960,-540);SD='#4A4460';
     c.drawPath(topath(np.array([(1130,-300),(1520,-300),(1010,1400),(620,1400)])),fillp('#EFEBF6',.75));c.drawPath(topath(np.array([(1620,-300),(1900,-300),(1390,1400),(1110,1400)])),fillp('#EFEBF6',.75))
     for i in range(13):
         y=-40+i*98;X=[(x,y+26*sin(x*.0046+i*1.7)+12*sin(x*.011+i*.9)) for x in np.linspace(-120,2040,44)];a,b=int(3+22*hs(i,5)),int(16+20*hs(i,6));Pen(c,3.6).stroke(np.array(X[a:a+b]),3.6,False,(.3,.4),col=NIGHT.line)
@@ -539,15 +539,23 @@ def d1_nest(t):
         # the ring: neck over the top, tail round below
         P=Pen(c,6.6);N=[(HX-190,HY),(HX-290,HY-170-10*go),(HX-120,HY-360),(HX+280,HY-440-20*go),(MX-150,MY-380),(MX+30,MY-220),(MX+10,MY-60)];NN=cr(N,False,10);P.tube([tuple(q) for q in NN],[128+5*br]*len(NN),RU);d_=np.gradient(NN,axis=0);d_/=np.maximum(1e-6,np.hypot(d_[:,0],d_[:,1]))[:,None]
         for i in range(3,len(NN)-3,3): n_=np.array([-d_[i][1],d_[i][0]]);P.line([tuple(NN[i]+n_*54),tuple(NN[i]+d_[i]*13),tuple(NN[i]-n_*54)],4.6,(.15,.15),RUL)
-        tw=11*sin(t*1.6)*(8<=t<15);T=cr([(MX-20,MY+110),(MX-40-60*go,MY+290),(MX-330,MY+370-40*go),(HX+400,HY+300+tw),(HX+230,HY+250+tw)],False,8);Pen(c,1.).stroke(T,24.,False,col=INK);Pen(c,1.).stroke(T,14.,False,col='#3A3546');q=(HX+230,HY+250+tw);P=Pen(c,5.4);P.shape([(q[0]+14,q[1]-26),(q[0]-44,q[1]-24),(q[0]-60,q[1]),(q[0]-44,q[1]+24),(q[0]+14,q[1]+26)],'#EBDDBE');[P.tube([(q[0]-58,q[1]+a),(q[0]-92,q[1]+a)],(11,11),GUL) for a in(-12,12)]
+        T=cr([mix2(p_,q_,cl) for p_,q_ in zip([(MX+30,MY+110),(MX+120,MY+260),(MX+330,MY+330+tw),(MX+560,MY+260-tw),(MX+760,MY+330+tw)],[(MX-20,MY+110),(MX-40-60*go,MY+290),(MX-330,MY+370-40*go),(HX+400,HY+300+tw),(HX+230,HY+250+tw)])],False,8);Pen(c,1.).stroke(T,24.,False,col=INK);Pen(c,1.).stroke(T,14.,False,col='#3A3546');q=mix2((MX+760,MY+330+tw),(HX+230,HY+250+tw),cl);P=Pen(c,5.4);P.shape([(q[0]+14,q[1]-26),(q[0]-44,q[1]-24),(q[0]-60,q[1]),(q[0]-44,q[1]+24),(q[0]+14,q[1]+26)],'#EBDDBE');[P.tube([(q[0]-58,q[1]+a),(q[0]-92,q[1]+a)],(11,11),GUL) for a in(-12,12)]
         c.save();c.translate(MX,MY);c.rotate(-62-20*go);P=Pen(c,6.4)
         for sg in(-1,1): P.shape([(-74,sg*106-17,0),(50,sg*106-17,0),(50,sg*106+17,0),(-74,sg*106+17,0)],RU)
         X_=P.shape([(-130,-60),(-90,-106),(80,-106),(112,0),(80,106),(-90,106),(-130,60)],GU);light2(c,X_,GUD,GUL,.45,.6,(6,-20),(-2,8));P.stroke(X_,None,True);B=P.shape([(0,-50),(110,-98),(260,-78-6*br),(312,0),(260,78+6*br),(110,98),(0,50),(-30,0)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.55,(4,-18),(-2,7));P.stroke(B,None,True);P.line([(16,-6),(130,-14),(290,-4)],4.4,(.1,.2),'#6C2A31');c.restore()
         # the two in the middle
-        wk=0;P=Pen(c,5.);X,Y=1130.,618.;fluff_top(c,X,Y,5.6,104,92,.10-.45*wk,.30,True,1.26*(1+.012*br),0.);x,y=X-206,Y+34;c.save();c.translate(x,y);c.scale(1.12+.02*br,1.12+.02*br);fuzz(Pen(c,4.8),0,0,54,49,9,5,(1,4,7),FU,.24);P=Pen(c,4.8);P.shape([(-14,-40),(-26,-78),(-4,-100),(16,-122,0),(14,-84),(16,-42)],FU);P.shape(ell(4,20,31,20),'#D0A24A');P.stroke(cr(ell(4,20,23,14),True),3.,True,col='#8E6528');[P.fill(ell(4+a,20,4.2,3.4),'#4A2F1A') for a in(-8,8)];c.restore()
+        P=Pen(c,5.);X,Y=1130.,618.;fluff_top(c,X,Y,5.6,104,92,er,.30,True,1.26*(1+.012*br),0.);x,y=X-206,Y+34;c.save();c.translate(x,y);c.scale(1.12+.02*br,1.12+.02*br);fuzz(Pen(c,4.8),0,0,54,49,9,5,(1,4,7),FU,.24);P=Pen(c,4.8);P.shape([(-14,-40),(-26,-78),(-4,-100),(16,-122,0),(14,-84),(16,-42)],FU);P.shape(ell(4,20,31,20),'#D0A24A');P.stroke(cr(ell(4,20,23,14),True),3.,True,col='#8E6528');[P.fill(ell(4+a,20,4.2,3.4),'#4A2F1A') for a in(-8,8)];c.restore()
         hoodtop(c,HX,HY,.08,.84*(1+.008*br),6.6,.0,max(0.,1.25*ld-.02))
     for i in range(34): xx=2200*hs(i,11)-140+18*sin(t*.05+i);yy=1300*hs(i,12)-100+12*cos(t*.04+i);r=2.6+4*hs(i,13)**2;c.drawPath(circle(xx,yy,r,r*.8),fillp('#FFFFFF',.55))
-    c.restore();nvig(c,.6);return dw(fr.arr())
+    c.restore();nvig(c,.6);return fr.arr()
+def d1_nest(t):
+    """t: 0..24. That's how they slept, from the ceiling: a ring of monster, and in the ring two bits of lint. Then a crack of light wakes the ring"""
+    from dawn import dw
+    return dw(nesttop(t,0.,KF(t,[(0,1.02),(17,1.02),(19,.52,'out'),(30,.45)]),11*sin(t*1.6)*(8<=t<15),1.,.10,sin(t*.26)))
+def l15_ring(t):
+    """t: 0..38. From the ceiling: its back end comes round behind them, in three goes, and the cord shuts the ring. It isn't a trap. It's a bed"""
+    go=snap(t,[(0,1.7),(2,1.05),(7,.42),(12,0.)],.07);cl=snap(t,[(0,0.),(17,.45),(20,1.)],.10);ld=snap(t,[(0,.12),(14,.30),(24,.62),(33,.90)],.0);er=snap(t,[(0,.0),(3,-.75),(13,-.35),(20,-.75),(27,.10)],.25)
+    return nesttop(t,go,ld,16*sin(t*1.3)*(t<17)+9*math.exp(-max(0,t-20)*.3)*sin(t*1.5)*(t>=20),cl,er,sin(t*.26)*(t>24))
 def d8_marble(t):
     """t: 0..27. Every morning he looks into the marble whether his button is on straight. This morning too. In the glass: him, somebody small, and a biscuit that is on straight"""
     import dawn as DA;from props_b import marble,cookiebtn,lintbit
@@ -798,4 +806,43 @@ def d8_hole(t):
         T_=T[i%3] if i<9 else O;u=t-T_
         if 0<=u<13: vx,vy=9*(hs(i,1)-.5)*2,-9-7*hs(i,2);x,y=hx+hr*cos(i*2.4)+vx*u,hy+hr*sin(i*2.4)*.6+vy*u+1.7*u*u;y<1100 and Pen(c,4.6).shape(ell(x,y,8+7*hs(i,3),7+6*hs(i,4)),'#C08B4F')
     lens(c,fr,WARM,.55);return fr.arr()
-SHOTS=[('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def l5_who(t):
+    """t: 0..44. It has turned round: who's there? We stand where nobody stands. And behind it somebody very small would like to know that too"""
+    from shots3 import front
+    cam=Cam((1180,330,-2560),(1330,290,-900),1240,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True)
+    lostreal(c,cam,[('knight',2350,-820,1.),('die',2150,-1250,1.),('coin',900,-1300,1.),('coin',1900,-1120,1.),('domino',640,-800,1.)])
+    # Button, far behind. Leans to the left, to the right, stands on tiptoe
+    ln=snap(t,[(0,0.),(9,-.34),(20,.38),(31,0.)],.18);tp=snap(t,[(0,0.),(31,1.),(38,0.)],.2);bX,bZ=1905.,-1010.;blot(c,cam,bX,bZ,70,28,'#4A4460',.5)
+    with stand(c,cam,bX,bZ,Y=16*tp,k=.35,tint=NT): mote(c,0,0,1.75,4.6,1,seed=2,eye=(1.15,1.15) if t not in(17,18) else (.05,.05),look=(-.8,-.35),tuft=(.15-.9*ln,.45,1.1+.12*tp),lean=ln,hN=(-30,-24-20*tp),hF=(32,-24-20*tp),sy=1+.12*tp)
+    X,Z=1130.,-1560.;blot(c,cam,X,Z,330,150,'#4A4460',.5);u=snap(t,[(0,0.),(1,.6),(3,1.)],.12);nod=snap(t,[(0,0.),(9,-1.),(20,1.),(31,.0)],.18)
+    lk=snap(t,[(0,(.9,.1)),(4,(.0,.15)),(10,(-.85,.10)),(21,(.88,.10)),(31,(.0,.95)),(38,(.0,-.35))],.06);bl=t in(7,8,27,28,36);ld=snap(t,[(0,.10),(10,.34),(21,.34),(31,.05)],.1)
+    with stand(c,cam,X,Z,k=.35,s=1.12,tint=NT):
+        P=Pen(c,4.6);B=P.shape([(-250,-60),(-300,-180),(-270,-420),(-190,-560,0),(-150,-560,0),(-120,-430),(-100,-220),(-130,-70)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.5,(16,-14),(-7,6));P.stroke(B,None,True);[P.line(L,4.,(.1,.2),'#6C2A31') for L in([(-180,-540),(-230,-300),(-240,-100)],[(-160,-540),(-160,-300),(-170,-100)])]
+        X_=P.shape([(-150,-34),(-160,-130),(-120,-204),(0,-226),(120,-204),(160,-130),(150,-34)],GU);light2(c,X_,GUD,GUL,.45,.6,(14,-16),(-2,6));P.stroke(X_,None,True)
+        for sg in(-1,1): P.shape(ell(sg*150,-44,27,48),RU);P.shape(ell(sg*156,-44,13,26),'#EBDDBE',3.4)
+        # the neck, wound up once
+        P.tube([(0,-190),(96,-226),(60,-290),(-40,-280),(-30,-340)],(92,94,98,104,120),RU);[P.stroke(cr(L,False),4.4,False,(.12,.12),RUL) for L in([(-20,-236),(30,-216),(76,-222)],[(28,-300),(76,-284),(112,-262)],[(-36,-318),(10,-300),(62,-318)],[(-96,-364),(-50,-344),(4,-352)],[(-96,-408),(-46,-392),(8,-404)])]
+        c.rotate(3.2*nod);front(c,-20+30*nod,-318-14*(t in(4,5)),.88*(.86+.14*u),op=-.22,sw=0.,lid=1.02 if bl else ld,look=lk,pup=.80 if t<31 else 1.,snarl=0.,roll=0.,sl=-20.)
+    falling(c,t,34,51,.7);lens(c,fr,NIGHT,.7);return fr.arr()
+def d3_dash(t):
+    """t: 0..24. It is counting. Where? There? They look at each other, crouch, and go; straight through us"""
+    from dawn import dw
+    import light as LI_
+    cam=Cam((1500,130,-2360),(1560,235,-1000),1240,-2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);GO=8
+    lostreal(c,cam,[('knight',2250,-900,1.),('domino',820,-1050,1.),('coin',1080,-1450,1.),('coin',2060,-1500,1.),('reel',2480,-1000,1.)]);X,Z=1640.,-1240.
+    def dust_():                                                 # what stays behind
+        for i in range(7):
+            q=(t-GO-.4*i)/13.;a0=-3.0+i*.98
+            if 0<=q<1: x,y=cam.p(X-260+95*i,40+30*(i%3),Z);puff(c,x+cos(a0)*150*q,y-90*q-30*(i%2),(120+34*(i%3))*(1.1-.2*q),q,i,4.8,col='#E4DEEA',sh=SNC)
+        if t>=GO+2:
+            for i in range(9): u=t-GO-2;x,y=960+1500*(hs(i,1)-.5)*(.5+.05*u),120+700*hs(i,2)+u*u*1.2*hs(i,3)+4*u;y<1100 and c.drawPath(circle(x,y,10+16*hs(i,4),9+14*hs(i,4)),fillp('#EDE8F2',.95))
+    if t>=GO: dust_()
+    if t<GO+4:
+        u=(0.,.0,.30,1.,2.3)[max(0,min(4,t-GO+1))] if t>=GO-1 else 0.;cr_=1. if GO-3<=t<GO else 0.;K=math.exp(1.02*u);sx,sy=cam.p(X,0,Z);x=sx+(960-sx)*min(1,u);y=sy+(1500-sy)*min(1.,u*.55)+u*180;k=cam.k(X,0,Z)*1.62*K
+        t<GO+1 and blot(c,cam,X,Z,220,80,'#4A4460',.5);c.saveLayer(None,skia.Paint(ColorFilter=NT));lk=(.8,.0) if t<2 else (-.8,.0) if t<4 else (-.35,.55) if t<GO-3 else (.0,.1)
+        c.save();c.translate(x,y);c.scale(k,k);LI_.hero(c,0,0,1.,5.6/max(1.,k),1,(LI_.EA+.25*(u>0),LI_.EB,LI_.EL),look=lk,eye=(1.15,1.15),pup=.8,mouth='flat' if t<GO-3 else 'grit' if t<GO else 'scream',m=.9,sy=1-.24*cr_+.10*(u>0),sx=1+.16*cr_-.06*(u>0),earF=(.05,.2,1.05) if u==0 else (.85,.4,1.15),hN=(-98,-36,'rest',.2) if t<GO else (-150,-150,'open',0.),hF=(122,-34,'rest',-.1) if t<GO else (165,-140,'open',0.),eN=.8,eF=-.8);c.restore()
+        # Button: on his head as soon as it matters
+        bx,by,bk=(x-250*k/1.62*1.05,y+10,k*.80) if t<GO-1 else (x+30*k,y-215*k,k*.72);c.save();c.translate(bx,by);c.scale(bk,bk);mote(c,0,0,1.,5.2/max(1.,bk),1,seed=2,look=(.8,.0) if t<2 else (-.8,0) if t<4 else (.6,-.5) if t<GO-3 else (0,.1),eye=(1.2,1.2),tuft=(.1-.5*(u>0),.4,1.1),sy=1-.22*cr_,sx=1+.12*cr_,hN=(-30,-24) if t<GO-1 else (-44,-60),hF=(30,-24) if t<GO-1 else (46,-60));c.restore();c.restore()
+        if t>=GO: [dash(c,960+cos(a)*(430+60*u),540+sin(a)*(330+40*u),960+cos(a)*1250,540+sin(a)*900,12,'#FFFFFF',.8) for a in np.linspace(.2,2*pi+.2,15)[:-1]]
+    falling(c,t,26,27,.7);lens(c,fr,NIGHT,.6);return dw(fr.arr())
+SHOTS=[('d3_dash',24),('l15_ring',38),('l5_who',44),('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

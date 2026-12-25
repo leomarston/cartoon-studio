@@ -48,6 +48,7 @@ def d2(t):
     return dw(nend(fr,cam,t,1.,30))
 # ------------------------------------------------------------------ 3: ah!
 def d3(t):
+    if t>=44: from looks import d3_dash;return d3_dash(t-44)     # straight through us
     cam=KF(t,[(0,(1390,836,2.0)),(66,(1400,830,2.1))]);w=LW*.92;fr,c=nbegin(cam,1.);X=LX;s=1.12;GO=52
     with nlayer(c):
         things(c,False)
