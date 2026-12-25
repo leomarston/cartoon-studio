@@ -83,6 +83,11 @@ def head(p,flip):
     p['turn'],p['nod']=T,N
     if free: p['look']=(max(-1,min(1,lx-.30*(T-1))),max(-1,min(1,ly+.35*N)))
     return v
+def sewnear(P,W,bx,by,a):
+    """the far ear is sewn on again: five stitches with yellow thread across its root"""
+    an=a-pi/2;ex,ey=bx+cos(an)*20,by+sin(an)*20;nx,ny=-sin(an),cos(an)
+    for i in range(5):
+        u=-20+10*i;q=3 if i%2 else -3;L=W(np.array([(ex+nx*u-cos(an)*8,ey+ny*u-sin(an)*8),(ex+nx*(u+q)+cos(an)*9,ey+ny*(u+q)+sin(an)*9)],float));ww=P.warp;P.warp=None;P.stroke(L,4.6+P.w*.9,False);P.stroke(L,4.2,False,col='#D9AE57');P.warp=ww
 def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     p={**BASE,**k};v_=head(p,flip)
     if abs(v_)>.02: p['earN']=(p['earN'][0]-.55*v_,p['earN'][1]-.8*v_,p['earN'][2]);p['earF']=(p['earF'][0]-.55*v_,p['earF'][1]-.8*v_,p['earF'][2])
@@ -93,9 +98,9 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     if p['legs']: leg(p['fF'],42 if stc==1 else 36,1);'L' in p['over'] or leg(p['fN'],-26 if stc==1 else -36,1 if stc>.5 else -1)
     P.line([(-40,-190),(-66,-226),(-104,-232),(-128,-206),(-112,-186)],P.w*.62,(.0,.35));ear(P,eb_[1],-196+6*nd,*p['earF'],far=True)
     hF,hN=p['hF'],p['hN'];back=p['over']
-    if 'F' not in back: arm(P,at(80 if stc==1 else 84,-86),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
+    if 'F' not in back and 'F' not in p['hide']: arm(P,at(80 if stc==1 else 84,-86),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
     nr=lambda: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
-    'n' in back and 'r' not in back and nr()
+    'n' in back and 'r' not in back and 'N' not in p['hide'] and nr()
     'e' in p['hide'] or ear(P,eb_[0],-198+6*nd,*p['earN'])
     'n' in back and 'r' in back and nr()                        # 'nr': the near hand holds something on his head, in front of the ear
     # the ball
@@ -103,6 +108,8 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     if p['form']>0: formshade(c,B,flip,p['form']);P.stroke(B,None,True)
     [P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;ck=onball(tn,-70.);bk=onball(tn,-34.);'k' in p['hide'] or ck[2]<-1.35 or clip_(P,*at(ck[0],-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(bk[0],-104-12*nd);bw_=1. if tn==1 else max(.0,min(1.06,bk[1]))
     if bk[2]<-1.38: pass                                         # round the corner
+    elif p.get('bisc'):                                          # a button made of biscuit
+        from props_b import cookiebtn;c.save();c.translate(bx_,by_);c.scale(max(.25,bw_),1.);cookiebtn(c,0,0,p['bisc'],.05,P.w*.9,0.,.25);c.restore()
     elif p['btn']>0:
         r_=p['btn'];P.shape([(bx_+r_*bw_*cos(a),by_+r_*sin(a)) for a in np.linspace(0,2*pi,10 if r_<12 else 16,endpoint=False)],'#C9A24A',P.w*.7)
         if r_>=12: P.stroke(cr([(bx_+r_*.70*bw_*cos(a),by_+r_*.70*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],True),P.w*.45,True,col='#8E6528')
@@ -112,10 +119,11 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     P.warp=W
     face(P,c,p,B)
     if 'c' not in p['hide']: cap(P,c,p,W,at)
+    if p.get('sew') and 'e' not in p['hide']: sewnear(P,W,eb_[1],-196+6*nd,p['earF'][0])
     if 'L' in back:                                              # the near leg in front of him: he scratches himself with it
         f=p['fN'];h=at(-52,-26);P.warp=None;P.tube([h,(h[0]*.4+f[0]*.6-34,h[1]*.45+f[1]*.55+6),(f[0]-2,f[1]-10)],(24,22,19),FU,ends=(False,False));foot(P,*f,1);P.warp=W
-    if 'F' in back: arm(P,at(92,-58),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
-    if 'n' not in back:
+    if 'F' in back and 'F' not in p['hide']: arm(P,at(92,-58),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
+    if 'n' not in back and 'N' not in p['hide']:
         S=at(-46 if stc==1 and tn>=1 else -78 if stc!=1 else _i(tn,(-1,-82),(0,-70),(1,-46)),-88);arm(P,S,hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
     c.restore();return at
 def cap(P,c,p,W,at):
