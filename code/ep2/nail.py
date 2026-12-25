@@ -134,8 +134,8 @@ def walkp(k,face=1):
     return (dict(fN=(-70,-6,.35),fF=(86,-20,-.35),sy=1.02,lean=.10,earN=(-.75,.2,1.),earF=(.1,.2,1.)),dict(fN=(-60,-14,.6),fF=(62,0,0.),sy=.90,sx=1.05,lean=.06,earN=(-.4,.7,1.),earF=(.5,.7,1.)),dict(fN=(20,-34,.2),fF=(20,0,0.),sy=1.06,sx=.96,lean=.04,earN=(-.6,.3,1.),earF=(.3,.3,1.)))[k%3]
 def n7(v):
     """v 0..76. On to the next thing. Past it. Gone. Back, on tiptoe, backwards"""
-    cam=(1000,610,1.30);fr,c,w=farden(cam);corkw(c,CKX,CKY-10,-.56,1.05,w);sw=step(v,[(0,0.),(22,.16),(24,-.10),(26,.05),(28,0.),(58,.0)])
-    hangmo(c,NX,NY,1.24,w,sw);s=1.15
+    cam=(1060,590,1.56);fr,c,w=farden(cam);corkw(c,CKX,CKY-10,-.56,1.05,w);sw=step(v,[(0,.12),(2,-.08),(4,.04),(6,0.),(20,.34),(22,-.26),(24,.18),(26,-.10),(28,.05),(30,0.),(58,.0)])
+    hangmo(c,NX,NY,1.24,w,sw);v<6 and hits(c,NX+4,NY+88,66,(96,104,110)[v//2],(-2.6,-1.9,-1.2,-.5,.2,2.9),6);s=1.15
     if v<36:                                                     # content, dusts his hands off, goes
         n=v//3;X=640+64*n;b=dict(mouth='smile',m=.8,look=(.6,-.1),eye=(1.,1.) if 9<=v<30 else (.05,.05));b.update(walkp(n));z=(v//3)%2;b.update(hN=(112,-50-16*z,'flat',-.5),hF=(132,-66+18*z,'flat',2.2),eN=.5,eF=-.4)
         X<1720 and fl(c,X,FYM,s,1,w,**b)
