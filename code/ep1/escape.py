@@ -236,10 +236,10 @@ def things10(c,t,k):
     def it(t0,d,to,h,sp,f,cap_=None):
         if t<t0: return
         x,y,u=arc(t,t0,d,M,to,h);w=0 if u<1 else 9*math.exp(-(t-t0-d)*.25)*sin((t-t0-d)*1.1);c.save();c.translate(x,y);c.rotate(sp*(1-u)*360+w);f();c.restore()
-        if cap_ and k>.5: a=min(1,(k-.5)*2.5);w_,yy=cap_;P=Pen(c,3.2);P.shape([(x-w_,yy+y+4),(x-w_*.7,yy+y-16*a),(x-w_*.1,yy+y-25*a),(x+w_*.6,yy+y-15*a),(x+w_,yy+y+4),(x,yy+y+9)],SNL)
+        if cap_ and k>.5: a=min(1,(k-.5)*2.5);w_,yy,*q_=cap_;x+=q_[0] if q_ else 0;P=Pen(c,3.2);P.shape([(x-w_,yy+y+4),(x-w_*.7,yy+y-16*a),(x-w_*.1,yy+y-25*a),(x+w_*.6,yy+y-15*a),(x+w_,yy+y+4),(x,yy+y+9)],SNL)
     it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5));it(2,24,(2452,652),420,1.3,lambda:pencil(c,0,-10,.86,.17))
     it(7,27,(2700,GR-36),470,-1.5,lambda:bigsock(c,0,0,.40));it(10,24,(2010,GR-66),420,1.7,lambda:reel(c,0,8,.52,.0),(46,-104));it(6,25,(2370,GR-72),360,2.1,lambda:lost_(c,'specs'));it(5,26,(560,GR+30),300,-1.7,lambda:lost_(c,'brush'));GLOVE[0] and it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05))
-    it(4,22,(1770,GR),360,2.2,lambda:knight(c,0,0,1.05,.02),(34,-205));it(8,26,(838,GR+64),500,-2.4,lambda:duck(c,0,-38,1.22,0),(40,-138));it(5,28,(1064,GR-52),430,1.8,lambda:thing(c,'domino',0,-30,.52,.82),(31,-78));it(9,24,(1956,GR+58),380,-1.9,lambda:die(c,0,-30,1.42,.1),(44,-90))
+    it(4,22,(1770,GR),360,2.2,lambda:knight(c,0,0,1.05,.02),(34,-205));it(8,26,(838,GR+64),500,-2.4,lambda:duck(c,0,-38,1.22,0),(40,-150,48));it(5,28,(1064,GR-52),430,1.8,lambda:thing(c,'domino',0,-30,.52,.82),(31,-78));it(9,24,(1956,GR+58),380,-1.9,lambda:die(c,0,-30,1.42,.1),(44,-90))
     for i in range(9): it(4+i,20+3*(i%4),((690,985,1152,1560,1676,1862,2052,2330,2540)[i],GR+CY_[i]),260+260*hs(i,3),2.5*(1 if i%2 else -1),lambda:coin(c,0,-10,38*(1+CY_[i]/260.),.1*(i%3-1),.42*(1-(i in(1,6))*.0)))
     if t>=10 and RINGTHERE[0]:                                   # the ring takes its time
         x,y,u=arc(t,10,44,M,(1600,GR+18),700)
