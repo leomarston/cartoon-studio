@@ -26,3 +26,18 @@ Picture that is new from frame to frame in percent, one change of pose in Teen T
 - whips are blurred
 
 Tool: `tools/strip.py film.mp4 out.jpg from to` puts a move drawing after drawing next to each other, with the percentage.
+
+## The action shows (B, 25 December: the owner added Ben 10 classic, Ben 10 Ultimate Alien, Teenage Mutant Ninja Turtles 2003)
+
+Looked at: strips of Ben 10 classic and of the official Ultimate Alien episode "Fame", and one animated action clip frame by frame (vimeo 131553132). The Turtles of 2003 are only behind paid services; I know their title picture, not how they move.
+
+| | They | We |
+|---|---|---|
+| Quiet scenes | two or three setups that COME BACK (A, B, A, C, B). A two-shot, one face over the other's shoulder, something on a screen | too many setups that are seen once |
+| Space | hardly ever flat: a seat, a shoulder, a door frame lies big in front, dark | since today, in every third picture |
+| Somebody large | fills half the picture and is cut off by it. The small ones stand far behind, whole | we liked to show both whole |
+| A place | from the ground, straight up its front, somebody small seen from behind | the room at eye height |
+| Action | goes through the lens: five times as large in two frames. The cut happens while something fills the picture | since today: c1 (the mouth), c3 (the foot) |
+| Drawings in action | every frame new, and only there. Before and after: twos, and holds | the same since `life.py` |
+
+What we take from it: **not more cuts, but whole stretches from another side**. Three such stretches are in now: c3 (we are the plank he steps on), l11 (patted on the head, from the front, and its face), d1 (from behind: the bag wags).
