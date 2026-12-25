@@ -8,12 +8,12 @@ from cast import C
 from town import ring_
 
 def clapper(p, a=0.):
-    """iron rod with a pear at the end, brass worn bright where it hits. hangs from (0,0)"""
+    """iron rod with a pear at the end, copper, the only copper thing in the film. hangs from (0,0)"""
     with p.push(0,0,1,rot=a):
         p.line("M 0,-8 A" if 0 else "M 0,0 L 0,150", 13, taper=1); p.line("M 0,0 L 0,150", 9.5, c=C['iron_l'], taper=1); p.line("M -4,6 L -4,146", 2.4, c='#a9bcb0', taper=1)
         p.shape("M -14,-16 L 14,-16 L 20,0 L 12,18 L -12,18 L -20,0 Z", C['iron'], w=.9); p.fill("M -6,-4 L 6,-4 L 6,6 L -6,6 Z", p.ink_col)
         q="M -14,138 L 14,138 L 40,190 L 50,232 L 34,272 L 0,286 L -34,272 L -50,232 L -40,190 Z"
-        p.shape(q, C['must'], "M -60,130 L -8,130 L -16,200 L -6,290 L -60,290 Z", C['must_s']); p.fill("M 14,196 L 26,204 L 32,238 L 20,240 Z", C['must_l'], clip=q); p.line("M -44,214 L 45,210", .9)
+        p.shape(q, C['cop'], "M -60,130 L -8,130 L -16,200 L -6,290 L -60,290 Z", C['cop_s']); p.fill("M 14,196 L 26,204 L 32,238 L 20,240 Z", C['cop_l'], clip=q); p.line("M -44,214 L 45,210", .9)
 
 def rag(p, u):
     """a red spotted rag, crumpled"""

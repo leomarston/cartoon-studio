@@ -18,12 +18,9 @@ def house(p,x,y,w,h,c,roof,win=1):
     p.shape(f"M {x},{y} L {x},{y-h} L {x+w},{y-h-6} L {x+w},{y} Z",c); p.shape(f"M {x-12},{y-h+4} L {x+w*.22},{y-h-46} L {x+w*.84},{y-h-52} L {x+w+12},{y-h-4} Z",roof)
     for i in range(win): p.fill(R(x+16+i*34,y-h+24,16,20),B['win'])
 def tower(p,x,y,k):
-    with p.push(x,y,k):
-        p.shape("M -70,0 L -46,-300 L 46,-300 L 70,0 Z",'#8b8f84',"M -80,10 L -54,-310 L -14,-310 L -20,10 Z",'#5f665f'); p.fill("M -14,0 L -14,-52 L 0,-66 L 14,-52 L 14,0 Z",p.ink_col)
-        for a,b in ((-60,-40),(-150,20),(-210,-30),(-255,16)): p.line(f"M {b-16},{a} L {b+18},{a-2}",.7)
-        for x0 in (-44,34): p.shape(f"M {x0},-300 L {x0+10},-300 L {x0+10},-420 L {x0},-420 Z",'#5b4636')
-        p.shape("M -34,-318 L -26,-350 L -16,-392 L 16,-392 L 26,-350 L 36,-318 Z",C['must'],"M -40,-310 L -30,-400 L -8,-400 L -14,-310 Z",C['must_s'])
-        p.shape("M -78,-414 L 0,-500 L 78,-418 Z",C['red'],"M -90,-410 L 0,-510 L -6,-410 Z",C['red_s'])
+    """the same bell stand as from close"""
+    import bell
+    with p.push(x,y,k*.42): bell.tower(p,0.)
 def rocks(p):
     for x,y,k in ((1250,440,1.),(1372,464,1.4),(1504,436,.95),(1160,456,.62),(1590,462,.6)):
         with p.push(x,y,k):

@@ -55,8 +55,8 @@ def b01():                                                       # every evening
     speed(p,600,760,5)
     for i,(x,y) in enumerate(((860,470),(920,430),(985,455),(1045,405))): ring_(p,x,y,9,1,0,2*pi,3.,.95)                      # four notes
     return p
-def tower_(p,x,y,s,sw=0.): 
-    with at(p,x,y,s): bell.tower(p,sw)
+def tower_(p,x,y,s,sw=0.,clap=False): 
+    with at(p,x,y,s): bell.tower(p,sw,clap=clap)
 def b02():                                                       # he rings with all his weight
     p=new(700); tower_(p,1000,1010,1.05,24)
     with at(p,1224,850,.62,-1,-16): cast.wick(p,mood=2,brow=8,arm=-120)
@@ -234,10 +234,11 @@ def b30():                                                       # the answer
 def kettle_(p):
     p.shape("M -90,0 L -110,-70 L -70,-130 L 70,-134 L 112,-70 L 92,0 Z",C['must'],"M -120,0 L -50,0 L -60,-140 L -120,-140 Z",C['must_s']); p.shape("M 100,-60 L 160,-110 L 176,-96 L 110,-24 Z",C['must'],w=.9); p.line("M -80,-130 Q 0,-220 82,-132",4.); p.shape("M -30,-134 L 30,-136 L 24,-150 L -24,-148 Z",C['must_l'],w=.8); p.line("M -40,-50 L -20,-36 L -34,-20",1.2)
 def b31():                                                       # another evening, one more on the rope
-    p=new(700); tower_(p,1000,1010,1.05,-20); dogat(p,860,1024,.72,bell.duck)
+    p=new(700); tower_(p,1000,1010,1.05,20,True); dogat(p,860,1024,.72,bell.duck)
     with at(p,1330,1000,.66,-1,8): cast.wick(p,mood=0,brow=4,arm=-120)
-    with p.push(1200,560,.62,rot=8): keys.crab(p,up=1.,snap=.1,anger=0.,look=0); kk=1
-    with p.push(1286,540,.60,rot=6): kettle_(p)
+    with p.push(1318,470,.86,rot=6): kettle_(p)                                        # it pulls too. The rope takes it up every time
+    with p.push(1262,474,.86,rot=4): keys.crab(p,up=1.,snap=-.6,anger=-.4,look=0,tin=False)
+    [dash_(p,f"M {1190+60*k},{560+16*k} L {1190+60*k},{640+10*k}",3.) for k in range(4)]
     for i in range(3): L=' '.join(f"{'M' if j==0 else 'L'} {985+(230+70*i)*cos(a)},{560+(230+70*i)*sin(a)}" for j,a in enumerate(np.linspace(pi-.5,pi+.5,9))); p.line(L,5-i,c=C['lamp'],taper=.4,a=.9-.2*i)
     return p
 def b32():                                                       # much too late, the fourth note, right
@@ -249,11 +250,12 @@ def b32():                                                       # much too late
     with p.push(1560,900,1.15): kettle_(p)
     p.shape("M 1130,1090 L 1150,910 L 1420,880 L 1740,900 L 1770,1090 Z",C['red'],"M 1130,1090 L 1150,980 L 1500,960 L 1500,1090 Z",C['red_s'])
     dogat(p,1010,1060,.8,bell.duck); [ring_(p,960,330,90+70*i,1,0,2*pi,4.-i,.8-.2*i) for i in range(3)]; return p
-N=32
+def name(n): return n if isinstance(n,str) else f'{n:02d}'
 if __name__=='__main__':
-    os.makedirs(OUT,exist_ok=True); want=[int(a) for a in sys.argv[1:]] or range(1,N+1)
+    import more                                                  # the second round: new beats have letters, and some old ones are drawn again
+    os.makedirs(OUT,exist_ok=True); want=[a.zfill(2) for a in sys.argv[1:]] or [name(n) for n in more.ORDER]
     for n in want:
-        q=globals()[f'b{n:02d}'](); a=q if isinstance(q,np.ndarray) else np.ascontiguousarray(q.rgb()); cv2.imwrite(os.path.join(OUT,f'{n:02d}.jpg'),cv2.resize(a[...,::-1],(1280,720),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,88]); print(n,flush=True)
-    F=[cv2.resize(cv2.imread(os.path.join(OUT,f'{n:02d}.jpg')),(480,270),interpolation=cv2.INTER_AREA) for n in range(1,N+1) if os.path.exists(os.path.join(OUT,f'{n:02d}.jpg'))]
-    while len(F)%5: F.append(F[0]*0)
-    cv2.imwrite(os.path.join(OUT,'all.jpg'),np.vstack([np.hstack(F[i:i+5]) for i in range(0,len(F),5)]),[cv2.IMWRITE_JPEG_QUALITY,88])
+        q=(more.__dict__.get('b'+n) or globals()['b'+n])(); a=q if isinstance(q,np.ndarray) else np.ascontiguousarray(q.rgb()); cv2.imwrite(os.path.join(OUT,n+'.jpg'),cv2.resize(a[...,::-1],(1280,720),interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,88]); print(n,end=' ',flush=True)
+    F=[cv2.resize(cv2.imread(os.path.join(OUT,name(n)+'.jpg')),(480,270),interpolation=cv2.INTER_AREA) for n in more.ORDER if os.path.exists(os.path.join(OUT,name(n)+'.jpg'))]
+    while len(F)%6: F.append(F[0]*0)
+    cv2.imwrite(os.path.join(OUT,'all.jpg'),np.vstack([np.hstack(F[i:i+6]) for i in range(0,len(F),6)]),[cv2.IMWRITE_JPEG_QUALITY,88])

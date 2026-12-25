@@ -36,7 +36,7 @@ def sit(p,head=0,t=0,**k):
     tail(p,-86,-14,-46+16*math.sin(t)); dleg(p,52,-100,58,-54,64,0,True); body(p,"M -40,-176 L 20,-206 L 66,-190 L 80,-140 L 70,-90 L 50,-60 L 20,-30 L -6,-10 L -70,-4 L -104,-20 L -108,-66 L -84,-124 Z"); p.shape("M -96,-60 L -50,-84 L -8,-54 L 6,-16 L 44,-14 L 46,2 L -84,2 L -108,-22 Z",D['c'],"M -110,-30 L 50,-20 L 50,10 L -110,10 Z",D['s']); dleg(p,38,-110,36,-56,40,2); p.push(36,-196,1,rot=head); scarf(p); dhead(p,**k); p.pop()
 def bark(p): tail(p,-118,-142,36); dleg(p,-78,-104,-104,-52,-92,0,True); dleg(p,88,-110,112,-60,126,-6,True); body(p); dleg(p,-104,-108,-134,-54,-122,2); dleg(p,62,-100,86,-54,98,2); p.push(108,-172,1,rot=-24); scarf(p,24); dhead(p,mouth=1,ear=-.9,brow=1); p.pop()
 def listen(p): sit(p,head=-34,eye=.05,ear=-1.2)
-def tower(p,swing=0.,wick_=True):
+def tower(p,swing=0.,wick_=True,clap=False):
     """the bell stand from the front, a little from below"""
     st="M -300,40 L -258,-250 L 262,-262 L 320,40 Z"; p.shape(st,'#878c80',"M -310,50 L -264,-260 L -110,-256 L -130,50 Z",'#5b635d')
     r=random.Random(3)
@@ -53,11 +53,14 @@ def tower(p,swing=0.,wick_=True):
     with piv(p,0,-700,swing):
         p.shape("M -40,-716 L 40,-718 L 34,-676 L -34,-674 Z",'#4a392d')
         b="M -150,-330 L -132,-372 L -112,-470 L -96,-590 L -58,-652 L 0,-670 L 60,-654 L 98,-592 L 116,-470 L 138,-372 L 158,-330 Z"
+        if clap:                                                 # it hangs where it belongs, and it swings later than the bell
+            import sleep
+            with p.push(4,-440,.86,rot=-1.5*swing): sleep.clapper(p,0)
         p.shape("M -150,-330 L 158,-330 L 130,-306 L 0,-298 L -124,-306 Z",C['front'] if 'front' in C else '#0b1418'); p.shape(b,C['must'],"M -170,-320 L -140,-470 L -120,-600 L -50,-670 L -40,-560 L -66,-420 L -76,-320 Z",C['must_s'])
         for y,w in ((-404,126),(-424,122),(-600,92)): p.line(f"M {-w},{y} Q 0,{y+22} {w+6},{y}",.9)
         p.shape("M 16,-560 L 58,-556 L 62,-500 L 40,-488 L 16,-504 Z",C['must_s'],w=.7)
         # the hook where the clapper should be
-        p.line("M 4,-312 L 6,-262 Q 30,-240 34,-268",2.6,c=C['iron_l'],taper=.8)
+        if not clap: p.line("M 4,-312 L 6,-262 Q 30,-240 34,-268",2.6,c=C['iron_l'],taper=.8)
     p.line("M 176,-716 Q 196,-500 186,-300 Q 182,-180 206,-60 Q 212,-10 190,24",2.6,c=C['rope'],taper=.9)
     p.shape("M 178,10 L 206,4 L 212,44 L 190,58 L 172,40 Z",C['red'],w=.9)
 if __name__=='__main__':

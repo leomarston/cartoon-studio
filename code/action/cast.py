@@ -1,7 +1,8 @@
 """Wick, Gale, the Dredger. Ground is y=0, up is negative, everyone looks right."""
 from ink import *
 
-C = dict(sail='#dcd3bd', sail_s='#a59c8b', red='#b23a2e', red_s='#7f2824', skin='#c48963', skin_s='#985f45', hair='#231f2b',
+C = dict(cop='#e27a3c', cop_s='#9d4726', cop_l='#ffc792',   # copper: only the clapper is this colour, nothing else
+         sail='#dcd3bd', sail_s='#a59c8b', red='#b23a2e', red_s='#7f2824', skin='#c48963', skin_s='#985f45', hair='#231f2b',
          boot='#3d6a5e', boot_s='#284742', boot2='#7c5238', boot2_s='#543626', white='#ece9dc', inner='#5d5142', rope='#8a7350',
          storm='#2b3b48', storm_s='#1a252e', storm_l='#4a6573', wind='#86aeb0', wind_s='#5d8488', hand='#b5d3cb', hand_s='#7fa5a3', wind_l='#cfe0da',
          must='#b8922f', must_s='#7d6223', must_l='#d2b04e', iron='#2f3236', iron_s='#1d1f23', iron_l='#565a5c', lamp='#f3e6b4', barn='#8f8f7c', barn_s='#64665a')

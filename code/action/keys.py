@@ -216,9 +216,10 @@ def can(p, lid=0):
     p.fill("M -34,-6 L -8,-26 L 16,-16 L 32,-28 L 30,10 L 14,0 L -10,12 Z", p.ink_col); p.fill("M -20,-10 L -14,-13 L -12,-8 L -17,-5 Z", C['must_l'])
     p.line("M -52,-69 L -50,64", .8); p.line("M 38,-76 L 41,59", .8); p.line("M -70,-67 L -68,65", .6); p.line("M 56,-77 L 59,58", .6)
 
-def crab(p, up=1.0, snap=0.0, anger=1.0, look=0):
+def crab(p, up=1.0, snap=0.0, anger=1.0, look=0, tin=True):
     """hermit crab in a tin can, looks left. up 0..1: how far it is out"""
-    with p.push(150,-70,1,rot=8): 
+    if tin:
+      with p.push(150,-70,1,rot=8): 
         with p.push(0,0,-1,1): can(p)
     if up<=0: return
     X=60-120*up
