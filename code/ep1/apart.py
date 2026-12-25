@@ -87,6 +87,7 @@ def a2(t):
     n=sum(t>=q+30 for q,_ in EV[1:]);trail(c,n,X-190,X+200,9)
     return homeend(fr,cam,t,8)
 def a3(t):
+    if 48<=t<92: from acts4 import a3_thimble;return a3_thimble(t-48)   # not again like that: three times, quickly
     if 92<=t<106: from acts2 import a3_marble;return a3_marble(t-92)  # from the floor, where marbles live
     """what else could be a button? A cork. A thimble. A marble"""
     cam=cuts(t,[(0,(1112,800,2.80),(1112,800,2.80)),(48,(1104,784,1.92),(1100,784,1.98)),(92,(1092,790,2.0),(1088,790,2.08))]);fr,c,PL=home(t,cam,sl=-140.,lc='#CC7644',fc=('#D88F50','#B46C40'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;trail(c,13,X-190,X+200,9);homecookie(c)
