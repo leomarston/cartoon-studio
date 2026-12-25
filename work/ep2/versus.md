@@ -1,3 +1,22 @@
+# Correction, 25 December, 19:45: this page measured the wrong thing
+
+The owner has seen both films: **animation and art are far below Regular Show and Ben 10.** He is right and the table below is not a verdict on that. It counts where the camera stands. It doesn't count whether anybody can draw, and I (B) let "78 % angles" stand in for "level with Ben 10". That was wrong.
+
+What is really the difference, looked at drawing by drawing:
+
+| | they | we |
+|---|---|---|
+| the body | is drawn anew for every pose: it bends, leans, twists, turns | is one lump at one angle, with arms and pupils that change |
+| turning round | five or more drawings on the way | jumps from front to side |
+| line of action | one can read the feeling from the shadow alone | take the eyes away and nothing is left |
+| design | few, clean, large shapes, nothing on it that doesn't act | fuzz, spikes, cap, thread, biscuit, clip |
+| colour | background quiet, figure loud, one light with a decision in it | everything equally loud, one brown and one blue |
+| line | thick and thin, with weight on the shadow side | the same wire all the way round |
+
+Everything below this line is kept as it was, as a warning about counting what is easy to count.
+
+---
+
 # "The Cord" beside the shows. 25 December, evening
 
 The owner's rule: no questions, compare one to one, and look at **how it goes**, not at single pictures.
