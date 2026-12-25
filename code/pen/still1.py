@@ -4,9 +4,13 @@ from under import *
 G,GS,GL,GT='#8D97A1','#737D89','#C8CBC4','#5F6974'                 # dust, its shadow side, the belly, the hairs
 def tube(Q,ws):
     Q,_=even(spl(Q),5.);t=np.linspace(0,1,len(Q));w=np.interp(t,np.linspace(0,1,len(ws)),ws)/2;d=np.gradient(Q,axis=0);d/=np.hypot(*d.T)[:,None]+1e-6;N=np.c_[-d[:,1],d[:,0]];return Q+N*w[:,None],Q-N*w[:,None]
+def clean(A,C,hw,k=.93):
+    """where a bend is tight the inside line would cross itself: those points go"""
+    D=np.hypot(A[:,None,0]-C[None,:,0],A[:,None,1]-C[None,:,1]);keep=(D-hw[None,:]*k).min(1)>-1e-6;keep[0]=keep[-1]=True;return A[keep]
 def limb(I,Q,ws,c_,sh=None,ends=((1,.8),(1,.8))):
-    a,b=tube(Q,ws);X=np.vstack([a,b[::-1]]);I.fill(X,c_,raw=True)
-    if sh: k=a if sh[1]>0 else b;m=(a+b)/2;I.fill(np.vstack([k,(k*.45+m*.55)[::-1]]),sh[0],raw=True)
+    Q,_=even(spl(Q),4.);t=np.linspace(0,1,len(Q));w=np.interp(t,np.linspace(0,1,len(ws)),ws)/2;d=np.gradient(Q,axis=0);d/=np.hypot(*d.T)[:,None]+1e-6;N=np.c_[-d[:,1],d[:,0]];a,b=clean(Q+N*w[:,None],Q,w),clean(Q-N*w[:,None],Q,w);X=np.vstack([a,b[::-1]]);I.fill(X,c_,raw=True)
+    if sh:
+        k=a if sh[1]>0 else b;u=np.linspace(0,1,len(k));m=np.c_[np.interp(u,t,Q[:,0]),np.interp(u,t,Q[:,1])];I.fill(np.vstack([k,(k*.5+m*.5)[::-1]]),sh[0],raw=True)
     I.line(a,None,ends[0],raw=True);I.line(b,None,ends[1],raw=True)
 def remote(c):
     I=Pen(c,4.,11);top=[(292,884,0),(1540,806,0),(1650,846,0),(356,936,0)];fr=[(356,936,0),(1650,846,0),(1648,930,0),(362,1030,0)];en=[(292,884,0),(356,936,0),(362,1030,0),(300,968,0)]
