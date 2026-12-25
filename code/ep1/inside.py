@@ -162,9 +162,9 @@ def i6(t):
 # ------------------------------------------------------------------ 7: the mirror
 FX,MX=1262.,1512.
 def i7(t):
-    if t<26: from looks_a import i7_nose;return i7_nose(t*1.24)
+    if t<26: from acts3 import i7_touch;return i7_touch(t)          # his own face. Nearer. Tock
     if 62<=t<78: from acts2 import i7_wave;return i7_wave(t-62)       # so that is a hand. Large
-    if 118<=t<146: from acts2 import i7_bow;return i7_bow(t-118)      # over his back
+    if 116<=t<146: from acts2 import i7_bow;return i7_bow(max(0,t-118))      # over his back
     cam=cuts(t,[(0,(1370,-430,2.15),(1376,-428,2.25)),(35,(1440,-400,2.85),(1444,-400,2.98)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
     b=dict(mouth='flat',eye=(bl(t,8,96),)*2,look=(.75,.45),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+br)
     q=dict(eye=(bl(t,16,72),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.),sy=1-br*1.5)
@@ -238,7 +238,7 @@ def i9(t):
 def i10(t):
     if t<44: return i10c(t*54/44.)
     if t<106: from above import above;return cold(above(t-44),KF(t,[(60,0.),(106,.55,'io')]))
-    return cold(i10c(98+(t-106)*78/54.),KF(t,[(106,.55),(150,1.,'io')]))
+    from acts3 import i10_low;return i10_low(t-106)                  # from down there, where it lies
 def i10c(t):
     x=MX2;g=gy(x)+5;cam=KF(t,[(0,(1424,-404,2.7)),(180,(1430,-396,3.1))]);fr,c=begin(cam,t,king_=False)
     sr=KF(t,[(6,0.),(14,-.16,'io'),(26,-.16),(36,.18,'io'),(48,.18),(54,0.,'io')]);q=dict(button=False,rot=sr,tuft=(.35-1.6*sr+.03*sin(t*.12),.8,1.),sy=1+.012*sin(t*.14))
@@ -307,10 +307,12 @@ def i12_(t):
     if t>=136: u=KF(t,[(136,0.),(142,.95,'io'),(145,1.02),(152,1.55,'in'),(156,1.42),(166,0.,'back')]);q.update(rot=u,hN=(-34,-14),hF=(36,-14),eye=(.1,.1) if t<146 else (1.1,1.1))
     if t>=166: dx=KF(t,[(166,0.),(176,-8.,'io')]);q.update(rot=0,fN=(-13+9*sin(t*1.2),-5*max(0,cos(t*1.2))),fF=(17-9*sin(t*1.2),-5*max(0,-cos(t*1.2)))) if t<176 else q.update(rot=.16,lean=.08,eye=(.08,.08),tuft=(.9+.05*sin(t*.3),1.2,.95),sy=.97)
     if t>=172: a=KF(t,[(172,(96,-30)),(182,(140,-104),'io')]);b.update(hF=(a[0],a[1]+5*abs(sin(max(0,t-182)*.35)),'flat',.55),eF=-.7,over='')
-    front_=False
+    if t>=172: a=((100,-60,'open',-.3),(168,-176,'open',.2),(212,-120,'flat',1.0),(204,-88,'flat',1.35))[min(3,(t-172)//2)];b.update(hF=a,eF=-.55 if t>=176 else .3,over='F')      # the arm goes up, over its head, and round it
+    front_=t>=172
     r_=q.pop('rot',0.);x=MX2+dx;shadow(c,x+6,mg,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5);front_ or bunny(c,X,t,w=w,**b)
     if abs(r_)>.6: c.save();c.translate(x,mg-30);c.rotate(-math.degrees(r_));mote(c,0,30,1.,w*.9,-1,seed=2,**q);c.restore()
     else: small(c,x,t,rot=r_,y=mg-5,w=w*.9,sh=False,**q)
+    front_ and bunny(c,X,t,w=w,**b)
     if 52<=t<78: button(Pen(c,w*.7),X+B[0],g+B[1],19.5,.4,None,w=w*.7)
     flakes(c,[(56,X-70,g-150,-.6,11),(60,X+60,g-170,.5,9),(66,X-90,g-90,-.8,10)],t);return finish(fr,cam,t,30)
 SHOTS=[('i1',36),('i2',70),('i3',136),('i4',100),('i5',96),('i6',122),('i7',190),('i8',132),('i9',104),('i10',160),('i11',170),('i12',196)]
