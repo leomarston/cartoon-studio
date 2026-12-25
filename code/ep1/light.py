@@ -214,6 +214,7 @@ def over(f,cam,fn,mul='#FCF1E2',add='#030100'):
     """something warm on top of a finished picture"""
     fr=Frame('#000000');fr.c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);fr.world(cam);fr.c.saveLayer(None,skia.Paint(ColorFilter=_LT_(mul,add)));fn(fr.c);fr.c.restore();fr.end();return fr
 def l8(t):
+    if t>=64: from looks import l8_top;return l8_top(t-64)       # an itch, from above
     cam=cuts(t,[(0,(1700,668,.99),(1710,668,1.0)),(38,(1500,846,2.16),(1506,846,2.26)),(64,(1790,712,1.16),(1784,714,1.20))]);fr,c=nbegin(cam,1.);w=4.8;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
     pk=KF(t,[(41,0.),(44,1.,'out'),(49,1.),(51,0.)]) if t<60 else KF(t,[(101,0.),(103,1.,'out'),(107,1.),(109,0.)]);lg=0. if t<64 else KF(t,[(64,0.),(67,1.),(103,1.),(105,0.)])
     with nlayer(c):

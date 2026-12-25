@@ -967,4 +967,36 @@ def c5_noodle(t):
     for i in range(24): x=-30+i*84;h=120+46*hs(i,3)+(26*sin(t*1.7+i))*.5;lean=-34-22*sin(t*1.9+i*.8);P.shape([(x-34,36,0),(x+34,40,0),(x+16+lean*.6,h*.7),(x+lean,h,0),(x-14+lean*.6,h*.7)],'#C98A4A' if i%2 else '#B87A3E')
     for i in range(12): u=((t*.13+hs(i,91))%1);x0,y0=1900*hs(i,92),300+700*hs(i,93);dash(c,x0+(M[0]-x0)*u,y0+(M[1]-y0)*u,x0+(M[0]-x0)*min(1,u+.12),y0+(M[1]-y0)*min(1,u+.12),6*(1-u)+2,'#FFF1D2',.7)
     lens(c,fr,WARM,.62);return fr.arr()
-SHOTS=[('c5_noodle',32),('e2_bag',42),('e6_under',60),('m4_wall',50),('d3_dash',24),('l15_ring',38),('l5_who',44),('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def l8_top(t):
+    """t: 0..46. From straight above: two shoes, and beside them some lint. One shoe has an itch. And where will it come down?"""
+    import light as LI_
+    from acts2 import sliptop
+    from above import fuzz
+    fr=Frame(SNC);c=fr.c;DN=32;hit=t-DN;k_=(10,-7,4,0)[hit] if 0<=hit<4 else 0;c.save();c.translate(960,540+k_);c.rotate(4);c.translate(-960,-540);SD='#4A4460'
+    c.drawPath(topath(np.array([(-100,-300),(700,-300),(1500,1400),(500,1400)])),fillp('#EFEBF6',.6))
+    for i in range(14):
+        y=-60+i*92;X=[(x,y+24*sin(x*.0046+i*1.7)+11*sin(x*.011+i*.9)) for x in np.linspace(-120,2040,44)];a,b=int(3+22*hs(i,5)),int(16+20*hs(i,6));Pen(c,3.6).stroke(np.array(X[a:a+b]),3.6,False,(.3,.4),col=NIGHT.line)
+    sh=lambda L,al=.42:c.drawPath(topath(cr(L,True,6)),fillp(SD,al))
+    # the lint: flat, untidy, nobody
+    pk=snap(t,[(0,0.),(36,1.),(44,0.)],.1);tr=(2.2*(1 if t%2 else -1)) if DN-10<=t<DN or 0<=hit<6 else 0.;LX_,LY_=560.+tr,600.
+    sh([(LX_+250*cos(a)+22,LY_+112*sin(a)+30) for a in np.linspace(0,2*pi,12,endpoint=False)])
+    with nlayer(c):
+        P=Pen(c,5.4)
+        for an,l_,wd in((-2.75,250,44),(2.62,230,40)): ca,sa=cos(an),sin(an);q=lambda r,o:(LX_+ca*r-sa*o,LY_+sa*r*.8+ca*o);P.shape([q(70,-wd*.7),q(150,-wd),q(l_,-wd*.5),(*q(l_+60,6),0),q(l_,wd*.6),q(150,wd),q(70,wd*.7)],FU);P.fill([q(110,-wd*.4),q(180,-wd*.5),q(l_-6,0),q(180,wd*.5),q(110,wd*.4)],FUD)
+        c.save();c.translate(LX_+20,LY_);c.rotate(-6);fuzz(P,0,0,205,96,15,3,(1,3,5,8,10,13),FU,.24);[P.line(L,4.6,(.4,.5)) for L in([(-110,-20),(-92,-10),(-90,10)],[(40,-46),(58,-38),(62,-16)],[(-20,30),(0,38),(8,56)],[(110,10),(126,20),(124,38)])]
+        if pk>.05: E=P.shape(ell(-30,-16,44,44*pk),'#FBF6EA');P.clip(E,lambda:P.fill(ell(-30+(20 if t>=38 else -4),-16,15,17),INK));P.line([(-70,-20-30*pk),(-30,-30-34*pk),(12,-20-30*pk)],5.,(.2,.3))
+        c.restore()
+        x,y=LX_-250,LY_+92;fuzz(Pen(c,4.8),x,y,60,46,10,5,(1,4,7),FU,.3);P=Pen(c,4.8);P.shape(ell(x+6,y+4,30,22),'#D0A24A');P.stroke(cr(ell(x+6,y+4,22,15),True),3.2,True,col='#8E6528');[P.fill(ell(x+6+q,y+4,4,4.4),'#4A2F1A') for q in(-8,8)]
+        for x,y in((900,250),(330,300),(1010,880)): P.shape(ell(x,y,34,30),'#C98A4A');P.stroke(cr(ell(x,y,23,20),True),3.4,True)
+    c.restore();nvig(c,.4);f=LI_.lit_(fr.arr(),[np.array([(-60,-60),(1980,-60),(1980,1140),(-60,1140)])],[],1.,[]);fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);c.save();c.translate(960,540+k_);c.rotate(4);c.translate(-960,-540)
+    # the shoes. One stands. The other goes: rub, rub; stop; up; over the lint; no, beside it
+    SX,SY=1330.,330.;c.drawPath(topath(np.array([(SX+350*cos(a)+30,SY+166*sin(a)+44) for a in np.linspace(0,2*pi,40)])),fillp('#5A3A2C',.42))
+    fx,fy,fl=[snap(t,L,.12) for L in([(0,1500.),(4,1590.),(8,1480.),(12,1600.),(20,1420.),(24,870.),(DN,1240.)],[(0,440.),(4,470.),(8,440.),(12,474.),(20,560.),(24,610.),(DN,770.)],[(0,70.),(20,150.),(24,230.),(DN,0.)])]
+    under=0<=t<20
+    f0=lambda:sliptop(c,SX,SY,-3+(1.5 if t%8<4 else -1.5)*(t<16),1.10,0.)
+    def f1(): c.drawPath(topath(np.array([(fx+(330-fl*.2)*cos(a)+40+fl*.45,fy+(158-fl*.1)*sin(a)+54+fl*.6) for a in np.linspace(0,2*pi,40)])),fillp('#5A3A2C',.42 if fl<20 else .28));sliptop(c,fx,fy,snap(t,[(0,-24.),(4,-15.),(8,-25.),(12,-14.),(20,-4.),(24,3.),(DN,2.)],.1),1.10*(1+fl/900.),fl)
+    c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#F8E8D2','#030100')));f0();f1();c.restore()
+    if 0<=hit<9:
+        for i in range(7): a=2.2+i*.42;puff(c,1240+cos(a)*(330+20*hit),770+sin(a)*(170+16*hit),46+10*(i%3),hit/9.,i,4.6,col='#FFF4D8',sh='#E2BE94')
+    c.restore();return fr.arr()
+SHOTS=[('l8_top',46),('c5_noodle',32),('e2_bag',42),('e6_under',60),('m4_wall',50),('d3_dash',24),('l15_ring',38),('l5_who',44),('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
