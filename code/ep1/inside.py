@@ -163,6 +163,8 @@ def i6(t):
 FX,MX=1262.,1512.
 def i7(t):
     if t<26: from looks_a import i7_nose;return i7_nose(t*1.24)
+    if 62<=t<78: from acts2 import i7_wave;return i7_wave(t-62)       # so that is a hand. Large
+    if 118<=t<146: from acts2 import i7_bow;return i7_bow(t-118)      # over his back
     cam=cuts(t,[(0,(1370,-430,2.15),(1376,-428,2.25)),(35,(1440,-400,2.85),(1444,-400,2.98)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
     b=dict(mouth='flat',eye=(bl(t,8,96),)*2,look=(.75,.45),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+br)
     q=dict(eye=(bl(t,16,72),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.),sy=1-br*1.5)
@@ -194,8 +196,9 @@ def i7(t):
 # ------------------------------------------------------------------ 8: mine
 MX2=MX-74.
 def i8(t):
+    if 30<=t<60: from acts2 import i8_match;return i8_match(t-30)    # here something is missing. And there it is
     if t>=98: from shoulder import shoulder;return shoulder(t-98)                                              # by B
-    cam=cuts(t,[(0,(1356,-444,2.75),(1356,-444,2.75)),(30,(1268,-452,2.75),(1270,-450,2.85)),(54,(1424,-396,3.3),(1426,-396,3.5)),(91,(1360,-436,2.0),(1366,-430,2.2))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);br=.012*sin(t*.12)
+    cam=cuts(t,[(0,(1356,-444,2.75),(1356,-444,2.75)),(30,(1268,-452,2.75),(1270,-450,2.85)),(54,(1424,-396,3.3),(1426,-396,3.5))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);br=.012*sin(t*.12)
     b=dict(mouth='smile',eye=(bl(t,10,96),)*2,look=(.2,.5),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(116,-60,'open',-.1),eN=.8,eF=-.8,sy=1+br);q=dict(eye=(bl(t,30,84),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.))
     # a flake leaves his hand; he looks after it
     if t<28: b.update(hF=(128,-104,'open',.1),look=KF(t,[(0,(.6,.3)),(10,(.7,.0),'io'),(24,(.9,-.6))]),mouth='smile' if t<12 else 'flat')
@@ -245,7 +248,9 @@ def i10c(t):
     if t<104: a_=max(0,1-f*2.6);a_>0 and P.fill([(x-5+17*cos(a)*(1+.5*f)+sr*-34,yy+15*a_*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],FUD)
     flakes(c,[(88,x+34,g-30,.35,5),(100,x-40,g-26,-.35,5.5),(116,x+50,g-18,.3,4.5)],t,life=80);return finish(fr,cam,t,14,front=False)
 # ------------------------------------------------------------------ 11: whole again
-def i11(t): return cold(i11_(t),KF(t,[(0,1.),(51,1.),(56,.35,'out'),(72,.45),(100,1.,'io')]))
+def i11(t):
+    if 150<=t<170: from acts2 import i11_peek;return i11_peek(t-150)  # through his own ears
+    return cold(i11_(t),KF(t,[(0,1.),(51,1.),(56,.35,'out'),(72,.45),(100,1.,'io')]))
 def i11_(t):
     cam=cuts(t,[(0,(FX+66,-470,1.95),(FX+70,-470,2.05)),(72,(640,-1010,.40),(660,-1000,.41)),(110,(FX+60,-468,2.1),(FX+44,-466,2.75))]);wide=72<=t<110;fr,c=begin(cam,t,king_=wide);on=t>=52;pl=KF(t,[(51,0.),(54,1.3,'out'),(58,.8),(62,1.05),(66,1.)]) if on else 0.
     b=dict(btn=19. if on else 0,sx=.90+.10*pl,sy=1+.012*sin(t*.12)+.06*max(0,pl-1),mouth='flat',eye=(bl(t,20,88),)*2,look=(.55,.3),earN=(-.5,.5,1.),earF=(.36,.4,1.),hN=(-98,-36,'rest',.2),hF=(112,-104,'fist',-.3),eN=.8,eF=-.7);g=gy(FX)+5
@@ -276,6 +281,7 @@ def behind(t):
     g=G_(x)+5;shadow(c,x+14,g,104,14,SH,.5);back(c,x,g-6*st_,1.,w,t,look=0.,sy=1-.13*u-.02*st_,sx=.92+.05*u,earN=(-.50-.50*u,.35+.75*u,1.),earF=(.36+.44*u,.35+.65*u,1.))
     flakes(c,[(4,1600,G_(1600)-190,-.5,10),(18,1500,G_(1500)-160,.4,9)],t);snow(c,cam,t,30);fr.end();vigh(c,.7);return fr.arr()
 def i12(t):
+    if 84<=t<108: from acts2 import i12_pov;return i12_pov(t-84)      # it wakes up
     f=behind(t) if t<34 else i12_(t);return cold(f,KF(t,[(0,1.),(104,1.),(116,-.02,'out'),(300,-.02)]))
 def i12_(t):
     cam=cuts(t,[(0,(1370,-440,1.86),(1372,-438,1.92)),(34,(1300,-442,2.7),(1302,-440,2.8)),(56,(1384,-420,2.2),(1390,-416,2.3)),(88,(1424,-390,3.3),(1426,-390,3.5)),(135,(1374,-438,1.90),(1378,-430,2.10))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);X=FX+KF(t,[(0,0.),(14,44.,'io'),(200,44.)]);g=gy(X)+5;mg=gy(MX2)+5;off=t>=52;kn=KF(t,[(12,0.),(24,1.,'io'),(136,1.),(148,.35,'io')])
