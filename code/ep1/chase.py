@@ -209,8 +209,8 @@ SX0=3150.
 def edge(cam): return cam[0]+(SX0-cam[0])*dk(716.)
 MX5,MY5=2490.,800.
 # ------------------------------------------------------------------ two views that aren't from the side
-def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True):
-    """him from behind, running away from us: soles, a stub of a tail, the ears"""
+def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None):
+    """him from behind, running away from us: soles, a stub of a tail, the ears. broken = the second ear hangs, as after the sneeze"""
     from fluff2 import body,arm,cap,BASE,FUZZ,LI,PKD
     if cook: crumbck(c,x+5*sin(t*1.3)*s,y-(up+262+24)*s,78*s,.10*sin(t*1.1))
     c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*2.7),1+.05*sin(t*2.7),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=t*1.35
@@ -221,61 +221,69 @@ def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True):
         P.warp=W
     for sg in(-1,1):                                         # ears, from behind: no pink
         L=1.12;an=-pi/2+sg*(.42+.16*sin(t*1.9+sg));S=[];X,Y=sg*27,-198;b_=sg*(.55+.35*sin(t*1.9+sg+1))
+        if broken and sg>0: X,Y,an,b_=-88,-44,-pi/2-1.15+.22*sin(t*1.7),.35+.4*sin(t*1.7+1)
         for i in range(9): S.append((X,Y,an));X+=cos(an)*19*L;Y+=sin(an)*19*L;an+=b_*(.25+1.7*i/8)/8*1.35
         wd=[15,22,27,29.5,29,26,20,12,3];lf=[(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)];rt=[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in zip(S,wd)];P.shape(lf+[(X,Y)]+rt[::-1],FU);P.line([q[:2] for q in S[1:6]],P.w*.7,(.4,.6))
     B=P.shape(body(1.2*sin(t*1.35),seed),FU);[P.line([(sg*(q[0]-4),q[1]) for q in L_[0]],P.w*.8,(.45,.55)) for L_ in FUZZ[:4] for sg in(-1,1)]
     P.shape([(-20,-40),(-27,-54),(-14,-62),(-7,-75,0),(4,-64),(20,-64),(25,-50),(18,-37),(2,-33)],LI,P.w*.9)
-    for sg in(-1,1): arm(P,at(sg*66,-112),(sg*66,-262-4*sin(t*2.7)),sg*.6,'open',0.,sg)
-    cap(P,c,{**BASE,'turn':0.,'nod':0.,'cap':(0,-2,0.)},W,at);c.restore()
-RAN=(8.,.95)
+    for sg in(-1,1): arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*66,-262-4*sin(t*2.7)),sg*.6)),'open',0.,sg)
+    capp and cap(P,c,{**BASE,'turn':0.,'nod':0.,'cap':(0,-2,0.)},W,at);c.restore()
 def cA(t):
     """from inside: teeth above, teeth below, and in the middle he runs. He looks round once. That was one time too many"""
-    g=(t+4)/8.*pi;br=sin(g*2);fr=Frame('#8A5638');c=fr.c;k_=shk(t,6);sw=26*sin(t*.31);c.save();c.translate(960+k_[0]+sw,540+k_[1]);c.rotate(1.6*sin(t*.31+.6));z_=1.03+.02*br;c.scale(z_,z_);c.translate(-960,-540)
-    F_,H,VX=900.,395.,960.;pr=lambda X,Y,Z:(VX+F_*X/Z,H+F_*Y/Z);GY=1.;go=t*.42;ZW=9.4-.11*t;Q=lambda L,col,a=1.:c.drawPath(topath(np.array([pr(*q) for q in L])),fillp(col,a))
+    return mouthrun(t)
+def mouthrun(t,Z_=None,who=None,floor=None,lk=None,out=None,speed=1.,layer=None):
+    """the look out of the mouth. Z_ the zone (colours), who(c,x,y,s,w,t,up,lk) draws whoever runs, floor=(four colours) if something lies there, layer(c) a context that tints everything that isn't wall or floor"""
+    import contextlib;layer=layer or (lambda c:contextlib.nullcontext())
+    WARM=Z_ or globals()['WARM'];FL=floor or (WARM.fl,WARM.fl3,WARM.fl2,WARM.fl3)
+    g=(t+4)/8.*pi;br=sin(g*2);fr=Frame(FL[0]);c=fr.c;k_=shk(t,6);sw=26*sin(t*.31);c.save();c.translate(960+k_[0]+sw,540+k_[1]);c.rotate(1.6*sin(t*.31+.6));z_=1.03+.02*br;c.scale(z_,z_);c.translate(-960,-540)
+    F_,H,VX=900.,395.,960.;pr=lambda X,Y,Z:(VX+F_*X/Z,H+F_*Y/Z);GY=1.;go=t*.42*speed;ZW=9.4-.11*t;Q=lambda L,col,a=1.:c.drawPath(topath(np.array([pr(*q) for q in L])),fillp(col,a))
     # the floor: boards across, coming at us
     for i in range(int(go/.5)-1,int((go+ZW)/.5)+1):
         a,b=i*.5-go,(i+1)*.5-go;a=max(.32,a);b=min(ZW,b)
-        if b>a: Q([(-2.,GY,a),(9.,GY,a),(9.,GY,b),(-2.,GY,b)],(WARM.fl,WARM.fl3,WARM.fl2,WARM.fl3)[i%4]);p0,p1=pr(-2.,GY,a),pr(9.,GY,a);Pen(c,3).stroke(np.array([p0,p1]),max(1.,7./a),False,col=WARM.gap,a=.8)
+        if b>a: Q([(-2.,GY,a),(9.,GY,a),(9.,GY,b),(-2.,GY,b)],FL[i%4]);p0,p1=pr(-2.,GY,a),pr(9.,GY,a);Pen(c,3).stroke(np.array([p0,p1]),max(1.,7./a),False,col=WARM.gap if not floor else FL[2],a=.8)
     for i in range(int(go/3.2)-1,6):                            # patches of sun on it
-        a,b=i*3.2+.9-go,i*3.2+2.3-go;a=max(.32,a);b=min(ZW,b);b>a and Q([(-1.1,GY,a),(.95,GY,a),(.75,GY,b),(-1.3,GY,b)],WARM.flit,.8)
+        a,b=i*3.2+.9-go,i*3.2+2.3-go;a=max(.32,a);b=min(ZW,b);b>a and Q([(-1.1,GY,a),(.95,GY,a),(.75,GY,b),(-1.3,GY,b)],WARM.flit if not floor else '#F6F2FB',.8)
     # the wall on the left
     Q([(-2.,GY,.3),(-2.,GY,ZW),(-2.,-6.,ZW),(-2.,-6.,.3)],WARM.wall)
     for i in range(int(go/.9)-1,int((go+ZW)/.9)+1):
         a,b=max(.32,i*.9-go),min(ZW,i*.9+.45-go);b>a and Q([(-2.,GY,a),(-2.,GY,b),(-2.,-6.,b),(-2.,-6.,a)],WARM.wall2,.7)
     for i in range(int(go/3.2)-1,6): a,b=max(.32,i*3.2+.9-go),min(ZW,i*3.2+2.3-go);b>a and Q([(-2.,.1,a),(-2.,.1,b),(-2.,-3.4,b),(-2.,-3.4,a)],WARM.lit,.75)
     Q([(-2.,GY,.3),(-2.,GY,ZW),(-2.,.62,ZW),(-2.,.62,.3)],WARM.base);Pen(c,4).stroke(np.array([pr(-2.,.62,.32),pr(-2.,.62,ZW)]),5.,False,(.0,.8),col=WARM.line);Pen(c,4).stroke(np.array([pr(-2.,GY,.32),pr(-2.,GY,ZW)]),5.,False,(.0,.8),col=WARM.line)
-    # the far end, and the sofa, sideways on. That's where he wants to be
-    Q([(-2.,GY,ZW),(9.,GY,ZW),(9.,-6.,ZW),(-2.,-6.,ZW)],WARM.wall2);Q([(-2.,GY,ZW),(9.,GY,ZW),(9.,.62,ZW),(-2.,.62,ZW)],WARM.base)
-    Z=ZW-1.6;P=Pen(c,4.);Q([(-1.35,GY-.02,Z),(1.75,GY-.02,Z),(1.75,.72,Z),(-1.35,.72,Z)],WARM.deep);R=lambda L,col,w=4.:P.shape([(*pr(q[0],q[1],Z),*q[2:]) for q in L],col,w)
-    for i in range(13): X=-1.32+i*.235;R([(X,.60,0),(X+.22,.60,0),(X+.11+.05*sin(t*1.2+i),.97,0)],('#C9893F','#B77835')[i%2],2.4)
-    R([(-1.4,.64,0),(-1.42,-1.6),(-1.2,-2.0),(-.85,-2.0),(-.62,-1.5),(-.55,-.62,0),(1.3,-.60),(1.72,-.40),(1.8,-.05),(1.8,.64,0)],'#A5383F');P.line([pr(-.5,-.52,Z),pr(.6,-.40,Z),pr(1.6,-.36,Z)],3.,(.2,.3));R([(-1.4,.66,0),(1.8,.66,0),(1.8,.42,0),(-1.4,.42,0)],'#7E2A32',3.)
-    # he
-    lk=KF(t,[(0,0.),(9,0.),(12,1.,'out'),(20,1.),(23,0.,'in'),(60,0.)]);Zh=KF(t,[(0,1.75),(9,2.05,'io'),(18,1.62,'io'),(24,2.1,'io'),(40,3.7,'in')]);Xh=.10*sin(t*.45)+KF(t,[(0,-.10),(20,.12,'io'),(40,.02,'io')]);x,y=pr(Xh,GY,Zh);s=F_/Zh*.78/215.;up=9+11*abs(sin(t*1.35));w=max(3.2,5.2*min(1.2,s/1.6))
-    shadow(c,x,y+4,112*s,15*s,a=.42);[puff(c,x+(60 if i%2 else -60)*s+20*(i-1.5)*s,y+10*s,(30+16*hs(i,t//3))*s,((t*1.3+i*2.3)%8)/8.,i+t//8,rise=.5) for i in range(4)]
-    sq=1-.55*min(1.,4*lk*(1-lk));c.save();c.translate(x,0);c.scale(sq,1);c.translate(-x,0)
-    if lk<.5: fback(c,x,y,s,w,t,up,seed=(t//3)%4)
-    else:
-        a=t*1.35;kk=.5+.5*sin(t*2.7);crumbck(c,x+5*sin(t)*s,y-(up+286)*s,78*s,.06*sin(t));fluff(c,x,y,s,w,1,seed=(t//3)%4,**{**KB,'turn':0.,'nod':.12,'stance':0.,'up':up,'mouth':'flat' if t<14 else 'scream','m':1.05+.15*sin(t),'brow':(.28,.28),'browa':(-.34,.34),'eye':(1.12,1.12) if t<15 else (1.28,1.28),'pup':.6 if t<15 else .36,'look':(0.,.05),'fN':(-34,-6-46*max(0,sin(a)),-.2),'fF':(36,-6-46*max(0,-sin(a)),.2),'hN':(-66,-258-6*kk,'open',0.),'hF':(66,-258-6*kk,'open',0.),'eN':-.6,'eF':.6,'over':'n','earN':(-.30-.2*lk,-.4+.3*sin(t*1.9),1.12),'earF':(.30+.2*lk,.4+.3*sin(t*1.9+1),1.12),'sy':1+.05*sin(t*2.7)})
+    with layer(c):
+        # the far end, and the sofa, sideways on. That's where he wants to be
+        Q([(-2.,GY,ZW),(9.,GY,ZW),(9.,-6.,ZW),(-2.,-6.,ZW)],WARM.wall2);Q([(-2.,GY,ZW),(9.,GY,ZW),(9.,.62,ZW),(-2.,.62,ZW)],WARM.base)
+        Z=ZW-1.6;P=Pen(c,4.);Q([(-1.35,GY-.02,Z),(1.75,GY-.02,Z),(1.75,.72,Z),(-1.35,.72,Z)],WARM.deep);R=lambda L,col,w=4.:P.shape([(*pr(q[0],q[1],Z),*q[2:]) for q in L],col,w)
+        for i in range(13): X=-1.32+i*.235;R([(X,.60,0),(X+.22,.60,0),(X+.11+.05*sin(t*1.2+i),.97,0)],('#C9893F','#B77835')[i%2],2.4)
+        R([(-1.4,.64,0),(-1.42,-1.6),(-1.2,-2.0),(-.85,-2.0),(-.62,-1.5),(-.55,-.62,0),(1.3,-.60),(1.72,-.40),(1.8,-.05),(1.8,.64,0)],'#A5383F');P.line([pr(-.5,-.52,Z),pr(.6,-.40,Z),pr(1.6,-.36,Z)],3.,(.2,.3));R([(-1.4,.66,0),(1.8,.66,0),(1.8,.42,0),(-1.4,.42,0)],'#7E2A32',3.)
+        # he
+        lk=KF(t,lk or [(0,0.),(9,0.),(12,1.,'out'),(20,1.),(23,0.,'in'),(60,0.)]);Zh=KF(t,[(0,1.75),(9,2.05,'io'),(18,1.62,'io'),(24,2.1,'io'),(40,3.7,'in')]);Xh=.10*sin(t*.45)+KF(t,[(0,-.10),(20,.12,'io'),(40,.02,'io')]);x,y=pr(Xh,GY,Zh);s=F_/Zh*.78/215.;up=9+11*abs(sin(t*1.35));w=max(3.2,5.2*min(1.2,s/1.6))
+        shadow(c,x,y+4,112*s,15*s,a=.42);[puff(c,x+(60 if i%2 else -60)*s+20*(i-1.5)*s,y+10*s,(30+16*hs(i,t//3))*s,((t*1.3+i*2.3)%8)/8.,i+t//8,rise=.5) for i in range(4)]
+        sq=1-.55*min(1.,4*lk*(1-lk));c.save();c.translate(x,0);c.scale(sq,1);c.translate(-x,0)
+        if who: who(c,x,y,s,w,t,up,lk)
+        elif lk<.5: fback(c,x,y,s,w,t,up,seed=(t//3)%4)
+        else:
+            a=t*1.35;kk=.5+.5*sin(t*2.7);crumbck(c,x+5*sin(t)*s,y-(up+286)*s,78*s,.06*sin(t));fluff(c,x,y,s,w,1,seed=(t//3)%4,**{**KB,'turn':0.,'nod':.12,'stance':0.,'up':up,'mouth':'flat' if t<14 else 'scream','m':1.05+.15*sin(t),'brow':(.28,.28),'browa':(-.34,.34),'eye':(1.12,1.12) if t<15 else (1.28,1.28),'pup':.6 if t<15 else .36,'look':(0.,.05),'fN':(-34,-6-46*max(0,sin(a)),-.2),'fF':(36,-6-46*max(0,-sin(a)),.2),'hN':(-66,-258-6*kk,'open',0.),'hF':(66,-258-6*kk,'open',0.),'eN':-.6,'eF':.6,'over':'n','earN':(-.30-.2*lk,-.4+.3*sin(t*1.9),1.12),'earF':(.30+.2*lk,.4+.3*sin(t*1.9+1),1.12),'sy':1+.05*sin(t*2.7)})
+        c.restore()
+        # the pull: everything that is loose comes our way
+        for i in range(16):
+            u=(hs(i,2)+t*(.075+.03*hs(i,7)))%1;an=hs(i,4)*2*pi;r0,r1=120+900*u*u,120+900*u*u+60+300*u;cx,cy=960,600;dash(c,cx+cos(an)*r0*1.2,cy+sin(an)*r0*.7,cx+cos(an)*r1*1.2,cy+sin(an)*r1*.7,2+7*u,a=.75*sin(pi*min(1,u)))
+        for i in range(5):
+            u=(hs(i,12)+t*.06)%1;an=-.6+hs(i,14)*2*pi;q=8+46*u*u;X,Y=x+cos(an)*(190*s+800*u*u),y-150*s+sin(an)*(170*s+500*u*u);Pen(c,4.).shape(R_([(-1.2,0,0),(-.3,-.8),(.2,-.5),(1.1,-.7,0),(.8,.3),(.2,.9),(-.5,.5,0)],t*.3+i,X,Y,q),FU)
     c.restore()
-    # the pull: everything that is loose comes our way
-    for i in range(16):
-        u=(hs(i,2)+t*(.075+.03*hs(i,7)))%1;an=hs(i,4)*2*pi;r0,r1=120+900*u*u,120+900*u*u+60+300*u;cx,cy=960,600;dash(c,cx+cos(an)*r0*1.2,cy+sin(an)*r0*.7,cx+cos(an)*r1*1.2,cy+sin(an)*r1*.7,2+7*u,a=.75*sin(pi*min(1,u)))
-    for i in range(5):
-        u=(hs(i,12)+t*.06)%1;an=-.6+hs(i,14)*2*pi;q=8+46*u*u;X,Y=x+cos(an)*(190*s+800*u*u),y-150*s+sin(an)*(170*s+500*u*u);Pen(c,4.).shape(R_([(-1.2,0,0),(-.3,-.8),(.2,-.5),(1.1,-.7,0),(.8,.3),(.2,.9),(-.5,.5,0)],t*.3+i,X,Y,q),FU)
-    c.restore()
-    # and now us: gums, teeth, the roller
-    j=.62+.38*abs(sin(g+.6));top=64-58*j+18;bot=1010+58*j;P=Pen(c,9.);G_='#3A1424'
-    rl=bot-6;c.drawPath(topath(np.array([(-40,-60),(1960,-60),(1960,1140),(-40,1140)])),fillp("#2A1020",0.))
-    P.shape([(-80,1200,0),(-80,rl-60),(300,rl-128),(960,rl-152),(1620,rl-128),(2000,rl-60),(2000,1200,0)],'#A5323F',9.)
-    for i in range(13): u=((i/13.+t*.11)%1);X=-120+u*2160;hh=1-((X-960)/1250.)**2;P.stroke(cr([(X-46,1130),(X-16,rl-60-44*hh),(X+30,rl-148*hh-4)],False),13.,False,(.0,.5),col='#E9D7A6')
-    for i in range(9):                                         # below: the comb
-        X=20+i*235;e=((X-960)/960.)**2;h=128*(.75+.35*hs(i,3))+60*e;yb=1100+40*j;P.shape([(X-62,yb+60,0),(X-50,yb-h*.7),(X,yb-h-34,0),(X+50,yb-h*.7),(X+62,yb+60,0)],'#EBDDBE',9.)
-    P.shape([(-80,1220,0),(-80,1090+50*j),(400,1112+40*j),(960,1118+40*j),(1520,1112+40*j),(2000,1090+50*j),(2000,1220,0)],'#2B2732',9.)
-    for i in range(9):
-        X=-10+i*245;e=((X-960)/960.)**2;h=(236+44*(i%2))*(1.+.25*e)*(1.25-.45*j);y0=top-30+150*e;P.shape([(X-84,y0-60,0),(X+84,y0-60,0),(X+58,y0+h*.62),(X+4,y0+h,0),(X-56,y0+h*.62)],'#EBDDBE',9.);P.line([(X-34,y0+h*.12),(X-26,y0+h*.44)],6.,(.3,.5),'#C2AE86')
-    P.shape([(-80,-120,0),(2000,-120,0),(2000,top+190),(1660,top+60),(1300,top+12),(960,top),(620,top+12),(260,top+60),(-80,top+190)],G_,10.);P.line([(120,top+70),(560,top-10),(960,top-26),(1360,top-10),(1800,top+70)],7.,(.3,.3),'#6A2A3C')
-    for sg in(-1,1): P.shape([(960+sg*1040,-100,0),(960+sg*1040,1200,0),(960+sg*(905+30*j),1200),(960+sg*(868+36*j),820),(960+sg*(860+40*j),560),(960+sg*(872+40*j),280),(960+sg*930,-100)],G_,9.)
-    vignette(c,WARM,.55);return fr.arr()
+    with layer(c):
+        # and now us: gums, teeth, the roller
+        j=.62+.38*abs(sin(g+.6));top=64-58*j+18;bot=1010+58*j;P=Pen(c,9.);G_='#3A1424'
+        rl=bot-6;c.drawPath(topath(np.array([(-40,-60),(1960,-60),(1960,1140),(-40,1140)])),fillp("#2A1020",0.))
+        P.shape([(-80,1200,0),(-80,rl-60),(300,rl-128),(960,rl-152),(1620,rl-128),(2000,rl-60),(2000,1200,0)],'#A5323F',9.)
+        for i in range(13): u=((i/13.+t*.11)%1);X=-120+u*2160;hh=1-((X-960)/1250.)**2;P.stroke(cr([(X-46,1130),(X-16,rl-60-44*hh),(X+30,rl-148*hh-4)],False),13.,False,(.0,.5),col='#E9D7A6')
+        for i in range(9):                                         # below: the comb
+            X=20+i*235;e=((X-960)/960.)**2;h=128*(.75+.35*hs(i,3))+60*e;yb=1100+40*j;P.shape([(X-62,yb+60,0),(X-50,yb-h*.7),(X,yb-h-34,0),(X+50,yb-h*.7),(X+62,yb+60,0)],'#EBDDBE',9.)
+        P.shape([(-80,1220,0),(-80,1090+50*j),(400,1112+40*j),(960,1118+40*j),(1520,1112+40*j),(2000,1090+50*j),(2000,1220,0)],'#2B2732',9.)
+        for i in range(9):
+            X=-10+i*245;e=((X-960)/960.)**2;h=(236+44*(i%2))*(1.+.25*e)*(1.25-.45*j);y0=top-30+150*e;P.shape([(X-84,y0-60,0),(X+84,y0-60,0),(X+58,y0+h*.62),(X+4,y0+h,0),(X-56,y0+h*.62)],'#EBDDBE',9.);P.line([(X-34,y0+h*.12),(X-26,y0+h*.44)],6.,(.3,.5),'#C2AE86')
+        P.shape([(-80,-120,0),(2000,-120,0),(2000,top+190),(1660,top+60),(1300,top+12),(960,top),(620,top+12),(260,top+60),(-80,top+190)],G_,10.);P.line([(120,top+70),(560,top-10),(960,top-26),(1360,top-10),(1800,top+70)],7.,(.3,.3),'#6A2A3C')
+        for sg in(-1,1): P.shape([(960+sg*1040,-100,0),(960+sg*1040,1200,0),(960+sg*(905+30*j),1200),(960+sg*(868+36*j),820),(960+sg*(860+40*j),560),(960+sg*(872+40*j),280),(960+sg*930,-100)],G_,9.)
+    (out or (lambda c_: vignette(c_,WARM,.55)))(c);return fr.arr()
 def cB(t):
     """down where the wheel is. The wheel is what one sees when one is that small"""
     X=2330+30.*t;cam=(X+KF(t,[(0,40.),(30,170.)]),628,1.34);cam=shake(cam,t,8);fr,c=dbeg(cam);q=fs(868)
@@ -297,7 +305,7 @@ C5=(3050,650,2.05)
 MX5B=2430.
 def stuck(c,cx,cy,q,t,a,w,**k):
     """he lies on his belly, head to the right; (cx,cy) is the middle of him"""
-    c.save();c.translate(cx,cy);c.rotate(math.degrees(a));at=fluff(c,-2*q,110*q,q,w,1,seed=(t//3)%4,**{**KB,**k});c.restore()
+    c.save();c.translate(cx,cy);c.rotate(math.degrees(a));at=fluff(c,-2*q,110*q,q,w,1,seed=(t//3)%4,**{**KB,'turn':1.,'nod':0.,**k});c.restore()
 def c5(t):
     """he dives for the fringe. The front half is home"""
     cam=(C5[0]+KF(t,[(0,-110.),(14,0.,'io')]),C5[1],KF(t,[(0,1.72),(14,2.05,'io'),(62,2.16)]));cam=shake(cam,t,3. if t>20 else 9*math.exp(-(t-15)*.6) if t>=15 else 0);fr,c=dbeg(cam);e=edge(cam);w=LW*min(1.,1.95/cam[2])
@@ -330,7 +338,7 @@ def c6(t):
     c.drawPath(topath(np.array([(-100,742),(2100,742),(2100,1200),(-100,1200)])),fillp('#8A5638'));Pen(c,5.).stroke(np.array([(-100,742),(2100,742)]),5.,False,col=WARM.line)
     for i in range(16): u=((t*.10+hs(i,3))%1);y=70+960*hs(i,1);x=1250-1500*u;dash(c,x,y,x-220-120*hs(i,2),y+(560-y)*.06,8,a=.7)
     S=5.3;D=(1090.,560.);gx,gy=D[0]+34*S,D[1]+104*S;pull=KF(t,[(0,0.),(8,.4),(26,.8),(PT-1,1.),(PT,0.,'in'),(PT+3,-.25,'out'),(PT+8,0.)]);op=t>=PT
-    b=dict(btn=0,mouth='grit' if t<PT+3 else 'o',m=1.,eye=(.05,.05) if t<PT else (1.2,1.15),pup=.5,look=(-.5,.8),earN=(1.2,.3,1.),earF=(1.3,.2,1.),hN=(120,-20,'fist',0.),hF=(200,-60,'fist',0.),thread=t*1.2,sway=-3*pull+sin(t*2.3),lean=-.05*pull,sx=1+.05*pull,hide='c')
+    b=dict(btn=0,mouth='grit' if t<PT+3 else 'o',m=1.,eye=(.05,.05) if t<PT else (1.2,1.15),pup=.5,look=(-.5,.8),earN=(1.2,.3,1.),earF=(1.3,.2,1.),hN=(120,-20,'fist',0.),hF=(200,-60,'fist',0.),thread=t*1.2,sway=-3*pull+sin(t*2.3),lean=-.05*pull,sx=1+.05*pull,hide='c',turn=1.,nod=0.)
     fluff(c,gx,gy,S,8.,1,seed=(t//3)%4,**b);P=Pen(c,8.)
     # what is behind the button: a hole, two threads
     d=KF(t,[(0,0.),(4,0.),(9,86.,'out'),(12,26.,'in'),(18,170.,'out'),(22,112.,'io'),(29,286.,'out'),(33,262.),(PT-1,322.,'lin')]) if t<PT else 322+250*(t-PT);j=(5*sin(t*4.1) if t>14 else 0)*(t<PT);bx_,by_=D[0]-d,D[1]+j-(0 if t<PT else 40*(t-PT));SN=31

@@ -40,6 +40,14 @@ def marble(c,cx,cy,R,t=0,who=None,w=9.,warm='#E0985A'):
     f([(-1.02,.05),(-.86,.46),(-.50,.80),(0,.93),(.50,.80),(.86,.46),(1.02,.05),(1.05,1.1),(-1.05,1.1)],'#152B33',.55)
     G=lambda a0,a1,r0,r1:[(cx+R*r*cos(a),cy+R*r*sin(a)) for r,A in((r1,np.linspace(a0,a1,9)),(r0,np.linspace(a1,a0,9))) for a in A]
     c.drawPath(topath(np.array(G(-2.62,-2.22,.66,.88))),fillp('#FBF3DC',.92));c.drawPath(topath(np.array(G(-2.17,-1.86,.66,.88))),fillp('#FBF3DC',.92));c.drawPath(topath(np.array(G(.45,.95,.80,.88))),fillp('#BFE0DA',.45));c.restore()
+def lintbit(c,x,y,r,a=0.,w=3.,seed=0,col=None):
+    """what falls off him: a bit of fluff, not a petal. The same soft lobes as he has, and a wisp or two"""
+    from fluff2 import FU,FUD
+    n=4+(r>12)+(r>24);O=[];wi=int(hs(1,seed)*n);q=lambda t,k:(r*k*cos(t)*1.12,r*k*sin(t)*.86)
+    for i in range(n):
+        d=2*pi/n;t=i*d+.5*(hs(i,seed)-.5);h=.92+.22*hs(i,seed+3);O+=[(*q(t,.66),0),q(t+d*.25,h*.96),q(t+d*.52,h),q(t+d*.80,h*.92)]
+        if i==wi or (i==(wi+2)%n and r>9): O[-1:]=[(*q(t+d*.78,h*1.62),0)]
+    c.save();c.translate(x,y);c.rotate(math.degrees(a));P=Pen(c,w);P.shape(O,col or FU);r>11 and P.line([(-r*.30,-r*.10),(-r*.02,r*.10),(r*.06,r*.36)],w*.6,(.3,.5));c.restore()
 def sqrt_(q): return math.sqrt(max(0.,q))
 if __name__=='__main__':
     from fluff2 import fluff
@@ -47,4 +55,5 @@ if __name__=='__main__':
     fr=Frame('#5E4450');c=fr.c;at=fluff(c,560,980,3.6,8.,1,seed=1,btn=19,hide='c');fluff(c,1420,980,3.6,8.,1,seed=1,btn=0,hide='c');cookiebtn(c,1420-34*3.6,980-104*3.6,21*3.6,.05,7.);F.append(fr.arr())
     fr=Frame('#5E4450');c=fr.c;fluff(c,560,980,3.6,8.,1,seed=1,btn=0,hide='c');X,Y=560-34*3.6,980-104*3.6;cookiebtn(c,X,Y,21*3.6,.05,7.,0.,.0);crumbles(c,X,Y,21*3.6,1.,w=6.);fluff(c,1420,980,3.6,8.,1,seed=1,btn=0,hide='c',mouth='chew',puff=1.);cookiebtn(c,1420-34*3.6,980-104*3.6,21*3.6,.05,7.,1.,.0);F.append(fr.arr())
     fr=Frame('#2F2028');c=fr.c;marble(c,960,560,372,10,lambda:fluff(c,966,690,.80,4.6,-1,seed=1,btn=0,sx=.84,sy=.93,mouth='flat',look=(.05,.2),earN=(-.85,1.,1.),earF=(.7,.95,.98)));F.append(fr.arr())
+    fr=Frame('#A5653F');c=fr.c;[lintbit(c,200+190*(i%8),180+200*(i//8),(9,14,20,34)[i//8],i*1.1,3.4,i) for i in range(32)];F.append(fr.arr())
     sheet(F,sys.argv[1] if len(sys.argv)>1 else 'props_b.png',2,960)

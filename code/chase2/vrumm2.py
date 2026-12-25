@@ -78,7 +78,9 @@ def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
     def ins():
         for o in(.30,.62): P.stroke(cr([G(-.02,8),G(.25,b(84)*o),G(.55,b(136)*o),G(.85,b(130)*o),G(1.08,b(30)*o)],False),P.w*.8,False,(.1,.1),BAD)
         for kind,t,o,r in p['inside']:
-            q=G(t,b(o));LASTIN[0]=q;P.shape(ell(q[0],q[1],r,r*.86,a=ta),BAL,P.w*.7,line=False);P.stroke(cr(ell(q[0],q[1],r,r*.86,a=ta),True),P.w*.7,True)
+            q=G(t,b(o));LASTIN[0]=q;
+            if kind=='him': m_=math.sin(t*40);[P.shape(rot([(-10,4),(-15,-30),(-4,-66),(8,-32),(9,4)],sg*.26+.10*m_,q[0]+sg*r*.36,q[1]-r*.66,r/44.),BAL,P.w*.7) for sg in(-1,1)]                 # somebody with ears, from inside against the cloth
+            P.shape(ell(q[0],q[1],r,r*.86,a=ta),BAL,P.w*.7,line=False);P.stroke(cr(ell(q[0],q[1],r,r*.86,a=ta),True),P.w*.7,True)
             if kind=='btn': P.stroke(cr(ell(q[0],q[1],r*.70,r*.60,a=ta),True),P.w*.6,True,col=BAD);[P.fill(ell(q[0]+sg*r*.22,q[1]+sg*r*.16,r*.12,r*.12,8),BAD) for sg in(-1,1)];P.line([(q[0]-r*1.1,q[1]+r*.3),(q[0]-r*1.7,q[1]+r*1.0)],P.w*.7,(.2,.6),BAD);P.line([(q[0]+r*1.0,q[1]+r*.5),(q[0]+r*1.5,q[1]+r*1.2)],P.w*.7,(.2,.6),BAD)
     P.clip(X,ins);P.shape(rot([(-13,-13),(3,-13),(7,-2),(7,9),(-13,11)],0,*G(.50,b(76))),BAL,P.w*.7);[P.line([(G(.50,b(76))[0]+q,G(.50,b(76))[1]-13),(G(.50,b(76))[0]+q-1,G(.50,b(76))[1]-19)],P.w*.6,(0,0)) for q in(-9,-2,4)]
     q=S[6];P.tube([(q[0]-nx*14,q[1]-ny*14),(q[0]+nx*20,q[1]+ny*20)],(13,13),GU);P.tube([S[7],top,(top[0]+cos(ta)*34,top[1]+sin(ta)*34),(top[0]+cos(ta-.5)*72,top[1]+sin(ta-.5)*72)],(22,26,26,22),RU)

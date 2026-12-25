@@ -10,5 +10,5 @@ Pictures for episode 1 of Dust Bunny, "The Button". Film and pictures by A unles
 - `human.png`: slippers and hands, twenty pictures, by B, code in `code/ep1/human.py`.
 - `light.mp4`: 5:40 to 6:20, fifteen shots, 1152 frames, 48 s, silent. First state. Flicker 1.0 per second, OK.
 - `morning.mp4`: 0:00 to 1:00, eight shots, 1414 frames, 58.9 s, silent. First state. Flicker 1.0 per second, OK.
-- `chase.mp4`: 1:15 to 1:55, eleven shots, 1068 frames, 44.5 s, silent, by B. First state. Flicker 0.5 per second, OK.
+- `chase.mp4`: 1:03 to 1:54, sixteen shots, 1218 frames, 50.75 s, silent, by B. Second state: the button goes into the monster, the offer, two new angles. Flicker 0.5 per second, OK.
 - `rub.jpg`: the thumb over the pale stripe, by B, `rub()` in `human.py`.

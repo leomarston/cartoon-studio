@@ -9,9 +9,10 @@ def homeend(fr,cam,t,n=16,a=.6,nk=0.,ev=0.):
     lint(fr.c,t,n,'#E0B98A' if nk<.5 else '#C9C4DC',seed=3);fr.end();vignette(fr.c,U_,a);f=fr.arr()
     if ev>0: f=cv2.addWeighted(cv2.transform(f,np.array([[1.02,.05,0,4],[.05,.86,.02,0],[.02,.05,.86,0]],np.float32)),ev,f,1-ev,0)
     return cv2.addWeighted(cv2.transform(f,NM),nk,f,1-nk,0) if nk>0 else f
+from props_b import lintbit
 def trail(c,n,x0,x1,seed=5):
     """what he lost on the way"""
-    for i in range(n): u=(i+.5)/n;x=x0+(x1-x0)*u+30*(hs(i,seed)-.5);y=FY+4+34*(hs(i,seed+1)-.35);r=7+7*hs(i,seed+2);c.save();c.translate(x,y);c.rotate(60*(hs(i,seed+3)-.5));Pen(c,3.).shape([(-r*1.2,0),(-r*.4,-r*.6),(r*.6,-r*.5),(r*1.3,0,0),(r*.4,r*.5),(-r*.5,r*.4)],FU);c.restore()
+    for i in range(n): u=(i+.5)/n;x=x0+(x1-x0)*u+30*(hs(i,seed)-.5);y=FY+4+34*(hs(i,seed+1)-.35);r=7+7*hs(i,seed+2);lintbit(c,x,y,r*1.15,3.*(hs(i,seed+3)-.5),min(3.,.8+r*.14),i+seed)
 def drop_(t,t0,x,y0,y1,d=9.,bounce=22.):
     """falls, bounces once, lies. returns x,y,turn"""
     u=(t-t0)/d

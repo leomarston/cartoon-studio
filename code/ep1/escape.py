@@ -28,6 +28,9 @@ def e1(t):
 # ------------------------------------------------------------------ 2: it laughs in its sleep
 def nbegin(cam,k=0.,front=False): fr=Frame('#000000');fr.world(cam);NH.back(fr.c,cam);snowfloor(fr.c,cam,k);return fr,fr.c
 def nend(fr,cam,t,k=0.,lint_=0,a=.6,near=True): near and snownear(fr.c,cam,k);lint_ and lintfall(fr.c,cam,t,lint_);nair(fr.c,cam,t);fr.end();nvig(fr.c,a);return fr.arr()
+def dance(t,on=1.):
+    """two bumps in the bag, and they aren't lying still. By B"""
+    a=t*.575;h1,h2=abs(sin(a))*on,abs(cos(a))*on;return (('him',.84-.13*h1,70+5*sin(a)*on,42-3*h1),('btn',.84-.17*h2,12-5*sin(a)*on,22))
 def e2(t):
     cam=cuts(t,[(0,(330,640,1.05),(350,640,1.12))]);fr,c=nbegin(cam);g_=1. if t<42 else 0.;w=sin(t*1.15);h=t-58
     k=dict(hx=150+6*w*g_,hy=-128+8*w*g_,hr=.10+.03*w*g_,jaw=.10+.10*max(0,w)*g_,lid=(1.,1.),lida=(0,0),bag=.95+.16*w*g_,bagsway=.10*sin(t*2.3)*g_,sx=1-.04*w*g_,sy=1+.05*w*g_,pole=.05+.07*w*g_,low=.0,look=(0,0))
@@ -35,6 +38,7 @@ def e2(t):
     up=0.
     if h>=0:                                                     # hic
         up=KF(h,[(0,0.),(3,110.,'out'),(8,0.,'in')]) if h<8 else 0.;z=KF(h,[(0,1.),(2,1.30,'out'),(6,1.1),(8,.80,'in'),(12,1.)]);k.update(sy=z,sx=2-z,jaw=KF(h,[(0,.08),(1,.75,'out'),(3,.02,'in')]),bag=KF(h,[(0,.95),(2,.45,'out'),(9,1.1)]),lid=(0,0),pup=.5,hy=-150-80*max(0,1-abs(h-3)/4.),hr=-.25*max(0,1-abs(h-3)/4.),pole=KF(h,[(0,.05),(3,-.6,'out'),(9,.4),(12,.1)]),look=(0,.1))
+    k['inside']=dance(t,g_) if h<2 else ()                       # one can see it from outside
     with nlayer(c): vrm(c,300,t=t,up=up,**k)
     return nend(fr,cam,t,near=False)
 # ------------------------------------------------------------------ 3: a hiccup, from inside

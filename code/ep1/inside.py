@@ -21,12 +21,13 @@ THIN=dict(btn=0,hide='c',sx=.74)                              # the thread is us
 def bunny(c,x,t=0,s=1.,flip=1,y=None,sh=True,w=LW,**k):
     q={**THIN,'thread':t*.09,**k};g=gy(x) if y is None else y;sh and shadow(c,x+24*flip*0+16,g+5,112*s*q['sx'],14*s,SH,.5);return fluff(c,x,g+5,s,w,flip,seed=1,**q)
 def small(c,x,t=0,s=1.,flip=-1,y=None,sh=True,w=LW,**k): g=gy(x) if y is None else y;sh and shadow(c,x+6,g+5,44*s*(1-.3*min(1,k.get('up',0)/60.)),8*s,SH,.5);return mote(c,x,g+5,s,w,flip,seed=2,**k)
+from props_b import lintbit
 def flakes(c,ev,t,col=FU,life=70):
     """what he loses: small tufts that take their time. ev=(start,x,y,vx,size)"""
     for e,x,y,vx,r in ev:
         d=t-e
         if 0<=d<life:
-            X=x+vx*d+14*sin(d*.11+e);Y=y-10*sin(min(1,d/12.)*pi)+.016*d*d*1.2;r_=r*min(1,(d+3)/5.)*(1-.6*max(0,(d-life+16)/16.));a=.5*sin(d*.09+e);Pen(c,min(3.4,max(1.1,r_*.30))).shape(R_([(-1.25,.1,0),(-.6,-.55),(0,-.35),(.45,-.8),(1.1,-.25),(1.5,-.4,0),(.95,.45),(.1,.62),(-.5,.35)],a,X,Y,r_),col)
+            X=x+vx*d+14*sin(d*.11+e);Y=y-10*sin(min(1,d/12.)*pi)+.016*d*d*1.2;r_=r*min(1,(d+3)/5.)*(1-.6*max(0,(d-life+16)/16.));a=.5*sin(d*.09+e);lintbit(c,X,Y,r_*1.15,a,min(3.2,max(1.,r_*.22)),int(e),col)
 CM=np.array([[.60,.09,.08,0],[.07,.64,.12,0],[.12,.16,.78,8]],np.float32)
 def cold(f,k):
     """when the button is gone the warmth goes out of the hall"""

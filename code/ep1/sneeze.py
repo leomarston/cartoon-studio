@@ -53,7 +53,7 @@ def sneeze(c,x,y,s,u,t=0,lw=5.4):
         P.shape(ell(sd*(B(302)+58*ck),-8+16*ck,25),GUL);P.line([(sd*(B(302)+58*ck)-10,-18+16*ck),(sd*(B(302)+58*ck)+10,2+16*ck)],4.6,(0,0))
     # lamps: lean towards each other until they touch
     for sd in(-1,1):
-        r=p['r'];X=sd*(106-p['ein']+(r-84)*.6);Y=top-68-p['eup'];X+=sd*bk*1.5;bx=sd*B(98);P.shape([(X-26,Y+r-14),(X+26,Y+r-14),(bx+42,top+34),(bx-42,top+34)],GU);P.shape(ell(X,Y,r+14),GUL);shut=p['low']+p['lid']>.97;e=P.shape(ell(X,Y,r),LA,4.6)
+        r=p['r']*(1.12 if sd<0 else .90);X=sd*(106-p['ein']+(r-84)*.6);Y=top-68-p['eup'];X+=sd*bk*1.5;bx=sd*B(98);P.shape([(X-26,Y+r-14),(X+26,Y+r-14),(bx+42,top+34),(bx-42,top+34)],GU);P.shape(ell(X,Y,r+14),GUL);shut=p['low']+p['lid']>.97;e=P.shape(ell(X,Y,r),LA,4.6)
         def eye_():
             pr=24-3*hold;px=X-sd*p['x']*(r-pr-4);py=Y+p['y']*(r-pr*1.3-4);P.fill(ell(px+tr*.2,py,pr*.86,pr*1.22),INK)
             yy=Y-r+2*r*p['lid'];sl=p['sl']*60;P.fill([(X-150,Y-170,0),(X+150,Y-170,0),(X+150,yy-sd*sl,0),(X,yy-6),(X-150,yy+sd*sl,0)],END);p['lid']>.02 and P.line([(X-150,yy+sd*sl),(X,yy-6),(X+150,yy-sd*sl)],6.2,(0,0))

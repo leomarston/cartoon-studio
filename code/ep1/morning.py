@@ -10,10 +10,11 @@ def hs(i,k=0.): return (sin(i*127.1+k*311.7)*43758.5453)%1
 def cuts(t,L): i=max(j for j,q in enumerate(L) if t>=q[0]);T,a,b=L[i];e=L[i+1][0] if i+1<len(L) else T+90;u=(t-T)/max(1,e-T);return tuple(x+(y-x)*u for x,y in zip(a,b))
 def bl(t,*T): return min([1.]+[(.05 if abs(t-q)<=1 else .5) for q in T if abs(t-q)<=2])
 def lwz(cam,k=1.95): return LW*min(1.,k/cam[2])
+from props_b import lintbit
 def flakes(c,ev,t,col=FU,life=60):
     for t0,x,y,dr,r in ev:
         u=t-t0
-        if 0<=u<life: X=x+dr*u*1.2+10*sin(u*.13+t0);Y=y+u*1.5;a=sin(u*.1+t0);c.save();c.translate(X,Y);c.rotate(40*a);Pen(c,3.).shape([(-r*1.2,0),(-r*.4,-r*.6),(r*.6,-r*.5),(r*1.3,0,0),(r*.4,r*.6),(-r*.5,r*.4)],col);c.restore()
+        if 0<=u<life: X=x+dr*u*1.2+10*sin(u*.13+t0);Y=y+u*1.5;a=sin(u*.1+t0);lintbit(c,X,Y,r*1.2,.9*a,min(3.,.8+r*.14),int(t0),col)
 # ---------------------------------------------------------------- under the sofa
 ALL=('comb','key','marble','tooth','domino','stamp','thimble')
 FULL=ALL+('clip','button')                                    # before he gets dressed
