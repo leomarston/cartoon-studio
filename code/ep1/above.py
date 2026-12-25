@@ -21,7 +21,7 @@ def pool(c,k=1.):
     c.save();c.clipPath(S,doAntiAlias=True);[c.drawPath(topath(np.array([(x,-900),(x+46,-900),(x+226,900),(x+180,900)])),fillp(GRL,.55)) for x in(-470,250)];c.restore()
 def above(t):
     """t: 0..60. The small shadow feels for its face, sinks, and is a heap. The big shadow lets its ears down"""
-    z=KF(t,[(0,1.30),(62,1.10,'io')]);fr=Frame('#000000');c=fr.c;c.drawRect(skia.Rect(0,0,1920,1080),fillp(GR));c.save();c.translate(960,600);c.scale(z,z);c.rotate(-3+.02*t)
+    z=1.18;fr=Frame('#000000');c=fr.c;c.drawRect(skia.Rect(0,0,1920,1080),fillp(GR));c.save();c.translate(960,600);c.scale(z,z);c.rotate(-2.4)
     # the ground, seen from above: drifts like ripples, and what is lost lies in it
     for i in range(9): X=[(-1500+i*20,-900+i*215+60*sin(i*1.7)),(-800,-960+i*215+40*sin(i*2.3)),(-100,-880+i*215+50*sin(i*.9)),(600,-950+i*215+40*sin(i*3.1)),(1500,-900+i*215)];S=cr(X,False,8);c.drawPath(topath(np.vstack([S,(S+np.array([10,54]))[::-1]])),fillp(GRL,.55))
     dim=KF(t,[(18,1.),(52,.62,'io')]);pool(c,dim)
