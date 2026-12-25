@@ -208,7 +208,7 @@ def install(mods):
     import mote,vrumm2,toon
     DEF.update(mote=mote.MB,vac=vrumm2.VB);O={'fluff':_f.fluff,'mote':mote.mote,'vac':vrumm2.vac}
     for m in mods:
-        if getattr(m,'__name__','') in('looks','stage','acts'): continue               # B's new angles already hold and snap by themselves
+        if getattr(m,'__name__','') in('looks','stage','acts','acts2'): continue               # B's new angles already hold and snap by themselves
         for n,g in O.items():
             h=getattr(m,n,None)
             if h is g and not(m is _f and n=='fluff' and 0): setattr(m,n,_W.setdefault(n,wrap(n,g)))
