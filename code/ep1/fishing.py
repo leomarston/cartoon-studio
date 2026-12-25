@@ -37,7 +37,7 @@ def tl(M):
     return deco
 @tl(((0,0),(28,36),(42,56),(54,72),(88,112)))
 def f1(t):
-    if 6<=t<34: from looks import f1_snout;return f1_snout(t-6)
+    if 6<=t<38: from looks import f1_snout;return f1_snout(t-6)
     cam=cuts(t,[(0,(1010,610,.80),(1000,612,.82)),(38,(1330,790,1.45),(1322,790,1.52)),(59,(1040,610,.84),(1010,614,.86)),(77,(1060,800,1.62),(1054,800,1.68))]);fr,c=nbegin(cam);plank(c,cam);X=KF(t,[(0,2030.),(36,1580.,'lin'),(60,1580.),(74,1236.,'lin'),(200,1236.)])
     b=dict(mouth='flat',look=(.7,.1),eye=(bl(t,46),)*2,earN=(-.5,.4,1.),earF=(.35,.3,1.),hN=(-86,-60,'rest',.3),hF=(70,-150,'fist',.2),eN=.8,eF=-.8,lean=-.02);up=0.
     if t<36:
@@ -100,7 +100,7 @@ def f3(t):
     """throws; sits and taps his foot, seen from between the teeth; and pulls"""
     if t<28: return f3_(t*33/27.)
     if t<54: from angles import waiting;return waiting(t-28)
-    if 58<=t<80: from looks import f3_low;return f3_low(t-58)
+    if 56<=t<70: from looks import f3_low;return f3_low(t-56)
     return f3_(58+(t-54)*57/46.)
 def f3_(t):
     X=1190.;cam=cuts(t,[(0,(960,760,1.40),(966,762,1.46)),(34,(1120,800,2.0),(1120,798,2.1)),(58,(1000,760,1.42),(1004,758,1.46))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);T=[14,58,80];b=angler(t);tug=0;m=mouthp(t,0);hk=None;tt=t+20
@@ -162,7 +162,9 @@ def tongue_(c,A,B,w,k=0.):
 def f5(t):
     """third try. And then a lamp goes on"""
     if 16<=t<44: from looks import f5_back;return f5_back(t-16)
-    if t<72: return f5_(t)
+    if t<62: return f5_(t)
+    if t<72: from looks import f5_in;return f5_in(t-62)         # in, up to the ears
+    if t<78: return f5_(64+t-72)                                # and out again, backwards
     if t<136: from angles import lampclose;return lampclose(t-72)
     return f5_(88+(t-136)*35/34.)
 def f5_(t):
@@ -174,12 +176,12 @@ def f5_(t):
         p=KF(t,[(18,0.),(30,.4,'io'),(34,.34),(46,1.,'io'),(58,1.06)]);k=t*.8;X2=X+150*p;tip=(m[0]+40+230*p+5*sin(k*2),m[1]-34*p);b.update(eye=(1.1,1.1) if t<44 else (1.2,1.2),earN=(.35*p,.4,1.05),earF=(.3+.5*p,.4,1.05),lean=-.36*p,bend=-.22*p,sy=.94-.08*p,browa=(.4*p,-.4*p),mouth='grit' if t<48 else 'o',m=.7,hF=(110-30*p+14*sin(k),-90,'fist',.1),hN=(40-50*p-14*sin(k),-84,'fist',-.2),fF=(84*p+44*(1-p),-4,-.35*p),fN=(-26+14*sin(k),0,0.),look=(.8,.0))
     elif t<64: u=(t-58)/6.;X2=1340+(985-1340)*ez('in',u);up=60*sin(pi*u);b.update(eye=(1.25,1.25),mouth='scream',m=1.,lean=.4,earN=(-1.2,-.3,1.15),earF=(-.9,-.3,1.15),hF=(170,-130,'fist',.1),hN=(120,-120,'fist',.1),fN=(-90,-20,.4),fF=(-40,-30,.4),look=(.8,0.));tip=(m[0]+270-250*ez('in',u),m[1]-30)
     else:
-        z=math.exp(-(t-64)*.3);X2=985.+KF(t,[(64,0.),(92,0.),(104,92.,'io')]);b.update(hF=(116,-40,'rest',-.1),hN=(-98,-36,'rest',.2),over='',sy=1-.25*z,sx=.56+.30*z,eye=(1.2,1.2) if t<92 else (bl(t,104),)*2,look=(.9,-.4) if t<92 else (-.3,.8),mouth='grit' if t<80 else 'flat',earN=(-.9+.35*min(1,(t-64)/30.),1.1,.96),earF=(.6,.6,.98))
+        z=math.exp(-max(0,t-67)*.3);X2=985.+KF(t,[(64,-70.),(65,60.),(66,110.),(68,60.),(80,40.),(92,40.),(104,92.,'io')]);up=(20.,70.,34.,0.)[min(3,t-64)];b.update(hF=(116,-40,'rest',-.1),hN=(-98,-36,'rest',.2),over='',sy=1-.25*z,sx=.56+.30*z,eye=(1.2,1.2) if t<92 else (bl(t,104),)*2,look=(.9,-.4) if t<92 else (-.3,.8),mouth='grit' if t<80 else 'flat',earN=(-.9+.35*min(1,(t-64)/30.),1.1,.96),earF=(.6,.6,.98))
         if 96<=t<110: b.update(hN=(-86,-14,'open',.3) if t<104 else (-74,-66,'fist',.3),eN=.6,look=(-.6,.9),lean=-.05)          # the clip goes back where it lives
         if t>=110: b.update(hide='c',look=(-.3,.8))
         if t>=114: b.update(hF=(66,-96,'fist',2.2),eF=-.8,over='F',hN=(-60,-92,'fist',-.3),hide='c')
     with nlayer(c):
-        brushy(c,1660,GY+2,1.35,.95,w);shadow(c,1462,GY+14,96,9,'#0C0B14',.45);specs(c,1470,GY-24,0,1.,w);j=.52 if 4<=t<64 else KF(t,[(64,.5),(66,.02,'in'),(69,.30),(72,.02),(76,.26),(79,.02),(84,.05),(120,.10)]);sleeper(c,tt,w,j=j,hr=.06 if t<64 or t>84 else .02+.06*sin(t*1.1))
+        brushy(c,1660,GY+2,1.35,.95,w);shadow(c,1462,GY+14,96,9,'#0C0B14',.45);specs(c,1470,GY-24,0,1.,w);j=.52 if 4<=t<64 else KF(t,[(64,.66),(66,.60),(67,.02,'in'),(69,.16),(71,.02),(84,.05),(120,.10)]);sleeper(c,tt,w,j=j,hr=.06 if t<64 or t>84 else .02+.06*sin(t*1.1))
         if 18<=t<64: tongue_(c,(m[0]-40,m[1]+18),tip,w,.2 if t<46 else 0.);hook(c,tip[0]-4,tip[1]-14,1.7,1.1,w)
         if 20<=t<58: h,h2=pull(c,X2+20*p,t,p,k*1.15,w*1.05,sx=.80);q0=h2;up=0.
         else: fbun(c,X2,t,up=up,w=w*1.05,**b);h=wx(X2,1.15,b['hF'][:2]);h2=wx(X2,1.15,b['hN'][:2]);q0=wx(X2,1.15,(-34,-104))
@@ -220,8 +222,10 @@ def courage(t):
     return nend(fr,cam,t)
 def f6_(t):
     """nobody else is going to do it"""
-    X=KF(t,[(0,1010.),(128,1010.),(136,960.,'io'),(200,960.)]);cam=cuts(t,[(0,(1000,790,1.72),(1000,788,1.80)),(38,(1500,560,.62),(1490,560,.64)),(66,(1040,760,2.35),(1036,760,2.55)),(124,(930,800,1.95),(925,800,2.0))]);w=LW*min(1.,1.95/cam[2])*(1.5 if 38<=t<66 else 1.);fr,c=nbegin(cam);tt=t+4;v=wind(tt)*.35
+    X=KF(t,[(0,1077.),(37,1077.),(38,1010.),(128,1010.),(136,960.,'io'),(200,960.)]);cam=cuts(t,[(0,(1014,790,1.80),(1014,790,1.80)),(38,(1500,560,.62),(1490,560,.64)),(66,(1040,760,2.35),(1036,760,2.55)),(124,(930,800,1.95),(925,800,2.0))]);w=LW*min(1.,1.95/cam[2])*(1.5 if 38<=t<66 else 1.);fr,c=nbegin(cam);tt=t+4;v=wind(tt)*.35
     b=dict(sx=.56,mouth='flat',look=(.8,.0),eye=(bl(t,14,112),)*2,earN=(-.55+v,1.15,.96),earF=(.30+v,.35,1.),hN=(-76,-40,'rest',.2),hF=(90,-42,'rest',-.1),eN=.8,eF=-.8,sy=1+.012*sin(t*.12))
+    held=t<38                                                    # the thread is still in his hands. He looks at it; it is short
+    if held: b.update(hF=(66,-96,'fist',2.2),eF=-.8,over='F',hN=(-60,-92,'fist',-.3),eN=.6)
     if 28<=t<66: b.update(look=KF(t,[(28,(.8,0.)),(35,(-.9,-.1),'io'),(66,(-.9,-.1))]),earN=(-.7,.5,1.),earF=(.1,.5,1.))
     if 66<=t<124:
         b.update(look=KF(t,[(66,(-.6,0.)),(74,(.7,.05),'io')]))
@@ -229,6 +233,9 @@ def f6_(t):
         if t>=92: d=ez('io',(t-94)/14.);b.update(look=(.7-.6*d*(t<112),.05-.95*d*(t<112)),earN=(-.42-.6*d,.4+.7*d,1.),earF=(.30+.5*d,.35+.7*d,1.),browa=(-.35*d,.35*d),brow=(.03,.03))
     if t>=124: z=KF(t,[(116,0.),(126,1.,'io')]);b.update(earN=(-1.02+.75*z,1.1-.9*z,1.),earF=(.8-.6*z,1.05-.85*z,1.),look=(.9,.1),sy=1+.05*sin(pi*min(1,max(0,(t-126)/14.))),mouth='flat',lean=.10*z)
     with nlayer(c): brushy(c,1660,GY+2,1.35,.95,w);shadow(c,1462,GY+14,96,9,'#0C0B14',.45);specs(c,1470,GY-24,0,1.,w);sleeper(c,tt,w);fbun(c,X,t,w=w*1.05,hide='c',**b)
+    if held:
+        h=wx(X,1.15,b['hF'][:2]);h2=wx(X,1.15,b['hN'][:2])
+        with nlayer(c): line_(c,[h2,((h[0]+h2[0])/2,h[1]+18),h],3.2);line_(c,[h,(h[0]-12,h[1]+30),(h[0]-4,h[1]+52)],3.2)
     zz(c,tt);return nend(fr,cam,t)
 def front_(c,part,w,**k):
     """only the hood with its teeth, or only the lower lip with its teeth: they stand in front of him"""
@@ -247,7 +254,7 @@ def f7(t):
         if t<9: a=t*.7;b.update(fN=(-20+30*cos(a),-3-28*max(0,sin(a)),0.),fF=(40-30*cos(a),-3-28*max(0,-sin(a)),0.),up=4*abs(sin(a)))
         if 9<=t<25: b.update(look=KF(t,[(9,(.9,0.)),(13,(.55,-.9),'io'),(17,(.55,-.9)),(21,(.9,.15),'io')]))
         # one hand goes up to a tooth and stays there
-        hold=ez('io',(t-14)/8.)*(t<62);tgt=((x-tx)/s_,(tY+34-y)/s_)
+        hold=ez('io',(t-14)/8.)*(t<55);tgt=((x-tx)/s_,(tY+34-y)/s_)
         if t>=14: b.update(hF=(92+(tgt[0]-92)*hold,-60+(tgt[1]+60)*hold,'fist',-1.2*hold),eF=-.35)
         if du>0: b.update(earN=(-.55-1.05*du,1.0-.8*du,.96),earF=(.30-1.55*du,.5-.4*du,.98),bend=.10*du,lean=.10*du,look=(.9,.2),browa=(-.25*du,.25*du),brow=(.05,.05))
         if 32<=t<56: a=(t-32)*.42;b.update(fN=(-30+34*cos(a),-3-44*max(0,sin(a)),-.4*max(0,sin(a))),fF=(56-34*cos(a),-3-44*max(0,-sin(a)),-.4*max(0,-sin(a))),hN=(-110,-120,'open',.2))
@@ -267,7 +274,7 @@ def f7(t):
         t>=35 and front_(c,'low',w,**k);t>=29 and front_(c,'up',w,**k)
         if t>=30:                                                # the last we see of him
             r=KF(t,[(62,0.),(64,1.,'in'),(70,1.)]);sl=KF(t,[(52,0.),(60,12.,'io'),(66,60.,'in')]);P=Pen(c,w*1.05)
-            if t<67: c.save();c.clipRect(skia.Rect(tx-90,tY-40,tx+80,tY+90));c.translate(tx+4,tY+30+sl);c.scale(1.02,1.02);[P.shape([(-30,-13+q*13-2*q,0),(-26,-18+q*13),(4,-20+q*13),(17,-13+q*13),(4,-5+q*13),(-26,-6+q*13)],FU) for q in range(3-int(t>=62)-int(t>=64))];c.restore()
+            if t<55: c.save();c.clipRect(skia.Rect(tx-90,tY-40,tx+80,tY+90));c.translate(tx+4,tY+30+sl);c.scale(1.02,1.02);[P.shape([(-30,-13+q*13-2*q,0),(-26,-18+q*13),(4,-20+q*13),(17,-13+q*13),(4,-5+q*13),(-26,-6+q*13)],FU) for q in range(3-int(t>=62)-int(t>=64))];c.restore()
     return nend(fr,cam,t)
 def f8(t):
     """the fence shuts. In the dark there are two eyes. Then not even those"""

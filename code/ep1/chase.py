@@ -483,7 +483,7 @@ def inpos():
 def c10(t):
     """a very small hand, on tiptoe. A very big nose, likewise. They look at each other. Then it's gone, and everybody saw where to"""
     if 12<=t<32: from looks import c10_near;return c10_near(t-12)
-    if 47<=t<66: from looks import c10_up;return c10_up(t-47)
+    if 46<=t<72: from looks import c10_theft;return c10_theft(t-46)
     OP=46;SL=57;IN=67;SH=69;cam=KF(t,[(0,(2930,712,1.38)),(28,(2926,712,1.42),'io'),(SL,(2924,712,1.45)),(90,(2926,712,1.46))]);cam=shake(cam,t,7*math.exp(-(t-SH)*.5) if t>=SH else 0);fr,c=dbeg(cam);w=LW*.92
     H=KF(t,[(0,(40,-330,-.04)),(8,(40,-330,-.04)),(20,(150,-250,.12),'io'),(32,(176,-196,.13),'io'),(OP-3,(172,-200,.10)),(OP+3,(178,-222,.04),'out'),(SL,(180,-218,.05)),(IN-2,(186,-206,.07),'io'),(SH,(190,-190,.12),'in'),(SH+4,(176,-216,.02),'out'),(99,(170,-226,.0))])
     k=dict(hd='34',hx=H[0],hy=H[1]+2*sin(t*.3),hr=H[2],look=(.72,.85),lid=(.04,.04),lida=(-.08,-.08),pup=.85,jaw=.07,bag=.62+.02*sin(t*.2),pole=.05,tail=TAILR,snarl=0.)
