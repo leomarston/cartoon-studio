@@ -95,6 +95,7 @@ def i3_(t):
 def walk(t,sp=.52,lift=26,st=44):
     a=t*sp;f=lambda q:(st*cos(q)+8,-3-lift*max(0,sin(q)),-.45*sin(q)-.05);return dict(fN=f(a),fF=f(a+pi),up=7*abs(sin(a)),rot=.03*sin(a),hN=(-92-20*sin(a),-52,'fist',.3),hF=(116+20*sin(a),-54,'fist',-.1),eN=.8,eF=-.8)
 def i4(t):
+    if 28<=t<60: from looks_a import i4_top;return i4_top(t-28)
     cam=KF(t,[(0,(130,-165,1.52)),(60,(110,-165,1.60)),(84,(110,-165,1.62)),(100,(190,-190,1.48),'io')]);fr,c=begin(cam,t,king_=False)
     for x,r,a,f in((-420,40,.05,.40),(-352,38,-.12,.42),(-385,36,.02,.40),(620,38,-.18,.42)): coin(c,x,gy(x)-(14 if x==-385 else 0)+10,r,a,f)
     die(c,330,gy(330)-14,1.05,-.18);thing(c,'domino',-250,gy(-250)-36,.42,1.1)
@@ -159,6 +160,7 @@ def i6(t):
 # ------------------------------------------------------------------ 7: the mirror
 FX,MX=1262.,1512.
 def i7(t):
+    if 86<=t<118: from looks_a import i7_nose;return i7_nose(t-86)
     cam=cuts(t,[(0,(1370,-430,2.15),(1376,-428,2.25)),(35,(1440,-400,2.85),(1444,-400,2.98)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
     b=dict(mouth='flat',eye=(bl(t,8,96),)*2,look=(.75,.45),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+br)
     q=dict(eye=(bl(t,16,72),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.),sy=1-br*1.5)
@@ -204,6 +206,7 @@ def i8(t):
     shadow(c,MX2+6,gy(MX2)+5,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5);bunny(c,FX,t,w=w,**b);small(c,MX2,t,w=w,sh=False,**q);flakes(c,[(4,FX+146,gy(FX)-118,.9,11),(44,FX-90,gy(FX)-120,-.5,10),(96,FX+60,gy(FX)-170,.5,10),(112,FX-70,gy(FX)-60,-.5,9)],t);return finish(fr,cam,t,30)
 # ------------------------------------------------------------------ 9: he takes it
 def i9(t):
+    if 28<=t<54: from looks_a import i9_pov;return i9_pov(t-28)
     x=MX2;g=gy(x)+5;cam=KF(t,[(0,(x-44,g-54,5.0)),(60,(x-46,g-52,5.35)),(62,(x-54,g-52,5.2)),(110,(x-66,g-54,4.8))]);fr,c=begin(cam,t,king_=False);w=lwz(cam)*1.12;tw=KF(t,[(22,0.),(34,.35,'io'),(40,.35),(54,1.0,'io'),(60,1.05)]);gone=t>=61
     pull=KF(t,[(52,0.),(60,1.,'in'),(61,1.),(64,-.30,'out'),(74,0.,'io')]);bx,by=x-5,g-39
     # him: only the edge of him. One eye, and it looks at what the hand does
