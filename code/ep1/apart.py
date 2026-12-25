@@ -21,6 +21,7 @@ def drop_(t,t0,x,y0,y1,d=9.,bounce=22.):
     return (x-14*min(1,v),y1-bounce*4*v*(1-v) if v<1 else y1,1.2+.5*min(1,v))
 LOOSE=dict(btn=0,hide='',sx=1.02,sy=.97,earN=(-.62,1.0,1.),earF=(.46,.95,.98))
 CKX=1436.
+from poses import P as PO,blend
 def homecookie(c,x=CKX,y=None,a=.10,bite=0,sh=True,hole=False):
     """the cookie stands at the wall from now on. hole: a round piece is missing, just the size of a button"""
     from fx2 import cookie
@@ -47,6 +48,7 @@ def a1(t):
     if t<16: k=math.exp(-((t-7)/6.)**2)
     return homeend(fr,cam,t,14)
 SH_X=1130.
+REST=((SH_X+205,FY-20,1.55,1.05),(SH_X+101,FY-24,4.45,1.0))      # where cork and thimble stay lying
 @tl(((0,0),(20,26),(30,38),(34,48),(42,58),(46,68),(54,80),(58,90),(96,140),(106,152),(112,157)))
 def a2(t):
     """a dam, and he has only two hands"""
@@ -73,23 +75,44 @@ def a2(t):
         if t0<=t<t0+46 and not(i==0 and t>=61): flakes(c,[(t0,X-lx*s_,FY+ly*s_,.5*(1 if lx<0 else -1),11+3*hs(i,1))],t,life=46)
     n=sum(t>=q+30 for q,_ in EV[1:]);trail(c,n,X-190,X+200,9)
     return homeend(fr,cam,t,8)
-@tl(((0,8),(56,76),(72,96),(80,105)))
 def a3(t):
-    """what he keeps in himself"""
-    cam=KF(t,[(0,(1130,780,1.95)),(110,(1090,786,2.05))]);fr,c,PL=home(t,cam,sl=-140.,lc='#CC7644',fc=('#D88F50','#B46C40'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;trail(c,13,X-190,X+200,9)
-    b=dict(LOOSE,sx=.92,sy=.87,hN=(-50,-44,'flat',.3),hF=(60,-44,'flat',2.8),over='F',look=(-.2,.9),eye=(.7,.68),earN=(-.97,1.0,1.),earF=(.86,.95,.98),mouth='flat',eN=.8,eF=-.8)
-    if 12<=t<20: b.update(eye=(1.1,1.1))
-    if t>=14: b.update(look=KF(t,[(14,(-.2,.9)),(18,(-.7,.85),'io'),(36,(-.7,.85)),(42,(-.92,.65),'io'),(60,(-.92,.65)),(68,(.55,.75),'io'),(200,(.55,.75))]),sx=.92-.04*(t>=14)-.04*(t>=36))
-    if 36<=t<44: b.update(eye=(1.1,1.1))
-    if t>=62: z=ez('io',(t-62)/12.);b.update(hF=(60+72*z,-44+22*z,'open' if t<76 else 'fist',.3*z+2.8*(1-z)),eF=-.4,lean=.10*z,eye=(.8,.78))
-    if t>=80: z=ez('io',(t-80)/14.);b.update(hF=(132-34*z,-22-34*z,'fist',.3),lean=.10*(1-z),look=(.55-.1*z,.75-.1*z),eye=(.85,.83))
+    """what else could be a button? A cork. A thimble. A marble"""
+    cam=cuts(t,[(0,(1120,786,2.05),(1116,786,2.12)),(48,(1104,784,1.92),(1100,784,1.98)),(92,(1092,790,2.0),(1088,790,2.08))]);fr,c,PL=home(t,cam,sl=-140.,lc='#CC7644',fc=('#D88F50','#B46C40'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;trail(c,13,X-190,X+200,9);homecookie(c)
+    ck=(-34,-104);W2=lambda q:(X-q[0]*s_,FY+q[1]*s_);b=dict(LOOSE,sx=.92,sy=.90,hN=(-80,-30,'rest',.2),hF=(104,-34,'rest',-.1),look=(-.1,.8),eye=(.9,.88),earN=(-.80,.9,1.),earF=(.66,.9,.98),mouth='flat',eN=.8,eF=-.8,turn=1.);cork=thim=mar=None
+    a=t if t<48 else t-48 if t<92 else None
+    if a is not None:                                            # out of the lint, breathe in, press it on, let go. Yes?
+        th=t>=48;OUT,ON,GO,OFF=(5,14,22,33) if not th else (5,14,21,31);h=KF(a,[(0,(-80,-30)),(OUT,(-6,-44),'io'),(OUT+3,(-30,-46)),(ON-3,(-104,-120),'io'),(ON,(-66,-108),'in'),(GO,(-64,-107)),(GO+5,(-118,-92),'out'),(OFF,(-114,-80)),(60,(-86,-34),'io')])
+        b.update(hN=(h[0],h[1],'fist' if a<GO else 'open',.3),eN=.7,over='n' if 0 else '');pr=max(0,1-abs(a-ON-2)/4.)
+        if OUT-2<=a<OUT+4: b.update(look=(-.2,.85))
+        elif a<GO: b.update(look=(-.75,.45),eye=(1.,1.) if a<ON else (.05,.05) if a<ON+5 else (.8,.78),sx=.92-.05*pr,bend=-.05*pr,mouth='flat' if a<ON else 'grit' if a<ON+5 else 'flat')
+        elif a<OFF: k=ez('back',(a-GO)/6.);b.update(blend(b,dict(sy=1.02,nod=.10,earN=(-.40,.3,1.04),earF=(.26,.3,1.02)),k));b.update(look=KF(a,[(GO,(-.75,.45)),(GO+4,(.1,.0),'io')]),mouth='smile',eye=(1.1,1.1) if not th else (1.,1.))
+        else: k=ez('out',(a-OFF)/5.);b.update(blend(dict(b,sy=1.02),dict(sy=.84,nod=-.30,earN=(-1.05,1.1,1.),earF=(.90,1.05,.98)),k));b.update(look=(-.5,.8),mouth='flat',eye=(1.15,1.15) if a<OFF+3 else (.72,.7))
+        hold=W2((h[0]+(30 if a<OUT+3 else 18),h[1]-4));at=W2(ck);Q=(at[0]+4,at[1])
+        if a>=OUT: P_=hold if a<ON else Q
+        if a>=OUT and a<OFF: P_=(P_[0],P_[1]+(1.5*sin(t*1.5)*(a>OFF-5)));(thing(c,'thimble',P_[0],P_[1],1.55 if a>=ON else .5,.86,w) if 0 else None);cur=(P_,)
+        if a>=OFF:
+            u=a-OFF
+            if not th: x=Q[0]+15.*u if u<16 else Q[0]+240;y=min(FY-20,Q[1]-9*u+1.15*u*u) if u<16 else FY-20;cur=((x,y),);r_=u*.55 if u<16 else 1.55
+            else: x=Q[0]+min(u,18)*4.2+max(0,min(20,u-8))*3;y=min(FY-24,Q[1]+1.0*u*u);cur=((x,y),);r_=1.55+.16*u if u<18 else 4.45
+        else: r_=1.55 if a>=ON else .4+.9*ez('io',(a-OUT)/6.)
+        if a>=OUT: item=(cur[0],r_)
+        else: item=None
+        if not th: cork=item
+        else: thim=item;cork=((W2(ck)[0]+244,FY-20),1.55)
+    else:                                                        # and this one comes by itself
+        u=t-92;cork=((W2(ck)[0]+244,FY-20),1.55);thim=((W2(ck)[0]+140,FY-24),4.45);b.update(sy=.84,nod=-.30,earN=(-1.05,1.1,1.),earF=(.90,1.05,.98),look=KF(u,[(0,(-.5,.8)),(5,(.55,.75),'io')]),turn=None,eye=(.8,.78));mx=KF(u,[(0,X-430.),(13,X-150.,'out')])
+        if u<18: mar=((mx,FY-34),mx/34.)
+        h=KF(u,[(10,(104,-34)),(16,(126,-34),'io'),(26,(40,-108),'io'),(40,(40,-108))]);b.update(hF=(h[0],h[1],'fist',.3 if u<18 else 2.4),eF=-.4)
+        if u>=20: b.update(over='F',turn=1.,look=(-.3,.4),bend=.04)
+        if u>=18: mar=((W2(h)[0]-4+(0 if u<20 else 10),W2(h)[1]+4),-2.+u*.1)
+    front=None
     him(c,X,FY,s_,w,-1,t,**b)
-    if t>=14: x,y,a=drop_(t,14,X+80,FY-74,FY-24);cork_(c,2*(X+80)-x+(14 if t>=31 else 0),y+6*(t>30),-a if t<31 else -1.62,1.05,w)
-    if t>=36:
-        x,y,a=drop_(t,36,X+72,FY-80,FY-28,8);x=X+72+150*ez('out',(t-44)/30.) if t>=44 else x;thing(c,'thimble',x,y,1.5+(x-X-72)/34.,1.05,w)
-    if t>=62:                                                    # the marble has come off the wall. it comes to him
-        x=KF(t,[(56,X-420.),(74,X-152.,'out'),(200,X-152.)]);h=(X-b['hF'][0]*s_-4,FY+b['hF'][1]*s_+4) if t>=80 else None;thing(c,'marble',*(h if h else (x,FY-34)),(x-X)/34. if not h else -4.4,1.0,w)
-        if t>=80: P=Pen(c,w)
+    if cork: cork_(c,*cork[0],cork[1],1.05,w)
+    if thim: thing(c,'thimble',*thim[0],thim[1],1.0,w)
+    if mar: thing(c,'marble',*mar[0],mar[1],1.0,w)
+    for T,q in((33,None),(79,None)):
+        if T<=t<T+6: at=W2(ck);[dash(c,at[0]+cos(v)*26,at[1]+sin(v)*26,at[0]+cos(v)*(44+5*(t-T)),at[1]+sin(v)*(44+5*(t-T)),5,'#F6E3B0') for v in(-1.2,-.4,.4,1.2)]
+    flakes(c,[(34,X+50,FY-110,.6,9),(36,X+60,FY-90,.4,11),(80,X+48,FY-120,.5,10),(81,X+66,FY-96,.3,8)],t,life=46)
     return homeend(fr,cam,t,10)
 @tl(((0,4),(46,66)))
 def a4(t):
@@ -118,10 +141,11 @@ def a5(t):
     """it gets dark, and he doesn't notice"""
     n=210.;u=t/n;cam=KF(t,[(0,(1010,620,1.10)),(210,(1060,640,1.24),'io')]);ev=KF(t,[(0,.25),(60,1.,'io'),(110,.4,'io'),(200,.0)]);nk=KF(t,[(56,0.),(130,1.,'io'),(300,1.)]);lit=KF(t,[(0,.95),(50,.9),(104,.06,'io'),(120,.04),(172,.72,'io'),(300,.75)])
     day_=t<112;sl=KF(t,[(0,-160.),(110,-420.,'lin')]) if day_ else KF(t,[(112,330.),(210,150.,'out')]);lc=mix('#C86E40','#B8402E',min(1,t/90.)) if day_ else MOC;fc=(mix(mix('#D08548','#C2503A',min(1,t/70.)),'#5A5F86',KF(t,[(70,0.),(120,1.),(300,1.)])),mix(mix('#AC653C','#8E3A34',min(1,t/70.)),'#454A70',KF(t,[(70,0.),(120,1.),(300,1.)])))
-    fr,c,PL=home(t,cam,things=tuple(k for k in NS if k!='marble'),lit=lit,sl=sl,lc=lc,fc=fc);w=lwz(cam)*1.04;outline(c,'cap',*CAPX,0,1.10);bedback(c);bedfront(c,up=.1);trail(c,22,X0_:=SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);homecookie(c);cork_(c,SH_X+108,FY-18,-1.62,1.05,w);thing(c,'thimble',SH_X+222,FY-28,5.91,1.05,w)
+    fr,c,PL=home(t,cam,things=tuple(k for k in NS if k!='marble'),lit=lit,sl=sl,lc=lc,fc=fc);w=lwz(cam)*1.04;outline(c,'cap',*CAPX,0,1.10);bedback(c);bedfront(c,up=.1);trail(c,22,X0_:=SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);homecookie(c);cork_(c,*REST[0],w);thing(c,'thimble',*REST[1],w)
     sx=.88-.06*u;b=dict(LOOSE,sx=sx,sy=.88+.008*sin(t*.10),look=(.55,.6),eye=(bl(t,40,95),)*2 if t<140 else (bl(t,168),)*2,earN=(-.95,1.0,1.),earF=(.80,.95,.98),mouth='flat',hN=(-60,-34,'rest',.2),hF=(92,-40,'fist',.3),eN=.8,eF=-.6)
     if t>=140: b.update(look=KF(t,[(140,(.55,.6)),(150,(-.75,.55),'io'),(176,(-.95,.0),'io'),(300,(-.95,.0))]),earN=KF(t,[(170,(-.95,1.0,1.)),(180,(-.40,.4,1.02),'io'),(300,(-.40,.4,1.02))]),earF=KF(t,[(170,(.80,.95,.98)),(182,(.24,.35,1.0),'io'),(300,(.24,.35,1.))]),sy=KF(t,[(170,.88),(184,.97,'io'),(300,.97)]),hF=(92,-40+8*ez('io',(t-150)/20.),'fist' if t<160 else 'rest',.3))
-    him(c,SH_X,FY,1.15,w,-1,t,**b);thing(c,'marble',*((SH_X-(b['hF'][0]+4)*1.15,FY-44) if t<160 else (SH_X-150,FY-34)),-4.4,1.0,w)
+    g_=KF(t,[(14,0.),(56,1.,'io'),(150,1.),(180,0.,'io')]);b=blend(dict(b,hF=(104,-34,'rest',-.1)),dict(PO['small'],sx=PO['small']['sx']*sx/.9,look=(0.,.85) if t<140 else b['look']),g_);b['eye']=tuple(min(q,bl(t,40,95,168)) if bl(t,40,95,168)<.4 else q for q in b['eye'])
+    him(c,SH_X,FY,1.15,w,-1,t,**b);thing(c,'marble',SH_X-168,FY-34,-4.4,1.0,w)
     flakes(c,[(12+i*26,SH_X+(-90 if i%2 else 80),FY-140-30*hs(i,3),.4*(1 if i%2 else -1)*-1,9) for i in range(7)],t,life=60)
     return homeend(fr,cam,t,14,nk=nk,ev=ev)
 @tl(((0,6),(66,80)))
@@ -135,10 +159,30 @@ def a6(t):
     c.drawPath(topath(np.array([(-10,-20),(1930,-20),(1930,60),(-10,44)])),fillp('#150B14'));br=.02*sin(t*.1);tw=KF(t,[(0,-.10),(60,-.10),(70,0.,'io'),(200,0.)]);e=KF(t,[(0,(-.52,.95)),(40,(-.40,.6),'io'),(200,(-.36,.5))]);f=KF(t,[(0,(.50,.95)),(40,(.36,.6),'io'),(200,(.30,.5))])
     c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#6E6E9C','#04040C')));c.save();c.translate(1500,1270);c.rotate(math.degrees(tw*.30));c.scale(2.3*.86,2.3*(1+br*.4));P=Pen(c,3.4,None,3);ear(P,-40,-196,*e,1.0);ear(P,30,-198,*f,1.0);c.save();c.scale(-1,1);P=Pen(c,3.4,None,1);P.shape(body(0,1),FU);[P.line([(q*1.1-10,r) for q,r in L[0]],2.6,(.45,.55)) for L in FUZZ];c.restore();botcap(c,-4,-214,.05+tw*.2,1.05,3.2);c.restore();c.restore()
     flakes(c,[(30,1350,700,-.6,17),(64,1660,720,.7,15)],t,'#7672A0',60);return fr.arr()
-@tl(((0,4),(14,26),(34,50),(44,62),(62,82),(84,112),(104,152),(150,227)))
 def a7(t):
+    if t<87: return a7_(int(round(float(np.interp(t,(0,14,34,44,62,86),(4,26,50,62,82,116))))))
+    if t<135: return hookshot(t-87)
+    return a7_(int(round(float(np.interp(t,(135,181),(152,227))))))
+CLP=[(-6,14),(-8,-14),(0,-22),(9,-14),(9,18),(2,26),(-5,20),(-4,-8),(1,-12),(4,-8),(4,12)];HKP=[(1,-40),(0,-30),(-1,-20),(0,-8),(2,2),(8,10),(9,18),(2,28),(-9,26),(-13,16),(-11,8)]
+def wire(c,x,y,a,s,k,w):
+    """k 0 = clip, 1 = hook"""
+    X=cr(R_([(p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k) for p,q in zip(CLP,HKP)],a,x,y,s),False,6);P=Pen(c,w);P.stroke(X,3.6*s+w*1.4,False);P.stroke(X,3.6*s,False,col='#D8D2C4')
+def hookshot(t):
+    """he looks at what he still has. It can be bent"""
+    X=866.;s_=1.15;cam=KF(t,[(0,(846,796,2.55)),(48,(842,794,2.7))]);fr,c,PL=home(t,cam,lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));w=lwz(cam)*1.05;bedback(c);bedfront(c,up=.0);trail(c,14,SH_X-190,SH_X+200,9)
+    b=dict(LOOSE,sx=.86,sy=.97,hide='c' if t<7 else 'ck',look=KF(t,[(0,(.3,-.3)),(3,(-.7,.6),'io'),(8,(-.7,.6)),(12,(.2,.7),'io'),(30,(.2,.7)),(35,(.35,.1),'io'),(48,(.35,.1))]),eye=(1.,1.),earN=(-.62,.8,1.),earF=(.44,.7,1.),mouth='flat')
+    tg=max([math.exp(-((t-T)/1.7)**2) for T in(17,22)]+[0]);op=t>=27;k=KF(t,[(14,0.),(17,.16),(19,.10),(22,.30),(24,.24),(27,.5),(30,1.14,'out'),(33,.95),(36,1.)]);v_=math.exp(-(t-28)*.22)*sin((t-28)*1.5) if t>=28 else 0
+    if t<7: h=KF(t,[(0,(-80,-36)),(4,(-84,-60),'io'),(6,(-84,-60))]);b.update(hN=(h[0],h[1],'fist',.2),hF=(98,-40,'rest',-.1),eN=.6)
+    elif t<28: z=ez('io',(t-7)/6.);d=26*tg+(18 if t>=25 else 0)*ez('in',(t-25)/3.);b=blend(b,PO['strain'],max(.55*(t>=14),tg) if t>=13 else 0,keep=('hide','sx','hN','hF','earN','earF','fN','fF','turn'));b.update(hN=(-84+(106-d)*z,-60+16*z,'fist',.2),hF=(98-(34-d)*z,-40-6*z,'fist',2.8),eN=.7,eF=-.6,over='F' if t>=9 else '',sx=.86+.05*tg,turn=.9)
+    else: z=ez('io',(t-33)/6.);b.update(hN=(-30-50*z,-60+24*z,'fist' if z<.5 else 'rest',.2),hF=(118-14*z,-66-102*z,'fist',.4-.6*z),eN=.7,eF=-.4,eye=(1.18,1.18) if t<33 else (bl(t,40),)*2,mouth='o' if t<33 else 'flat',m=.4,earN=(-.30,.2,1.05),earF=(.20,.2,1.04),sy=1.0+.05*math.exp(-abs(t-29)*.4))
+    him(c,X,FY,s_,w,-1,t,**b);L,R2=b['hN'],b['hF']
+    if 5<=t: m=((L[0]+R2[0])/2,(L[1]+R2[1])/2) if 9<=t<28 else (L[0]+10,L[1]-6) if t<9 else (R2[0]+4,R2[1]-30);wire(c,X-m[0]*s_,FY+m[1]*s_,(1.5 if 9<=t<28 else 1.2 if t<9 else KF(t,[(28,1.3),(35,.1,'io')]))+.5*v_,1.15+.18*(t>=9),k,w*.8)
+    if 28<=t<34: q=(X-(R2[0]+4)*s_,FY+(R2[1]-30)*s_);[dash(c,q[0]+cos(a_)*34,q[1]+sin(a_)*34,q[0]+cos(a_)*(52+6*(t-28)),q[1]+sin(a_)*(52+6*(t-28)),4.5,'#E8E4F4') for a_ in(-2.6,-1.9,-1.2,-.5,.2)]
+    if 38<=t<44: star4(c,X-(R2[0]+4)*s_,FY+(R2[1]-64)*s_,26*sin(pi*(t-38)/6.),.3)
+    return homeend(fr,cam,t,10,nk=1.)
+def a7_(t):
     """tidy, as somebody does who may not come back"""
-    cam=cuts(t,[(0,(860,640,1.55),(850,636,1.64)),(118,(810,636,1.95),(810,632,2.05)),(152,(1080,650,1.20),(1156,650,1.27))]);k=dict(lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));fr,c,PL=home(t,cam,**k);w=lwz(cam)*1.04;bedback(c);bedfront(c,up=.0);s_=1.15;on=t>=52;homecookie(c);trail(c,22,SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);cork_(c,SH_X+108,FY-18,-1.62,1.05,w);thing(c,'thimble',SH_X+222,FY-28,5.91,1.05,w)
+    cam=cuts(t,[(0,(860,640,1.55),(850,636,1.64)),(118,(810,636,1.95),(810,632,2.05)),(152,(1080,650,1.20),(1156,650,1.27))]);k=dict(lit=.75,sl=150.,lc=MOC,fc=('#5A5F86','#454A70'));fr,c,PL=home(t,cam,**k);w=lwz(cam)*1.04;bedback(c);bedfront(c,up=.0);s_=1.15;on=t>=52;homecookie(c);trail(c,22,SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);cork_(c,*REST[0],w);thing(c,'thimble',*REST[1],w)
     outline(c,'cap',*CAPX,0,1.10);X=KF(t,[(0,1080.),(26,866.,'io'),(152,866.),(158,866.),(206,1420.,'lin'),(230,1740.,'lin')]);fl_=-1 if t<152 else 1;b=dict(LOOSE,sx=.86,sy=.97,hide='' if t<30 else 'c',look=(.5,-.5),eye=(.95,.95),earN=(-.40,.5,1.),earF=(.24,.4,1.),hN=(-80,-36,'rest',.2),hF=(98,-40,'rest',-.1),eN=.8,eF=-.8,mouth='flat');held=None;ta=0.
     if t<26: b.update(walkb(t,.46,22,9))
     if 22<=t<52:                                                 # he takes it off with both hands
@@ -147,10 +191,10 @@ def a7(t):
         ta=KF(t,[(52,.22),(62,.22),(66,-.14,'io'),(76,-.14),(80,.0,'io'),(200,0.)]);q=loc(X,s_,CAPX[0]+44,CAPX[1]+22+30*ta);z=KF(t,[(52,1.),(56,.72,'io'),(60,.72),(63,1.,'io'),(81,1.),(92,0.,'io'),(200,0.)]);b.update(hF=(98+(q[0]-98)*z,-40+(q[1]+40)*z,'flat',.9*z),eF=.3 if z>.4 else -.8,look=(.45,-.85),lean=-.05*(1-z)*(t<81))
         if t>=92: b.update(look=KF(t,[(92,(.45,-.85)),(100,(.45,-.85)),(108,(-.55,-.7),'io'),(200,(-.55,-.7))]))
     if 118<=t<152: b.update(look=(.45,-.85),earN=(-.62,.8,1.),earF=(.44,.7,1.),eye=(bl(t,136),)*2)
-    if t>=152: b.update(look=(.85,.0),earN=(-.35,.4,1.02),earF=(.20,.3,1.02));t>=158 and b.update(walkb(t,.62,34,16),lean=.05,look=(.9,.05))
+    if t>=152: b.update(look=(.85,.0),earN=(-.35,.4,1.02),earF=(.20,.3,1.02));t>=158 and b.update(walkb(t,.62,34,16),lean=.05,look=(.9,.05));b['hide']='ck';b.update(hF=(96,-92,'fist',.1),eF=-.5)
     if t>=80: botcap(c,*CAPX,ta,1.05)
     elif on: botcap(c,CAPX[0],CAPX[1],ta,1.05)
-    him(c,X,FY,s_,w,fl_,t,**b);held and botcap(c,*held,.1*sin(t*.2),1.10,w)
+    him(c,X,FY,s_,w,fl_,t,**b);t>=152 and wire(c,X+(b['hF'][0]+4)*s_,FY+(b['hF'][1]-30-b.get('up',0))*s_,-.1,1.2,1.,w*.8);held and botcap(c,*held,.1*sin(t*.2),1.10,w)
     flakes(c,[(16,X+60,FY-150,.5,9),(70,X+70,FY-160,.4,9),(126,X+50,FY-120,.4,10),(170,1010,FY-150,-.4,9),(196,1330,FY-160,-.4,9)],t,life=58)
     f=homeend(fr,cam,t,14,nk=1.);return f
-SHOTS=[('a1',84),('a2',112),('a3',80),('a4',46),('a5',118),('a6',66),('a7',150)]
+SHOTS=[('a1',84),('a2',112),('a3',134),('a4',46),('a5',118),('a6',66),('a7',182)]
