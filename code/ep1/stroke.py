@@ -4,6 +4,7 @@ import sys,os;_d=os.path.dirname(os.path.abspath(__file__));[sys.path.insert(0,o
 from light import *;import escape as ES
 PA=(58,69,106,118,130)                                        # when the small hand comes down
 def stroke(t):
+    if t>=98: from curl import curl;return curl(t-98)              # B: it comes round, one shape
     cam=cuts(t,[(0,(1040,706,1.46),(1050,706,1.54)),(48,(1226,858,3.1),(1220,856,3.3)),(84,(1050,690,1.62),(1056,688,1.74))]);w=LW*min(1.,2.1/cam[2])*1.08;fr,c=nbegin(cam,1.)
     nz=max(math.exp(-((t-8)/3.6)**2),math.exp(-((t-22)/4.2)**2));sad=KF(t,[(28,0.),(38,1.,'io'),(84,1.),(86,0.)]);pt=sum(math.exp(-(t-T)*.45)*cos((t-T)*.9) for T in PA if t>=T);hap=KF(t,[(98,0.),(110,1.,'io'),(300,1.)]);pur=(1.5 if t%4<2 else -1.5)*hap
     k=dict(lamp=1.,hy=-66-44*nz+4*sad+3*pt,hr=-.02-.10*nz+.03*sad,hx=78+10*nz,look=KF(t,[(0,(-.10,-.98)),(24,(-.10,-.98)),(32,(.25,.75),'io'),(84,(.25,.75)),(87,(.95,.70),'io'),(300,(.95,.70))]),lid=(.14+.30*sad,)*2,lida=(-.10-.25*sad,.10+.25*sad),pup=1.25,bag=.32+.03*sin(t*.12))
@@ -27,6 +28,7 @@ def stroke(t):
     return nend(fr,cam,t,1.,40)
 def wag(t):
     """what a cable is for"""
+    from curl import curl;return curl(44+t)
     th=t*.62;wa=sin(th);cam=KF(t,[(0,(130,700,1.30)),(40,(120,700,1.35))]);w=LW;fr,c=nbegin(cam,1.);hit=math.exp(-((abs(wa)-1)/.10)**2)
     with nlayer(c):
         things(c,False);shadow(c,610,962,300,20,'#4A4460',.5);x0=-96.;tp=(x0+190*wa,G-150+126*abs(wa)**2.2)
