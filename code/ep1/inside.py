@@ -24,7 +24,7 @@ def shadow(c,x,y,rx,ry=20,col='#1C1012',a=.40):
         u2,v2=L[(i+1)%len(L)]
         for k in range(5): q=k/5.;X=u+(u2-u)*q;T.append((X,gy(X)+max(1.5,o+v+(v2-v)*q)))
     c.drawPath(topath(np.array(T)),fillp(col,a))
-def begin(cam,t,shade=None,crown=True,light=1.,king_=True): fr=Frame('#000000');fr.world(cam);hall(fr.c,cam,t,sin(t*.052),light,shade);king_ and stagethings(fr.c,crown);return fr,fr.c
+def begin(cam,t,shade=None,crown=True,light=1.,king_=True): fr=Frame('#000000');fr.world(cam);hall(fr.c,cam,t,0.,light,shade);king_ and stagethings(fr.c,crown);return fr,fr.c
 def finish(fr,cam,t,n=42,a=.62,front=True): snow(fr.c,cam,t,n);front and hallfront(fr.c,cam,t);fr.end();vigh(fr.c,a);return fr.arr()
 THIN=dict(btn=0,hide='c',sx=.74)                              # the thread is used up
 def bunny(c,x,t=0,s=1.,flip=1,y=None,sh=True,w=LW,**k):
@@ -68,7 +68,7 @@ def mound(c,x,u,k=1.):
     """dust thrown up around him, in front"""
     g=gy(x);w=170*k;h=46*u;X=cr([(x-w*1.5,gy(x-w*1.5)+3,1),(x-w,g-h*.5),(x-w*.55,g-h*1.05),(x-w*.12,g-h*.62),(x+w*.30,g-h*1.1),(x+w*.8,g-h*.55),(x+w*1.4,gy(x+w*1.4)+3,1)],False,7);c.drawPath(topath(np.vstack([X,[(x+w*1.4,gy(x+w*1.4)+30),(x+w*.7,gy(x+w*.7)+34),(x,gy(x)+36),(x-w*.7,gy(x-w*.7)+34),(x-w*1.5,gy(x-w*1.5)+30)]])),fillp(B_.fl3));Pen(c,4.6).stroke(X,5.,False,(.12,.12),col=B_.line)
 def i2(t):
-    x=170;cam=KF(t,[(0,(250,-300,1.10)),(7,(250,-300,1.10)),(9,(250,-260,1.10)),(40,(240,-210,1.22),'io'),(70,(236,-205,1.26))]);k=(hs(t,1)-.5)*30*math.exp(-(t-8)*.25) if t>=8 else 0;cam=(cam[0],cam[1]+k,cam[2]);fr,c=begin(cam,t);g=gy(x)
+    x=170;cam=KF(t,[(0,(250,-300,1.10)),(7,(250,-300,1.10)),(9,(244,-226,1.18)),(70,(244,-226,1.18))]);k=(hs(t,1)-.5)*30*math.exp(-(t-8)*.25) if t>=8 else 0;cam=(cam[0],cam[1]+k,cam[2]);fr,c=begin(cam,t);g=gy(x)
     dig=KF(t,[(8,232.),(30,226.),(38,226.),(43,96.,'back'),(47,104.),(56,104.),(61,-6.,'back'),(66,0.)])
     if t<8:
         yy=KF(t,[(1,-1000.),(7,g-150.,'lin'),(8,g+120.,'lin')])
@@ -96,7 +96,7 @@ def walk(t,sp=.52,lift=26,st=44):
     a=t*sp;f=lambda q:(st*cos(q)+8,-3-lift*max(0,sin(q)),-.45*sin(q)-.05);return dict(fN=f(a),fF=f(a+pi),up=7*abs(sin(a)),rot=.03*sin(a),hN=(-92-20*sin(a),-52,'fist',.3),hF=(116+20*sin(a),-54,'fist',-.1),eN=.8,eF=-.8)
 def i4(t):
     if 40<=t<62: from looks_a import i4_top;return i4_top((t-40)*1.45)
-    cam=KF(t,[(0,(130,-165,1.52)),(60,(110,-165,1.60)),(84,(110,-165,1.62)),(100,(190,-190,1.48),'io')]);fr,c=begin(cam,t,king_=False)
+    cam=(118,-165,1.57) if t<84 else KF(t,[(84,(118,-165,1.57)),(92,(190,-190,1.48),'io')]);fr,c=begin(cam,t,king_=False)
     for x,r,a,f in((-420,40,.05,.40),(-352,38,-.12,.42),(-385,36,.02,.40),(620,38,-.18,.42)): coin(c,x,gy(x)-(14 if x==-385 else 0)+10,r,a,f)
     die(c,330,gy(330)-14,1.05,-.18);thing(c,'domino',-250,gy(-250)-36,.42,1.1)
     x=KF(t,[(0,268.),(12,206.,'lin'),(200,206.)]);b=dict(mouth='smile',eye=(bl(t,16,74),)*2,look=(.45,-.1),earN=(-.36,.3,1.),earF=(.26,.2,1.),hN=(-96,-40,'rest',.2),hF=(120,-44,'rest',-.1),eN=.8,eF=-.8)
@@ -134,7 +134,7 @@ def reacher(c,t,H,kind,rot,w,x=HX,**k):
     g=gy(x)+5;lean=.16+.0006*max(0,H[0]-x-150);b=dict(hF=(H[0]-x,H[1]-g,kind,rot),eF=-.35,lean=lean,bend=.10,hN=(-92,-40,'rest',.2),eN=.8,mouth='flat',look=(.9,.05),eye=(bl(t,30,84),)*2,earN=(-.70,.6,1.),earF=(.05,.5,1.),turn=1.5);b.update(k);bunny(c,x,t,y=g-5,w=w,**b)
 def i6up(t):
     """the first look, from down there. t = 80..122"""
-    cx=1450.;cam=KF(t,[(80,(1420,-520,2.30)),(122,(1424,-512,2.42),'lin')]);fr=Frame('#000000');fr.world(cam);c=fr.c;c.save();c.translate(2*cx,0);c.scale(-1,1);hall(c,(2*cx-cam[0],cam[1],cam[2]),t,sin(t*.052),1.,None);c.restore();w=lwz(cam)
+    cx=1450.;cam=(1422,-516,2.36);fr=Frame('#000000');fr.world(cam);c=fr.c;c.save();c.translate(2*cx,0);c.scale(-1,1);hall(c,(2*cx-cam[0],cam[1],cam[2]),t,0.,1.,None);c.restore();w=lwz(cam)
     k=KF(t,[(80,0.),(88,1.,'io'),(300,1.)]);tr=1.2*sin(t*1.46)*(t<100);a=dict(DR_['down']);h=KF(t,[(80,0.),(98,1.,'io'),(300,1.)]);o=bl(t,92,112);to=KF(t,[(103,0.),(106,1.,'back'),(300,1.)])
     a['aF']=[(72,-80),(70-2*h,-46+8*h),(92+20*h+tr*.6,-30-34*h)];a['hF']=('point',.55-.05*h,1,1.1);a['order']=('hair','earF','earN','body','spot','face','armN','armF');a['aN']=[(-104,-70),(-146,-44),(-142,-4)];a['ey']=[(*q[:5],q[5]*o*(1.06 if t<104 else 1.16),*q[6:]) for q in a['ey']];a['mouth']='o' if t<106 else 'smile';a['m']=.5+.4*k;a['mz']=(0,-74,0.,1.18,.95,1.0);a['sy']=.90+.10*k-.03*to;a['eN']=[(x_-10*to*i,y_) for i,(x_,y_) in enumerate(a['eN'])];a['eF']=[(x_+8*to*i,y_+(10*i*to)) for i,(x_,y_) in enumerate(a['eF'])]
     X,Y=1340.,-352.;shadow(c,X+10,Y+4,170,20,SH,.5);special(c,X,Y,a,1.42,w,1)
@@ -165,7 +165,7 @@ def i7(t):
     if t<26: from acts3 import i7_touch;return i7_touch(t)          # his own face. Nearer. Tock
     if 62<=t<78: from acts2 import i7_wave;return i7_wave(t-62)       # so that is a hand. Large
     if 116<=t<146: from acts2 import i7_bow;return i7_bow(max(0,t-118))      # over his back
-    cam=cuts(t,[(0,(1370,-430,2.15),(1376,-428,2.25)),(35,(1440,-400,2.85),(1444,-400,2.98)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
+    cam=cuts(t,[(0,(1370,-430,2.15),(1376,-428,2.25)),(35,(1420,-398,3.5),(1420,-398,3.5)),(62,(1392,-466,1.80),(1392,-464,1.84)),(77,(1486,-392,3.0),(1484,-392,3.1)),(117,(1390,-452,1.86),(1384,-452,1.92))]);w=lwz(cam);fr,c=begin(cam,t);br=.012*sin(t*.12)
     b=dict(mouth='flat',eye=(bl(t,8,96),)*2,look=(.75,.45),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),eN=.8,eF=-.8,sy=1+br)
     q=dict(eye=(bl(t,16,72),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.),sy=1-br*1.5)
     a=KF(t,[(22,0.),(30,1.,'back'),(46,1.),(54,0.,'io')]);b.update(rot=.20*a,look=(.75-.1*a,.45),earN=(-.36+.5*a,.3+.4*a,1.),earF=(.24+.4*a,.2+.4*a,1.))
@@ -196,7 +196,7 @@ def i7(t):
 # ------------------------------------------------------------------ 8: mine
 MX2=MX-74.
 def i8(t):
-    if 30<=t<60: from acts2 import i8_match;return i8_match(t-30)    # here something is missing. And there it is
+    if 30<=t<60: from acts2 import i8_match;return np.ascontiguousarray(i8_match(t-30)[:,::-1]) if t<44 else i8_match(t-30)    # here something is missing (he looks to the right here). And there it is
     if t>=98: from shoulder import shoulder;return shoulder(t-98)                                              # by B
     cam=cuts(t,[(0,(1356,-444,2.75),(1356,-444,2.75)),(30,(1268,-452,2.75),(1270,-450,2.85)),(54,(1424,-396,3.3),(1426,-396,3.5))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);br=.012*sin(t*.12)
     b=dict(mouth='smile',eye=(bl(t,10,96),)*2,look=(.2,.5),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(116,-60,'open',-.1),eN=.8,eF=-.8,sy=1+br);q=dict(eye=(bl(t,30,84),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.))
@@ -252,7 +252,7 @@ def i11(t):
     if 150<=t<170: from acts2 import i11_peek;return i11_peek(t-150)  # through his own ears
     return cold(i11_(t),KF(t,[(0,1.),(51,1.),(56,.35,'out'),(72,.45),(100,1.,'io')]))
 def i11_(t):
-    cam=cuts(t,[(0,(FX+66,-470,1.95),(FX+70,-470,2.05)),(72,(640,-1010,.40),(660,-1000,.41)),(110,(FX+60,-468,2.1),(FX+44,-466,2.75))]);wide=72<=t<110;fr,c=begin(cam,t,king_=wide);on=t>=52;pl=KF(t,[(51,0.),(54,1.3,'out'),(58,.8),(62,1.05),(66,1.)]) if on else 0.
+    cam=cuts(t,[(0,(FX+66,-470,1.95),(FX+70,-470,2.05)),(72,(640,-1010,.40),(660,-1000,.41)),(110,(FX+52,-467,2.4),(FX+52,-467,2.4))]);wide=72<=t<110;fr,c=begin(cam,t,king_=wide);on=t>=52;pl=KF(t,[(51,0.),(54,1.3,'out'),(58,.8),(62,1.05),(66,1.)]) if on else 0.
     b=dict(btn=19. if on else 0,sx=.90+.10*pl,sy=1+.012*sin(t*.12)+.06*max(0,pl-1),mouth='flat',eye=(bl(t,20,88),)*2,look=(.55,.3),earN=(-.5,.5,1.),earF=(.36,.4,1.),hN=(-98,-36,'rest',.2),hF=(112,-104,'fist',-.3),eN=.8,eF=-.7);g=gy(FX)+5
     if t<52:
         b.update(turn=1.);ru=KF(t,[(22,0.),(26,1.,'io'),(40,1.),(44,0.)]);bx_,by_=KF(t,[(0,(118,-130)),(8,(108,-120),'io'),(20,(108,-120)),(26,(44,-54),'io'),(40,(44,-54)),(46,(-10,-108),'io'),(50,(-32,-104)),(200,(-32,-104))]);bx_+=9*sin(t*1.1)*ru;by_+=5*cos(t*1.1)*ru;b.update(hF=(bx_+30,by_+18,'fist',2.4 if t>22 else 2.0),eF=-.9,over='F',look=(.45,.35) if t<22 else (.0,.8) if t<42 else (-.5,.7),mouth='o' if 10<t<20 else 'flat',m=.45,puff=.9 if 8<t<12 else 0.)
@@ -276,7 +276,7 @@ def i11_(t):
 # ------------------------------------------------------------------ 12: he gives it back
 def behind(t):
     """from behind: he goes to it. We don't see his face, only the ears"""
-    cx=1450.;cam=KF(t,[(0,(1440,-470,1.72)),(34,(1446,-462,1.86),'lin')]);fr=Frame('#000000');fr.world(cam);c=fr.c;c.save();c.translate(2*cx,0);c.scale(-1,1);hall(c,(2*cx-cam[0],cam[1],cam[2]),t,sin(t*.052),1.,None);c.restore();G_=lambda x:gy(2*cx-x);w=LW
+    cx=1450.;cam=(1443,-466,1.79);fr=Frame('#000000');fr.world(cam);c=fr.c;c.save();c.translate(2*cx,0);c.scale(-1,1);hall(c,(2*cx-cam[0],cam[1],cam[2]),t,0.,1.,None);c.restore();G_=lambda x:gy(2*cx-x);w=LW
     mx=1330.;x=KF(t,[(0,1640.),(16,1560.,'io'),(60,1556.)]);u=ez('io',(t-14)/14.);st_=abs(sin(t*.42))*(t<16);mg=G_(mx)+5;shadow(c,mx+4,mg,58,8,SH,.5);mote(c,mx,mg,1.,w*.9,1,seed=2,button=False,sy=.48,sx=1.42,heap=1.,fN=(-27,2),fF=(31,3),tuft=(1.8,1.7,.85))
     g=G_(x)+5;shadow(c,x+14,g,104,14,SH,.5);back(c,x,g-6*st_,1.,w,t,look=0.,sy=1-.13*u-.02*st_,sx=.92+.05*u,earN=(-.50-.50*u,.35+.75*u,1.),earF=(.36+.44*u,.35+.65*u,1.))
     flakes(c,[(4,1600,G_(1600)-190,-.5,10),(18,1500,G_(1500)-160,.4,9)],t);snow(c,cam,t,30);fr.end();vigh(c,.7);return fr.arr()
@@ -307,12 +307,14 @@ def i12_(t):
     if t>=136: u=KF(t,[(136,0.),(142,.95,'io'),(145,1.02),(152,1.55,'in'),(156,1.42),(166,0.,'back')]);q.update(rot=u,hN=(-34,-14),hF=(36,-14),eye=(.1,.1) if t<146 else (1.1,1.1))
     if t>=166: dx=KF(t,[(166,0.),(176,-8.,'io')]);q.update(rot=0,fN=(-13+9*sin(t*1.2),-5*max(0,cos(t*1.2))),fF=(17-9*sin(t*1.2),-5*max(0,-cos(t*1.2)))) if t<176 else q.update(rot=.16,lean=.08,eye=(.08,.08),tuft=(.9+.05*sin(t*.3),1.2,.95),sy=.97)
     if t>=172: a=KF(t,[(172,(96,-30)),(182,(140,-104),'io')]);b.update(hF=(a[0],a[1]+5*abs(sin(max(0,t-182)*.35)),'flat',.55),eF=-.7,over='')
-    if t>=172: a=((100,-60,'open',-.3),(168,-176,'open',.2),(212,-120,'flat',1.0),(204,-88,'flat',1.35))[min(3,(t-172)//2)];b.update(hF=a,eF=-.55 if t>=176 else .3,over='F')      # the arm goes up, over its head, and round it
-    front_=t>=172
+    if t>=172: a=((100,-60,'open',-.3),(168,-176,'open',.2),(212,-120,'flat',1.0),(176,-64,'rest',.4))[min(3,(t-172)//2)] if t<176 else (160,-70,'rest',.4);b.update(hF=a,eF=-.45 if t>=176 else .3,over='F' if t<176 else '')      # the arm goes up, over its head, and round it
+    front_=172<=t<176;hug=t>=176
     r_=q.pop('rot',0.);x=MX2+dx;shadow(c,x+6,mg,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5);front_ or bunny(c,X,t,w=w,**b)
     if abs(r_)>.6: c.save();c.translate(x,mg-30);c.rotate(-math.degrees(r_));mote(c,0,30,1.,w*.9,-1,seed=2,**q);c.restore()
     else: small(c,x,t,rot=r_,y=mg-5,w=w*.9,sh=False,**q)
     front_ and bunny(c,X,t,w=w,**b)
+    if hug:                                                      # the arm lies behind it. What one sees is a hand on the other side
+        from special import fingers;fingers(c,x+37,mg-32,w*.9,.86,pi+.12,3)
     if 52<=t<78: button(Pen(c,w*.7),X+B[0],g+B[1],19.5,.4,None,w=w*.7)
     flakes(c,[(56,X-70,g-150,-.6,11),(60,X+60,g-170,.5,9),(66,X-90,g-90,-.8,10)],t);return finish(fr,cam,t,30)
 SHOTS=[('i1',36),('i2',70),('i3',136),('i4',100),('i5',96),('i6',122),('i7',190),('i8',132),('i9',104),('i10',160),('i11',170),('i12',196)]
