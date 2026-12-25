@@ -62,7 +62,7 @@ def l3(t):
     with nlayer(c):
         things(c)
         # the knight wobbles; his snow falls on somebody else's head
-        cy=KF(t,[(18,0.),(20,-16.,'out'),(26,20.,'in'),(200,20.)]);tk=KF(t,[(46,0.),(52,.5,'io'),(58,1.,'io'),(68,1.9,'io'),(200,1.9)]);mx=X+118-250*ez('io',(t-46)/22.) if t>=46 else X+118;peek=KF(t,[(26,0.),(32,1.,'back'),(46,1.)])
+        cy=KF(t,[(18,0.),(20,-16.,'out'),(26,20.,'in'),(200,20.)]);tk=KF(t,[(46,0.),(52,.5,'io'),(58,1.,'io'),(68,1.9,'io'),(200,1.9)]);mx=X+118-(X+118-1618)*ez('io',(t-26)/6.) if t<46 and t>=26 else 1618-262*ez('io',(t-46)/22.) if t>=46 else X+118;peek=KF(t,[(26,0.),(32,1.,'back'),(46,1.)])
         q=dict(eye=(1.15,1.15) if t>=30 else (.9,.9),look=(-.8,-.9) if t<40 or t>=58 else (-.2,-.95),tuft=(.05+.25*sin(t*.9)*(46<=t<68),.3,1.15),lean=-.10*peek if t<46 else -.05,hN=(-30,-24),hF=(30,-24));fl=-1
         if 46<=t<68: a=t*1.0;q.update(fN=(-13+12*sin(a),-8*max(0,cos(a))),fF=(17-12*sin(a),-8*max(0,-cos(a))),up=2*abs(sin(a)))
         back=t<52
@@ -73,8 +73,15 @@ def l3(t):
         if 18<=t<24: b.update(sx=.92,sy=1.05,eye=(1.25,1.25),lean=.05)
         if t>=60: b.update(look=KF(t,[(60,(.7,-.9)),(65,(.8,.75),'io'),(200,(.8,.7))]),mouth='o' if t<72 else 'grit',m=.7)
         if t>=68: g_=KF(t,[(68,0.),(73,1.,'out'),(76,.9)]);b.update(lean=-.08+.26*g_,hF=(158+34*g_,-88+66*g_,'open' if t<73 else 'fist',-.15+.5*g_),eF=-.2,brow=(.5,.5))
-        shadow(c,X-20,G+2,120*s,14,'#4A4460',.5);hero(c,X+tr*.5,G,s,w,-1,(EA-.10,EB,EL),**b)
-        if t>=18: yb=[G-232*s-22 if t>=26 else 0][0];snowcap(c,*((KX+34-KF(t,[(18,0.),(26,1.)])*(KX+34-X+6),KF(t,[(18,G-205.),(21,G-262.,'out'),(26,G-214*s,'in')])) if t<26 else (X-6+tr*.5+(10 if t>=68 else 0),G-212*s)),1.12,-.08 if t>=26 else (t-18)*.2)
+        LU=26
+        if t<LU: shadow(c,X-20,G+2,120*s,14,'#4A4460',.5);hero(c,X+tr*.5,G,s,w,-1,(EA-.10,EB,EL),**b)
+        else:                                                    # not one step further. His own ear for a sword
+            z=t-LU;st=math.exp(-z*.34)*cos(z*.9);a=dict(DR_['lunge']);a['sy']=1-.13*st;a['sx']=1+.10*st;XL=KF(t,[(LU,1560.),(LU+4,1506.,'out'),(200,1506.)]);dn=KF(t,[(60,0.),(66,1.,'io'),(300,1.)])
+            a['ey']=[(q[0],q[1],q[2],q[3],q[4],q[5]*bl(t,44),KF(t,[(58,.90),(64,.15,'io'),(300,.15)]),KF(t,[(58,-.55),(64,.95,'io'),(300,.95)]),0,0,0) for q in a['ey']];a['mouth']='grit' if t<62 else 'o';a['m']=.8
+            a['aF']=[(88,-122),(130,-116+14*dn),(166-8*dn,-150+46*dn)];tq=.045*sin(t*1.46)*(1-.5*dn);ga=-.62+.62*dn+tq;gx,gy_=a['aF'][-1]
+            def sword(P): u=lambda r,o=0.:(gx+16*cos(ga)+r*cos(ga)-o*sin(ga),gy_+16*sin(ga)+r*sin(ga)+o*cos(ga));sear(P,[u(-22),u(8,-2),u(48,-6),u(92,-4),u(136,10+10*sin(t*1.46)*(1-dn))],.86)
+            a['hF']=('grip',ga-atan2(-34+32*dn,36-8*dn),1,1.);shadow(c,XL+8,G+2,190*s,15,'#4A4460',.5);special(c,XL+tr*.5,G,a,s,w,-1,extra=dict(armF=sword))
+        if t>=18: snowcap(c,*((KX+34-KF(t,[(18,0.),(26,1.)])*(KX+34-1560+6),KF(t,[(18,G-205.),(21,G-262.,'out'),(26,G-214*s,'in')])) if t<26 else (XL+4+tr*.5,G-186*s*a['sy'])),1.02,-.02 if t>=26 else (t-18)*.2)
         if not back: small_()
     under_(c,[(900,300),(1850,300),(1790,760),(1690,1200),(900,1200)],.30)
     return nend(fr,cam,t,1.,40)
@@ -134,12 +141,23 @@ def door(f,cam,k=1.,o=1.,man=None):
     """the light falls in from the right, off the picture; o = how far the door stands open"""
     P=door_poly(o);return lit_(f,[scr(cam,P)],[scr(cam,h) for h in man] if man else (),k,[scr(cam,INFRONT())] if man else ())
 # ------------------------------------------------------------------ 7: half a second
-LX,MXL=1470.,1290.                                           # where the lint lies
+LX,MXL=1470.,1256.                                           # where the lint lies
 PARK=dict(hd='34',hx=78.,hy=-66.,hr=.0,jaw=.0,lamp=0,lid=(0,0),lida=(0,0),bag=.32,pole=0.,lean=0.,snarl=0.,bagsway=0.)
 LE=[]
 from fluff2 import foot as FOOT
+from special import special,D as DR_,mix as dmix,sear,grip,R2
 def lump(c,x,y,s,w,u=1.,peek=0.,look=(0,0),leg=0.,seed=1,t=0):
-    """nothing here but dust"""
+    """nothing here but dust. Only that it holds its breath, and that one eye can't help itself"""
+    if u<.62: return lump0(c,x,y,s,w,u,peek,look,leg,seed,t)
+    a=dict(DR_['flat']);v=u-1;a['sy']=1-.55*v;a['sx']=1+.30*v;e=LE or (EA+.62,.10)
+    a['ey']=[(-14,-38-16*peek,27,30+4*peek,0,1.06*peek,*look,0,0,0),(38,-40,20,26,0,0,0,0,0,0,0)]
+    if leg>0:                                                    # one of us itches. The other one can't help it
+        r_=sin(t*.80);h=leg;a['lF']=((112,-26),(150-10*h,-20-44*h),(190-104*h+7*r_*h,2-88*h-5*r_*h,-.10-2.55*h+.16*r_*h,1,.85))
+    ex=dict(legF=lambda P:ear(P,112,-10,e[0],e[1],.98),spot=lambda P:leg>.3 and None)
+    if leg>0: a['order']=('earN','armF','body','spot','clip','face','armN','legF')
+    c.save();special(c,x,y,a,s,w,1,extra=dict(earN=lambda P:ear(P,112,-10,e[0],e[1],.98)));c.restore()
+def lump0(c,x,y,s,w,u=1.,peek=0.,look=(0,0),leg=0.,seed=1,t=0):
+    """on the way there"""
     c.save();c.translate(x,y);c.scale(s,s);W=w/s;P=Pen(c,W,None,seed)
     ear(P,70,-14-60*(1-u),*(LE or (EA+.52*u,EB*(1-u)+.10*u)),.96);ear(P,-60*u+30*(1-u),-16-170*(1-u),.16-1.72*u,.35-.5*u,.92);c.restore()
     c.save();c.translate(x,y);c.scale(1+.34*u,1-.50*u);ball(c,0,0,s,1.,.5*u,w);c.restore()
@@ -177,7 +195,7 @@ def over(f,cam,fn,mul='#FCF1E2',add='#030100'):
     """something warm on top of a finished picture"""
     fr=Frame('#000000');fr.c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);fr.world(cam);fr.c.saveLayer(None,skia.Paint(ColorFilter=_LT_(mul,add)));fn(fr.c);fr.c.restore();fr.end();return fr
 def l8(t):
-    cam=KF(t,[(0,(1700,668,.99)),(40,(1710,668,1.0)),(66,(1812,706,1.14),'io'),(110,(1808,708,1.16))]);fr,c=nbegin(cam,1.);w=4.8;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
+    cam=cuts(t,[(0,(1700,668,.99),(1710,668,1.0)),(38,(1500,846,2.16),(1506,846,2.26)),(64,(1790,712,1.16),(1784,714,1.20))]);fr,c=nbegin(cam,1.);w=4.8;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
     pk=KF(t,[(41,0.),(44,1.,'out'),(49,1.),(51,0.)]) if t<60 else KF(t,[(101,0.),(103,1.,'out'),(107,1.),(109,0.)]);lg=0. if t<64 else KF(t,[(64,0.),(67,1.),(103,1.),(105,0.)])
     with nlayer(c):
         things(c);parked(c,t);sh_=1.6*math.exp(-max(0,t-34)*.4)*sin(t*1.44) if t>=34 else 0
