@@ -8,8 +8,8 @@ def toe(c,x,y,s,up=0.,dark=0.):
     c.save();c.translate(x,y-up*s);c.scale(s,s);P=Pen(c,w,None,3);FE,FEC,FED,WO,SK,SKF,PY,PYS=HU.FE,HU.FEC,HU.FED,HU.WO,HU.SK,HU.SKF,HU.PY,HU.PYS;far=1.+.05*0
     # ankle, and the leg goes up out of the picture; the hem hangs in folds, one side lower
     P.tube([(0,-180),(-4,-330),(-8,-520)],(168,140,166),D(SK),None,(False,False));[P.line([(sg*30,-250),(sg*20,-330),(sg*30,-400)],w*.7,(.4,.4),D(SKF)) for sg in(-1,1)]
-    y0=-392.;L=[(-206,y0+10),(-226,y0-160),(-208,y0-420),(-226,y0-1100,0),(240,y0-1100,0),(222,y0-420),(238,y0-170),(210,y0+22),(100,y0+40),(0,y0+34),(-100,y0+38)];X=P.pts(L);p=topath(X);c.drawPath(p,fillp(D(PY)));c.save();c.clipPath(p,doAntiAlias=True)
-    for i in range(7): u=-198+i*62;P.fill([(u,y0+60),(u-10,y0-160),(u+4,y0-420),(u-6,y0-1120),(u+20,y0-1120),(u+30,y0-420),(u+16,y0-160),(u+26,y0+60)],D(PYS))
+    y0=-392.;L=[(-206,y0+10),(-226,y0-160),(-208,y0-420),(-226,y0-2600,0),(240,y0-2600,0),(222,y0-420),(238,y0-170),(210,y0+22),(100,y0+40),(0,y0+34),(-100,y0+38)];X=P.pts(L);p=topath(X);c.drawPath(p,fillp(D(PY)));c.save();c.clipPath(p,doAntiAlias=True)
+    for i in range(7): u=-198+i*62;P.fill([(u,y0+60),(u-10,y0-160),(u+4,y0-420),(u-6,y0-2620),(u+20,y0-2620),(u+30,y0-420),(u+16,y0-160),(u+26,y0+60)],D(PYS))
     q=skia.Op(p,shift(p,-46,-10),skia.kDifference_PathOp);q and c.drawPath(q,fillp('#2F2B3E',.32));c.restore();P.stroke(X,None,True);P.line([(-208,y0-24),(-90,y0-2),(0,y0+2),(100,y0+4),(214,y0-14)],w*.6,(0,0));[P.line(q,w*.8,(.15,.6)) for q in([(-226,y0-150),(-140,y0-120),(-60,y0-136)],[(228,y0-220),(160,y0-184),(100,y0-196)],[(-70,y0-70),(10,y0-52),(90,y0-74)])]
     # wool, tired
     O=[]
