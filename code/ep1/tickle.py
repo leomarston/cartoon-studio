@@ -14,7 +14,7 @@ def throat(c):
     c.drawPath(topath(cr(ellp(300,470,250,300,20),True)),fillp('#1A0A14'));c.drawPath(topath(cr(ellp(290,500,180,230,20),True)),fillp('#0E050B'))
 def tickle(t):
     fr=Frame('#000000');c=fr.c;tk=KF(t,[(28,0.),(32,1.,'io'),(60,1.),(66,0.,'io')]);tr=KF(t,[(27,0.),(30,.5,'out'),(36,.25),(60,1.,'in'),(80,1.)]);op=KF(t,[(0,0.),(56,0.),(76,.42,'io')])
-    z=cuts(t,[(0,(700,560,1.34),(690,556,1.42)),(20,(590,560,1.62),(580,556,1.76)),(56,(760,560,1.16),(780,560,1.12))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,12*tr*(t>=27)*(.4+.6*(t>=44)),op,back_=False);throat(c);jx=(hs(t,5)-.5)*14*tr*(t>=27)
+    z=cuts(t,[(0,(700,560,1.34),(690,556,1.42)),(20,(590,560,1.62),(580,556,1.76)),(56,(760,560,1.16),(780,560,1.12))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,12*tr*(t>=27)*(.4+.6*(t>=44)),op,back_=False);jx=(hs(t,5)-.5)*14*tr*(t>=27)
     with nlayerw(c):
         ph=t*1.55;X=KF(t,[(0,880.),(9,742.,'io'),(70,742.),(78,790.,'io')]);s=1.32;g=ty(X)+30
         # it hangs there and thinks of nothing. Then it is tickled
@@ -37,7 +37,7 @@ def tickle(t):
     c.restore();vigh(c,.7);return fr.arr()
 def cling(t):
     """it breathes in. Everything goes the wrong way. And then, for a moment, nothing goes anywhere"""
-    H=30;w_=KF(t,[(0,.5),(6,1.,'out'),(H-2,1.),(H+3,0.,'in'),(99,0.)]);fr=Frame('#000000');c=fr.c;z=1.10+.004*min(t,H);sh=10*w_;c.save();c.translate(960,540);c.scale(z,z);c.translate(-840,-560);behindteeth(c,t,sh,1.12,back_=False);throat(c)
+    H=30;w_=KF(t,[(0,.5),(6,1.,'out'),(H-2,1.),(H+3,0.,'in'),(99,0.)]);fr=Frame('#000000');c=fr.c;z=1.10+.004*min(t,H);sh=10*w_;c.save();c.translate(960,540);c.scale(z,z);c.translate(-840,-560);behindteeth(c,t,sh,1.12,back_=False)
     v=t-H;sg=.16*math.exp(-max(0,v)*.06)*sin(max(0,v)*.42)
     with nlayerw(c):
         a=-(1.28+.05*sin(t*1.45))*w_+(0 if v<0 else sg);x0,y0=610.,150.
