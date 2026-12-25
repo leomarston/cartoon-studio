@@ -320,9 +320,9 @@ def e12(t):
             c.restore();mx=[X-190,X-150,X-170,X-160][n-1];h_=hop(t,T[n-1]-5,[150,170,20,10][n-1],10.) if t-T[n-1]<6 else 0;h2=hop(t,(T+[62])[n]-5,[170,20,10,0][min(3,n)] if n<4 else 0,10.) if n<4 and t>=(T+[62])[n]-5 else 0
             q.update(up=max(h_,h2),hN=(-20,-64),hF=(54,-70),eye=(1.1,1.1));z<1 and [dash(c,X+cos(a)*150*s,G-120*s+sin(a)*150*s,X+cos(a)*(190+20*z)*s,G-120*s+sin(a)*(190+20*z)*s,6,'#F0ECF4') for a in np.linspace(0,2*pi,9)[:-1]]
         else:
-            mx=X-196;up=0.;z=1.;b=dict(sy=.70+.30*z,sx=.98*(1.20-.20*z),mouth='flat',eye=(bl(t,78,138),)*2,look=(.1,0.),earF=(.16,.35,.96),hN=(-98,-36,'rest',.2),hF=(122,-34,'rest',-.1),eN=.8,eF=-.8);ea=EA+.04*sin(t*.13);eb=EB;el=EL
+            mx=X-196;up=0.;z=1.;b=dict(sy=.70+.30*z,sx=.98*(1.20-.20*z),mouth='flat',eye=(bl(t,138),)*2,look=(.1,0.),earF=(.16,.35,.96),hN=(-98,-36,'rest',.2),hF=(122,-34,'rest',-.1),eN=.8,eF=-.8);ea=EA+.04*sin(t*.13);eb=EB;el=EL
             if t<72: b.update(eye=(1.2,1.2),mouth='flat')
-            if 82<=t<94: b.update(look=KF(t,[(82,(-.8,0.)),(87,(-.8,0.)),(90,(.8,0.),'io')]))
+            if 78<=t<94: b.update(look=(-.8,.45))
             if t>=94: b.update(look=KF(t,[(94,(.8,0.)),(99,(.35,.95),'io'),(126,(.35,.95)),(131,(-.85,.35),'io')]))
             if 102<=t<122:                                       # what is that doing here: a handle, so one lifts it
                 l_=KF(t,[(107,0.),(111,1.,'io'),(116,1.),(118,.9)]) if t>=107 else 0.;ea=EA-.62*l_;eb=EB+.15*l_;h_=KF(t,[(101,(122,-34)),(107,(192,-108),'io')]) if t<107 else (192-34*l_,-108-46*l_);b.update(hF=(h_[0],h_[1],'fist' if t>=105 else 'open',-.6-.3*l_),eF=-.5,mouth='o' if t<112 else 'flat',m=.45,brow=(.3,.3))
