@@ -52,6 +52,7 @@ def head(P,p,x,y,a):
     # lamps on stalks
     for i,(ex,ey,r) in ((1,(132,-164,33)),(0,(66,-172,42))): q=U([(ex,ey)])[0];b=U([(ex+2,ey+r+22)])[0];P.shape([(q[0]-12,q[1]),(q[0]+12,q[1]),(b[0]+18,b[1]+3),(b[0],b[1]+10),(b[0]-18,b[1]+3)],GU,P.w*.9);eye(P,p,q[0],q[1],r*HS,i,i==1)
     return U,D
+HEADS={'side':head}                                         # heads.py adds '34' and 'low'
 def cub(a,b,c,d,n=11): return [tuple((1-t)**3*a[k]+3*t*(1-t)**2*b[k]+3*t*t*(1-t)*c[k]+t**3*d[k] for k in(0,1)) for t in (i/(n-1) for i in range(n))]
 def neck(P,A,B,a,k=1.,nd=0.,bulge=None):
     """ribbed rubber from the motor to the back of the hood"""
@@ -83,8 +84,10 @@ def vac(c,x,y,s=1.,w=4.6,flip=1,rotb=0.,seed=0,**k):
     hx,hy,hr=p['hx'],p['hy'],p['hr'];p.get('nohead') or neck(P,B([(38,-104)])[0],(hx-22*cos(hr)+44*sin(hr),hy-22*sin(hr)-44*cos(hr)),hr,p['nk'],p['nd'],p.get('bulge'))
     M=P.shape(B([(-128,-48),(-138,-104),(-108,-158),(-48,-182),(18,-170),(56,-130),(66,-78),(58,-40),(-40,-30)]),GU);P.clip(M,lambda:P.fill(B([(-150,-66),(80,-66),(80,-10),(-150,-10)]),GUD))
     for i in range(4): P.line(B([(-22+i*17,-138),(-16+i*17,-112)]),P.w*1.1,(.2,.2))
-    P.stroke(cr(B([(-137,-72),(-40,-64),(64,-70)]),False),P.w*.8,False,(.05,.05));wheel(P,*B([(-74,-46)])[0],47*BSC,p['wheel'])
-    U,D=(None,None) if p.get('nohead') else head(P,p,hx,hy,hr);c.restore();return U,D
+    P.stroke(cr(B([(-137,-72),(-40,-64),(64,-70)]),False),P.w*.8,False,(.05,.05));
+    if p.get('nowheel'): q_=B([(-74,-46)])[0];P.shape(ell(*q_,13),GUD,P.w*.9);P.tube([(q_[0]-2,q_[1]),(q_[0]-20,q_[1]+5)],(11,10),GUL)
+    else: wheel(P,*B([(-74,-46)])[0],47*BSC,p['wheel'])
+    U,D=(None,None) if p.get('nohead') else HEADS[p.get('hd','side')](P,p,hx,hy,hr);c.restore();return U,D
 if __name__=='__main__':
     T=[(-330,-380),(-420,-160),(-520,-24),(-800,-14)]
     POS=[dict(tail=T,lamp=0,lid=(0,0),jaw=.0,bag=.45),dict(tail=T,hx=150,hy=-330,hr=.42,jaw=.75,bag=1.15,pole=-.25,look=(.6,.5),snarl=1.,lean=.10),
