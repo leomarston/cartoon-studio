@@ -161,5 +161,61 @@ def offer(t):
     for sg,r in((-1,168),(1,150)):
         x,y=960+sg*(330-16*tl),1010-26*tl-(10 if sg<0 else 0);P.shape([(x-48,y+60,0),(x+48,y+60,0),(x+70-sg*30,1240,0),(x-70-sg*30,1240,0)],GUD);P.shape([(x+r*cos(a),y+r*.98*sin(a)) for a in np.linspace(0,2*pi,24,endpoint=False)],GU);P.shape([(x+r*.70*cos(a)+8,y+r*.66*sin(a)+10) for a in np.linspace(0,2*pi,22,endpoint=False)],GUD,6.);E=topath(np.array([(x+r*cos(a),y+r*.98*sin(a)) for a in np.linspace(0,2*pi,40,endpoint=False)]));q=skia.Op(E,shift(E,3,14),skia.kDifference_PathOp);c.drawPath(q,fillp('#F3D14F',.9));[P.line([(x+(q_-1)*34,y+30),(x+(q_-1)*34+3,y+64)],6.,(.2,.2),INK) for q_ in range(3)]
     c.restore();c.restore();vignette(c,WARM,.6);return fr.arr()
+# ------------------------------------------------------------------ m6, from the floor behind the heel
+def heel_(c,x,g,s,a=0.,h=0.,dark=0.,w=8.,flip=1):
+    """a slipper from behind. x = middle, g = the floor under its toe, s = 1: 420 wide. a 0..1 the heel comes up and shows the sole, h = how far all of it is off the floor"""
+    c.save();c.translate(x,g-h);c.scale(s*flip,s);P=Pen(c,w/s,None,4);D=lambda q:mix(q,'#241A24',dark) if dark else q;H=190*a;FE,FEC,FED,WO,SK,SKF,PY,PYS=HU.FE,HU.FEC,HU.FED,HU.WO,HU.SK,HU.SKF,HU.PY,HU.PYS
+    if a>.03:                                                    # the underside, worn smooth in the middle
+        P.shape([(-150,6),(-196,-H*.5),(-214,-H,0),(214,-H,0),(196,-H*.5),(150,6),(0,18)],D('#3B2E2D'));P.clip(P.pts([(-150,6),(-196,-H*.5),(-214,-H,0),(214,-H,0),(196,-H*.5),(150,6),(0,18)]),lambda:([P.line([(-220,-H*u),(0,-H*u+14),(220,-H*u)],6.,(0,0),D('#54433F')) for u in(.12,.28,.44,.60,.76,.92)],P.fill([(-70,-H*.3),(-60,-H*.8),(60,-H*.8),(70,-H*.3),(0,-H*.18)],D('#4C3B37'))))
+    k=1-.16*a;P.shape([(-216,-H+2),(-222,-H-24),(-204,-H-48*k,0),(204,-H-48*k,0),(222,-H-24),(216,-H+2),(0,-H+10)],D('#4A3A38'))
+    # the cup of the heel: check, a seam down the middle, a place that is worn thin
+    U=[(-206,-H-40,0),(-226,-H-110*k),(-214,-H-196*k),(-170,-H-262*k),(-90,-H-292*k),(0,-H-300*k),(90,-H-292*k),(170,-H-262*k),(214,-H-196*k),(226,-H-110*k),(206,-H-40,0)];X=P.pts(U);p=topath(X)
+    P.shape([(-150,-H-250*k),(-120,-H-330*k),(0,-H-352*k),(120,-H-330*k),(150,-H-250*k)],D(FED))
+    P.tube([(0,-H-250*k),(4,-H-400*k),(10,-H-560*k)],(176,142,168),D(SK),None,(False,False));[P.line([(sg*24,-H-330*k),(sg*15,-H-420*k),(sg*26,-H-520*k)],P.w*.7,(.4,.4),D(SKF)) for sg in(-1,1)];[P.line([(sg*84,-H-372*k),(sg*72,-H-392*k),(sg*58,-H-384*k)],P.w*.7,(.3,.4),D(SKF)) for sg in(-1,1)]
+    c.drawPath(p,fillp(D(FE)));c.save();c.clipPath(p,doAntiAlias=True)
+    for q in(-190,-104,-18,68,154): P.fill([(q-8,-H-20),(q-14,-H-150),(q+2,-H-320),(q+36,-H-320),(q+30,-H-150),(q+38,-H-20)],D(FEC),.86)
+    for y in(-96,-196): P.fill([(-260,-H+y*k),(0,-H+(y+26)*k),(260,-H+y*k),(260,-H+(y+34)*k),(0,-H+(y+60)*k),(-260,-H+(y+34)*k)],D('#4E2A2C'),.62)
+    q=skia.Op(p,shift(p,-34,-16),skia.kDifference_PathOp);q and c.drawPath(q,fillp('#241420',.36));q=skia.Op(p,shift(p,8,10),skia.kDifference_PathOp);q and c.drawPath(q,fillp('#B98A6A',.30));P.fill([(40,-H-84*k),(96,-H-112*k),(140,-H-84*k),(126,-H-52*k),(66,-H-50*k)],D('#9A7158'),.8);c.restore();P.stroke(X,None,True)
+    P.line([(0,-H-296*k),(6,-H-170*k),(0,-H-44)],P.w*.8,(0,0));[P.line([(-13,-H-(66+i*38)*k),(15,-H-(74+i*38)*k)],P.w*.7,(0,0),D('#CFA04C')) for i in range(6)]
+    # his ankle, the two strings at the back of it, and the leg goes up out of the picture
+    O=[]
+    for i in range(8): u=-150+i*300/7.;y=-H-(302+16*(1-(u/150.)**2))*k+0*u;O+=[(u-21,y+8,0),(u-14,y+36+7*hs(i,4)),(u+12,y+38+7*hs(i,5))]
+    O+=[(172,-H-306*k,0)]
+    for i in range(8): u=150-i*300/7.;y=-H-(306+16*(1-(u/150.)**2))*k;O+=[(u+19,y-8,0),(u+10,y-28-7*hs(i,6)),(u-10,y-28-7*hs(i,7))]
+    P.shape(O,D(WO));y0=-H-470*k;L=[(-206,y0+16),(-228,y0-160),(-206,y0-420),(-222,y0-900,0),(236,y0-900,0),(222,y0-420),(236,y0-170),(206,y0+12),(100,y0+34),(0,y0+42),(-100,y0+36)];X=P.pts(L);p=topath(X);c.drawPath(p,fillp(D(PY)));c.save();c.clipPath(p,doAntiAlias=True)
+    for i in range(7): u=-198+i*62;P.fill([(u,y0+60),(u-10,y0-160),(u+4,y0-420),(u-6,y0-920),(u+20,y0-920),(u+30,y0-420),(u+16,y0-160),(u+26,y0+60)],D(PYS))
+    q=skia.Op(p,shift(p,-46,-10),skia.kDifference_PathOp);q and c.drawPath(q,fillp('#2F2B3E',.32));c.restore();P.stroke(X,None,True);P.line([(-208,y0-20),(-90,y0+2),(0,y0+8),(100,y0),(212,y0-22)],P.w*.6,(0,0));[P.line(q,P.w*.8,(.15,.6)) for q in([(-226,y0-170),(-150,y0-140),(-80,y0-150)],[(226,y0-210),(160,y0-180),(110,y0-190)])];c.restore()
+def important(c,x,y,s,up=0.,sq=0.,w=7.,tilt=0.):
+    """he from behind, hands folded on his back, like somebody who owns the place. sq = how much the landing squashes him"""
+    c.save();c.translate(x,y-up);c.rotate(math.degrees(tilt));c.scale(s*(1+.16*sq),s*(1-.20*sq));P=Pen(c,w/s,None,2);l=min(1.,up/60.)
+    for sg in(-1,1): P.shape([(sg*20,-16-6*l),(sg*26,-30),(sg*48,-34),(sg*74,-26+12*l),(sg*82,-8+18*l),(sg*66,4+16*l),(sg*36,3+8*l)],LI);l>.3 and P.fill([(sg*40,-4+8*l),(sg*50,-14+8*l),(sg*64,-8+12*l),(sg*60,2+12*l),(sg*48,4+9*l)],PK,.55)
+    for sg,b in((-1,.10),(1,-.05)):                              # ears from the back: no pink, one is thinking of something else
+        e=16*sq*sg;P.shape([(sg*14,-196),(sg*(30+30*b)+e*.3,-262),(sg*(44+40*b)+e*.7,-312),(sg*(66+60*b)+e,-352+20*sq,0),(sg*(74+40*b)+e*.7,-296),(sg*(68+20*b)+e*.3,-240),(sg*54,-190)],FU);P.line([(sg*36,-216),(sg*(50+30*b),-268),(sg*(60+44*b),-316)],P.w*.7,(.3,.6))
+    fur(P,c,[(-66,-22,.05),(-98,-66),(-104,-116,-.30),(-88,-164),(-52,-198,.13),(0,-210,.10),(52,-198,.13),(90,-164),(106,-112,.13),(100,-60,-.28),(64,-20,.05),(0,-8,.05)],.15,d=(-15,-11),rim=(4,5));[tick(P,a,b,.8,r) for a,b,r in((-60,-150,.2),(40,-170,-.2),(66,-52,.4),(-72,-60,0.))]
+    P.shape([(-20,-34),(-28,-50),(-14,-60),(-4,-78,0),(8,-62),(24,-58),(28,-40),(16,-24),(-4,-22)],LI)
+    for sg in(-1,1): P.tube([(sg*88,-132),(sg*116,-104),(sg*82,-88),(sg*22,-92)],(24,22,19),FU,ends=(False,False))
+    P.shape([(-34,-104),(-14,-116),(10,-112),(18,-96),(8,-80),(-20,-78),(-36,-88)],FU);P.shape([(-6,-108),(14,-114),(34,-104),(36,-88),(18,-78),(-2,-82),(-10,-94)],FU);[P.line([(a,-106),(a+3,-96)],P.w*.7,(.1,.4)) for a in(8,18,27)]
+    z=[];CP=P                                                    # the cap, seen from behind
+    for i in range(10):
+        a=pi-pi*i/9;z.append((41*cos(a),-204+10*sin(a),0))
+        if i<9: a=pi-pi*(i+.5)/9;z.append((44*cos(a),-198+12*sin(a)))
+    P.shape([(-31,-226),(-40,-212)]+z+[(40,-212),(31,-226),(16,-233),(-16,-233)],CA);P.shape([(29*cos(a),-226+7*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],CAL,P.w*.6);c.restore()
+def heels(t):
+    """t runs with m6, 27 to 57. The far slipper lands at 41, he with it"""
+    fr=Frame('#000000');c=fr.c;sk=11*math.exp(-(t-40.8)*.40)*cos((t-40.8)*1.9) if t>=40.8 else 6*math.exp(-(t-23.8)*.4)*cos((t-23.8)*1.9);c.save();c.translate(960,540+sk);c.rotate(1.5);c.scale(1.05,1.05);c.translate(-960,-540);lowroom(c,960,540.,3)
+    HZ_=540.;go=t/34.
+    # the walk as we follow it: who stands comes towards us, who swings goes ahead
+    def foot_(p):
+        """phase 0..1, 0 = it lands. depth, heel up, height"""
+        if p<.60: u=p/.60;return 1.34-.46*u,.95*max(0.,(u-.62)/.38)**1.4,0.
+        u=(p-.60)/.40;return .88+.46*ez('io',u),.95*(1-ez('io',min(1.,u*1.5))),120*sin(pi*u)**.9
+    G=lambda Z:HZ_+470./Z;SC=lambda Z:1.42/Z
+    A=[(*foot_((t-23.8)/34.%1.),640.,1),(*foot_((t-40.8)/34.%1.),1236.,-1)]
+    for Z,a,h,x,f in sorted(A,reverse=True):
+        s=SC(Z);X=960+(x-960)*1.10/Z;g=G(Z);r=1-.45*min(1.,h/120.);c.drawPath(topath(cr([(X+290*s*r*cos(q)-20,g+6+34*s*r*sin(q)) for q in np.linspace(0,2*pi,24,endpoint=False)],True)),fillp('#2A1512',.22+.24*r));heel_(c,X,g,s,a,h*s,0.,8.5,f)
+    # he. When it lands, he lands
+    L=40.8;u=(t-(L-10))/10. if t<L else (t-(57.8-10))/10.;up=230*4*u*(1-u)*.42 if 0<u<1 else 0.;v=min(t-23.8 if t<L else t-L,99);sq=math.exp(-v*.45)*(up<=0)+(.35*ez('io',(u+.5)/.5) if -.5<u<=0 else 0.);x,y=1690.,1000.
+    c.drawPath(topath(cr([(x-12+(128-.25*up)*cos(q),y+6+(18-.04*up)*sin(q)) for q in np.linspace(0,2*pi,22,endpoint=False)],True)),fillp('#2A1512',.46));important(c,x,y,1.30,up,sq,7.2,.03*sin(t*.4))
+    c.restore();vignette(c,WARM,.55);return fr.arr()
 if __name__=='__main__':
     n=sys.argv[1];T=[int(q) for q in sys.argv[2].split(',')];sheet([np.ascontiguousarray(globals()[n](t)) for t in T],f'/home/claude/render/{n}.jpg',2,960)

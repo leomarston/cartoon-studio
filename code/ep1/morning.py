@@ -5,6 +5,7 @@ import set2 as S2
 from set2 import House,dk,Y0,HZ,WARM,COOL,KINDS,vignette
 from vrumm2 import vac;import heads
 import human as HU
+from closeups import heels
 LW=4.8;CAPX=(700,470)
 def hs(i,k=0.): return (sin(i*127.1+k*311.7)*43758.5453)%1
 def cuts(t,L): i=max(j for j,q in enumerate(L) if t>=q[0]);T,a,b=L[i];e=L[i+1][0] if i+1<len(L) else T+90;u=(t-T)/max(1,e-T);return tuple(x+(y-x)*u for x,y in zip(a,b))
@@ -185,6 +186,7 @@ PER=34.
 def m6(t):
     X1=1960.;STR=HU.STRIDE*SS;HL=HU.HALT*SS;T1=1.70*PER;T2=T1+15;xs=lambda q:X1+HL+STR*(1.70-q/PER) if q<T1 else X1+HL*(1-min(1,(q-T1)/15.))
     s_=1.15
+    if 27<=t<57: return heels(t)                              # from the floor, behind the heel: he has folded his hands on his back too
     if t<148:
         x=xs(t);cx=KF(t,[(0,xs(0)+120),(10,xs(10)+190),(30,xs(30)+230),(58,xs(58)+230),(76,X1+300,'out'),(148,X1+294)]);cam=(cx,692,KF(t,[(0,1.0),(80,1.04),(148,1.12)]));fr,c=day(cam);w=lwz(cam)
         if t<T1: k=dict(step=max(1e-3,t/PER))
