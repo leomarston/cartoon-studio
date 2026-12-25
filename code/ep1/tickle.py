@@ -16,7 +16,7 @@ TT=(28,40,44,50,53,56,58)                                      # once. Look. Twi
 def tickle(t):
     to=1. if any(T<=t<T+2 for T in TT) else 0.;sn=1. if to else -1. if any(T+2<=t<T+4 for T in TT) else 0.
     fr=Frame('#000000');c=fr.c;tk=KF(t,[(28,0.),(32,1.,'io'),(60,1.),(66,0.,'io')]);tr=KF(t,[(27,0.),(30,.5,'out'),(34,.1),(41,.1),(44,.6,'out'),(48,.3),(51,.5),(60,1.,'in'),(80,1.)]);op=KF(t,[(0,0.),(56,0.),(76,.42,'io')])
-    z=cuts(t,[(0,(700,560,1.34),(690,556,1.42)),(20,(590,560,1.62),(580,556,1.76)),(56,(760,560,1.16),(780,560,1.12))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,12*tr*(t>=27)*(.4+.6*(t>=44)),op,back_=False);jx=(hs(t,5)-.5)*14*tr*(t>=27)
+    z=cuts(t,[(0,(700,560,1.34),(690,556,1.42)),(22,(400,430,2.7),(400,430,2.7)),(56,(760,560,1.16),(780,560,1.12))]);c.save();c.translate(960,540);c.scale(z[2],z[2]);c.translate(-z[0],-z[1]);behindteeth(c,t,12*tr*(t>=27)*(.4+.6*(t>=44)),op,back_=False);jx=(hs(t,5)-.5)*14*tr*(t>=27)
     with nlayerw(c):
         ph=t*1.55;X=KF(t,[(0,880.),(9,742.,'io'),(70,742.),(78,790.,'io')]);s=1.32;g=ty(X)+30
         # it hangs there and thinks of nothing. Then it is tickled
