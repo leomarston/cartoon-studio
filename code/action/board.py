@@ -74,8 +74,9 @@ def b04():                                                       # nothing hangs
     p=Pen(W,H,'#0b1418'); p.lw=4.4
     E=lambda rx,ry,cx=960,cy=470,n=30:' '.join(f"{'M' if i==0 else 'L'} {cx+rx*cos(i*2*pi/n)},{cy+ry*sin(i*2*pi/n)}" for i in range(n))+' Z'
     p.shape(E(1050,760),C['must'],w=1.4); p.shape(E(940,660),C['must_s']); p.shape(E(760,520,950,450),'#5b4817'); p.shape(E(520,350,945,420),'#3a2e12'); p.shape(E(250,170,942,400),'#1b1609')
-    p.line("M 940,300 L 944,470 Q 1000,540 1026,452",13,taper=1); p.line("M 940,300 L 944,470 Q 1000,540 1026,452",9,c=C['iron_l'],taper=1)
-    with at(p,960,1420,1.9): cast.wick(p,mood=1,brow=-9,dy=-9)
+    p.line("M 940,210 L 944,366 Q 1000,436 1026,348",13,taper=1); p.line("M 940,210 L 944,366 Q 1000,436 1026,348",9,c=C['iron_l'],taper=1)
+    q="M 972,398 Q 936,470 984,500 Q 1022,512 1050,482"; p.line(q,17,taper=1); p.line(q,11,c=C['cop'],taper=1)     # half a copper ring is left on it
+    with at(p,960,1500,1.9): cast.wick(p,mood=1,brow=-9,dy=-9)
     return p
 def bigbell(p,x,y,s,rot=0,rim=True):
     with p.push(x,y,s,rot=rot):

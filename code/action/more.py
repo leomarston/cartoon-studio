@@ -81,9 +81,11 @@ def b14b():                                                      # full up to th
     p.fill("M 1440,800 L 1940,780 L 1940,1100 L 1440,1100 Z",hb.B['ground']); p.shape("M 1210,-30 L 1210,1010 L 1470,960 L 1470,-30 Z",'#4b666b',"M 1210,-30 L 1210,1010 L 1280,1000 L 1280,-30 Z",'#2f474c')
     for x,y in((1260,160),(1360,420),(1250,640),(1380,820),(1290,900)): p.line(f"M {x},{y} L {x+44},{y-3} L {x+44},{y+18}",.9)
     def pipe():
-        q="M 1196,-30 L 1196,420 Q 1194,520 1104,524"
-        p.line(q,46,taper=1); p.line(q,38,c='#8fa3a0',taper=1); p.line("M 1186,-30 L 1186,420 Q 1184,508 1104,512",9,c='#c5d3cb',taper=1); p.shape("M 1070,484 L 1112,492 L 1112,556 L 1070,566 Z",'#6d8280',w=1.)
-        for y in(120,360): p.shape(f"M 1164,{y} L 1230,{y-4} L 1230,{y+26} L 1164,{y+30} Z",'#4a5a5a',w=.9)
+        q="M 1520,170 L 1300,170 Q 1196,170 1196,280 L 1196,420 Q 1194,520 1104,524"
+        p.line(q,46,taper=1); p.line(q,38,c='#8fa3a0',taper=1); p.line("M 1520,158 L 1300,158 Q 1184,160 1184,280 L 1184,420 Q 1182,508 1104,512",9,c='#c5d3cb',taper=1); p.shape("M 1070,484 L 1112,492 L 1112,556 L 1070,566 Z",'#6d8280',w=1.); p.shape("M 1500,138 L 1546,126 L 1546,214 L 1500,202 Z",'#6d8280',w=1.)
+        p.shape("M 1160,300 L 1232,300 L 1252,350 L 1232,402 L 1160,402 L 1140,350 Z",'#8fa3a0',"M 1210,300 L 1260,300 L 1260,402 L 1210,402 Z",'#6d8280'); p.shape("M 1364,138 L 1392,138 L 1392,202 L 1364,202 Z",'#4a5a5a',w=.9)      # it swallows
+        for sg in(-1,1): [dash_(p,f"M {1196+sg*82},{330+k*30} L {1196+sg*116},{322+k*40}",4.) for k in range(2)]
+        dash_(p,"M 1560,172 Q 1660,120 1740,180 Q 1810,236 1950,150",9.); dash_(p,"M 1564,196 Q 1650,210 1720,250 Q 1800,300 1950,250",6.); dash_(p,"M 1564,146 Q 1640,70 1760,90",5.)
     # he, twice as wide as before
     p.fill(ell(570,1016,470,40),'#1c3c40',.8)
     with at(p,570,1010,1.25): cast.boot(p,1.5)
@@ -148,7 +150,7 @@ def b24b():                                                      # there. That's
     with p.push(900,760,1.45,rot=62): sleep.clapper(p,0)
     [dash_(p,f"M {1130-30*i},{640-38*i} Q {1110-24*i},{612-34*i} {1092-20*i},{596-30*i}",0.) for i in range(0)]
     return p
-def b25b():                                                      # bell
+def b25b0():                                                      # bell
     p=Pen(W,H,C['lamp']); p.lw=6.
     for i in range(22): a=i*2*pi/22+.1; r=1700; p.fill(f"M 830,560 L {830+r*cos(a)},{560+r*sin(a)} L {830+r*cos(a+.14)},{560+r*sin(a+.14)} Z",'#fff8dc' if i%2 else '#e6cf8a',.9)
     with p.push(1500,640,2.75,rot=-15):
@@ -201,7 +203,7 @@ def b32():                                                       # everybody asl
     with p.push(1640,900,2.2): kettle_(p)
     with p.push(1400,900,2.1,rot=-2): p.c.save(); p.c.clipRect(skia.Rect.MakeLTRB(0,0,1520,1080)); keys.crab(p,up=1.,snap=-1.9,anger=-.9,look=-4); p.c.restore()
     dogat(p,960,1066,1.25,bell.curled); return p
-def b10():                                                       # what the dog sees. The patch has landed upside down
+def b10(turn=187.,dog=-30.,sw=.45):                              # what the dog sees. The patch has landed upside down
     p=Pen(W,H,'#17343c'); p.lw=5.; hb.back(p.c,camx=500,camy=-330,zoom=1.35,only=('sky','far')); low(p,985,900,seed=9)
     p.shape("M 660,470 L 330,560 L 120,520 L 60,610 L 250,640 L 330,720 L 520,660 L 720,620 Z",C['sail_s'],w=1.); 
     p.shape("M 1190,420 L 1500,350 L 1700,420 L 1660,560 L 1420,560 L 1200,560 Z",C['storm'],"M 1190,520 L 1700,480 L 1660,570 L 1200,570 Z",C['storm_s'])
@@ -210,7 +212,7 @@ def b10():                                                       # what the dog 
     for q in("M 660,670 Q 900,560 1190,660 L 1206,690 L 1150,740 Q 900,640 700,730 L 640,700 Z","M 760,840 Q 890,770 1040,836 L 1056,856 L 1010,896 Q 890,830 780,900 L 740,860 Z","M 470,470 Q 900,330 1400,470 L 1340,530 Q 900,410 530,535 Z"): p.fill(q,C['storm_l'],clip=B); p.line(q,1.)
     p.line(B)
     p.shape("M 690,250 L 960,210 L 1250,250 L 1230,420 L 1080,560 L 940,610 L 800,540 L 700,420 Z",C['sail'],"M 680,250 L 790,240 L 800,440 L 960,620 L 800,560 L 690,430 Z",C['sail_s'])
-    with p.push(970,405,1.95,1.75,rot=187): cast.face(p,eye=1.25,brow=.5,mouth=2)                                  # upside down
+    with p.push(970,405,1.95,1.75,rot=turn): cast.face(p,eye=1.25,brow=.5,mouth=2)                                  # upside down
     p.shape("M 740,280 L 640,120 L 420,60 L 150,90 L -40,210 L 60,250 L -20,370 L 120,360 L 130,470 L 280,400 L 370,480 L 450,380 L 660,370 Z",C['sail'],"M -40,240 L 160,300 L 400,320 L 660,330 L 660,500 L -40,500 Z",C['sail_s']); p.line("M 420,60 L 440,150 L 540,210",1.2)
     p.shape("M 1200,270 L 1320,110 L 1560,60 L 1800,120 L 1960,270 L 1840,280 L 1900,400 L 1760,370 L 1720,470 L 1600,390 L 1500,460 L 1430,370 L 1230,370 Z",C['sail'],"M 1200,330 L 1500,310 L 1960,290 L 1960,500 L 1200,500 Z",C['sail_s'])
     H0="M 660,190 L 640,60 L 720,-60 L 1240,-60 L 1330,60 L 1290,190 L 1120,260 L 820,264 Z"; H1="M 790,130 L 800,20 L 860,-60 L 1120,-60 L 1190,30 L 1180,130 L 1080,184 L 880,186 Z"
@@ -219,10 +221,11 @@ def b10():                                                       # what the dog 
     with p.push(500,640,2.1,rot=-32): cast.slab(p)
     with p.push(1660,500,3.5,-3.5,rot=112): cast.slab(p)                                                          # and this one is right in front of our nose
     with at(p,860,1096,2.0): cast.boot(p,1.25)
-    for sg in(-1,1): dash_(p,' '.join(f"{'M' if j==0 else 'L'} {970+290*cos(a)},{405+260*sin(a)}" for j,a in enumerate(np.linspace((pi if sg<0 else 0)-.5,(pi if sg<0 else 0)+.45,10))),6.)
+    for sg in(-1,1): dash_(p,' '.join(f"{'M' if j==0 else 'L'} {970+290*cos(a)},{405+260*sin(a)}" for j,a in enumerate(np.linspace((pi if sg<0 else 0)-.5,(pi if sg<0 else 0)+sw,10))),6.)
     dark(p,k=.45)
-    with p.push(400,1130,2.6,rot=-30): bell.dhead(p,mouth=1,ear=-.9,brow=1)
+    with p.push(400,1130,2.6,rot=dog): bell.dhead(p,mouth=int(dog>-40),ear=-.9,brow=1)
     p.c.restore(); return p
+def b10b(): return b10(98.,-74.,1.1)                              # so he turns it round. The dog helps, with its head
 def b17():                                                       # as little as he can. And above him it forgets to come down
     p=Pen(W,H,'#17343c'); p.lw=5.; hb.back(p.c,camx=0,camy=-120,zoom=1.25,only=('sky','far','mid')); low(p,960,900,seed=2)
     p.shape("M -40,1100 L 80,900 L 300,840 L 460,900 L 700,860 L 900,930 L 1000,1100 Z",C['storm'],"M -40,1100 L 80,900 L 260,850 L 300,1100 Z",C['storm_s'])
@@ -256,5 +259,47 @@ def b24():                                                       # get in, says 
     # hands that have just learned to be careful
     with p.push(330,1130,3.6,rot=-44): cast.slab(p)
     with p.push(1560,1130,-3.6,3.6,rot=44): cast.slab(p)
+    for x,y,k in((500,880,1.),(1392,880,-1)):                    # and they still blow a little, although he holds them quite still
+        L=' '.join(f"{'M' if j==0 else 'L'} {x+k*(16+15*a)*cos(a)},{y+(10+9*a)*sin(a)}" for j,a in enumerate(np.linspace(0,9.4,40))); dash_(p,L,8.,.95,'#f4fbf4'); dash_(p,f"M {x+k*150},{y-60} Q {x+k*230},{y-190} {x+k*120},{y-330}",7.)
+        with p.push(x+k*96,y-390,.9,rot=30*k): p.shape("M -60,-14 L 50,-24 L 60,8 L -50,20 Z",'#6a5138',w=.9)
     return p
-ORDER=[1,2,3,4,5,6,'06b',7,8,9,'09b','09c','09d',10,11,12,13,14,'14b',15,16,17,18,'18b',19,20,21,22,23,24,'24b',25,'25b',26,27,28,29,'29b',30,'30b',31,32]
+def b24c():                                                      # a look, a nod, a grip. One holds one end, one the other
+    p=Pen(W,H,'#17343c'); p.lw=5.2; hb.back(p.c,camx=700,camy=-200,zoom=1.6,only=('sky',)); moon_(p,930,500,430)
+    p.shape("M -40,540 L 120,500 L 260,560 L 270,860 L 110,920 L -40,900 Z",C['sail'],"M -40,760 L 270,740 L 270,860 L 110,920 L -40,900 Z",C['sail_s'])
+    with p.push(240,690,4.0,rot=-7): cast.slab(p)
+    q="M 1960,380 L 1780,470 L 1640,610"; p.line(q,60,taper=1); p.line(q,50,c=C['iron_l'],taper=1)
+    with p.push(620,520,2.5,rot=-72): sleep.clapper(p,0)
+    for x,y in((716,548),(806,582),(892,618)): p.shape(f"M {x-60},{y-44} L {x+70},{y-60} L {x+96},{y-24} L {x+84},{y+30} L {x-40},{y+44} L {x-72},{y+10} Z",C['hand'],f"M {x-72},{y+14} L {x+96},{y} L {x+84},{y+34} L {x-40},{y+50} Z",C['hand_s'],w=.95)       # his fingers close over the rod
+    with p.push(1640,650,2.3,rot=168): cast.bucket(p,44)
+    for a in(-2.55,-2.0,-1.45,-.9): dash_(p,f"M {930+480*cos(a)},{500+470*sin(a)} L {930+570*cos(a)},{500+560*sin(a)}",7.)
+    return p
+def b25():                                                       # the throw. It costs the machine every screw it has
+    p=Pen(W,H,'#17343c'); p.lw=5.; hb.back(p.c,camx=1500,camy=0,only=('sky',)); sea(p,800); p.fill("M 0,640 L 420,660 L 560,800 L 0,806 Z",'#a3c2b8',.7); p.shape("M -20,900 L 420,850 L 500,868 L 380,920 L 240,1100 L -20,1100 Z",hb.B['ground'],"M -20,960 L 440,868 L 380,920 L 240,1100 L -20,1100 Z",hb.B['ground_d'])
+    with p.push(250,882,.30): bell.tower(p,0.)
+    p.shape("M 900,1100 L 1100,960 L 1500,900 L 1960,890 L 1960,1100 Z",hb.B['ground'],"M 900,1100 L 1100,960 L 1200,945 L 1240,1100 Z",hb.B['ground_d'])
+    with at(p,1500,1120,1.05,1,-14): keys.twister(p,150.,1.,4)
+    for i in range(3): L=' '.join(f"{'M' if j==0 else 'L'} {1430+(560+70*i)*cos(a)},{560+(400+40*i)*sin(a)}" for j,a in enumerate(np.linspace(.35,-2.35+.1*i,30))); dash_(p,L,16.-4*i,.9-.15*i)
+    with p.push(1590,640,.92,rot=-24): cast.dredger(p,arm=False,lampdir=-70)
+    q="M 1470,440 L 1130,330 L 850,372"; p.line(q,42,taper=1); p.line(q,34,c=C['iron_l'],taper=1); p.shape("M 1090,290 L 1170,300 L 1164,372 L 1086,364 Z",C['must'])
+    with p.push(850,372,1.35,rot=112): cast.bucket(p,58)
+    for x,y,a,k in((1240,180,20,1.),(1130,560,-40,.8),(1330,90,70,.7),(1010,660,10,.9),(1790,130,50,1.),(1180,440,0,.6)):      # rivets, a spring, a wheel
+        with p.push(x,y,k,rot=a): p.shape("M -16,-20 L 16,-20 L 20,-6 L 8,-4 L 8,24 L -8,24 L -8,-4 L -20,-6 Z",C['iron_l'],"M -20,-4 L 0,-4 L 0,24 L -10,24 Z",C['iron'],w=.9)
+    p.line("M 1060,180 L 1090,150 L 1084,196 L 1118,166 L 1112,212 L 1146,182 L 1140,226",5.,taper=.8)
+    for i in range(5): dash_(p,f"M {800+20*i},{250+46*i} Q {680},{230+44*i} {560-10*i},{250+42*i}",10.-1.2*abs(i-2))
+    with p.push(560,330,1.75,rot=74): sleep.clapper(p,0)
+    return p
+def b25a():                                                      # over the water, over the ship, over everything
+    p=Pen(W,H,'#17343c'); p.lw=5.; hb.back(p.c,camx=1500,camy=140,only=('sky',)); sea(p,560)
+    for x,y,k in((1520,700,1.7),(1690,730,2.3),(1870,694,1.5)):
+        with p.push(x,y,k): p.shape("M -60,10 L -40,-34 L -22,-28 L -4,-78 L 18,-44 L 34,-52 L 62,10 Z",'#0f2027',w=.5)
+    with p.push(1210,760,1.0): mappic.ship(p,0,0,1.,full=.8,lean=7)
+    p.fill("M -20,300 L 260,250 L 420,330 L 560,300 L 640,420 L 560,520 L 660,640 L 520,760 L 600,880 L 420,960 L -20,980 Z",'#7fa9a2',.75); p.fill("M -20,380 L 180,340 L 330,430 L 300,560 L 420,660 L 280,800 L 340,900 L -20,960 Z",'#a3c2b8',.8)
+    p.shape("M -20,930 L 260,890 L 330,910 L 200,1100 L -20,1100 Z",hb.B['ground'],w=.9)
+    with p.push(150,916,.42): bell.tower(p,0.)
+    p.fill("M 520,980 L 900,960 L 1240,986 L 900,1010 Z",C['cop'],.35); p.fill("M 640,1024 L 860,1014 L 1060,1030 L 860,1044 Z",C['cop'],.25)                   # it glows in the water
+    for i in range(9): y=130+54*i; dash_(p,f"M {1960},{y+18*sin(i)} L {1330+90*abs(sin(i*2.1))},{y+10*sin(i)}",11.-1.3*abs(i-4))
+    with p.push(1330,330,2.9,rot=97): sleep.clapper(p,0)
+    [dash_(p,f"M {470-26*i},{210+30*i} Q {400-34*i},{370} {480-26*i},{540-26*i}",8.-2*i) for i in range(3)]
+    return p
+def b25b(): return flipx(b25b0())                                 # from the right, as it flew
+ORDER=[1,2,3,4,5,6,'06b',7,8,9,'09b','09c','09d',10,'10b',11,12,13,14,'14b',15,16,17,18,'18b',19,20,21,22,23,24,'24b','24c',25,'25a','25b',26,27,28,29,'29b',30,'30b',31,32]
