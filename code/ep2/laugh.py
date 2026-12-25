@@ -31,6 +31,7 @@ def white(c,u):
 WIDE=(1080,500,.90)
 def q1(v):
     """v 0..50. The third one is the dust of the whole house. They fly, they laugh, they come past us"""
+    if v<8: return q1a(v)
     cam=WIDE;w=lwz(cam)*1.1;fr,c=room(cam);X=560.;q=(v//2)%2;T0=8
     dn=dict(hx=214,hy=-120,hr=.18,jaw=.0,lid=(1.,1.),lida=(.3,.3),lips=('puff',.9),bag=2.0,sy=.92,sx=1.05)
     b=step(v,[(0,dn),(4,dict(dn,hy=-102,hr=.28,sy=.86,sx=1.10,bag=2.2)),(8,None)]) or dict(hx=180+8*q,hy=-290-8*q,hr=-.42,jaw=1.25-.08*q,lid=(1.,1.),lida=(-.2,-.2),bag=max(.4,1.5-.05*(v-T0)))
@@ -49,17 +50,45 @@ def q1(v):
         p=step(u,[(0,(1540.,G_-60,1.,.3,1740.,G_-120,1.,.4)),(2,(1640.,G_-240,1.05,.8,1850.,G_-330,1.1,1.2)),(4,(1700.,G_-400,1.2,1.5,1900.,G_-520,1.3,2.2)),(6,(1690.,G_-500,1.45,2.3,1840.,G_-640,1.6,3.2)),(8,(1600.,G_-480,1.8,3.2,1720.,G_-700,2.0,4.2)),(10,(1450.,G_-360,2.3,4.2,1560.,G_-680,2.5,5.2)),(12,(1260.,G_-120,3.0,5.2,1330.,G_-560,3.2,6.3)),(14,(1040.,G_+260,3.8,6.1,1000.,G_-420,4.2,7.4)),(16,(700.,G_+900,4.8,6.6,500.,G_-200,5.4,8.5)),(18,None)])
         p and two(*p);u>=15 and (c.save(),c.translate(cam[0],cam[1]),c.scale(1/cam[2],1/cam[2]),c.translate(-960,-540),white(c,u-15),c.restore())
     return rend(fr,cam)
+def q1a(v):
+    """v 0..8. From the front, from the floor: all of the house is in there now, and wants out"""
+    from pull import low3
+    from blink import face
+    cam3=Cam((1200,20,-1500),(-1100,560,-1330),900,0);fr,c=low3(cam3);j=(7,-7)[(v//2)%2];pf,sq=step(v,[(0,(.75,1.)),(2,(.95,.98)),(4,(1.15,.95)),(6,(1.3,.90))]);P=Pen(c,12.,None,2)
+    k=1.+.10*pf;X=P.shape([(440-110*k,1000,0),(380-140*k,560),(520-90*k,170-60*k),(960,60-110*k),(1400+90*k,170-60*k),(1540+140*k,560),(1480+110*k,1000,0)],'#8F3B3F');light2(c,X,'#6C2A31','#B8615A',.5,.5,(36,-30),(-16,14));P.stroke(X,None,True);[P.line([(960+g*150,60),(960+g*330,420),(960+g*360,900)],8.,(.2,.3),'#6C2A31') for g in(-1,1)]
+    face(c,960+j,1030+20*(1-sq),1.66,-.2,((.02,(0,0),1.),(.02,(0,0),1.)),puff=pf,squash=sq,rr=(1.-.10*pf,1.-.10*pf),rivet=.6*pf,brow=0.)
+    [0 and Pen(c,9.).line([(960+g*(560+40*pf),250-30*i),(960+g*(640+60*pf),226-44*i)],9.,(.2,.4),'#3F6F6A') for g in(-1,1) for i in range(2)];vignette(c,WARM,.65);return fr.arr()
+def q2a(v):
+    """v 0..32. It gets thinner. From the corner of the ceiling, very far: it has snowed indoors. One green hood. Two ears. A tuft"""
+    from pull import low3
+    cam3=Cam((2300,1750,-3900),(150,60,-900),1000,0);fr,c=low3(cam3,rug=False,things=(('lamp',160,-260,1.1),('closet',-1150,-240,1.25),('pot',2420,-340,1.)))
+    pr=lambda x,z,y=0.: cam3.p(x,y,z)[:2]
+    # the snow: up against the walls, in waves, and over everything that lay there
+    wall_=lambda z:[pr(-3600,q,50) for q in range(-3700,int(z),250)];back_=[pr(-3600+266*i,-60,60+46*sin(i*1.3)) for i in range(28)];c.drawPath(topath(np.vstack([cr(back_,False,6),[(2400,1300),(-900,1400),(-900,900)],wall_(-60)])),fillp('#D6CBD8'));Pen(c,4.4).stroke(cr(back_,False,6),None,False,(.05,.05),col='#5B4C66')
+    for r,(z,cl) in enumerate(((-520,'#DDD3DE'),(-1050,'#E3DAE4'),(-1650,'#E9E1EA'),(-2300,'#EEE7EF'))): L=[pr(-3600+235*i,z,34+30*sin(i*1.1+r*2.)) for i in range(30)];c.drawPath(topath(np.vstack([cr(L,False,6),[(2600,1400),(-900,1400),(-900,900)],wall_(z)])),fillp(cl));Pen(c,3.6).stroke(cr(L,False,6),None,False,(.05,.05),col='#A99CBE',a=.8)
+    with plane(c,floorp(cam3)): [c.drawPath(topath(np.array([(a,300),(a+420,300),(a+900,2300),(a+380,2300)],float)),fillp('#FFF0D0',.42)) for a in(-260,520)]
+    p=cam3.p(-160,0,-1250);k=cam3.k(-160,0,-1250);c.drawPath(topath(ellp(p[0]+20,p[1]+4,330*k,46*k,24)),fillp('#8E83A6',.5))
+    c.save();c.translate(p[0],p[1]);c.scale(k*1.25,k*1.25);mon(c,0,0,1.18,1,0,w=5./k/1.25,**{'hd':'34','hx':190,'hy':-150,'hr':.05,'jaw':.0,'bag':.42,'pole':-.05,'look':(.3,.6),'lid':(1.,1.),'lida':(.0,.0),'tail':[(-430,-440),(-560,-330),(-700,-60),(-1000,-10),(-1500,-20),(-2300,-30)]});c.restore()
+    e=step(v,[(0,0.),(16,.5),(18,1.1),(20,1.)]);e2=step(v,[(0,0.),(22,1.1),(24,1.)]);m=step(v,[(0,0.),(28,1.3),(30,1.)])
+    for X,Z,wh in((900,-1330,0),(1270,-1390,1)):
+        u=cam3.p(X,0,Z);kk=cam3.k(X,0,Z)*1.45;c.save();c.translate(u[0],u[1]);c.scale(kk,kk);Q=Pen(c,4.4/kk)
+        if wh==0: e>0 and ear(Q,-26,-54,-.35,.3,1.15*e);e2>0 and ear(Q,30,-54,.42,.3,1.1*e2)
+        elif m>0: Q.shape([(-12,-40),(-8,-40-70*m),(10,-40-128*m,0),(20,-40-60*m),(16,-40)],FU)
+        kx=(210,140)[wh];h=(92,66)[wh];Q.shape([(-kx,20,0),(-kx*.8,-h*.3),(-kx*.35,-h*.92),(kx*.05,-h),(kx*.45,-h*.8),(kx*.85,-h*.2),(kx,20,0)],'#F4EFF6');Q.fill([(-kx*.96,22,0),(-kx*.4,-h*.1),(kx*.3,0),(kx*.96,22,0)],'#D5CADF');c.restore()
+    [lintbit(c,1920*hs(i,1),(1080*hs(i,2)+v//2*9*(.6+hs(i,3)))%1080,7+7*hs(i,4),v*.05+i,3.2,i) for i in range(34)]
+    a=step(v,[(0,1.),(2,.92),(4,.8),(6,.62),(8,.42),(10,.24),(12,.1),(14,0.)]);a>0 and c.drawRect(skia.Rect(-20,-20,1940,1100),fillp('#EFE6F2',a));vignette(c,WARM,.45);return fr.arr()
 def ridge(c,x,k,h,col='#DCD2DA',hi='#EFE8EE',w=4.6,ln='#5B4C66'):
     """a heap one can sit behind: only the top of it has a line, below it's the floor"""
     T=[(x-230*k,G_+44),(x-180*k,G_+4),(x-100*k,G_-h*.8),(x-10*k,G_-h),(x+88*k,G_-h*.76),(x+184*k,G_+6),(x+232*k,G_+46)];S=cr(T,False,8);p=fillp(col);C_=lambda a:skia.Color(int(col[1:3],16),int(col[3:5],16),int(col[5:7],16),a);p.setShader(skia.GradientShader.MakeLinear([skia.Point(0,G_+8),skia.Point(0,G_+58)],[C_(255),C_(0)]));c.drawPath(topath(np.vstack([S,[(x+232*k,G_+60),(x-230*k,G_+60)]])),p);c.drawPath(topath(np.vstack([S[6:-6],(S[6:-6]*np.array([.97,1])+np.array([x*.03,22]))[::-1]])),fillp(hi,.9));Pen(c,w).stroke(S,None,False,(.12,.12))
 def q2(v):
     """v 0..56. It gets thinner. The same picture, but it has snowed. An ear. Another one. A tuft. Two lamps"""
-    cam=WIDE;fr,c=snowroom(cam);w=lwz(cam);lintfall(c,cam,v,60);l=step(v,[(0,1.),(34,.5),(36,.0),(44,1.),(46,0.)])
+    if v<32: return q2a(v)
+    cam=(1240,650,1.22);fr,c=snowroom(cam);w=lwz(cam);lintfall(c,cam,v,60);l=step(v,[(0,1.),(34,.5),(36,.0),(44,1.),(46,0.)])
     croc(c,560,G_+10,t=v,tail=tail4(),hx=190,hy=-150+(-20 if v>=34 else 0),hr=.02,jaw=.02 if v<36 else .10,look=(.8,.2),lid=(l,l),lida=(-.1,-.1),low=.18 if v>=36 else 0.,bag=.42,pole=0.)
     e=step(v,[(0,0.),(16,.35),(18,1.05),(20,1.)]);e2=step(v,[(0,0.),(22,1.05),(24,1.)]);m=step(v,[(0,0.),(28,1.3),(30,1.)]);X=1360.;X2=1640.;out=v>=38
     if not out:
         c.save();c.translate(X,G_-34);c.scale(1.12,1.12);R_=Pen(c,w);e>0 and ear(R_,-26,-30,-.35,.3,1.05*e);e2>0 and ear(R_,30,-30,.42 if v<32 else .75,.3 if v<32 else .8,1.0*e2);c.restore()
-        m>0 and mo(c,X2,G_+30,1.35,-1,w,sh=False,eye=(.05,.05),tuft=(.1,.3,1.1*m),hN=(-20,-14),hF=(22,-14))
+        m>0 and (c.save(),c.clipRect(skia.Rect(0,-900,3000,G_+8)),mo(c,X2,G_+30,1.35,-1,w,sh=False,eye=(.05,.05),tuft=(.1,.3,1.1*m),hN=(-20,-14),hF=(22,-14)),c.restore())
     else:
         u=step(v,[(38,-26.),(40,6.),(42,0.)]);c.save();c.clipRect(skia.Rect(0,-900,3000,G_+8));fl(c,X,G_+46+u,1.12,1,w,sh=False,turn=.4,mouth='laugh',m=.7,look=(-.7,-.35),eye=(1.1,1.1) if v>=40 else (.05,.05),earN=(-.35,.3,1.05),earF=(.42,.3,1.),hN=(-150,-150,'open',-.2),hF=(150,-150,'open',.2));mo(c,X2,G_+44+u*.8,1.35,-1,w,sh=False,eye=(1.1,1.1) if v>=40 else (.05,.05),look=(-.6,-.4),tuft=(.1,.3,1.1),hN=(-44,-74),hF=(46,-74));c.restore()
     ridge(c,X,1.10,84 if not out else 40);ridge(c,X2,.72,74 if not out else 26)
