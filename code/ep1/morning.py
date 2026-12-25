@@ -78,7 +78,7 @@ def walkb(t,sp=.75,st=26.,h=16.): a=t*sp;return dict(fN=(-26+st*cos(a),-3-h*max(
 FY=900.
 def loc(X,s,wx_,wy,flip=-1,y=FY): return ((wx_-X)/s*flip,(wy-y)/s)
 def m3(t):
-    if 20<=t<46: from looks_a import m3_wall;return m3_wall(t-20)
+    if 20<=t<56: from looks_a import m3_wall;return m3_wall(t-20)
     return m3_(float(np.interp(t,(0,56,86,208),(0,56,78,200))))
 def m3_(t):
     cam=cuts(t,[(0,(810,668,1.52),(812,668,1.60)),(78,(866,800,3.0),(866,798,3.2)),(136,(860,730,2.2),(860,728,2.3)),(154,(880,738,1.75),(880,734,1.85))]);w=lwz(cam)*1.04;s_=1.15;X=KF(t,[(0,600.),(20,870.,'io'),(300,870.)]);gone=t>=32
