@@ -43,7 +43,7 @@ def snowfloor(c,cam,k=1.,near=True):
     for y,am,sd,col,lit in((664,26,1.,'#A096B0','#C2B9CE'),(742,34,2.6,'#ADA3BC','#CDC5D8'),(846,40,4.1,SNC,SNL)): drift(c,cam,y,am,sd,col,lit,a)
     # the moon lies on it
     for x0,x1 in NH.lights:
-        w=x1-x0;f=lambda X,y:cam[0]+(X-cam[0])*dk(y);[c.drawPath(topath(np.array([(f(x0+w*p-60,Y0+40),Y0+40),(f(x0+w*q-60,Y0+40),Y0+40),(f(x0+w*q-420,1010),1010),(f(x0+w*p-420,1010),1010)])),skia.Paint(AntiAlias=True,Color=C('#E9F1FA',.42*a))) for p,q in((0,.46),(.54,1.))]
+        w=x1-x0;ye=1260.;of=60+360*(ye-Y0-40)/(970.-Y0);f=lambda X,y:cam[0]+(X-cam[0])*dk(y);[c.drawPath(topath(np.array([(f(x0+w*p-60,Y0+40),Y0+40),(f(x0+w*q-60,Y0+40),Y0+40),(f(x0+w*q-of,ye),ye),(f(x0+w*p-of,ye),ye)])),skia.Paint(AntiAlias=True,Color=C('#E9F1FA',.42*a))) for p,q in((0,.46),(.54,1.))]
     c.restore()
 def snownear(c,cam,k=1.):
     if k>0: drift(c,cam,1040+(1-k)*340/cam[2]*.6,60,5.2,'#847A97','#A096B0',1.)
@@ -52,9 +52,9 @@ def lintfall(c,cam,t,n=120,seed=0,k=1.,sp=1.,col='#E4DEEA'):
     for i in range(int(n*k)):
         d=.55+.9*hs(i,seed+4);v=(1.6+2.*hs(i,seed+1))*d*sp;x=(hs(i,seed+3)*2*hw+26*sin(t*.04+i))%(2*hw)-hw+cam[0];y=(hs(i,seed+2)*2*hh+t*v)%(2*hh)-hh+cam[1];r=(2.6+6.*hs(i,seed+5)**2)*d/max(.7,cam[2]);c.drawPath(topath(cr([(x-r*1.3,y),(x,y-r*.8),(x+r*1.4,y-r*.2),(x+r*.3,y+r*.9)],True,4)),fillp(col if d>.9 else SNC,.95))
 def nair(c,cam,t,a=1.):
-    d0=dk(Y0)
+    d0=dk(Y0);ye=1260.;of=60+360*(ye-Y0-40)/(970.-Y0)
     for x0,x1 in NH.lights:
-        X=cam[0]+(x0-cam[0])*d0;w=(x1-x0)*d0;c.drawPath(topath(np.array([(X+560,-900),(X+w+560,-900),(cam[0]+(x1-420-cam[0])*dk(1010),1010),(cam[0]+(x0-420-cam[0])*dk(1010),1010)])),skia.Paint(AntiAlias=True,Color=C('#9FC0F0',.10*a),BlendMode=skia.BlendMode.kScreen))
+        X=cam[0]+(x0-cam[0])*d0;w=(x1-x0)*d0;c.drawPath(topath(np.array([(X+560,-900),(X+w+560,-900),(cam[0]+(x1-of-cam[0])*dk(ye),ye),(cam[0]+(x0-of-cam[0])*dk(ye),ye)])),skia.Paint(AntiAlias=True,Color=C('#9FC0F0',.10*a),BlendMode=skia.BlendMode.kScreen))
 def nvig(c,a=.6): c.drawRect(skia.Rect(0,0,1920,1080),skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(skia.Point(960,560),1240,[C('#0A0912',0.),C('#0A0912',0.),C('#0A0912',a)],[0,.5,1.])))
 class nlayer:
     """with nlayer(c): everything drawn inside stands in the moonlight"""
