@@ -42,6 +42,9 @@ def toe(c,x,y,s,up=0.,dark=0.):
     P.clip(X,lambda:([P.fill(T([(q,-260,0),(q+34,-260,0),(q+46,20,0),(q-6,20,0)]),D('#A6544C'),.9) for q in(-190,-90,14,120)],[P.fill(T([(-260,yy,0),(0,yy-26),(260,yy,0),(260,yy+22,0),(0,yy-4),(-260,yy+22,0)]),D('#4E2A2C'),.6) for yy in(-150,-84)]))
     P.stroke(X,None,True);P.shape(T([(44,-116,0),(120,-126,0),(128,-62,0),(50,-54,0)]),D('#6E6A72'))
     P.shape(T([(-232,-24,0),(0,-30),(232,-24,0),(226,16),(120,24),(-120,24),(-226,16)]),D('#4A3A38'))
+def toe(*a,**k):
+    """B's slippers from the front: the same worn pair as from the side"""
+    from slipfront import toe as t;return t(*a,**k)
 def soleup(c,y,dark=.0):
     """the sole of it, right above us. Somebody has walked through half a life on that"""
     P=Pen(c,13.,None,2);X=P.shape([(-60,-80,0),(1980,-80,0),(1960,y-120),(1760,y-20),(1300,y+24),(960,y+30),(560,y+20),(170,y-24),(-40,y-130)],'#4A3A38');P.clip(X,lambda:[P.fill([(q,-80,0),(q+70,-80,0),(q+70+(960-q)*.08,y+60,0),(q+(960-q)*.08,y+60,0)],'#3B2D2E') for q in range(-20,1960,170)]);P.stroke(X,None,True)
@@ -117,7 +120,7 @@ def d8(v):
 def d9(v):
     """v 0..60. Tak. The light is on, and nobody is there. Behind him something red gets up. It hums, and it doesn't stop any more"""
     fr=Frame('#4E6270');c=fr.c;j=(3,-3)[(v//2)%2] if v>=12 else 0;k=step(v,[(0,0.),(8,-26.),(10,14.),(12,0.)]);up=step(v,[(0,0.),(22,.30),(24,.62),(26,.95),(28,.86),(30,.90)])
-    c.save();c.translate(k+j,j*.4);lampbg(c)
+    c.save();c.translate(k,0);lampbg(c);c.restore();c.save();c.translate(k+j,j*.4);lampfoot(c)              # the hum shakes him, not the wall
     if up>0: P=Pen(c,12.,None,2);y=1000-920*up;X=P.shape([(620,1100,0),(560,880*.3+y*.7+130),(650,y+110),(860,y+10),(1000,y-16),(1160,y+20),(1360,y+130),(1430,880*.3+y*.7+140),(1380,1100,0)],'#8F3B3F');P.fill([(1040,1140,0),(1180,700),(1140,y+60),(1360,y+130),(1450,700),(1400,1140,0)],'#6C2A31',.8,X);[P.line([(960+q*.5,y+60),(960+q,y+260),(960+q*1.1,900)],8.,(.2,.3),'#6C2A31') for q in(-150,-10,140)];P.stroke(X,None,True);lampfoot(c)
     s=step(v,[(0,.8),(8,.8),(10,1.05),(12,.6),(13,.28),(14,.1),(15,0.)]);px,py=(.50,.44) if v<10 else (.0,.05);lamps(c,[(610,470,300,1.,0.,[(px,py,1.,s)] if s else None),(1330,500,232,1.,0.,[(px,py,1.,s)] if s else None)])
     c.restore();vignette(c,WARM,.55);return fr.arr()
