@@ -114,6 +114,7 @@ def spikes(c,x,y,s,w,n=9,L=92,sg=1,j=0,col=FU,r=(98,96),y0=-110):
         P.shape([(x+hx*s,y+(hy-h)*s,0),(x+(bx+l*.55*sg)*s,y+(by-h*.7-4)*s),(x+(bx+l*sg)*s,y+(by-3+7*(hs(i,3+j)-.5))*s,0),(x+(bx+l*.5*sg)*s,y+(by+h*.8)*s),(x+hx*s,y+(hy+h)*s,0)],col)
 def k3(v):
     """v 0..86. How it looks from the other side. Then quiet. Then: bravo"""
+    if v>=30: v=int(np.interp(v,[30,50,70],[30,62,86]))//2*2                                       # what they have to say to each other they say quickly
     cam=(1350,628,1.42);fr=Frame('#000000');fr.world(cam);c=fr.c;HD.back(c,cam);w=lwz(cam);W_=v<30;q=(v//2)%2;tr=(4,-4)[q] if W_ else 0;X,Y=1290.,G_;M=1570.
     sl=step(v,[(0,0),(4,10),(10,24),(18,36),(26,46)]);X+=sl
     if W_: gusts(c,v,7,0)
@@ -286,6 +287,23 @@ def k9(v):
     fl(c,X,G_,1.2,1,w,**{**dict(turn=.3,look=(-.3,-.4)),**b});v<4 and [puffy(c,X+g*(230+20*v),G_-10,26,v/6.,i) for i,g in enumerate((-1,1))]
     v>=18 and mo(c,X+230,G_,1.35,-1,w,eye=(.05,.05),up=(0,22,30,14)[(v-18)//2],hN=(-40,-70),hF=(42,-70),tuft=(0.,.1,1.3));return rend(fr,cam,.6)
 def k10(v):
+    """v 0..24. From down there again. This time it's the small one who fills the picture"""
+    cam=Cam((900,40,-1650),(1500,1000,-700),760,0);fr=Frame(WARM.deep);c=fr.c;room3(c,cam,WARM,x0=-1500.,left=None,z0=-9000.,rug=False);q=(v//2)%2
+    P=Pen(c,10.,None,2);X=P.shape([(-260,-200,0),(420,-200,0),(640,60),(700,330),(640,560),(430,720),(120,800),(-260,800,0)],'#2B2533');P.fill([(-260,-160,0),(330,-160,0),(520,80),(566,320),(520,500),(360,630),(90,690),(-260,690,0)],'#3B3444',1.,X)
+    for i,(x,y,a) in enumerate(((676,250,-.05),(664,410,.28),(590,560,.72),(460,672,1.08),(290,744,1.32))): c.save();c.translate(x,y);c.rotate(math.degrees(a));P.shape([(-12,-44,0),(96,0),(-12,44,0)],'#EBDDBE');c.restore()
+    # he, on his way to somewhere else, on his back in the air
+    f=step(v,[(0,(1500.,-40.,.9,2.2)),(2,(1560.,120.,.95,2.6)),(4,(1610.,320.,1.0,3.0)),(6,(1650.,540.,1.05,3.3)),(8,(1680.,800.,1.1,3.6)),(10,(1700.,1100.,1.1,3.8)),(12,None)])
+    if f: x,y,s,r=f;c.save();c.translate(x,y);c.rotate(math.degrees(r));fl(c,0,130*s,s,1,5.5,sh=False,turn=.2,mouth='laugh',m=1.,eye=(1.2,1.2),pup=.6,look=(0.,0.),hN=((-150,-190,'open',-.4),(-170,-130,'open',-.2))[q],hF=((160,-130,'open',.2),(140,-190,'open',.4))[q],earN=(-1.2,-.3,1.1),earF=(1.2,.3,1.1),fN=(-60,0,.2),fF=(62,-3,-.2));c.restore()
+    m=step(v,[(0,(1000.,40.,1.4,-.4)),(2,(1010.,120.,2.0,-.2)),(4,(1010.,220.,2.9,0.)),(6,(1000.,340.,4.2,.1)),(8,(980.,480.,6.6,.05)),(10,(965.,640.,11.,0.)),(12,(960.,830.,19.,0.))])
+    if v<14: x,y,s,r=m;c.save();c.translate(x,y);c.rotate(math.degrees(r));mo(c,0,60*s,s*1.25,1,min(16.,max(4.,2.6*s)),sh=False,eye=(.05,.05),tuft=(.0,(.2,-.2)[q],1.3),hN=(-46,-78),hF=(48,-78),fN=(-34,-12),fF=(38,-12));c.restore()
+    else:                                                        # a button on the lens. It stays there for a moment, and then it slides down
+        dy=step(v,[(14,0.),(16,0.),(18,60.),(20,210.),(22,480.)]);sq=step(v,[(14,1.16),(16,.97),(18,1.)]);c.drawColor(C(FU));Q=Pen(c,15.,None,2);[Q.line(L,12.,(.3,.4),'#7A689F') for L in([(160,200),(210,240),(220,310)],[(1700,240),(1740,290),(1744,360)],[(240,860),(300,880),(330,930)],[(1640,840),(1690,860),(1720,910)])]
+        X0,Y0=960.,540.+dy;c.save();c.translate(X0,Y0);c.scale(sq,2.-sq);Q.shape(ell(0,0,470,470,n=28),'#C9A24A');c.drawPath(topath(ellp(0,0,470,470,40)),fillp('#E9C878',.0));Q.stroke(cr(ell(0,0,350,350,n=26),True),14.,True,col='#8E6528');Q.stroke(cr(ell(-6,-10,352,352,n=26),True),6.,True,col='#E9C878')
+        for sg in(-1,1): Q.line([(sg*120-64,24),(sg*120,-26),(sg*120+64,24)],22.,(.2,.2))
+        [Q.shape([(sg*560-70,-40+40*q),(sg*560-60,-150),(sg*560+20,-190),(sg*560+90,-130),(sg*560+80,-20)],FU) for sg in(-1,1)];c.restore()
+        if v<18: [dash(c,960+cos(a)*560,540+sin(a)*520,960+cos(a)*760,540+sin(a)*700,16,'#FFF1D0',.9) for a in(-2.6,-2.1,-1.0,-.5,.5,2.6)]
+    fr.end();vignette(c,WARM,.5);return fr.arr()
+def k10_side(v):
     """v 0..22. On his back"""
     cam=(1300,700,1.25);w=lwz(cam);fr,c=room(cam);croc(c,560,t=v,tail=tail4(),hx=210,hy=-235,hr=-.16,jaw=.45,look=(.8,.1) if v>=4 else (.7,-.8),lid=(.0,.0),bag=.8);X=1520.
     r=step(v,[(0,-.5),(2,-1.1),(4,-1.50),(6,-1.62),(8,-1.55)]);y=step(v,[(0,330.),(2,620.),(4,G_-92),(6,G_-150),(8,G_-116)]);X=step(v,[(0,1560.),(2,1610.),(4,1650.)]);b=dict(turn=.2,mouth='laugh',m=.9,eye=(1.1,1.1) if v<4 else (.05,.05),look=(0.,0.),hN=(-140,-150,'open',-.3),hF=(150,-150,'open',.3),fN=(-60,4,-.4),fF=(66,2,.4))
@@ -311,5 +329,5 @@ def k12(v):
         Q.shape([(PX-140,470,0),(PX+140,470,0),(PX+136,520,0),(PX-136,520,0)],'#C4634A')
         if u<8: [puffy(c,PX+g*(150+14*u),500-20*(i//2)*1.,30,u/9.,i,'#8A6A50','#5E4636') for i,g in enumerate((-1,1,-.7,.8))]
     return rend(fr,cam)
-SHOTS=[('k1',112),('k2',52),('k3',86),('k4',78),('k5',80),('k6',40),('k7',96),('k8',52),('k9',26),('k10',22),('k11',16),('k12',22)]
+SHOTS=[('k1',112),('k2',52),('k3',70),('k4',78),('k5',80),('k6',40),('k7',96),('k8',52),('k9',26),('k10',24),('k11',16),('k12',22)]
 if __name__=='__main__': AC.show(globals(),sys.argv[1:])
