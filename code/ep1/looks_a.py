@@ -202,6 +202,20 @@ def e11_snow(t):
         if t<16: [lintbit(c,x0-260+130*i,y0-240+5*max(0,t-4)**1.5+30*(i%2),16,.6*i,4.,i) for i in range(5)]
     dr(930,'#BDB6D2','#E6E0F0',2.9,44)
     lintf(c,t);nvig(c,.55);return fr.arr()
+def e12_ear(t):
+    """t 0..28. That thing in his hand. It is soft. It is his"""
+    from night import _LT as LT_;fr=Frame('#000000');c=fr.c;q=skia.Paint();q.setColorFilter(LT_('#B9BAD8','#06060F'));c.saveLayer(None,q)
+    lk=(.75,.55) if t<9 else (.85,.35) if t<18 else (0.,.05);o=(.03,.03) if t in(8,9,17,18) else (.92,.92) if t<18 else (.60,.60)
+    faceclose(c,t,o,lk,840,540+(26 if t>=18 else 0),1.06,brow=.10 if t<18 else .16,stripe=False,pup=1. if t<18 else .85);P=Pen(c,9.,None,2)
+    for sg in(-1,1): d=0 if t<9 else 24;P.shape([(840+sg*110,150-d),(840+sg*250,120-d*.3),(840+sg*430,190+d,0),(840+sg*270,172-d*.2),(840+sg*116,196-d)],INK,1.)
+    # the ear: it comes up, straight, and then it does what it always does
+    up=K_(t,(0,520.),(4,0.,'out'),(99,0.));lp=K_(t,(0,0.),(9,0.),(12,1.15,'out'),(15,.9),(17,1.),(99,1.));bx,by=1560,1010+up;S=[];x,y,an=bx,by,-pi/2-.12
+    for i in range(9): S.append((x,y,an));x+=cos(an)*106;y+=sin(an)*106;an+=lp*(.04+.115*i)*.95
+    wd=[60,96,124,136,132,116,92,60,20];L=[(a_[0]+sin(a_[2])*v,a_[1]-cos(a_[2])*v) for a_,v in zip(S,wd)];R=[(a_[0]-sin(a_[2])*v,a_[1]+cos(a_[2])*v) for a_,v in zip(S,wd)]
+    c.save();c.translate(-34,40);c.drawPath(topath(cr(L+[(S[-1][0]+cos(an)*40,S[-1][1]+sin(an)*40,0)]+R[::-1],True)),fillp(SHD,.6));c.restore()
+    P.shape(L+[(S[-1][0]+cos(an)*40,S[-1][1]+sin(an)*40,0)]+R[::-1],FU);P.fill([(a_[0]+sin(a_[2])*v*.52,a_[1]-cos(a_[2])*v*.52) for a_,v in zip(S[1:8],wd[1:8])]+[(a_[0]-sin(a_[2])*v*.52,a_[1]+cos(a_[2])*v*.52) for a_,v in list(zip(S[1:8],wd[1:8]))[::-1]],FUD)
+    hand(P,bx+10,by-40,-.1,'fist',1,4.4,FU);P.tube([(bx+30,by+30),(bx+60,by+260)],(150,160),FU,ends=(False,False));[P.line([(bx-70+34*i,by+44),(bx-60+34*i,by+58+10*(i%2)),(bx-52+34*i,by+46)],6.,(.2,.3)) for i in range(5)]
+    c.restore();lintf(c,t);nvig(c,.6);return fr.arr()
 def lintf(c,t):
     for i in range(26): x=1920*hs(i,71)+16*sin(t*.05+i);y=(1080*hs(i,72)+t*(1.4+2*hs(i,73)))%1100;r=3+7*hs(i,74)**2;c.drawPath(circle(x,y,r,r*.8),fillp('#E4DEEA',.8))
 # ---------------------------------------------------------------- dawn
