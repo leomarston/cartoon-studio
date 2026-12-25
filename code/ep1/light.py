@@ -51,8 +51,8 @@ def l2(t):
         c.save();loom(c,900,900,-.00030);j=.18+.10*u+.42*ez('io',(t-52)/14.)
         big(c,640,1000,2.02,t,hx=170+22*u,hy=-318+10*u+6*sin(t*.16),hr=.30+.05*u,jaw=j,bag=-.08-.16*g,bagsway=.04*sin(t*.9)*g,lean=.10,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)]);c.restore()
         X=1610;s=.86;w=4.6;q=dict(eye=(1.2,1.2),look=(-.8,-.9),tuft=(-.1,.2,1.2),hN=(-30,-20),hF=(32,-22));tr=2.2*sin(t*2.6)
-        shadow(c,X-10,G+2,110*s,12,'#4A4460',.5);mote(c,X+104,G+5,s*1.05,w,-1,seed=2,**q)
-        hero(c,X+tr*.4,G,s,w,-1,(EA-.10+.02*sin(t*2.6),EB,EL),mouth='grit',eye=(1.2,1.2),look=(.75,-.95),pup=.5,earF=(-.35,.3,1.),lean=-.12,brow=(.3,.3),browa=(-.4,.35),hN=(-104,-70,'open',.4),hF=(120,-60,'open',-.5),eN=.6,eF=-.6)
+        shadow(c,X-10,G+2,110*s,12,'#4A4460',.5);
+        hero(c,X+tr*.4,G,s,w,-1,(EA-.10+.02*sin(t*2.6),EB,EL),mouth='grit',eye=(1.2,1.2),look=(.75,-.95),pup=.5,earF=(-.35,.3,1.),lean=-.12,brow=(.3,.3),browa=(-.4,.35),hN=(-118,-92,'open',.3),hF=(120,-60,'open',-.5),eN=.6,eF=-.6);shadow(c,X+92,G+6,44,7,'#4A4460',.5);mote(c,X+88,G+7,s*1.12,w,-1,seed=2,**q)
     under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.0)
     return nend(fr,cam,t,1.,60)
 # ------------------------------------------------------------------ 3: he spreads his arms. That doesn't help
@@ -169,11 +169,11 @@ def l7(t):
     return door(f,cam,1.,1.,man(dx,t,-14*st,st))
 # ------------------------------------------------------------------ 8: slippers
 import human as HU
-def over(f,cam,fn,mul='#FFE6C6',add='#050200'):
+def over(f,cam,fn,mul='#FCF1E2',add='#030100'):
     """something warm on top of a finished picture"""
     fr=Frame('#000000');fr.c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);fr.world(cam);fr.c.saveLayer(None,skia.Paint(ColorFilter=_LT_(mul,add)));fn(fr.c);fr.c.restore();fr.end();return fr
 def l8(t):
-    cam=cuts(t,[(0,(1700,668,.99),(1690,668,1.02)),(60,(1690,806,1.52),(1684,808,1.58))]);fr,c=nbegin(cam,1.);w=4.8 if t<60 else 4.;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
+    cam=KF(t,[(0,(1700,668,.99)),(40,(1710,668,1.0)),(66,(1812,706,1.14),'io'),(110,(1808,708,1.16))]);fr,c=nbegin(cam,1.);w=4.8;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
     pk=KF(t,[(41,0.),(44,1.,'out'),(49,1.),(51,0.)]) if t<60 else KF(t,[(101,0.),(103,1.,'out'),(107,1.),(109,0.)]);lg=0. if t<64 else KF(t,[(64,0.),(67,1.),(103,1.),(105,0.)])
     with nlayer(c):
         things(c);parked(c,t);sh_=1.6*math.exp(-max(0,t-34)*.4)*sin(t*2.) if t>=34 else 0
@@ -182,16 +182,16 @@ def l8(t):
     if t<T1: st=.0+1.0+.70*(t-T0)/(T1-T0);x=X1+HU.HALT*S+HU.STRIDE*S*(1.70-st);k=dict(step=st)
     elif t<T2: h=(t-T1)/(T2-T1);x=X1+HU.HALT*S*(1-h);k=dict(halt=max(1e-3,h))
     else: x=X1;k=dict(scratch=(t-SC[0])/(SC[1]-SC[0]) if SC[0]<t<SC[1] else 0.)
-    def him(c): c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);HU.slippers(c,x,1010,S,w=5.2 if t<60 else 4.2,sh='#3A2018',**k);c.restore()
-    f=over(f,cam,him,'#F6D9B6').arr()
+    def him(c): c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);HU.slippers(c,x,1010,S,w=5.2,sh='#3A2018',**k);c.restore()
+    f=over(f,cam,him,'#F8E8D2').arr()
     # the snow in front of his feet
     fr=Frame('#000000');fr.world(cam);snownear(fr.c,cam,1.);fr.end();g=fr.arr();m=(g.max(2)>12).astype(np.uint8)*255;g=lit_(g,[scr(cam,door_poly())]);m3=cv2.merge([m]*3);return cv2.add(cv2.bitwise_and(g,m3),cv2.bitwise_and(f,255-m3))
 def door_poly(o=1.): return [(3600,-870.+700*(1-o)),(3600,1400),(200,1400),(-60+900*(1-o),1010),(420+700*(1-o),560+240*(1-o))]
 # ------------------------------------------------------------------ 9: he lifts an ear
 def l9(t):
-    cam=KF(t,[(0,(1600,836,1.80)),(60,(1600,836,1.92),'io'),(112,(1606,826,1.92),'io')]);fr,c=nbegin(cam,1.);w=LW*.98;up=KF(t,[(20,0.),(36,1.,'io'),(98,1.),(112,.0,'io')]);tb=.03*sin(t*2.7) if t>=46 else 0.
-    pk=KF(t,[(38,0.),(41,1.,'out'),(47,1.),(49,0.),(68,0.),(71,.8,'out'),(96,.8),(98,0.)]);lk=KF(t,[(38,(.75,-.45)),(68,(.55,.15)),(72,(.55,.15)),(84,(.35,-.75),'io')])
-    a_=EA+.52-.98*up+tb;b_=.10-.25*up;taken=t>=62
+    cam=KF(t,[(0,(1600,836,1.80)),(40,(1600,836,1.92),'io'),(92,(1606,826,1.92),'io')]);fr,c=nbegin(cam,1.);w=LW*.98;up=KF(t,[(14,0.),(25,1.,'io'),(79,1.),(92,.0,'io')]);tb=.03*sin(t*2.7) if t>=30 else 0.
+    pk=KF(t,[(25,0.),(27,1.,'out'),(32,1.),(34,0.),(49,0.),(52,.8,'out'),(77,.8),(79,0.)]);lk=KF(t,[(25,(.75,-.45)),(49,(.55,.15)),(53,(.55,.15)),(65,(.35,-.75),'io')])
+    a_=EA+.52-.98*up+tb;b_=.10-.25*up;taken=t>=42
     with nlayer(c):
         RINGTHERE[0]=not taken;things10(c,400,1.);RINGTHERE[0]=True;shadow(c,LX,G+2,150,12,'#4A4460',.5);LE[:]=[a_,b_];lump(c,LX,G,1.12,w,1.,pk,lk,t=t);LE[:]=[];mheap(c,MXL,G+8,w)
     f=door(nend(fr,cam,t,1.,30,near=False),cam)
@@ -199,19 +199,19 @@ def l9(t):
     S=[];x,y,an=70.,-14.,a_-pi/2;st=152*.96/8
     for i in range(7): x+=cos(an)*st;y+=sin(an)*st;an+=b_*(.25+1.7*i/8)/8*1.35
     tip=(LX+x*1.12,G+y*1.12)
-    if t<36: H=KF(t,[(0,(tip[0]+60,520.)),(14,(tip[0],tip[1]-34),'out'),(18,tip,'io'),(200,tip)]) if t<20 else tip;pn=KF(t,[(0,.05),(12,.12),(19,1.,'io')]);tl=.05
-    else: H=KF(t,[(36,tip),(42,tip),(46,(tip[0]+16,tip[1]-70),'io'),(57,(RX+4,G-40.),'io'),(61,(RX+2,G-24.),'io'),(68,(RX+2,G-24.)),(84,(RX+22,G-190.),'io'),(96,(RX+22,G-196.)),(110,(RX+60,G-640.),'in')]);pn=KF(t,[(36,1.),(42,1.),(45,.30,'out'),(56,.24),(61,1.,'io')]);tl=KF(t,[(36,.05),(46,.0),(57,-.10,'io')])
+    if t<25: H=KF(t,[(0,(tip[0]+60,520.)),(9,(tip[0],tip[1]-34),'out'),(12,tip,'io'),(200,tip)]) if t<13 else tip;pn=KF(t,[(0,.05),(8,.12),(13,1.,'io')]);tl=.05
+    else: H=KF(t,[(25,tip),(28,tip),(31,(tip[0]+16,tip[1]-70),'io'),(38,(RX+4,G-40.),'io'),(41,(RX+2,G-24.),'io'),(49,(RX+2,G-24.)),(65,(RX+26,G-240.),'io'),(77,(RX+26,G-246.)),(91,(RX+60,G-690.),'in')]);pn=KF(t,[(25,1.),(28,1.),(30,.30,'out'),(37,.24),(41,1.,'io')]);tl=KF(t,[(25,.05),(31,.0),(38,-.10,'io')])
     def him(c):
         P=Pen(c,w)
-        HU.handdown(c,H[0],H[1],1.06,pn,1.,w=w,tilt=tl,obj=(lambda:(c.save(),c.translate(H[0],H[1]+20),c.rotate(KF(t,[(62,0.),(70,0.),(84,74.,'io'),(120,74.)])),ring(c,0,0,1.02,0.,4.2,False),ring(c,0,0,1.02,0.,4.2,True),c.restore())) if taken else None)
+        HU.handdown(c,H[0],H[1],1.06,pn,1.,w=w,tilt=tl,obj=(lambda:(c.save(),c.translate(H[0],H[1]+20),c.rotate(KF(t,[(42,0.),(51,0.),(65,74.,'io'),(120,74.)])),ring(c,0,0,1.02,0.,4.2,False),ring(c,0,0,1.02,0.,4.2,True),c.restore())) if taken else None)
     fr=over(f,cam,him);c=fr.c;fr.world(cam)
-    if 66<=t<92: flakes(c,[(66,RX-20,G-40,.2,9),(70,RX+34,G-80,-.2,8),(75,RX+6,G-130,.2,8)],t,'#F6E2D2',26)
+    if 47<=t<73: flakes(c,[(47,RX-20,G-40,.2,9),(51,RX+34,G-80,-.2,8),(56,RX+6,G-150,.2,8)],t,'#F6E2D2',26)
     fr.end();f=fr.arr();fr=Frame('#000000');fr.world(cam);snownear(fr.c,cam,1.);fr.end();g=fr.arr();m=(g.max(2)>12).astype(np.uint8)*255;g=lit_(g,[scr(cam,door_poly())]);m3=cv2.merge([m]*3);return cv2.add(cv2.bitwise_and(g,m3),cv2.bitwise_and(f,255-m3))
 # ------------------------------------------------------------------ 10: thirty years
 def l10(t):
     cam=KF(t,[(0,(1660,330,1.25)),(110,(1640,336,1.32))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);lintfall(c,cam,t,26,sp=.6);nair(c,cam,t);fr.end();nvig(c,.5);f=lit_(fr.arr(),[[(2000,-60),(2000,1140),(-60,1140),(-60,960),(900,-60)]])
-    u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(70,.55),(92,1.,'io'),(200,1.)]);z=1.92+.0012*t
-    fr=over(f,(960,540,1.),lambda c:HU.ringon(c,950,566+4*sin(t*.07),z,u),'#FFEBD0');c=fr.c;lintfall(c,(960,540,1.),t+300,10,seed=4,sp=.5,col='#FFF0DC');return fr.arr()
+    u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(80,.55),(102,1.,'io'),(200,1.)]);z=1.92+.0012*t
+    fr=over(f,(960,540,1.),lambda c:HU.ringon(c,950,566+4*sin(t*.07),z,u),'#FDF3E6');c=fr.c;lintfall(c,(960,540,1.),t+300,10,seed=4,sp=.5,col='#FFF0DC');return fr.arr()
 # ------------------------------------------------------------------ 11: twice
 ROT_=[-24.]
 PT=[(0,0.),(6,0.),(15,1.,'in'),(17,1.),(23,.52,'out'),(29,1.,'in'),(60,1.),(74,.0,'io'),(90,-.6)]
@@ -258,4 +258,4 @@ def l15(t):
     k=dict(lamp=1.,lid=lid,lida=(-.12,.12),pup=1.25 if t<9 or t>14 else .6,low=0. if t<20 else .16,look=lk,hr=KF(t,[(0,-.05),(12,-.05),(18,.02,'io'),(200,.03)]),hy=KF(t,[(0,-78.),(12,-84.),(20,-62.,'io'),(200,-60.)]),pole=.05*wa,bagsway=.10*wa,bag=.32+.12*ez('io',(t-20)/10.))
     with nlayer(c): things(c,False);shadow(c,610,962,300,20,'#4A4460',.5);vrm(c,560,960,1.62,t,sh=False,w=4.4,**{**PARK,**k,'plug':True,'tail':[(-150,-330),(-262,-190),(-250,-40),(-300,-14),(-372+20*wa,-60),(-392+64*wa,-150)]})
     return nend(fr,cam,t,1.,50)
-SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',112),('l10',104),('l11',84),('l12',34),('l13',66),('l14',50),('l15',72)]
+SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',92),('l10',114),('l11',84),('l12',34),('l13',66),('l14',50),('l15',72)]
