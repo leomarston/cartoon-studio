@@ -37,7 +37,7 @@ def reach(k,to,f,ratio,span):
 TG=(106,-288)                                                    # the middle of the ring when he holds it from both sides
 def tongs(o=0.):
     """finger above, thumb below, the ring between them. o = lets go"""
-    return dict(i=reach('i',(TG[0]-41-10*o,TG[1]-14-26*o),.66,.8,((-.9,.9),(-.2,1.2))),t=reach('t',(TG[0]+41+14*o,TG[1]+25+10*o),1.,.6,((.0,1.6),(-1.2,.3))),m=(-.04,.20,.16,.70),r=(-.16,.18,.16,.68),p=(-.32,.18,.18,.68),arm=0.)
+    return dict(i=reach('i',(TG[0]-41-10*o,TG[1]-14-26*o),.66,.8,((-.9,.9),(-.2,1.2))),t=reach('t',(TG[0]+41+14*o,TG[1]+25+10*o),1.,.6,((.0,1.6),(-1.2,.3))),m=(.10+.05*o,.62-.2*o,.50,.66),r=(.03,.70-.2*o,.55,.62),p=(-.06,.74-.2*o,.60,.60),arm=0.)
 PQ=(142,-268)                                                    # where thumb and first finger meet
 def pinched(p):
     """0 = open, 1 = the tips touch"""
@@ -127,14 +127,15 @@ def looseband(c,x,y,s,w,front):
 RP=(-37,-250)                                                    # the stripe on the ring finger, in the hand's own units
 def ringon(c,x,y,s=2.,u=0.,w=5.6):
     """u .0-.42 the ring comes and slides over the finger, .42-.55 he lets go, .55-1 the other hand is laid over it"""
-    a=pi/2+.10-.03*sin(min(1,u/.42)*pi);k=ez('io',u/.42);on=u>=.42;L=Hand(c,x,y,s,a,GIVE,1,w,RP)
+    a=pi/2+.10-.03*sin(min(1,u/.42)*pi);k=ez('io',u/.42);on=u>=.42;gone=ez('io',(u-.55)/.45);L=Hand(c,x,y,s,a,mixv(GIVE,{**REST,'r':(-.05,.0,.0,1.),'i':(.10,.10,.06,.94)},gone),1,w,RP)
     q=1-k;d=(cos(a-pi/2-.10),sin(a-pi/2-.10));far=250.*q;bx,by=x+d[0]*far*s,y+d[1]*far*s-26*q*q*s
     if on: L.draw('imrp'[::-1],stripe=0.,ring=1.)
     else:
         L.sleeve();[L.finger(f) for f in 'p'];looseband(c,bx,by,s,w,False);L.finger('r',stripe=1.);looseband(c,bx,by,s,w,True);[L.finger(f) for f in 'mi'];L.back();L.thumb();L.sleeve()
-    # the right hand: brings it, opens, lies down
-    o=ez('io',(u-.42)/.10);z=ez('io',(u-.55)/.37);p=mixv(tongs(o),REST,z);p['arm']=.12-.02*z;aa=-pi/2-.16-.14*z;at=mixv(TG,(10,-150),z);px,py=(bx,by) if not on else (x+(80*o*(1-z)+18*z)*s,y+(-10*o*(1-z)-90*sin(pi*z)+16*z)*s)
-    Hand(c,px,py,s*1.02,aa,p,-1,w,at).draw();return L
+    # the right hand: brings it, opens, and goes. What stays is one hand, lying flat, with a ring on it
+    o=ez('io',(u-.42)/.10);z=max(0.,(u-.55)/.45);z=z*z*(2.2-1.2*z)
+    if z<.98: p=tongs(o);p['arm']=.12;px,py=(bx,by) if not on else (x+(80*o+560*z)*s,y+(-10*o-250*z)*s);Hand(c,px,py,s*1.02,-pi/2-.16+.30*z,p,-1,w,TG).draw()
+    return L
 def pat(c,x,y,s=1.,u=1.,w=4.8,ring=1.):
     """his left hand from the upper right, lying down on a hood whose top is at (x,y). Two pats: u 0 1 .55 1 .55 1"""
     lift=1-u;px,py=x+70*lift*s,y-250*lift*s;q=mixv({**FLAT,'t':(.34,-.16,-.05,.80),'arm':.24},{**REST,'t':(.30,-.16,-.05,.78),'arm':.36},u);R=(620-330*u)*s

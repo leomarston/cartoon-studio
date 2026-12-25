@@ -132,7 +132,7 @@ def offer(t):
     X,Y=960+5*sin(t*.5)*(t>26),0.;jy=-10*pull+3*sn*9;P=Pen(c,7.,None,1);sh_=1+.012*sin(t*.35)
     c.drawPath(topath(cr([(X+250*cos(a)+20,250+170*sin(a)+20) for a in np.linspace(0,2*pi,24,endpoint=False)],True)),fillp('#2A1512',.42))
     for sg in(-1,1): P.shape([(X+sg*120,120),(X+sg*150,66),(X+sg*196,56),(X+sg*230,92),(X+sg*232,150),(X+sg*196,192),(X+sg*140,186)],LI);[P.line([(X+sg*a,66+b),(X+sg*(a+4),92+b)],5.,(.2,.5)) for a,b in((178,0),(202,12))]
-    B=fur(P,c,[(X-180,330),(X-206,240,.12),(X-186,140,.13),(X-116,70,.12),(X,46,.11),(X+116,70,.13),(X+186,140,-.26),(X+206,240,.12),(X+180,330,.10),(X+60,392,.05),(X-60,392,.05)],.12,d=(-34,-26),rim=(7,9));[tick(P,X+a,b,1.5,r) for a,b,r in((-110,170,.2),(90,150,-.2),(130,250,.4),(-140,270,0.),(10,120,.1))]
+    B=fur(P,c,[(X-180,330),(X-206,240,.19),(X-190,140,-.30),(X-116,70,.18),(X,46,.17),(X+116,70,.19),(X+186,140,-.32),(X+206,240,.18),(X+180,330,.16),(X+60,392,.05),(X-60,392,.05)],.12,d=(-34,-26),rim=(7,9));[tick(P,X+a,b,1.5,r) for a,b,r in((-110,170,.2),(90,150,-.2),(130,250,.4),(-140,270,0.),(10,120,.1))]
     P.shape([(X-34,96),(X-46,60),(X-30,30),(X-10,8,0),(X+10,30),(X+40,34),(X+50,66),(X+34,98),(X,108)],LI)
     # ears: laid back and down, as low as he can get
     for sg in(-1,1):
@@ -140,9 +140,10 @@ def offer(t):
     # arms, past the head, straight out to us
     cx,cy=X,704+jy;R=176
     for sg in(-1,1): P.tube([(X+sg*150,372),(X+sg*214,470),(cx+sg*(R+22),cy-34)],(62,60,58),FU,ends=(False,False))
-    H=fur(P,c,[(X-150,520),(X-186,440,.12),(X-160,350,.13),(X-92,300,.12),(X,286,.11),(X+92,300,.12),(X+160,350,.13),(X+186,440,.12),(X+150,520,.10),(X+60,572,.07),(X-60,572,.07)],.12,d=(-24,-18),rim=(6,8))
-    c.save();c.translate(X-4,330);c.scale(1.5,1.5);c.translate(-X,-330);CP=Pen(c,4.6);n=13;CP.shape([(X+q*cos(a),318+q*.66*sin(a),0) if i%2 else (X+(q+7)*cos(a),318+(q+7)*.66*sin(a)) for i in range(2*n) for a,q in((i*pi/n,44),)],CA);CP.shape([(X+31*cos(a),311+18*sin(a)) for a in np.linspace(0,2*pi,16,endpoint=False)],CAL,3.6);c.restore()
+    H=fur(P,c,[(X-150,520),(X-190,452,-.30),(X-176,382,.20),(X-140,330,.18),(X-70,298,.15),(X,288,.12),(X+70,298,.15),(X+140,330,.18),(X+176,382,.20),(X+190,452,-.30),(X+150,520,.20),(X+60,574,.12),(X-60,574,.12)],.12,d=(-24,-18),rim=(6,8))
+    P.fill([(X-112,300),(X-60,268),(X,258),(X+60,268),(X+112,300),(X+104,336),(X+40,330),(X-40,330),(X-104,336)],FU);[tick(P,X+a,b,1.3,q) for a,b,q in((-104,306,.5),(-66,280,.2),(66,282,-.2),(108,308,-.6))]          # no line between head and back: it's one piece of lint
     up_=KF(t,[(0,(.0,.30)),(26,(.0,.30)),(29,(.0,-.20),'io'),(40,(.0,-.20))]);eyes2(P,c,X,436,1.42,up_,(1.,1.) if t not in(8,9,31,32) else (.05,.05),1.);muzzle(P,c,X,528,1.10,.84,0.,True)
+    c.save();c.translate(X-4,330);c.scale(1.5,1.5);c.translate(-X,-330);CP=Pen(c,4.6);n=13;CP.shape([(X+q*cos(a),318+q*.66*sin(a),0) if i%2 else (X+(q+7)*cos(a),318+(q+7)*.66*sin(a)) for i in range(2*n) for a,q in((i*pi/n,44),)],CA);CP.shape([(X+31*cos(a),311+18*sin(a)) for a in np.linspace(0,2*pi,16,endpoint=False)],CAL,3.6);c.restore()
     # the button isn't there. A hole, two threads
     P.fill([(X-150+24*cos(a),470+19*sin(a)) for a in np.linspace(0,2*pi,12,endpoint=False)],FUD);[P.line([(X-150+q,470),(X-158+q*2,494+4*sin(t*.3+q)),(X-150+q*3,520)],5.,(0,.4),'#C9A24A') for q in(-7,7)]
     cookie(c,cx,cy,R,.3+.03*sin(t*.5)*(t<14)+.05*sn,8.,.93)

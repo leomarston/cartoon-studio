@@ -94,8 +94,10 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     P.line([(-40,-190),(-66,-226),(-104,-232),(-128,-206),(-112,-186)],P.w*.62,(.0,.35));ear(P,eb_[1],-196+6*nd,*p['earF'],far=True)
     hF,hN=p['hF'],p['hN'];back=p['over']
     if 'F' not in back: arm(P,at(80 if stc==1 else 84,-86),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
-    if 'n' in back: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
+    nr=lambda: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
+    'n' in back and 'r' not in back and nr()
     'e' in p['hide'] or ear(P,eb_[0],-198+6*nd,*p['earN'])
+    'n' in back and 'r' in back and nr()                        # 'nr': the near hand holds something on his head, in front of the ear
     # the ball
     B=P.shape(body(p['sway'],seed),FU);tp_=0. if tn==1 else 86*(sin(math.radians(YAW*tn))-sin(math.radians(YAW)));P.fill([(q[0]+tp_,q[1]-16*nd,*q[2:]) for q in[(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)]],LI,1.,B)
     if p['form']>0: formshade(c,B,flip,p['form']);P.stroke(B,None,True)

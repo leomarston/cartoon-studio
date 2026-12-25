@@ -22,15 +22,15 @@ def shoulder(t):
     cam=KF(t,[(0,(1290,-1330,.66)),(34,(1300,-1300,.70),'lin')]);fr=Frame('#000000');c=fr.c;fr.world(cam);hall(c,cam,t,sin(t*.052),1.);snow(c,cam,t,30,seed=3,k=1.5);fr.end()
     # --- he, against the light, from far below
     shade_=skia.Paint(ColorFilter=skia.ColorFilters.Blend(C('#D9B9BE'),skia.BlendMode.kModulate));c.saveLayer(None,shade_)
-    hx,hy,s,a=KF(t,HAND);near=KF(t,[(0,0.),(5,0.),(20,1.,'io')]);EL=(1784-20*near-6*max(0,s-2.05),1190-10*near-50*max(0,min(2,s-2.05)));P=Pen(c,min(13.,6.2+1.0*s),None,1);P.tube([(1590,842),(1672,900),EL],(100,96,92+6*s),FU,ends=(False,False))
+    hx,hy,s,a=KF(t,HAND);near=KF(t,[(0,0.),(5,0.),(20,1.,'io')]);SHd=(1236,806);EL=(1150-34*near+10*max(0,min(2,s-2.05)),1142-6*near+40*max(0,min(2,s-2.05)))                    # one arm: shoulder, elbow, wrist, palm. It comes from the side it hangs on
     c.save();persp(c,.00046,1240,1150)
     S=4.75+.22*near;X,Y=1436-24*near,1112+10*near
-    fluff(c,X,Y,S,7.4,seed=1+(t//6)%2,**{**THIN,'thread':t*.09},mouth='smile',m=.8,eye=(bl(t,2),)*2,look=KF(t,[(0,(-.35,.80)),(34,(-.48,.95),'lin')]),lean=-.05-.07*near,bend=-.04,earN=KF(t,[(0,(-.40,.75,1.)),(34,(-.58,.9,1.),'lin')]),earF=KF(t,[(0,(.52,.8,1.)),(34,(.70,1.0,1.),'lin')]),brow=(.05,.05),browa=(-.38,.38),hN=(-104,-30,'rest',.2),eN=.8,hF=(30,-74,'fist',0.))
+    fluff(c,X,Y,S,7.4,seed=1+(t//6)%2,**{**THIN,'thread':t*.09},mouth='smile',m=.8,eye=(bl(t,2),)*2,look=KF(t,[(0,(-.35,.80)),(34,(-.48,.95),'lin')]),lean=-.05-.07*near,bend=-.04,earN=KF(t,[(0,(-.40,.75,1.)),(34,(-.58,.9,1.),'lin')]),earF=KF(t,[(0,(.52,.8,1.)),(34,(.70,1.0,1.),'lin')]),brow=(.05,.05),browa=(-.38,.38),hN=(-10,-70,'fist',.2),eN=.2,over='n',hF=(118,-30,'rest',0.),eF=-.7)
     c.restore()
     flakes(c,[(2,1500,420,1.6,26)],t,life=60)
     # --- his hand: an offer, low, open. It waits. Then it is all there is
     jr=1.3*sin(t*1.45)*(1 if t<24 else 0);P=Pen(c,min(13.,6.2+1.0*s),None,1);x2,y2=hx-cos(a)*58*s,hy-sin(a)*58*s;
-    P.tube([EL,(EL[0]*.5+x2*.5+10,EL[1]*.55+y2*.45+34),(x2,y2)],(92+6*s,86+6*s,66*s),FU,ends=(False,False));palm(P,hx+jr,hy,a,s,fold=KF(t,[(22,0.),(33,1.,'io')]));c.restore()
+    u1=.5*(SHd[0]+EL[0])+26;u2=.5*(SHd[1]+EL[1])+4;m1=EL[0]*.5+x2*.5-10;m2=EL[1]*.52+y2*.48+26;import fluff2;fluff2.band(P,[SHd,(u1,u2),(EL[0]+4,EL[1]-26),(EL[0]-34,EL[1]-6),(m1-6,m2+8),(x2,y2)],(84,88,92,96+4*s,88+8*s,66*s));palm(P,hx+jr,hy,a,s,fold=KF(t,[(22,0.),(33,1.,'io')]));c.restore()
     # --- the little one from behind, dark and close: ragged back, the tuft goes up, two short arms
     up=KF(t,[(1,0.),(9,1.,'back'),(24,1.),(29,.55,'io'),(34,.35)]);br=5*sin(t*.2);sh_=6*sin(t*1.46)*max(0.,(t-23)/10.);bx=500+sh_;r=random.Random(7)
     P=Pen(c,9.);P.k=t//3

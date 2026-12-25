@@ -34,7 +34,10 @@ def mon(c,x,y=VY,s=VS,flip=1,t=0,sh=True,up=0.,w=LW,**k):
     if flip<0: k['tail']=cord(k.get('tail',TAILR))
     sh and shadow(c,x+30*flip,y+2,250*s/VS*(1-.25*min(1,up/90.)),20*s/VS,a=.45);return vac(c,x,y-up,s,w,flip,seed=(t//3)%4,**{**dict(plug=False,tail=TAILR),**k})
 def tipm(x,y,s,k,flip=1,u=290,v=23): q=tip(0,y,s,k,u,v);return x+flip*q[0],q[1]
-def up_cookie(c,x,y,s,t,up=0.,flip=1,dx=0.,dy=0.,r=90): crumbck(c,x+flip*(46+4*sin(t))*s+dx,y-up*s-(262*s+28*s/BS)+dy,r*s/BS,.06*sin(t)*flip)
+def up_cookie(c,x,y,s,t,up=0.,flip=1,dx=0.,dy=0.,r=90): crumbck(c,x+flip*(46+2*sin(t))*s+dx,y-up*s-306*s+dy,r*s/BS,.04*sin(t)*flip)   # it stands on the cap, and two fists hold the rim
+_RP=runpose
+def runpose(t): b=_RP(t);k=8*(.5+.5*sin(2*t*1.35));b.update(hN=(-40,-236+k,'fist',.62),hF=(130,-234+k,'fist',-.62),eN=-1.15,eF=1.15,over='nr');return b
+ON=lambda x=8.,y=-300.,r=78.,sp=1.: dict(hN=(x-r*.92*sp,y+r*.86,'fist',.55),hF=(x+r*.92*sp,y+r*.86,'fist',-.55),eN=-1.0,eF=1.0,over='nr')                     # where the fists go if the cookie's middle is at (x,y)
 def runner(c,x,y,t,s=BS,flip=1,w=LW,**o):
     b={**runpose(t),**o};up_cookie(c,x,y,s,t,b['up'],flip);fb(c,x,y,s,flip,t,w=w,**b)
     for i in range(5): yy=y-(50+66*i)*s/1.3;L=(150+130*hs(i,t//2))*s/1.3;x0=x-flip*(170+70*hs(i,t//2+4))*s/1.3;dash(c,x0-flip*L,yy,x0,yy,5+4*hs(i,2),a=.55)
@@ -72,19 +75,19 @@ def c1(t):
             if 56<=t<66: k.update(look=(.75,.05),lid=(.20,.20),lida=(-.10,-.10) if t<63 else (.1,.1),jaw=.06)    # it doesn't know that one: a greeting
         mon(c,X,yg if t<34 else VY,VS*(q if t<34 else 1.),1,t,up=hop*q,w=LW*max(.8,q),**k)
         if t<34 and t>10: [puff(c,X-120*q-40*i,yg-10,46*q,((t+i*3)%9)/9.,i+t//9) for i in range(2)]
-    b=dict(mouth='grit',hN=(-78,-226,'flat',-.9),hF=(96,-230,'flat',.9),eN=-.5,eF=.5,earN=(-.10,.0,1.14),earF=(.10,.0,1.14),eye=(1.05,1.05),pup=.7,look=(-.98,-.05),fN=(-46,-44,-.25),fF=(44,0,0.),lean=.10+.010*sin(t*.9),sy=1.04)
-    if t>=12: b['earN']=KF(t,[(12,(-.10,.0,1.14)),(18,(-1.0,-.5,1.05),'io')]);b['earF']=KF(t,[(12,(.10,.0,1.14)),(18,(.85,.6,1.05),'io')])
+    b=dict(mouth='grit',**ON(7.),earN=(-.62,.25,1.10),earF=(.66,-.2,1.10),eye=(1.05,1.05),pup=.7,look=(-.98,-.05),fN=(-46,-44,-.25),fF=(44,0,0.),lean=.10+.010*sin(t*.9),sy=1.04)
+    if t>=12: b['earN']=KF(t,[(12,(-.62,.25,1.10)),(18,(-1.0,-.5,1.05),'io')]);b['earF']=KF(t,[(12,(.66,-.2,1.10)),(18,(.85,.6,1.05),'io')])
     if t>=34: b['look']=(-.92,-.35);b['brow']=(.2,.2);b['browa']=(-.3,.25);b['mouth']='wobble'
     if t>=42: f=KF(t,[(42,1.),(CR_,0.,'in')]);b['fN']=(-30-16*f,-44*f,-.25*f);b['lean']=.10*f        # very slowly, the foot
     if CR_<=t<56: b.update(look=(-.2,.95),mouth='grit',eye=(1.1,1.1),earN=(-1.2,-.8,1.),earF=(1.1,.9,1.))
     if 56<=t<66:                                             # one paw off the cookie, two fingers at the cap
-        a=KF(t,[(56,(-78,-226,0.)),(59,(-52,-226,.5),'out'),(61,(-58,-254,.3)),(65,(-54,-230,.5))]);cp=KF(t,[(58,0.),(61,-26.,'out'),(65,-2.)]);b.update(over='',eN=-1.1,hN=(a[0]+6,a[1]+10,'fist',a[2]),cap=(-6,cp,-.22 if cp<-6 else 0.),mouth='smile',look=(-.85,-.30),eye=(1.,1.),lid=(.12,.12),earN=(-.5,.5,1.),earF=(.4,.4,1.),bend=-.05)
+        a=KF(t,[(56,(-65,-240,0.)),(59,(-52,-226,.5),'out'),(61,(-58,-254,.3)),(65,(-54,-230,.5))]);cp=KF(t,[(58,0.),(61,-26.,'out'),(65,-2.)]);b.update(over='',eN=-1.1,hN=(a[0]+6,a[1]+10,'fist',a[2]),cap=(-6,cp,-.22 if cp<-6 else 0.),mouth='smile',look=(-.85,-.30),eye=(1.,1.),lid=(.12,.12),earN=(-.5,.5,1.),earF=(.4,.4,1.),bend=-.05)
     ck=(0.,0.)
     if t>=66:
-        j=1 if t%2 else -1;z=KF(t,[(68,0.),(71,1.,'out')]);b.update(mouth='scream' if t>=69 else 'flat',m=1.1,eye=(1.2,1.18),pup=.45,look=(-.9,-.3),earN=(.55+.9*z,.5,1.12),earF=(1.0+.5*z,.4,1.12),lean=.10*z,bend=.18*z,sway=2*z+.5*j,fN=(-26,0,0.),hN=(-22,-228,'open',.55),hF=(114,-224,'open',-.55),eN=-1.35,eF=1.35,over='n',sy=1.)
+        j=1 if t%2 else -1;z=KF(t,[(68,0.),(71,1.,'out')]);b.update(mouth='scream' if t>=69 else 'flat',m=1.1,eye=(1.2,1.18),pup=.45,look=(-.9,-.3),earN=(.55+.9*z,.5,1.12),earF=(1.0+.5*z,.4,1.12),lean=.10*z,bend=.18*z,sway=2*z+.5*j,fN=(-26,0,0.),hN=(-40,-236,'fist',.62),hF=(130,-234,'fist',-.62),eN=-1.15,eF=1.15,over='nr',sy=1.)
         if t>=78: r=runpose(t);r.update(legs=False,up=60+6*sin(t*1.45),lean=-.16,bend=-.18);b=r
     if t<82 or True:
-        xx=x if t<84 else x+60*(t-84)**1.35;up=b.get('up',0.);crumbck(c,xx+8,y-up*BS-262*BS*b.get('sy',1.)-22) if t<69 else up_cookie(c,xx,y,BS,t,up)
+        xx=x if t<84 else x+60*(t-84)**1.35;up=b.get('up',0.);crumbck(c,xx+8,y-up*BS-300*BS*b.get('sy',1.)) if t<69 else up_cookie(c,xx,y,BS,t,up)
         if t>=78 and t<84: shadow(c,xx,y+2,150,17,a=.4);feetwheel(c,xx+8,y+4,1.30,t);fb(c,xx,y,t=t,sh=False,**b);[puff(c,x-110-40*i-10*(t%3),y-8,42+10*hs(i,t//2),((t+i*2)%7)/7.,i+t//7) for i in range(3)]
         else: fb(c,xx,y,t=t,**b)
         if t>=84: [puff(c,1430+60*i,y-16-14*(i%2),62,(t-83+i)/12.,i) for i in range(4)]
@@ -105,7 +108,7 @@ def c2(t):
     if 34<=t<IM: hop=KF(t,[(34,0.),(40,205.,'out'),(IM,60.,'in')]);k.update(bagsway=.3,wheel=3.)                 # the big leap
     b=None
     if 25<=t<37:                                             # heels in
-        s_=ez('out',(t-25)/8.);b=dict(mouth='grit',eye=(1.15,1.12),pup=.6,look=(.9,.0) if t<31 else (-.9,0.),hN=(-22,-228,'open',.55),hF=(114,-224,'open',-.55),eN=-1.35,eF=1.35,over='n',lean=-.34*(1-.6*max(0,(t-31)/6.)),bend=-.20,fN=(70,-8,-.45),fF=(120,-8,-.45),earN=(-.1+.9*s_,.7,1.1),earF=(.5+.7*s_,.7,1.1),sy=.92,sx=1.06)
+        s_=ez('out',(t-25)/8.);b=dict(mouth='grit',eye=(1.15,1.12),pup=.6,look=(.9,.0) if t<31 else (-.9,0.),hN=(-40,-236,'fist',.62),hF=(130,-234,'fist',-.62),eN=-1.15,eF=1.15,over='nr',lean=-.34*(1-.6*max(0,(t-31)/6.)),bend=-.20,fN=(70,-8,-.45),fF=(120,-8,-.45),earN=(-1.2+.5*s_,-.35+.9*s_,1.1),earF=(-1.0+.5*s_,-.35+.9*s_,1.1),sy=.92,sx=1.06)
     duck=37<=t<48
     t>=IM and fringe(c,cam,3150,.9*math.exp(-(t-IM)*.09)*sin((t-IM)*.8),t)
     d1=lambda:mon(c,X,VY,VS,fl,t,up=max(0,hop),**k)
@@ -185,19 +188,19 @@ def c4_(t,ho=-1):
     hop=0;Xm=X
     if t>=88: k,hop=gallop(t);Xm=X+2.2*(t-88)**2+10*(t-88)
     # he
-    d2,h2,ft,f2=tiptoe(t,N0+3,n,per);x=ML+880*d2;fb_=dict(hN=(-22,-228,'open',.55),hF=(114,-224,'open',-.55),eN=-1.35,eF=1.35,over='n',mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
+    d2,h2,ft,f2=tiptoe(t,N0+3,n,per);x=ML+880*d2;fb_=dict(**ON(12.,-302.),mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
     mb=lambda:mon(c,Xm,VY,VS,fl,t//2*2 if t<72 else t,up=hop,rotb=k.pop('rotb',0.)+ang*(-1 if fl<0 else 1)*-1,**k)
     mb()
     if t<N0-8: e=KF(t,[(3,0.),(7,1.,'back')]);lint(c,ML,BY,BS,earup=e,peek=KF(t,[(7,0.),(10,1.)]),look=(.6,-.2),t=t)
     else:
         if t<N0: z=KF(t,[(14,0.),(17,1.15,'out'),(20,1.)]);fb_.update(sy=.5+.5*z,sx=1.25-.25*z,look=(.9,-.2) if t<19 else (-.1,.95),earN=(-1.3+.8*z,-.4,1.),earF=(1.3-.9*z,.4,1.),mouth='flat',fN=(-26,0,0.),fF=(44,-3,0.));t<17 and puff(c,x,BY-60,90,(t-13)/9.,3)
         if 36<=t<50: a=sin(pi*(t-36)/14.);fb_.update(bend=.06+.20*a,look=(.0,-.85) if a<.5 else (.1,-.2),mouth='smile',lid=(.3*a,.3*a))
-        if 65<=t<72: fb_.update(look=(.05,.05),eye=(1.05,1.05),pup=.7 if t<68 else .4,mouth='flat',earN=(-.3,-.1,1.1),earF=(.25,.1,1.1))
-        if t>=72: flp=-1 if t<84 else 1;fb_.update(look=(.9,-.1),eye=(1.2,1.2),pup=.38,mouth='flat' if t<83 else 'scream',m=1.1,earN=(-.3,-.1,1.25),earF=(.2,.1,1.25),sy=KF(t,[(72,.8),(74,1.10,'out'),(77,1.)]),sx=KF(t,[(72,1.1),(74,.93),(77,1.)]),fN=(-26,0,0.),fF=(44,-3,0.),lean=0.,bend=0.)
-        if ho>=0: fb_.update(sy=1.,sx=1.,mouth='flat' if ho<5 else 'smile' if ho<12 else 'wobble',m=.7,look=(.9,-.1) if ho<14 else (.9,-.25),pup=.38,lid=(.0,.0),earN=(-.3-.25*max(0,sin((ho-6)*.7))*(6<=ho<11),-.1,1.25),brow=(.2,.2) if ho>=5 else (0,0),browa=(-.3,.25))        # a smile. That was worth a try
+        if 65<=t<72: fb_.update(look=(.05,.05),eye=(1.05,1.05),pup=.7 if t<68 else .4,mouth='flat',earN=(-.70,.15,1.1),earF=(.72,-.15,1.1))
+        if t>=72: flp=-1 if t<84 else 1;fb_.update(look=(.9,-.1),eye=(1.2,1.2),pup=.38,mouth='flat' if t<83 else 'scream',m=1.1,earN=(-.72,.2,1.2),earF=(.74,-.2,1.2),sy=KF(t,[(72,.8),(74,1.10,'out'),(77,1.)]),sx=KF(t,[(72,1.1),(74,.93),(77,1.)]),fN=(-26,0,0.),fF=(44,-3,0.),lean=0.,bend=0.)
+        if ho>=0: fb_.update(sy=1.,sx=1.,mouth='flat' if ho<5 else 'smile' if ho<12 else 'wobble',m=.7,look=(.9,-.1) if ho<14 else (.9,-.25),pup=.38,lid=(.0,.0),earN=(-.72-.25*max(0,sin((ho-6)*.7))*(6<=ho<11),.2,1.2),brow=(.2,.2) if ho>=5 else (0,0),browa=(-.3,.25))        # a smile. That was worth a try
         if t>=84:
             xx=x+30*(t-84)+3.4*(t-84)**1.7;runner(c,xx,BY,t);[puff(c,x-60+60*i,BY-16-14*(i%2),60,(t-84+i)/12.,i) for i in range(3)]
-        else: up_cookie(c,x,BY,BS,0,0,flp);fb(c,x,BY,t=t//2*2,flip=flp,**fb_)
+        else: sy_=fb_.get('sy',1.);up_cookie(c,x,BY,BS,0,0,flp,dx=-34*BS*flp,dy=306*BS*(1-sy_)*.85);fb_['hN']=(fb_['hN'][0],fb_['hN'][1]*(.15+.85*sy_),*fb_['hN'][2:]);fb_['hF']=(fb_['hF'][0],fb_['hF'][1]*(.15+.85*sy_),*fb_['hF'][2:]);fb(c,x,BY,t=t//2*2,flip=flp,**fb_)
     if 83<=t<88: lx,ly=tipm(Xm,VY,VS,k,1,230,80);[dash(c,lx+20+40*i,ly-90+46*i,lx+170+60*i,ly-110+46*i,7) for i in range(5)]
     return dend(fr,cam,t)
 # ------------------------------------------------------------------ the button, on its own from here on
@@ -222,7 +225,7 @@ MX5,MY5=2490.,800.
 def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None):
     """him from behind, running away from us: soles, a stub of a tail, the ears. broken = the second ear hangs, as after the sneeze"""
     from fluff2 import body,arm,cap,BASE,FUZZ,LI,PKD
-    if cook: crumbck(c,x+7*sin(t*.9)*s,y-(up+262+18)*s,84*s,.16*sin(t*.9))
+    if cook: crumbck(c,x+2*sin(t*.9)*s,y-(up+304)*s,84*s,.07*sin(t*.9))
     c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*1.45),1+.05*sin(t*1.46),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=t*1.35
     for sg,ph in((-1,0.),(1,pi)):
         q=a+ph;l=max(0.,sin(q));fx,fy=sg*(34+16*l),-4-64*l;h=at(sg*28,-26);P.warp=None;P.tube([h,((h[0]+fx)/2+sg*14,(h[1]+fy)/2+8),(fx,fy-10)],(23,20,18),FU,ends=(False,False));k=.42+.58*l
@@ -230,13 +233,13 @@ def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None):
         if l>.3: P.fill([(fx+sg*q_[0],fy+q_[1]*k) for q_ in((-12,8),(-10,-4),(2,-8),(12,-2),(12,10),(0,14))],PK,.55);[P.fill([(fx+sg*(q_+4*cos(b)),fy+(-17+3.5*sin(b))*k) for b in np.linspace(0,2*pi,7)[:-1]],PK,.55) for q_ in(-9,3,14)]
         P.warp=W
     for sg in(-1,1):                                         # ears, from behind: no pink
-        L=1.12;an=-pi/2+sg*(.42+.16*sin(t*1.47+sg));S=[];X,Y=sg*27,-198;b_=sg*(.55+.35*sin(t*1.48+sg+1))
+        L=1.12;an=-pi/2+sg*((1.05 if cook else .42)+.16*sin(t*1.47+sg));S=[];X,Y=sg*27,-198;b_=sg*(.55+.35*sin(t*1.48+sg+1))
         if broken and sg>0: X,Y,an,b_=-88,-44,-pi/2-1.15+.22*sin(t*1.44),.35+.4*sin(t*1.45+1)
         for i in range(9): S.append((X,Y,an));X+=cos(an)*19*L;Y+=sin(an)*19*L;an+=b_*(.25+1.7*i/8)/8*1.35
         wd=[15,22,27,29.5,29,26,20,12,3];lf=[(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)];rt=[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in zip(S,wd)];P.shape(lf+[(X,Y)]+rt[::-1],FU);P.line([q[:2] for q in S[1:6]],P.w*.7,(.4,.6))
     B=P.shape(body(1.2*sin(t*1.35),seed),FU);[P.line([(sg*(q[0]-4),q[1]) for q in L_[0]],P.w*.8,(.45,.55)) for L_ in FUZZ[:4] for sg in(-1,1)]
     P.shape([(-20,-40),(-27,-54),(-14,-62),(-7,-75,0),(4,-64),(20,-64),(25,-50),(18,-37),(2,-33)],LI,P.w*.9)
-    for sg in(-1,1): arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*62,-222-6*sin(t*1.46)),sg*1.3)),'open',0. if arms else -sg*.5,sg)
+    for sg in(-1,1): arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*(78 if cook else 62),(-240 if cook else -222)-6*sin(t*1.46)),sg*(1.1 if cook else 1.3))),'fist' if cook and not arms else 'open',0. if arms else -sg*(.6 if cook else .5),sg)
     capp and cap(P,c,{**BASE,'turn':0.,'nod':0.,'cap':(0,-2,0.)},W,at);c.restore()
 def cA(t):
     """from inside: teeth above, teeth below, and in the middle he runs. He looks round once. That was one time too many"""
@@ -272,7 +275,7 @@ def mouthrun(t,Z_=None,who=None,floor=None,lk=None,out=None,speed=1.,layer=None)
         if who: who(c,x,y,s,w,t,up,lk)
         elif lk<.5: fback(c,x,y,s,w,t,up,seed=(t//3)%4)
         else:
-            a=t*1.35;kk=.5+.5*sin(t*1.47);crumbck(c,x+7*sin(t*.9)*s,y-(up+282)*s,84*s,.16*sin(t*.9));fluff(c,x,y,s,w,1,seed=(t//3)%4,**{**KB,'turn':0.,'nod':.12,'stance':0.,'up':up,'mouth':'flat' if t<14 else 'scream','m':1.05+.15*sin(t),'brow':(.28,.28),'browa':(-.34,.34),'eye':(1.12,1.12) if t<15 else (1.28,1.28),'pup':.6 if t<15 else .36,'look':(0.,.05),'fN':(-34,-6-46*max(0,sin(a)),-.2),'fF':(36,-6-46*max(0,-sin(a)),.2),'hN':(-62,-222-6*kk,'open',.5),'hF':(62,-222-6*kk,'open',-.5),'eN':-1.3,'eF':1.3,'over':'n','earN':(-.30-.2*lk,-.4+.3*sin(t*1.48),1.12),'earF':(.30+.2*lk,.4+.3*sin(t*1.44+1),1.12),'sy':1+.05*sin(t*1.45)})
+            a=t*1.35;kk=.5+.5*sin(t*1.47);crumbck(c,x+2*sin(t*.9)*s,y-(up+306)*s,84*s,.07*sin(t*.9));fluff(c,x,y,s,w,1,seed=(t//3)%4,**{**KB,'turn':0.,'nod':.12,'stance':0.,'up':up,'mouth':'flat' if t<14 else 'scream','m':1.05+.15*sin(t),'brow':(.28,.28),'browa':(-.34,.34),'eye':(1.12,1.12) if t<15 else (1.28,1.28),'pup':.6 if t<15 else .36,'look':(0.,.05),'fN':(-34,-6-46*max(0,sin(a)),-.2),'fF':(36,-6-46*max(0,-sin(a)),.2),'hN':(-78,-238-6*kk,'fist',.75),'hF':(78,-238-6*kk,'fist',-.75),'eN':-1.1,'eF':1.1,'over':'nr','earN':(-1.05-.1*lk,-.30+.3*sin(t*1.48),1.10),'earF':(1.05+.1*lk,.30+.3*sin(t*1.44+1),1.10),'sy':1+.05*sin(t*1.45)})
         c.restore()
         # the pull: everything that is loose comes our way
         for i in range(16):
@@ -331,7 +334,7 @@ def stretched(c,hx,hy,q,L,t,w,**k):
     """head and arms are home. The rest isn't. (hx,hy) = where the ball would stand, L = how much longer than usual"""
     import fluff2 as F;SX,SY=1.10,.70;P=Pen(c,w/q);c.save();c.translate(hx,hy);c.scale(q,q);ex,ey=(2-(L+60))*SX,(-94+7*sin(5.2-t*1.46))*SY
     for sg,ph in((1,0.),(-1,2.4)):                          # feet: flying in the wind, soles towards the teeth
-        fl=sin(t*1.46+ph);fx,fy=ex-84-8*fl,ey+sg*24+20*fl;P.tube([(ex+30,ey+sg*8),(ex-30,ey+sg*16+8*fl),(fx+14,fy)],(24,20,18),FU,ends=(False,False));F.foot(P,fx,fy+sg*8,sg*(pi/2+.30*fl),sg,.92)
+        fl=sin(t*1.46+ph);fx,fy=ex-84-8*fl,ey+sg*24+20*fl;a_=pi/2+.30*fl;T_=lambda u,v:(fx+(u*sg*cos(a_)-v*sin(a_))*.92,fy+sg*8+(u*sg*sin(a_)+v*cos(a_))*.92);P.tube([(ex+44,ey+sg*8),(ex-10,ey+sg*14+5*fl),((ex+fx)/2+4,(ey+fy)/2+sg*8),T_(-3,-24),T_(-3,-10)],(26,21,19,18,18),FU,ends=(False,False));F.foot(P,fx,fy+sg*8,a_,sg,.92)
     c.restore();old=F.body;F.body=longbody(L,t)
     try: fluff(c,hx,hy,q,w,1,seed=1+(t//3)%2,**{**KB,'turn':1.,'nod':0.,'sx':SX,'sy':SY,'taper':0.,'es':.92,'legs':False,'hide':'c','form':.8,**k})
     finally: F.body=old
@@ -481,7 +484,7 @@ def c10(t):
     if t>=SH: k['bulge']=None;k['jaw']=.0
     d,h,_,f=tiptoe(t,1,3,9);x=3474.-276*d if t<30 else 3198.;y=958.;q=fs(958.)*.98
     R=KF(t,[(0,112.),(9,140.,'io'),(18,150.,'io'),(28,168.,'io'),(46,168.),(50,160.,'io'),(SL+4,160.),(SL+8,206.,'in'),(99,204.)]);hy=KF(t,[(0,-16.),(OP+1,-16.),(OP+5,-50.,'io'),(SL+4,-56.),(SL+8,-2.,'in'),(SH+8,-2.),(SH+12,-44.,'io'),(99,-44.)])
-    b=dict(btn=0,mouth='flat',look=(.85,.75),eye=(1.08,1.08),pup=.75,sy=.62+.05*h,sx=1.17-.03*h,lean=.12,bend=.10,earN=(-1.25,-.2,1.),earF=(-.95+.1*h,-.2,1.),hN=(20,-8,'flat',.1),hF=(R-14*h,hy-22*h,'open',-.1),eN=.5,eF=.35,over='F',thread=t*.07,fN=(-46,0,0.),fF=(6,-3,0.),turn=1.45,nod=-.15)
+    b=dict(btn=0,mouth='flat',look=(.85,.75),eye=(1.08,1.08),pup=.75,sy=.62+.05*h,sx=1.17-.03*h,lean=.12,bend=.10,earN=(-1.25,-.2,1.),earF=(-.95+.1*h,-.2,1.),hN=(20,-8,'flat',.1),hF=(R-14*h,hy-22*h,'open',-.1),eN=.5,eF=.35,thread=t*.07,fN=(-46,0,0.),fF=(6,-3,0.),turn=1.45,nod=-.15)
     if 32<=t<46: b.update(look=(.70,-.75),pup=.5,mouth='flat' if t<39 else 'smile',earN=(-.7,.3,1.05),earF=(-.2,.3,1.05),turn=1.25,nod=.30)
     if OP<=t<SL+2: b.update(look=(.80,-.45),eye=(1.16,1.16),pup=.45,mouth='flat',earN=(-.30,.1,1.1),earF=(.05,.1,1.1),turn=1.3,nod=.18)                     # that is a large opening
     if t>=SL+2: v=KF(t,[(SL+2,0.),(IN,1.),(99,1.)]);b.update(eye=(1.20,1.20),pup=.45,look=(.80,.60-1.05*v) if t<IN+2 else (.85,.75),earN=(-.25,.1,1.1),earF=(.15,.1,1.1),turn=1.35,nod=.25*v if t<IN+2 else -.10,mouth='o' if t<IN else 'flat',m=.5)
@@ -516,7 +519,7 @@ def c11(t):
 def c12(t):
     """he has seen it"""
     cam=(3150,842,KF(t,[(0,2.55),(40,2.75)]));fr,c=dbeg(cam);x,y=3198.,958.;q=fs(958.)*.98;w=LW*.85;fringe(c,cam,SX0,0.,t);d=KF(t,[(0,0.),(10,0.),(17,1.,'io'),(50,1.)])
-    b=dict(btn=0,mouth='o' if t<10 else 'wobble',m=.55 if t<10 else .7,look=KF(t,[(0,(.65,-.80)),(9,(.65,-.80)),(12,(.80,-.62),'io'),(50,(.80,-.62))]),eye=(bl_(t,9)*1.1,)*2,pup=.5,sy=.62+.10*d,sx=1.17-.06*d,lean=.12-.03*d,bend=.08,earN=(-.25-.95*d,.1+.8*d,1.08),earF=(.15+.75*d,.1+.8*d,1.08),hN=(20,-8,'flat',.1),hF=(204-34*d,-44+34*d,'open',-.1),eN=.5,eF=.35,over='F',thread=t*.07,fN=(-46,0,0.),fF=(6,-3,0.),turn=1.15,nod=.30,brow=(.12*d,.12*d),browa=(-.32,.28))
+    b=dict(btn=0,mouth='o' if t<10 else 'wobble',m=.55 if t<10 else .7,look=KF(t,[(0,(.65,-.80)),(9,(.65,-.80)),(12,(.80,-.62),'io'),(50,(.80,-.62))]),eye=(bl_(t,9)*1.1,)*2,pup=.5,sy=.62+.10*d,sx=1.17-.06*d,lean=.12-.03*d,bend=.08,earN=(-.25-.95*d,.1+.8*d,1.08),earF=(.15+.75*d,.1+.8*d,1.08),hN=(20,-8,'flat',.1),hF=(204-34*d,-44+34*d,'open',-.1),eN=.5,eF=.35,thread=t*.07,fN=(-46,0,0.),fF=(6,-3,0.),turn=1.15,nod=.30,brow=(.12*d,.12*d),browa=(-.32,.28))
     shadow(c,x+4,y+4,170*q,15,a=.42);fluff(c,x,y,q,w,-1,seed=(t//6)%3,**b);return dend(fr,cam,t)
 # ------------------------------------------------------------------ 13: a fair offer
 def ck_(c,p,q,t=0.,rot=-.05,w=LW*.9,grip=True): crumbck(c,p[0],p[1],90*q/BS,rot);grip and [Pen(c,w).shape(ellp(p[0]+sg*62*q,p[1]+46*q,17*q,15*q),FU) for sg in(-1,1)]

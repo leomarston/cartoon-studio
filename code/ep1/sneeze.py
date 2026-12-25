@@ -46,7 +46,7 @@ def sneeze(c,x,y,s,u,t=0,lw=5.4):
     wr=p['wr'];ty=-60-li
     for k in range(3):
         o=26+k*22
-        if wr>k*.3: P.line([(tp-o-34,ty-62-k*20),(tp-o*.45,ty-78-k*24),(tp,ty-70-k*24+8),(tp+o*.45,ty-78-k*24),(tp+o+34,ty-62-k*20)],5.*min(1,(wr-k*.3)*3),(.35,.35))
+        if wr>k*.3: hk=max(.16,min(1.,(ty-top-26)/136.));P.clip(H,lambda k=k,o=o:P.line([(tp-o-34,ty-6-(56+k*20)*hk),(tp-o*.45,ty-6-(72+k*24)*hk),(tp,ty-6-(56+k*24)*hk),(tp+o*.45,ty-6-(72+k*24)*hk),(tp+o+34,ty-6-(56+k*20)*hk)],5.*min(1,(wr-k*.3)*3)*(.55+.45*hk),(.35,.35)))   # they lie on the hood, however thin it gets
     if .4<u<2.6: [P.line([(tp+sd*(16+j*13),ty+10+j*4),(tp+sd*(28+j*15),ty+26+j*7)],3.6,(.3,.4)) for sd in(-1,1) for j in range(2)]      # it trembles
     for sd in(-1,1):
         for k in range(2): P.line([(sd*(B(250)+30*ck),-140+k*30),(sd*(B(274)+44*ck),-122+k*30),(sd*(B(282)+52*ck),-96+k*30)],4.6,(.4,.4))

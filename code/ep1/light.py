@@ -229,7 +229,7 @@ def l9(t):
     else: H=KF(t,[(25,tip),(28,tip),(31,(tip[0]+16,tip[1]-70),'io'),(38,(RX+4,G-40.),'io'),(41,(RX+2,G-24.),'io'),(49,(RX+2,G-24.)),(65,(RX+26,G-240.),'io'),(77,(RX+26,G-246.)),(91,(RX+60,G-690.),'in')]);pn=KF(t,[(25,1.),(28,1.),(30,.30,'out'),(37,.24),(41,1.,'io')]);tl=KF(t,[(25,.05),(31,.0),(38,-.10,'io')])
     def him(c):
         P=Pen(c,w)
-        HU.handdown(c,H[0],H[1],1.06,pn,1.,w=w,tilt=tl,obj=(lambda:(c.save(),c.translate(H[0],H[1]+20),c.rotate(KF(t,[(42,0.),(51,0.),(65,74.,'io'),(120,74.)])),ring(c,0,0,1.02,0.,4.2,False),ring(c,0,0,1.02,0.,4.2,True),c.restore())) if taken else None)
+        HU.handdown(c,H[0],H[1],1.06,pn,1.,w=w,tilt=tl,obj=(lambda:(c.save(),c.translate(H[0]+KF(t,[(49,0.),(56,13.,'io')]),H[1]+KF(t,[(49,20.),(56,10.,'io')])),c.rotate(KF(t,[(42,0.),(51,0.),(58,-24.,'io'),(65,-15.,'io'),(120,-15.)])),ring(c,0,0,1.02,0.,4.2,False),ring(c,0,0,1.02,0.,4.2,True),c.restore())) if taken else None)
     fr=over(f,cam,him);c=fr.c;fr.world(cam)
     if 47<=t<73: flakes(c,[(47,RX-20,G-40,.2,9),(51,RX+34,G-80,-.2,8),(56,RX+6,G-150,.2,8)],t,'#F6E2D2',26)
     fr.end();f=fr.arr();fr=Frame('#000000');fr.world(cam);snownear(fr.c,cam,1.);fr.end();g=fr.arr();m=(g.max(2)>12).astype(np.uint8)*255;g=lit_(g,[scr(cam,door_poly())]);m3=cv2.merge([m]*3);return cv2.add(cv2.bitwise_and(g,m3),cv2.bitwise_and(f,255-m3))
@@ -237,7 +237,7 @@ def l9(t):
 def l10(t): return l10_(float(np.interp(t,(0,22,28,36,62),(8,38,46,58,106))))
 def l10_(t):
     cam=KF(t,[(0,(1660,330,1.25)),(110,(1640,336,1.32))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);lintfall(c,cam,t,26,sp=.6);nair(c,cam,t);fr.end();nvig(c,.5);f=lit_(fr.arr(),[[(2000,-60),(2000,1140),(-60,1140),(-60,960),(900,-60)]])
-    u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(80,.55),(102,1.,'io'),(200,1.)]);z=1.92+.0012*t
+    u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(62,.55),(84,1.,'lin'),(200,1.)]);z=1.92+.0012*t
     fr=over(f,(960,540,1.),lambda c:HU.ringon(c,950,566+4*sin(t*.07),z,u),'#FDF3E6');c=fr.c;lintfall(c,(960,540,1.),t+300,10,seed=4,sp=.5,col='#FFF0DC');return fr.arr()
 # ------------------------------------------------------------------ 11: twice
 ROT_=[-24.]

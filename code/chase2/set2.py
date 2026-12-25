@@ -28,6 +28,7 @@ def sofa(b,z):
         for y in(-1090,-850):
             for q in((-86,-52),(82,-60),(-70,64),(74,58)): b.line([(X+q[0]*.16,y+q[1]*.16),(X+q[0]*.6,y+q[1]*.45),(X+q[0],y+q[1])],2.6,.5,(.1,.7))
             b.area([(X+15*cos(t),y+14*sin(t)) for t in np.linspace(0,2*pi,10,endpoint=False)],RD,w=2.4)
+    b.area([(160,-660,0),(1530,-660,0),(1530,-250,0),(160,-250,0)],RD,False)                                       # what is between and under the cushions: sofa, not wallpaper
     # the seat: two cushions, both have a hollow, the left one a lot
     for X,w,sag in((176,668,54),(842,640,30)):
         b.area([(X+6,-566),(X+40,-604),(X+w*.28,-596+sag*.5),(X+w*.52,-590+sag),(X+w*.76,-598+sag*.4),(X+w-34,-608),(X+w-4,-570),(X+w+6,-470),(X+w-10,-392),(X+w*.7,-378),(X+w*.3,-374),(X+14,-388),(X-6,-470)],RL);b.area([(X+2,-470),(X+w*.3,-452+sag*.3),(X+w*.7,-452+sag*.3),(X+w+3,-474),(X+w-10,-392),(X+w*.7,-378),(X+w*.3,-374),(X+14,-388)],R,False)
