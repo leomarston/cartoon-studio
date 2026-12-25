@@ -67,6 +67,7 @@ class House:
         if abs(x-cam[0])*cam[2]>1000+1500*q*cam[2]: return
         c.save();c.translate(x,y);c.scale(q,q);c.drawImage(im,x0,y0,SO,skia.Paint(Alphaf=al));c.restore()
     def back(s,c,cam):
+        import dressing as DR
         cx=cam[0];hw=1000/cam[2]+60;z=s.zone(cx);px=lambda X,y:cx+(X-cx)*dk(y);d0=dk(Y0);xa,xb=cx-hw,cx+hw
         # wall
         for i,(a,q) in enumerate(s.zones):
@@ -78,8 +79,11 @@ class House:
                 X=px(k*170,Y0)
                 if X>r: break
                 if k%2==0: c.drawRect(skia.Rect(max(l,X),-900,min(r,X+step),Y0),fillp(q.wall2,.55))
-                for j in range(-5,4): yy=j*150+(75 if k%2 else 0);c.drawPath(topath(cr([(X+step*.5,yy-15),(X+step*.5+9,yy),(X+step*.5,yy+15),(X+step*.5-9,yy)],True,4)),fillp(q.motif,.8))
-            c.drawRect(skia.Rect(l,Y0-96,r,Y0),fillp(q.base));c.drawRect(skia.Rect(l,Y0-96,r,Y0-84),fillp(mix(q.base,'#FFFFFF',.14)));P.stroke(np.array([(l,Y0-97),(r,Y0-97)]),3.,False,col=q.line,a=.85)
+                for j in range(-5,4): yy=j*150+(75 if k%2 else 0);DR.wallpaper(c,q,X,step,yy,k) if yy<560 else None
+                if k%2==0: [c.drawRect(skia.Rect(max(l,X+o),-900,min(r,X+o+2.2),Y0),fillp(q.motif,.55)) for o in(3,step-5) if X+o<r]
+            c.drawRect(skia.Rect(l,Y0-96,r,Y0),fillp(q.base));c.drawRect(skia.Rect(l,Y0-96,r,Y0-84),fillp(mix(q.base,'#FFFFFF',.14)));P.stroke(np.array([(l,Y0-97),(r,Y0-97)]),3.,False,col=q.line,a=.85);c.drawRect(skia.Rect(l,Y0-74,r,Y0-70.5),fillp(q.deep,.5));c.drawRect(skia.Rect(l,Y0-22,r,Y0-19),fillp(q.deep,.45))
+            for y_,a_ in((250,.07),(120,.08),(-40,.10)): c.drawPath(topath(np.array([(l,-900),(r,-900),(r,y_-30),(l,y_+30)])),fillp(q.deep,a_))                     # it gets darker upwards, in steps
+            for k in range(int((cx-hw/d0)/1300)-1,int((cx+hw/d0)/1300)+2): xx=px(k*1300+240*hs(k,8.),Y0);l<xx<r and c.drawRect(skia.Rect(xx,Y0-95,xx+2.4,Y0),fillp(q.deep,.7))
             if i and l>xa: c.drawRect(skia.Rect(l-26,-900,l+26,Y0),fillp(q.deep));P.stroke(np.array([(l-26,-900),(l-26,Y0)]),3.,False,col=q.line);P.stroke(np.array([(l+26,-900),(l+26,Y0)]),3.,False,col=q.line)
         # light on the wall: slanted panes
         for x0,x1 in s.lights:
@@ -91,6 +95,7 @@ class House:
         q0=z;c.drawRect(skia.Rect(xa,Y0,xb,1500),fillp(q0.fl));bw=205.;yb=1500.;k0=int(math.floor((cx-hw/d0)/bw))
         for k in range(k0,k0+int(2*hw/d0/bw)+2):
             q=s.zone(k*bw);A=[(px(k*bw,Y0),Y0),(px((k+1)*bw,Y0),Y0),(px((k+1)*bw,yb),yb),(px(k*bw,yb),yb)];h=hs(k,3.3);c.drawPath(topath(np.array(A)),fillp(q.fl if h<.4 else q.fl2 if h<.72 else q.fl3))
+        for k,X,_ in DR.ONWALL: s.thing(c,cam,k,X,Y0,1.,s.zone(X))
         for x0,x1 in s.lights:                                # light on the floor
             q=s.zone(x0)
             for a,b in((0,.46),(.54,1.)):
@@ -101,8 +106,13 @@ class House:
                 y=Y0+40+hs(k,m,1.7)*640
                 if hs(k,m,9.)<.6: c.drawRect(skia.Rect(px(k*bw,y),y-1.5*dk(y),px((k+1)*bw,y),y+1.8*dk(y)),fillp(q.gap,.85))
                 yy=Y0+60+hs(k,m,4.1)*560;xx=k*bw+bw*(.25+.5*hs(k,m,6.));c.drawPath(ribbon([(px(xx,yy),yy),(px(xx+6,yy+34*dk(yy)),yy+34*dk(yy)),(px(xx,yy+80*dk(yy)),yy+80*dk(yy))],[.5,3.4*dk(yy),.5],3),fillp(q.gap,.45))
+        for k in range(k0,k0+int(2*hw/d0/bw)+3):                # nails, two and two
+            for m in range(3):
+                y=Y0+40+hs(k,m,1.7)*640
+                if hs(k,m,9.)<.6: [c.drawCircle(px(k*bw+o,y),y+q*dk(y),1.9*dk(y)+.5,fillp(z.gap,.8)) for o in(26,bw-26) for q in(-13,13)]
+        DR.rug(c,px,z,cx,hw)
         c.drawRect(skia.Rect(xa,Y0-2,xb,Y0+14),fillp(z.deep,.55));Pen(c,3.4,None,3).stroke(np.array([(xa,Y0),(xb,Y0)]),3.4,False,col=z.line)
-        for k,X,y,sc in s.things:
+        for k,X,y,sc in sorted(s.things+DR.MORE,key=lambda q:q[2]):
             zz=s.zone(X);d=dk(y);x=px(X,y);im,x0,y0=sprite(k,zz);W_=im.width()*sc*d
             if k!='socket' and abs(x-cx)<hw+W_: c.drawPath(topath(cr([(x+x0*sc*d-10,y-6),(x+x0*sc*d+W_*.5,y-16),(x+x0*sc*d+W_+20,y-4),(x+x0*sc*d+W_+90*d,y+20*d),(x+x0*sc*d+W_*.5,y+30*d),(x+x0*sc*d-20,y+14*d)],True,5)),fillp(zz.deep,.62))
             s.thing(c,cam,k,X,y,sc,zz)
