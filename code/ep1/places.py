@@ -29,27 +29,27 @@ def matchbed(c,x,y,s=1.,w=4.5):
     P=Pen(c,w);T=lambda L:R_(L,0,x,y,s);P.shape(T([(-190,-62,0),(170,-70,0),(214,-34,0),(-160,-24,0)]),'#3A2832');P.shape(T([(-186,-58),(-160,-104),(-96,-96),(-40,-112),(40,-104),(110,-116),(176,-90),(206,-40),(120,-30),(-40,-24),(-150,-28)]),'#D9CDD3');P.line(T([(-120,-84),(-96,-70),(-60,-74)]));P.line(T([(60,-92),(84,-78),(110,-84)]))
     P.shape(T([(10,-112),(90,-124),(190,-98),(224,-40),(228,0,0),(60,10),(40,-40)]),'#7E8FA3');[P.line(T([(50+i*44,-112+i*6),(76+i*42,-56),(86+i*42,2)]),w*.7,(.1,.2),'#56657A') for i in range(4)]
     P.shape(T([(-190,-62,0),(-160,-24,0),(-160,44,0),(-190,4,0)]),'#7D5A3B');F=P.shape(T([(-160,-24,0),(214,-34,0),(214,36,0),(-160,46,0)]),'#A97C4C');P.clip(F,lambda:(P.fill(T([(-130,-16,0),(120,-22,0),(120,30,0),(-130,38,0)]),'#8E3E3A'),P.fill(T([(60-6,-6),(20,-14),(-20,10),(0,24),(44,20)]),'#D9A63E')))
-def under(c,t=0,cap=True,things=('comb','key','marble','tooth','domino','stamp','thimble'),lit=1.):
+def under(c,t=0,cap=True,things=('comb','key','marble','tooth','domino','stamp','thimble'),lit=1.,sl=0.,lc=None,fc=None):
     """1920x1080. The wall with the outlines at the back, the fringe with the day behind it on the right"""
-    z=U_;b=Brush(c,z,3.4,1);c.clear(C(z.deep));VX,VY=1120.,470.
+    z=U_;b=Brush(c,z,3.4,1);c.clear(C(z.deep));VX,VY=1120.,470.;lc=lc or z.lit;fc=fc or(('#E3AE66','#C98A55') if lit>.5 else ('#4C5A6E','#3C485A'))   # sl moves the stripes in the course of a day, lc is their colour, fc the day behind the fringe
     c.drawPath(topath(np.array([(300,196),(1330,196),(1330,716),(300,716)])),fillp(z.wall));[c.drawRect(skia.Rect(300+i*86,196,343+i*86,716),fillp(z.wall2,.8)) for i in range(12)]
     c.drawPath(topath(np.array([(-10,-60),(300,196),(300,716),(-10,1000)])),fillp(z.dark))
     # light through the fringe: slanted stripes over the wall
     c.save();c.clipRect(skia.Rect(300,196,1330,716))
-    for i in range(9): x=560+i*92+7*sin(i*2.);w_=26+14*hs(i,2);c.drawPath(topath(np.array([(x+190,196),(x+190+w_,196),(x+w_-60,716),(x-60,716)])),fillp(z.lit,.40*lit))
+    for i in range(9): x=560+i*92+7*sin(i*2.);w_=26+14*hs(i,2);c.drawPath(topath(np.array([(x+190+sl*1.5,196),(x+190+w_+sl*1.5,196),(x+w_-60+sl*.6,716),(x-60+sl*.6,716)])),fillp(lc,.40*lit))
     c.restore();b.area(cor([(300,650),(1330,650),(1330,716),(300,716)]),z.base,False);b.line([(300,650),(1330,650)],3.,.8,(0,0))
     # floor
     F=topath(np.array([(300,716),(1330,716),(2300,1120),(-600,1120)]));c.save();c.clipPath(F,doAntiAlias=True);c.drawRect(skia.Rect(-10,700,1930,1090),fillp(z.fl))
     for i in range(-9,13):
         x0,x1=VX+(i*96-120),VX+(i*96-120)*2.65;c.drawPath(topath(np.array([(x0,716),(x0+96,716),(x1+254,1100),(x1,1100)])),fillp((z.fl,z.fl2,z.fl3)[i%3]));Pen(c,3.).stroke(np.array([(x0,716),(x1,1100)]),3.4,False,(0,0),col=z.gap)
-    for i in range(10): x=700+i*140;w_=48+30*hs(i,2);c.drawPath(topath(np.array([(x+210,716),(x+210+w_*.7,716),(x-560+w_*2.2,1100),(x-560,1100)])),fillp(z.lit,.62*lit))
+    for i in range(10): x=700+i*140;w_=48+30*hs(i,2);c.drawPath(topath(np.array([(x+210+sl*.6,716),(x+210+w_*.7+sl*.6,716),(x-560+w_*2.2-sl*.9,1100),(x-560-sl*.9,1100)])),fillp(lc,.62*lit))
     c.restore();b.line([(300,716),(1330,716)],4.,.9,(0,0));b.line([(300,196),(300,716)],3.4,.8,(0,0));b.line([(300,716),(-10,1000)],3.4,.8,(0,0))
     # sofa from below: cloth, slats, one tired spring
     c.drawPath(topath(np.array([(-10,-60),(1930,-60),(1930,40),(1330,196),(300,196)])),fillp('#3B2029'))
     for i in range(5): y0=196-i*i*13-i*16;y1=y0-16-i*7;xl=300-(196-y0)*1.30;xr=1330+(196-y0)*3.6;b.area(cor([(xl,y0),(xr,y0),(xr+30,y1),(xl-12,y1)]),'#6B4433' if i%2==0 else '#5E3B2E')
     P=Pen(c,5.);X=[(520+44*sin(q*2*pi)+q*5,34+q*34) for q in np.linspace(0,4.6,60)];P.stroke(cr(X,False,3),12.,False);P.stroke(cr(X,False,3),6.,False,col='#8F8A7E')
     # the fringe: day behind, dark tassels in front
-    c.drawPath(topath(np.array([(1330,196),(1930,-10),(1930,1120),(1330,716)])),fillp('#E3AE66' if lit>.5 else '#4C5A6E'));c.drawPath(topath(np.array([(1330,610),(1930,860),(1930,1120),(1330,716)])),fillp('#C98A55' if lit>.5 else '#3C485A'))
+    c.drawPath(topath(np.array([(1330,196),(1930,-10),(1930,1120),(1330,716)])),fillp(fc[0]));c.drawPath(topath(np.array([(1330,610),(1930,860),(1930,1120),(1330,716)])),fillp(fc[1]))
     for i in range(9):
         u=(i/9.)**1.25;v=((i+.80)/9.)**1.25;f=lambda q:1330+600*q;yt=lambda q:196-206*q;yb=lambda q:640+300*q;sw=8*sin(t*.06+i*.7)*(.4+u);b.area([(f(u),yt(u),0),(f(v),yt(v),0),(f(v)+sw,yb(v)-90-40*v),(f((u+v)/2)+sw*1.4,yb((u+v)/2),0),(f(u)+4+sw,yb(u)-90-40*u)],('#7A3A34','#6A302D')[i%2])
     b.area([(1330,176,0),(1930,-40,0),(1930,74,0),(1330,232,0)],'#5A2829')
