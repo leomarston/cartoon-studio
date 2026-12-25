@@ -68,7 +68,7 @@ def snowfloor(c,cam,k=1.,near=True):
         w=x1-x0;ye=1260.;of=60+360*(ye-Y0-40)/(970.-Y0);f=lambda X,y:cam[0]+(X-cam[0])*dk(y);[c.drawPath(topath(np.array([(f(x0+w*p-60,Y0+40),Y0+40),(f(x0+w*q-60,Y0+40),Y0+40),(f(x0+w*q-of,ye),ye),(f(x0+w*p-of,ye),ye)])),skia.Paint(AntiAlias=True,Color=C('#E9F1FA',.42*a))) for p,q in((0,.46),(.54,1.))]
     c.restore()
 def snownear(c,cam,k=1.):
-    if k>0: y=1062+(1-k)*340/cam[2]*.6;drift(c,cam,y,78,5.2,'#847A97','#A096B0',1.);hairs(c,cam,y+14,8.,'#6A607E',60);hairs(c,cam,y+24,18.,'#A89EB8',40)
+    if k>0: y=1062+(1-k)*(340 if k>=1 else 560)/cam[2]*.6;drift(c,cam,y,78,5.2,'#847A97','#A096B0',1.);hairs(c,cam,y+14,8.,'#6A607E',60);hairs(c,cam,y+24,18.,'#A89EB8',40)
 def lintfall(c,cam,t,n=120,seed=0,k=1.,sp=1.,col='#E4DEEA'):
     hw,hh=960/cam[2]+60,540/cam[2]+60
     for i in range(int(n*k)):
