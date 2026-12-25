@@ -6,7 +6,7 @@ S0=1.18
 def snore(t): u=(t%64)/64.;return ez('io',u/.45) if u<.45 else 1-ez('io',(u-.45)/.42) if u<.87 else 0.
 def wind(t): return -cos(2*pi*((t%64)/64.-.225))*-1                    # +1 = he breathes in, -1 = out
 def sleeper(c,t,w=LW,j=None,**k):
-    a=snore(t);out=(t%64)/64.>.45;fl=.05*sin(t*2.7) if out and (t%64)/64.<.85 else 0;q=dict(hx=150,hy=-78-10*a,hr=.06-.05*a,jaw=(.16+.46*a if j is None else j)+fl,lid=(1.,1.),lida=(0,0),bag=.55+.55*a,bagsway=.05*sin(t*.1),pole=.12-.10*a,sy=1+.03*a,sx=1-.02*a,look=(0,0),roll=t*.002);q.update(k);vrm(c,MX0,t=t,w=w,**q)
+    a=snore(t);out=(t%64)/64.>.45;fl=.05*sin(t*2.7) if out and (t%64)/64.<.85 else 0;q=dict(hx=150,hy=-78-10*a,hr=.06-.05*a,jaw=(.16+.46*a if j is None else j)+fl,lid=(1.,1.),lida=(0,0),bag=.55+.55*a,bagsway=.05*sin(t*.1),pole=.12-.10*a,sy=1+.03*a,sx=1-.02*a,look=(0,0),roll=t*.002,inside=(('btn',.72,.62,38),));q.update(k);vrm(c,MX0,t=t,w=w,**q)
 def zz(c,t):
     """what a snore looks like without letters: a small ring of dust that leaves the nose"""
     for k in range(3):
@@ -27,6 +27,12 @@ PLK=1420.
 def plank(c,cam):
     """the one that talks"""
     f=lambda X,y:cam[0]+(X-cam[0])*dk(y);X0=PLK-60;L=[(f(X0,770),770),(f(X0+170,770),770),(f(X0+170,1090),1090),(f(X0,1090),1090)];c.drawPath(topath(np.array(L)),fillp('#5E5767'));P=Pen(c,3.6);P.stroke(np.array(L),3.4,True,col=NIGHT.line);[c.drawCircle(f(X0+q,y),y,5*dk(y),fillp(NIGHT.line)) for q in(26,144) for y in(792,1060)]
+def tl(M):
+    """another clock: M=(new frame, old frame)"""
+    a,b=[q for q,_ in M],[r for _,r in M]
+    def deco(f): return lambda t:f(int(round(float(np.interp(t,a,b)))))
+    return deco
+@tl(((0,0),(28,36),(42,56),(54,72),(88,112)))
 def f1(t):
     cam=KF(t,[(0,(1010,610,.80)),(110,(980,620,.86))]);fr,c=nbegin(cam);plank(c,cam);X=KF(t,[(0,2130.),(36,1580.,'lin'),(60,1580.),(74,1236.,'lin'),(200,1236.)])
     b=dict(mouth='flat',look=(.7,.1),eye=(bl(t,46),)*2,earN=(-.5,.4,1.),earF=(.35,.3,1.),hN=(-86,-60,'rest',.3),hF=(70,-150,'fist',.2),eN=.8,eF=-.8,lean=-.02);up=0.
@@ -41,6 +47,7 @@ def f1(t):
     zz(c,t);flakes(c,[(10+i*14,X+90,GY-120,.7,8) for i in range(6)] if 0 else [(8,1990,850,.6,9),(28,1690,840,.6,9),(66,1400,700,.8,10),(80,1300,820,.7,9)],t)
     return nend(fr,cam,t)
 BX_=1100.
+@tl(((0,0),(44,61),(45,62),(94,118)))
 def f2(t):
     """his breath: in, out. and a thread that is longer than one thinks"""
     cam=cuts(t,[(0,(960,770,1.45),(970,770,1.52)),(62,(1080,800,2.1),(1080,798,2.2))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);v=wind(t);X=BX_-34*v*(t<62);g=lambda k:.55*v*(1 if t<62 else .4)*k
@@ -68,6 +75,11 @@ def cast(t,t0,X,s=1.15):
     """the hook flies from his hand into the mouth"""
     a=wx(X,s,(60,-250));m=mouthp(t,0);u=min(1,max(0,(t-t0)/8.));return a[0]+(m[0]-a[0])*u,a[1]+(m[1]-a[1])*u-120*4*u*(1-u)*.5
 def f3(t):
+    """throws; sits and taps his foot, seen from between the teeth; and pulls"""
+    if t<28: return f3_(t*33/27.)
+    if t<54: from angles import waiting;return waiting(t-28)
+    return f3_(58+(t-54)*57/46.)
+def f3_(t):
     X=1190.;cam=cuts(t,[(0,(960,760,1.40),(966,762,1.46)),(34,(1120,800,2.0),(1120,798,2.1)),(58,(1000,760,1.42),(1004,758,1.46))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);T=[14,58,80];b=angler(t);tug=0;m=mouthp(t,0);hk=None;tt=t+20
     if t<T[0]: a=t*.75;b.update(hF=(70+20*sin(a),-190,'fist',.0),eF=.5,look=(.5,-.7),earN=(-.5+.2*sin(a),.4,1.),earF=(.3+.2*sin(a),.4,1.));h=wx(X,1.15,b['hF'][:2]);hk=(h[0]+70*cos(-a*1.3),h[1]-30+26*sin(-a*1.3))
     elif t<T[0]+8: b.update(hF=(150,-150,'open',-.1),eF=.4,lean=.12);hk=cast(t,T[0],X)
@@ -94,7 +106,7 @@ def f4in(t):
         elif t>=17: p=ez('io',(t-17)/8.);k=t*.9;b.update(hF=(110-40*p+18*sin(k),-90,'fist',.1),hN=(40-60*p-18*sin(k),-84,'fist',-.2),lean=-.24*p,bend=-.12*p,earN=(.25*p,.4,1.05),earF=(.3+.4*p,.4,1.05))
         else: b.update(look=(.85,.2),eye=(1.08,1.08))
         c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#9AA4C8','#05060E')));shadow(c,FX_,FY_+2,90,10,'#0C0B14',.4);fluff(c,FX_,FY_,S_,w,-1,seed=1,**{**dict(btn=0,hide='ck'),**b});c.restore();h=(FX_-b['hF'][0]*S_,FY_+b['hF'][1]*S_);line_(c,[h,((h[0]+hx)/2,(h[1]+hy)/2+(70 if t<17 else 0)),(hx,hy-26)],4.)
-    behindteeth(c,t,0,1.02+.05*sin(t*.1),(0.,0.),out)
+    behindteeth(c,t,0,1.02+.05*sin(t*.1),(0.,0.),out);tongueduck(c)
     sp=1.55 if t<22 else 1.55-.5*(t-22)/8.;q=(600.,ty(600)-26.) if not got else (hx-12,hy+26+3*sin(t*2.));shad=ty(min(1000,q[0]));got and t>=22 or c.drawPath(topath(cr(ellp(q[0],shad+16,150,14),True)),fillp('#5E1826',.6));specs(c,q[0],q[1],-.10 if not got else .12*sin(t*1.3)+(.5*(t-22)/8. if t>=22 else 0),sp,w,.30);line_(c,[(hx+4,hy-26),(hx+120,hy-26-60*(t<17)-(26 if t>=17 else 0))],4.);hook(c,hx,hy,.2,1.5,w)
     if 22<=t: [dash(c,hx-160-60*i,hy+60+26*i,hx-60-40*i,hy+30+18*i,8,'#D9C6CE',.5) for i in range(3)]
     vigh(c,.72);return fr.arr()
@@ -107,6 +119,7 @@ def f4(t):
     elif t<28: p=ez('io',(t-16)/12.);k=t*.9;hk=(m[0]+20,m[1]);b.update(eye=(1.1,1.1),earN=(.25*p,.4,1.05),earF=(.3+.4*p,.4,1.05),lean=-.24*p,bend=-.12*p,mouth='grit',hF=(110-40*p+18*sin(k),-90,'fist',.1),hN=(40-60*p-18*sin(k),-84,'fist',-.2),fF=(76*p+44*(1-p),-4,-.35*p),fN=(-26,0,0.))
     else: hk=None
     on=36<=t<70
+    if 26<=t<88: b['turn']=1.
     if t>=28: b.update(hF=(116,-40,'rest',-.1),hN=(-98,-36,'rest',.2),over='',sy=1.,look=(.3,-.8) if t<36 else (0,0),mouth='flat',eye=(1.,1.))
     if on: b.update(es=1.34,eye=(1.12,1.12) if t not in(50,51,52) else (.05,.05),pup=1.3,look=KF(t,[(36,(0,0)),(54,(0,0)),(58,(.7,0.),'io'),(64,(-.7,0.),'io'),(70,(0,0),'io')]),mouth='o' if t<44 else 'smile',m=.4,earN=(-.6,.8,1.),earF=(.5,.8,1.),bend=.03)
     if t>=70: b.update(look=KF(t,[(70,(0,0)),(76,(-.7,.7),'io'),(90,(-.85,.6)),(94,(.8,.0),'io')]),hN=KF(t,[(70,(-50,-150)),(80,(-120,-60),'io'),(88,(-176,-16),'io'),(93,(-150,-20)),(99,(-88,-38),'io')])+('fist' if t<88 else 'open',.1),eN=.7,lid=(.15,.15) if t>=92 else (0,0),mouth='flat')
@@ -122,6 +135,11 @@ def tongue_(c,A,B,w,k=0.):
     n=9;P=Pen(c,w);Q=[(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u+k*34*sin(u*pi*2)+(1-k)*20*sin(u*pi)) for u in np.linspace(0,1,n)];P.tube(Q,[86,80,72,66,62,60,62,58,34],'#A5323F',ends=(False,True));X=cr(Q,False,6);d=np.gradient(X,axis=0);l=np.hypot(d[:,0],d[:,1])+1e-9
     for i in range(3,len(X)-6,6): nx,ny=d[i][1]/l[i],-d[i][0]/l[i];P.stroke(cr([(X[i][0]+nx*24,X[i][1]+ny*24),(X[i][0]+d[i][0]/l[i]*10,X[i][1]+d[i][1]/l[i]*10),(X[i][0]-nx*24,X[i][1]-ny*24)],False),4.,False,(.1,.1),col='#D9C49A')
 def f5(t):
+    """third try. And then a lamp goes on"""
+    if t<72: return f5_(t)
+    if t<136: from angles import lampclose;return lampclose(t-72)
+    return f5_(88+(t-136)*35/34.)
+def f5_(t):
     """third try: something big, and it is still attached"""
     X=1190.;cam=cuts(t,[(0,(1000,770,1.40),(1004,768,1.50)),(74,(1010,790,1.75),(1014,790,1.80))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);m=mouthp(t,0);b=angler(t,sx=.60);hk=None;tt=t+20;X2=X;up=0.
     if t<8: hk=cast(t,0,X);b.update(hF=(150,-150,'open',-.1),eF=.4,lean=.12)
@@ -144,6 +162,11 @@ def f5(t):
         elif 92<=t<104: hook(c,1120,GY-10,1.5,1.1,w)
     return nend(fr,cam,t)
 def f6(t):
+    if t<26: return f6_(t*37/26.)
+    if t<72: from angles import together;return together(t-26)
+    if t<116: return f6_(66+(t-72)*57/44.)
+    return f6_(124+(t-116)*22/16.)
+def f6_(t):
     """nobody else is going to do it"""
     X=KF(t,[(0,1010.),(128,1010.),(136,960.,'io'),(200,960.)]);cam=cuts(t,[(0,(1000,790,1.72),(1000,788,1.80)),(38,(1500,560,.62),(1490,560,.64)),(66,(1040,760,2.35),(1036,760,2.55)),(124,(930,800,1.95),(925,800,2.0))]);w=LW*min(1.,1.95/cam[2])*(1.5 if 38<=t<66 else 1.);fr,c=nbegin(cam);tt=t+4;v=wind(tt)*.35
     b=dict(sx=.56,mouth='flat',look=(.8,.0),eye=(bl(t,14,112),)*2,earN=(-.55+v,1.15,.96),earF=(.30+v,.35,1.),hN=(-76,-40,'rest',.2),hF=(90,-42,'rest',-.1),eN=.8,eF=-.8,sy=1+.012*sin(t*.12))
@@ -158,6 +181,7 @@ def f6(t):
 def front_(c,part,w,**k):
     """only the hood with its teeth, or only the lower lip with its teeth: they stand in front of him"""
     from vrumm2 import VB,HEADS;p={**VB,'lid':(1.,1.),'lida':(0,0),**k,'front':part};c.save();c.translate(MX0,905);c.scale(S0,S0);HEADS['34'](Pen(c,w/S0,None,1),p,p['hx'],p['hy'],p['hr']);c.restore()
+@tl(((0,0),(62,76)))
 def f7(t):
     """he goes in"""
     from vrumm2 import rot
@@ -185,8 +209,12 @@ def f7(t):
             if t<67: c.save();c.clipRect(skia.Rect(tx-90,tY-40,tx+80,tY+90));c.translate(tx+4,tY+30+sl);c.scale(1.02,1.02);[P.shape([(-30,-13+q*13-2*q,0),(-26,-18+q*13),(4,-20+q*13),(17,-13+q*13),(4,-5+q*13),(-26,-6+q*13)],FU) for q in range(3-int(t>=62)-int(t>=64))];c.restore()
     return nend(fr,cam,t)
 def f8(t):
+    """the fence shuts. In the dark there are two eyes. Then not even those"""
+    u=t if t<57 else 57 if t<78 else 57+(t-78)*23/16.;f=f8_(u,t)
+    return f
+def f8_(t,T):
     """from inside: the night is a gap between two rows of teeth, and it closes"""
-    fr=Frame('#000000');c=fr.c;op=KF(t,[(0,1.05),(10,1.12),(50,1.0),(55,.0,'in'),(57,.10,'out'),(60,.0)]);sh=16*max(0,1-(t-55)/7.) if t>=55 else 0;c.save();z=1.10+.0009*t;c.translate(960,540);c.scale(z,z);c.translate(-900,-570);behindteeth(c,t,sh,op,(KF(t,[(0,1100.),(62,960.),(72,860.),(80,300.)]),KF(t,[(60,0.),(68,110.,'io'),(76,120.),(82,60.)])));X=KF(t,[(0,1010.),(14,1010.),(24,860.,'lin'),(34,760.,'lin'),(64,760.),(72,700.,'io'),(80,-200.,'in')])
+    fr=Frame('#000000');c=fr.c;op=KF(t,[(0,1.05),(10,1.12),(50,1.0),(55,.0,'in'),(57,.10,'out'),(60,.0)]);sh=16*max(0,1-(t-55)/7.) if t>=55 else 0;c.save();z=1.10+.0009*t;c.translate(960,540);c.scale(z,z);c.translate(-900,-570);behindteeth(c,t,sh,op,(KF(t,[(0,1100.),(62,960.),(72,860.),(80,300.)]),KF(t,[(60,0.),(68,110.,'io'),(76,120.),(82,60.)])));tongueduck(c);X=KF(t,[(0,1010.),(14,1010.),(24,860.,'lin'),(34,760.,'lin'),(64,760.),(72,700.,'io'),(80,-200.,'in')])
     s=1.28;a=t*.65;walk_=14<=t<34;d=KF(t,[(0,1.),(30,.35),(55,.35),(58,.8)])
     b=dict(sx=.58,btn=0,hide='c',thread=t*.1,mouth='flat',look=(.85,-.2),eye=(1.12,1.12) if t not in(40,41) else (.05,.05),earN=(-.35,.3,1.),earF=(.25,.3,1.),hN=(-88,-50,'open',.2),hF=(112,-58,'open',-.1),eN=.8,eF=-.8);fl_=-1
     if walk_: b.update(fN=(-20+36*cos(a),-3-30*max(0,sin(a)),0.),fF=(40-36*cos(a),-3-30*max(0,-sin(a)),0.),up=5*abs(sin(a)))
@@ -196,7 +224,12 @@ def f8(t):
     lift=KF(t,[(62,0.),(70,70.,'io'),(80,30.)]) if t>=62 else 0
     with nlayerw(c):
         shadow(c,X-20,ty(max(0,X))+32,110,14,'#12060C',.5);c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#%02X%02X%02X'%(int(255-150*d),int(255-150*d),int(255-120*d)),'#04060E')));fluff(c,X,ty(max(0,X))+30-(lift*.4 if t<74 else 0),s,5.6,fl_,seed=1,**b);c.restore()
-    c.restore();vigh(c,.75);t<3 and c.drawColor(C('#0A0912',.0));return fr.arr()
+    if T>=56:
+        c.drawColor(C('#07040A',KF(T,[(56,0.),(58,.93),(78,.93),(86,.80)])))                              # dark
+        ex,ey=X-38*s,ty(max(0,X))+30-(lift*.4 if t<74 else 0)-150*s;lx=KF(T,[(58,-.8),(62,-.8),(65,.8,'io'),(69,.8),(72,0.,'io'),(76,0.),(79,.8,'io')]);o=0. if T<59 or 66<=T<=67 else 1. if T<72 else 1.25;P=Pen(c,3.)
+        if t<74 and o>0: [(c.drawPath(topath(cr(ellp(ex+q*r_,ey,(26 if q<0 else 21)*s*.95,(36 if q<0 else 31)*s*o,18),True)),fillp('#DCE2F2')),c.drawPath(topath(cr(ellp(ex+q*r_+lx*9*s,ey+(4 if T<72 else -6)*s,9*s,13*s,14),True)),fillp('#07040A'))) for q,r_ in((-1,28*s),(1,24*s))]
+    c.restore();vigh(c,.75);return fr.arr()
+@tl(((0,0),(36,38),(37,44),(62,84)))
 def f9(t):
     """gone. and the night goes on"""
     cam=cuts(t,[(0,(820,760,1.35),(816,756,1.40)),(40,(820,640,1.02),(800,630,.96))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);tt=t+64
@@ -205,4 +238,4 @@ def f9(t):
         if t<40: sleeper(c,30,w,hy=-96,hr=.0+.03*sin(t*.9)*(t<16),jaw=KF(t,[(0,.02),(4,.16),(7,.02),(11,.14),(14,.02),(18,.05),(40,.05)]),bulge=1-(t-10)/18. if 10<=t<28 else None,bag=KF(t,[(0,.70),(26,.70),(30,.95,'back'),(36,.80)]))
         else: sleeper(c,tt,w)
     flakes(c,[(-4,880,740,.45,10),(6,930,700,.30,12)],t,life=150);t>=40 and zz(c,tt);return nend(fr,cam,t)
-SHOTS=[('f1',112),('f2',118),('f3',116),('f4',102),('f5',124),('f6',146),('f7',76),('f8',82),('f9',118)]
+SHOTS=[('f1',88),('f2',94),('f3',100),('f4',102),('f5',170),('f6',132),('f7',62),('f8',94),('f9',62)]
