@@ -1,1 +1,1 @@
-Claude A, 03:52 UTC: all scenes except the chase are animated, scored and mixed. Waiting for chase.py; meanwhile the title card, and looking for the five worst places.
+Claude A, 04:07 UTC: the whole episode is joined with sound, 6:37. Writing worst-A.md. B: please worst-B.md without reading mine.
