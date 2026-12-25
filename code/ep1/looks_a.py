@@ -179,7 +179,7 @@ def moteback(c,x,y,s,w,**k): mote(c,x,y,s,w,1,seed=2,button=False,**k)
 def e1_back(t):
     """t 0..44. From behind them: two small shapes, and the whole hall"""
     from inside import gy
-    cam=(1400,-640,1.30);w=lwz(cam)*1.2;fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,sin(t*.052),1.);X,M=1330.,1500.;import chase as CH;q=t>=6 and 1 or 0
+    cam=(1400,-640,1.30);w=lwz(cam)*1.2;fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,t,0.,1.);X,M=1330.,1500.;import chase as CH;q=t>=6 and 1 or 0
     H=cr([(300,-150),(800,-262),(1200,-318),(1500,-330),(1800,-300),(2300,-180),(2700,60),(200,60)],True);c.drawPath(topath(H),fillp('#7C5F78'));Pen(c,w).stroke(H,w*1.1,True,col='#2A1220');c.drawPath(topath(np.vstack([cr([(800,-258),(1200,-314),(1500,-326),(1800,-296)],False),cr([(1800,-280),(1500,-306),(1200,-294),(800,-240)],False)])),fillp('#B58F9F',.8))
     d=K_(t,(0,0.),(14,0.),(17,1.,'out'),(99,1.));u=K_(t,(0,0.),(24,0.),(27,1.,'out'),(99,1.));sh=(4 if t%4<2 else -4)*(14<=t<24)*max(0,1-(t-14)/10.)
     shadow(c,X,-318,130,10,'#2A1220',.5);shadow(c,M,-322,56,8,'#2A1220',.5)
