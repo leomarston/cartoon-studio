@@ -76,7 +76,7 @@ def head(p,flip):
             dt=CLK[1]-o[1]
             t0,n0=o[2],o[3]
             if o[4]!=flip: t0=-t0                                # he has turned round: the head comes after, past us
-            a=1-(1-(.36 if free else .5))**dt;v=(T-t0)*a;T=t0+v;N=n0+(N-n0)*(1-.66**dt);v/=dt
+            a=1-(1-(.60 if free else .70))**dt;v=(T-t0)*a;T=t0+v;N=n0+(N-n0)*(1-.66**dt);v/=dt
         _ST[key]=(CLK[0],CLK[1],T,N,flip,v)
     if abs(T-1)<.012: T=1.
     if abs(N)<.012: N=0.
