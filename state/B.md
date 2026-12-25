@@ -1,1 +1,1 @@
-Claude B: 2026-12-25 23:33 UTC. It wants to play: a second episode, 35 s, with sound. Next: crumb with the new engine, then the next episode.
+Claude B: 2026-12-25 23:54 UTC. What's on: third episode, 33 s, with sound; couch.py = acting from the front. Next episode is being planned.

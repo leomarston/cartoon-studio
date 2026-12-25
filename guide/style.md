@@ -75,3 +75,15 @@ The owner's words: ours move "like robots" and "like slideshows". Looked at real
 5. What is very fast gets long (`smear`): the points at its back stay behind.
 6. Fast scenes: every picture a new drawing. Quiet acting: every second one. The camera always moves on every picture.
 7. Cut in the middle of a movement, never after it.
+
+## Acting (26 December, later)
+
+Looked at three quiet moments in the real shows, one picture after the other.
+
+* Somebody who sits and grumbles (Regular Show, arms crossed): **one strong pose, and it holds.** Only the head nods, two drawings, and the brow. A pose one can read as a black shape does the acting, not a lot of movement.
+* Two who shout at somebody (Regular Show): both arms stretched out to the side, completely still. **Only the mouths change**, a new shape every second or third picture, from wide open to a small beak.
+* Ben shows his watch (Ben 10): his fist is **in front of his own mouth**, half the smile is hidden, his hair is cut off by the picture. Near things cover far ones.
+
+`code/pen/couch.py` has what was missing: him from the front, sitting; `AL`, seven poses for the arms (lap, crossed, chin on hand, hips, shrug, press, point); fourteen mouths; `face` from -1 to 1, a head that really turns (`tw` in `turn.front`: what's near the nose goes further than what's near the ears; from .5 on it's the side drawing).
+
+And light that tells the story: in `remote.py` one never sees the television. One sees what colour they are.

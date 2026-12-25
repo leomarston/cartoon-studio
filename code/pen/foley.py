@@ -8,10 +8,14 @@ class Mix:
         if n not in s.c:
             r=subprocess.run(['ffmpeg','-v','error','-i',s.D+n+'.mp3','-ac','1','-ar',str(SR),'-af','highpass=f=45','-f','f32le','-'],capture_output=True,check=True).stdout;x=np.frombuffer(r,np.float32).astype(np.float64);e=np.sqrt(np.convolve(x*x,np.ones(2400)/2400,'same'));s.c[n]=x/(e.max()+1e-9)*.2
         return s.c[n]
-    def p(s,n,f,db=0.,rate=1.,pan=0.,cut=None,frm=0.,fade=.02,env=None,bed=False,fin=0.):
+    def small(s,x):
+        """through a very small loudspeaker"""
+        X=np.fft.rfft(x);h=np.fft.rfftfreq(len(x),1/SR);return np.fft.irfft(X/((1+(420./np.maximum(h,1.))**4)*(1+(h/3400.)**6)),len(x))*1.5
+    def p(s,n,f,db=0.,rate=1.,pan=0.,cut=None,frm=0.,fade=.02,env=None,bed=False,fin=0.,tv=False):
         """n starts at picture f. rate: faster and higher. cut: how long, in pictures. env: (gain at its start, at its end)"""
         x=s.rd(n)[int(frm*SR):]
         if rate!=1.: x=np.interp(np.arange(0,len(x)-1,rate),np.arange(len(x)),x)
+        if tv: x=s.small(x)
         if cut: x=x[:int(cut/FPS*SR)]
         x=x.copy();k=min(len(x)//2,int(fade*SR));x[-k:]*=np.linspace(1,0,k)
         if fin: k=min(len(x)//2,int(fin*SR));x[:k]*=np.linspace(0,1,k)
