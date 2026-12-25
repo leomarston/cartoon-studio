@@ -133,17 +133,24 @@ def walkp(k,face=1):
     """three drawings for one step: reach, down, over"""
     return (dict(fN=(-70,-6,.35),fF=(86,-20,-.35),sy=1.02,lean=.10,earN=(-.75,.2,1.),earF=(.1,.2,1.)),dict(fN=(-60,-14,.6),fF=(62,0,0.),sy=.90,sx=1.05,lean=.06,earN=(-.4,.7,1.),earF=(.5,.7,1.)),dict(fN=(20,-34,.2),fF=(20,0,0.),sy=1.06,sx=.96,lean=.04,earN=(-.6,.3,1.),earF=(.3,.3,1.)))[k%3]
 def n7(v):
-    """v 0..76. On to the next thing. Past it. Gone. Back, on tiptoe, backwards"""
-    cam=(1060,590,1.56);fr,c,w=farden(cam);corkw(c,CKX,CKY-10,-.56,1.05,w);sw=step(v,[(0,.12),(2,-.08),(4,.04),(6,0.),(20,.34),(22,-.26),(24,.18),(26,-.10),(28,.05),(30,0.),(58,.0)])
-    hangmo(c,NX,NY,1.24,w,sw);v<6 and hits(c,NX+4,NY+88,66,(96,104,110)[v//2],(-2.6,-1.9,-1.2,-.5,.2,2.9),6);s=1.15
+    """v 0..76. From the floor, near the wall. A hill goes past, content, dusting its hands off. When it has gone, one eye opens up there. And shuts. The hill comes back, on tiptoe, backwards"""
+    fr=Frame('#4A3440');c=fr.c;VP=(1010.,-1500.);w=8.5
+    for i in range(-6,12): x0=-200+i*230;c.drawPath(topath(np.array([(VP[0]+(x0-VP[0])*.62,-20),(VP[0]+(x0+115-VP[0])*.62,-20),(x0+115,900),(x0,900)])),fillp('#412D39'))
+    [c.drawPath(topath(np.array([(620+i*430,-20),(760+i*430,-20),(420+i*560,900),(210+i*560,900)])),fillp('#C98A55',.40)) for i in range(-1,4)]
+    P=Pen(c,7.);P.shape([(-40,770,0),(1960,770,0),(1960,890,0),(-40,890,0)],'#3A2832');c.drawRect(skia.Rect(-10,886,1930,1090),fillp('#5C4146'));[P.line([(960+(k-5)*200,890),(960+(k-5)*420,1090)],6.,(0,0),'#2B1B22') for k in range(11)];[c.drawPath(topath(np.array([(260+i*430,890),(380+i*430,890),(150+i*620,1090),(-30+i*620,1090)])),fillp('#C98A55',.5)) for i in range(4)]
+    thing(c,'tooth',1370,44,.06,2.6,7.);thing(c,'domino',1700,60,-.05,2.6,7.);thing(c,'stamp',860,34,.05,2.5,7.);thing(c,'thimble',330,300,.02,2.7,7.);corkw(c,900,292,-.56,2.35,6.)
+    sw=step(v,[(0,.12),(2,-.08),(4,.04),(6,0.),(18,.40),(20,-.30),(22,.22),(24,-.12),(26,.06),(28,0.),(58,.0)]);mx,my=1210.,236.
+    c.save();c.translate(mx,my);c.scale(1.,.90);c.translate(-mx,-my);hangmo(c,mx,my,2.9,7.,sw,**step(v,[(0,{}),(36,dict(eye=(.55,.05),look=(.9,.2))),(39,dict(eye=(1.,1.),look=(.95,.3))),(42,dict(eye=(1.2,1.2),look=(-.2,.9),fN=(-22,-2),fF=(24,-4))),(46,dict(eye=(.05,.05)))]));c.restore();v<6 and hits(c,mx+4,my+230,170,(230,250,264)[v//2],(-2.6,-1.9,-1.2,-.5,.2,2.9),10)
+    S=4.3;Y=1075.
     if v<36:                                                     # content, dusts his hands off, goes
-        n=v//3;X=640+64*n;b=dict(mouth='smile',m=.8,look=(.6,-.1),eye=(1.,1.) if 9<=v<30 else (.05,.05));b.update(walkp(n));z=(v//3)%2;b.update(hN=(112,-50-16*z,'flat',-.5),hF=(132,-66+18*z,'flat',2.2),eN=.5,eF=-.4)
-        X<1720 and fl(c,X,FYM,s,1,w,**b)
+        n=v//3;X=-420+290*n;b=dict(mouth='smile',m=.8,look=(.6,-.1),eye=(1.,1.) if 9<=v<30 else (.05,.05));b.update(walkp(n));z=(v//3)%2;b.update(hN=(112,-50-16*z,'flat',-.5),hF=(132,-66+18*z,'flat',2.2),eN=.5,eF=-.4)
+        X<2700 and (c.drawPath(ellpth(X,Y+4,480,40),fillp('#1E0F14',.5)),fl(c,X,Y,S,1,w,sh=False,**b))
     elif v>=46:
-        q=[(46,1640.,0),(50,1560.,1),(54,1480.,0)];i=sum(v>=a for a,*_ in q)-1;X=q[i][1];up_=q[i][2]
-        if v<58: b=dict(turn=-.75,mouth='flat',look=(-.9,-.3),eye=(1.15,1.15),lean=-.12,fN=(-86,-26,-.5) if v%4<2 else (-86,-2,.2),fF=(30,0,0.),hN=(-120,-120,'open',.1),hF=(110,-120,'open',-.1),earN=(-.3,.0,1.1),earF=(.2,.0,1.1),eN=.3,eF=-.3);fl(c,X,FYM,s,1,w,**b)
-        else: b=dict(mouth='flat',look=(.75,-.95) if v<66 else (.75,-.9),eye=(1.2,1.2) if v not in(64,65) else (.05,.05),hN=(-90,-50,'rest',.2),hF=(104,-40,'rest',-.1),earN=(-.5,.3,1.),earF=(.35,.3,1.),lean=.05);b.update(step(v-58,[(0,dict(sy=.90,sx=1.06)),(2,dict(sy=1.04,sx=.97)),(4,{}),(10,dict(hF=(70,-176,'point',2.6),eF=-.6,over='F'))]));fl(c,1400,FYM,s,-1,w,**b)
-    return denout(fr)
+        q=[(46,2330.),(50,2060.),(54,1850.),(58,1790.)];X=[x for a,x in q if v>=a][-1]
+        if v<58: b=dict(turn=-.75,mouth='flat',look=(-.9,-.3),eye=(1.15,1.15),lean=-.12,fN=(-86,-26,-.5) if v%4<2 else (-86,-2,.2),fF=(30,0,0.),hN=(-120,-120,'open',.1),hF=(110,-120,'open',-.1),earN=(-.3,.0,1.1),earF=(.2,.0,1.1),eN=.3,eF=-.3);f_=1
+        else: b=dict(mouth='flat',look=(.85,-.75) if v<66 else (.85,-.70),eye=(1.2,1.2) if v not in(64,65) else (.05,.05),hN=(-90,-50,'rest',.2),hF=(104,-40,'rest',-.1),earN=(-.5,.3,1.),earF=(.35,.3,1.),lean=.05);b.update(step(v-58,[(0,dict(sy=.90,sx=1.06)),(2,dict(sy=1.04,sx=.97)),(4,{}),(10,dict(hF=(70,-166,'point',2.6),eF=-.6,over='F',lean=.12))]));f_=-1
+        c.drawPath(ellpth(X,Y+4,480,40),fillp('#1E0F14',.5));fl(c,X,Y,S,f_,w,sh=False,**b)
+    vignette(c,WARM,.65);return fr.arr()
 def n8(v):
     """v 0..52. Nose to button. He never found that"""
     cam=(1130,540,2.9);fr,c,w=farden(cam);w*=.9;hangmo(c,NX+20,NY-40,2.0,w,0.,eye=step(v,[(0,(.05,.05)),(26,(.45,.05)),(30,(.7,.05)),(34,(.05,.05))]),look=(.7,-.2))
@@ -169,16 +176,22 @@ def n9(v):
     if 54<=v<66: [puff(c,1500-110*(v-54)*.6-120*i,560+60*sin(i*2.),90+16*(v-54),(v-54)/13.,i,6.,col='#D9CFDF',sh='#B2A3BC') for i in range(4)]
     vignette(c,WARM,.65);return fr.arr()
 def n10(v):
-    """v 0..84. He has gone on. It lets itself drop. Something stays on the wall. That's me"""
-    cam=(1010,610,1.62);fr,c,w=farden(cam);corkw(c,CKX-60,CKY-10,-.56,1.05,w);s=1.24;L=[(NX+a*s,NY+112*s*1.02+b*s) for a,b in MOUT];chalkline(c,L,1.,5.)
-    b=dict(eye=(.06,.06));d=v-22
-    if v<22: b.update(step(v,[(0,{}),(8,dict(eye=(1.,.05),look=(-.9,0.))),(12,dict(eye=(1.,1.),look=(.9,0.))),(16,dict(eye=(1.1,1.1),look=(0.,.9)))]));hangmo(c,NX,NY,s,w,step(v,[(0,0.),(18,.10),(20,-.12)]),**b)
+    """v 0..44. Out of the wall, where the line is. It hangs in front of us, from behind. It looks round. It lets itself drop. And far down there somebody looks up at the place that has stayed empty"""
+    from looks_a import moteback
+    cam=Cam((-20,900,140),(-20,60,-560),1010,3);fr,c=denp(cam,bed=False);S=6.0;x,y=950.,1010.;X,Z=-20.,-470.;q=cam.p(X,0,Z);d=v-22
+    if v<22:
+        r=step(v,[(0,0.),(8,.07),(12,-.08),(16,0.),(18,.10),(20,-.12)]);b=step(v,[(0,{}),(16,dict(sy=1.05,fN=(-20,4),fF=(24,2))),(18,dict(sy=.98,sx=1.02,hN=(-36,-50),hF=(38,-50)))]);c.save();c.translate(x,y-127*S);c.rotate(math.degrees(r));c.translate(-x,-(y-127*S));moteback(c,x,y+4,S*.96,8.,**{**dict(tuft=(.0,.0,1.38),hN=(-26,-12),hF=(28,-12),fN=(-13,6),fF=(17,5),sy=1.08,sx=.95),**b});c.restore()
     else:
-        c.drawPath(circle(NX,NY-2,9,9),fillp(INK));c.drawPath(circle(NX,NY-2,6.4,6.4),fillp('#D9553F'));Y=step(d,[(0,NY+240),(2,FYM)]);b=step(d,[(0,dict(sy=1.3,sx=.8,tuft=(0.,0.,1.5),eye=(1.3,1.3),look=(0.,.9),hN=(-40,-70),hF=(42,-70))),(2,dict(sy=.42,sx=1.5,tuft=(1.4,1.2,1.),eye=(.05,.05))),(4,dict(sy=.62,sx=1.26,tuft=(.9,.9,1.),eye=(.05,.05))),(6,dict(sy=1.12,sx=.93,tuft=(-.1,.1,1.2))),(8,dict(look=(0.,.1))),(14,dict(look=(.9,.1))),(20,dict(look=(.0,-.95),lean=-.10,tuft=(-.35,.3,1.1),eye=(1.15,1.15))),
-            (34,dict(look=(.0,-.95),lean=-.10,tuft=(-.35,.3,1.1),eye=(.05,.05))),(36,dict(look=(.0,-.95),lean=-.10,tuft=(-.35,.3,1.1),eye=(1.15,1.15))),(42,dict(look=(.0,-.95),lean=-.06,hF=(40,-126),tuft=(-.2,.2,1.15),eye=(1.1,1.1))),(50,dict(look=(.0,-.95),lean=-.06,hF=(18,-46),tuft=(.1,.4,1.1),eye=(1.1,1.1)))])
-        mo(c,NX,Y,s,-1 if 14<=d<20 else 1,w,**b)
-        if 2<=d<9: [puffy(c,NX+q*(70+9*d),FYM-6,22,(d-2)/7.,i) for i,q in enumerate((-1,1))]
-    return denout(fr)
+        f=step(d,[(0,(.42,3.0)),(2,(1.,1.5))]);blot(c,cam,X,Z,60,44,'#120A12',.5)
+        b=step(d,[(0,dict(sy=1.3,sx=.8,tuft=(0.,0.,1.5),eye=(1.3,1.3),look=(0.,.9),hN=(-40,-70),hF=(42,-70))),(2,dict(sy=.42,sx=1.5,tuft=(1.4,1.2,1.),eye=(.05,.05))),(4,dict(sy=.62,sx=1.26,tuft=(.9,.9,1.),eye=(.05,.05))),(6,dict(sy=1.12,sx=.93,tuft=(-.1,.1,1.2),eye=(1.1,1.1),look=(0.,.2))),(8,dict(look=(0.,.1))),(12,dict(look=(-.9,.1))),(15,dict(look=(.9,.1))),(18,dict(look=(.0,-.95),tuft=(-.35,.3,1.1),eye=(1.2,1.2)))])
+        if d<2: c.save();c.translate(x+(q[0]-x)*.5,y-300+(q[1]-y+300)*.6);mo(c,0,0,3.0,1,7.,sh=False,**b);c.restore()
+        else:
+            with stand(c,cam,X,Z,k=.62): mo(c,0,0,2.2,1,4.6,sh=False,**b)
+        if 2<=d<9: [puffy(c,q[0]+g*(140+16*d),q[1]-6,34,(d-2)/7.,i) for i,g in enumerate((-1,1))]
+    # what stays: the line, and the hole of the pin
+    chalkline(c,[(x-a*S,y+b_*S) for a,b_ in MOUT],1.,17.);c.drawPath(circle(x,y-127*S,13,13),fillp('#1E0F14'));v<22 and Pen(c,6.).line([(x,y-127*S),(x+6,y-127*S+64)],9.,(0.,.2),'#D8D6D0')
+    for k_,x_,y_,a,s_ in(('tooth',300,60,.1,5.2),('domino',1660,40,.12,5.4)): thing(c,k_,x_,y_,a,s_,7.)
+    vignette(c,WARM,.7);return fr.arr()
 def n11(v):
     """v 0..80. Small one, from behind. There is somebody on the wall who looks like it. It compares. And then it stands exactly like that"""
     from looks_a import moteback
