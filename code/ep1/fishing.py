@@ -86,6 +86,10 @@ def angler(t,**k): return {**dict(sx=.72,mouth='flat',look=(.8,.05),eye=(bl(t,40
 def cast(t,t0,X,s=1.15):
     """the hook flies from his hand into the mouth"""
     a=wx(X,s,(60,-250));m=mouthp(t,0);u=min(1,max(0,(t-t0)/8.));return a[0]+(m[0]-a[0])*u,a[1]+(m[1]-a[1])*u-120*4*u*(1-u)*.5
+def pull(c,X,t,p,k,w,sx=.86,up=0.,o=1.,**k_):
+    """p 0..1 = how far he leans, k = the rhythm. gives back both fists in the world"""
+    q=max(0.,min(1.,p*.75+.25*sin(k)));a=smix(SD_['pullA'],SD_['pullB'],q);a['sx']=sx;a['mouth']='grit';a.update(k_);a['ey']=[(*e[:5],(1.05*(1-q) if q<.62 else 0.)*o,*e[6:]) for e in a['ey']];shadow(c,X+30,GY+3,112,14,'#0C0B14',.45);special(c,X,GY-up,a,1.15,w,-1)
+    f=lambda h:(X-(h[0]+20)*1.15*sx,GY-up+(h[1]-4)*1.15);return f(a['aF'][-1]),f(a['aN'][-1])
 def f3(t):
     """throws; sits and taps his foot, seen from between the teeth; and pulls"""
     if t<28: return f3_(t*33/27.)
@@ -103,7 +107,8 @@ def f3_(t):
         sleeper(c,tt,w,j=.52 if T[0]+4<=t<T[2] else None)
         if t>=T[2]:                                              # a toothbrush
             u=min(1,(t-T[2])/14.);x=m[0]+(1550-m[0])*u;y=m[1]+(GY+6-m[1])*u-460*4*u*(1-u)*.8;a=-5.4*(1-u)+1.35+(0 if u<1 else .18*math.exp(-(t-94)*.3)*sin((t-94)*1.2));brushy(c,x+(110 if u==1 else 60),y-(4 if u==1 else -30),a,.95,w)
-        fbun(c,X,t,w=w*1.05,**b);h=wx(X,1.15,b['hF'][:2]);h2=wx(X,1.15,b['hN'][:2]);q0=wx(X,1.15,(-34,-104));line_(c,[q0,h2,h],3.2)
+        if tug and t>=T[1]+3: h,h2=pull(c,X+30*p,t,p,(t-T[1])*.95,w*1.05);line_(c,[h2,((h[0]+h2[0])/2,max(h[1],h2[1])+16),h],3.2)
+        else: fbun(c,X,t,w=w*1.05,**b);h=wx(X,1.15,b['hF'][:2]);h2=wx(X,1.15,b['hN'][:2]);q0=wx(X,1.15,(-34,-104));line_(c,[q0,h2,h],3.2)
         if t<T[2]:
             e=hk or (m[0]+20,m[1]);sag=0 if tug else 46;line_(c,[h,((h[0]+e[0])/2,(h[1]+e[1])/2+sag),e],3.2);hk and hook(c,e[0],e[1]+8,.3,1.1,w)
             if tug: [dash(c,h[0]-30-50*i,h[1]-34+6*i,h[0]-50-50*i,h[1]-60+6*i,5,'#F0ECF4') for i in range(3)] if (t//3)%2 else None
@@ -167,7 +172,8 @@ def f5_(t):
     with nlayer(c):
         brushy(c,1660,GY+2,1.35,.95,w);specs(c,1470,GY-24,0,1.,w);j=.52 if 4<=t<64 else KF(t,[(64,.5),(66,.02,'in'),(69,.30),(72,.02),(76,.26),(79,.02),(84,.05),(120,.10)]);sleeper(c,tt,w,j=j,hr=.06 if t<64 or t>84 else .02+.06*sin(t*1.1))
         if 18<=t<64: tongue_(c,(m[0]-40,m[1]+18),tip,w,.2 if t<46 else 0.);hook(c,tip[0]-4,tip[1]-14,1.7,1.1,w)
-        fbun(c,X2,t,up=up,w=w*1.05,**b);h=wx(X2,1.15,b['hF'][:2]);h2=wx(X2,1.15,b['hN'][:2]);q0=wx(X2,1.15,(-34,-104))
+        if 20<=t<58: h,h2=pull(c,X2+20*p,t,p,k*1.15,w*1.05,sx=.80);q0=h2;up=0.
+        else: fbun(c,X2,t,up=up,w=w*1.05,**b);h=wx(X2,1.15,b['hF'][:2]);h2=wx(X2,1.15,b['hN'][:2]);q0=wx(X2,1.15,(-34,-104))
         if t<64: e=hk or (tip[0]+6,tip[1]-18);line_(c,[q0,h2,(h[0],h[1]-up)],3.2);line_(c,[(h[0],h[1]-up*1.15),((h[0]+e[0])/2,(h[1]+e[1])/2+(30 if t<18 else 0)),e],3.2);t<8 and hook(c,e[0],e[1]+8,.3,1.1,w)
         elif t>=114: line_(c,[h2,((h[0]+h2[0])/2,h[1]+18),h],3.2);line_(c,[h,(h[0]-12,h[1]+30),(h[0]-4,h[1]+52)],3.2)
         if 66<=t<92: a=(t-66);x=1000+a*7.;y=min(GY-10,700+a*a*1.5);hook(c,x,y,a*.6 if y<GY-10 else 1.5,1.1,w)
@@ -238,7 +244,11 @@ def f7(t):
         if t<70:
             c.save()
             if t>=39: DL=rot([(q[0]*1.16,q[1]*1.16) for q in [(-24,30),(56,46),(128,68),(184,86),(240,78),(286,50),(306,4)]],-.04+.62*j*.55,k['hx'],k['hy']);Q=[TW(q) for q in DL];c.clipPath(topath(np.array([(-500,Q[0][1])]+Q+[(2400,Q[-1][1]),(2400,-900),(-500,-900)])),doAntiAlias=True)          # inside: nothing of him under the lip
-            c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#%02X%02X%02X'%(int(255-205*d),int(255-215*d),int(255-190*d)),'#%02X%02X%02X'%(int(10*d),int(5*d),int(12*d)))));fluff(c,x,y,s_,w*1.05,-1,seed=1,**b);c.restore();c.restore()
+            c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#%02X%02X%02X'%(int(255-205*d),int(255-215*d),int(255-190*d)),'#%02X%02X%02X'%(int(10*d),int(5*d),int(12*d)))));
+            if 23<=t<43:
+                e_=KF(t,[(23,0.),(30,1.,'back'),(99,1.)]);a_2=dict(SD_['climb']);f_=a_2['lF'];hx_,hy_=tgt[0]*1.0,tgt[1];a_2['sx']=.88;a_2['lF']=(f_[0],(78-20*(1-e_),-100+66*(1-e_)),(96-40*(1-e_),-66+66*(1-e_)+(3*sin(t*1.46) if t<34 else 0),.10*e_,1,1.));a_2['aF']=[(66,-124),(66+(hx_/.88-66)*.62,-124+(hy_+124)*.40),(hx_/.88,hy_+6)];a_2['hF']=('fist',-.2,1,1.);kk=KF(t,[(34,0.),(43,1.,'io')]);a_2['lN']=(a_2['lN'][0],(-52-20*kk,-32-20*kk),(-36-46*kk,-2-24*kk,.55*kk,1,1.));special(c,x,y,a_2,s_,w*1.05,-1)
+            else: fluff(c,x,y,s_,w*1.05,-1,seed=1,**b)
+            c.restore();c.restore()
         t>=35 and front_(c,'low',w,**k);t>=29 and front_(c,'up',w,**k)
         if t>=30:                                                # the last we see of him
             r=KF(t,[(62,0.),(64,1.,'in'),(70,1.)]);sl=KF(t,[(52,0.),(60,12.,'io'),(66,60.,'in')]);P=Pen(c,w*1.05)
