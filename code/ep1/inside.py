@@ -2,7 +2,7 @@
 import sys,os;_d=os.path.dirname(os.path.abspath(__file__));[sys.path.insert(0,os.path.join(_d,q)) for q in('..'+os.sep+'ink','..'+os.sep+'chase2','.')]
 from hall import *
 from vrumm2 import RU,RUL
-SH='#33101A';LW=4.8
+SH='#33101A';LW=4.8;ACT=[1]
 on2=lambda t:t-t%2
 def bl(t,*T):
     """1 = open; shuts for four frames at every time in T"""
@@ -86,7 +86,7 @@ def i2(t):
     flakes(c,[(48+i*1.5,x+(-60 if i%2 else 80)+20*hs(i,1),g-150-60*hs(i,2),(-2.2 if i%2 else 2.4)*(1+hs(i,3)),9+6*hs(i,4)) for i in range(7)],t)
     return finish(fr,cam,t,30)
 # ------------------------------------------------------------------ 3: the hall
-def i3(t): return i3_(float(np.interp(t,(0,20,96,136),(0,20,104,150))))
+def i3(t): from acts import i3;return i3(t)                       # near, his eyes, far, tiny: cuts, no zoom
 def i3_(t):
     cam=KF(t,[(0,(200,-190,1.55)),(16,(200,-196,1.52)),(104,(330,-1075,.385),'io'),(176,(350,-1100,.372))]);sh=None;fr,c=begin(cam,t,shade=sh);up=ez('io',(t-8)/22.)
     shadow(c,190,gy(170)+5,104,14,SH,.5);back(c,170,gy(170)+5,1.,LW,t,look=up,earN=(-.42+.02*sin(t*.08),-.1,1.),earF=(.30-.02*sin(t*.08),.2,1.))
@@ -116,6 +116,7 @@ def star(c,x,y,r,t,col='#F9E7B0'):
     for i in range(8): a=i*pi/4+.12*sin(t*.07);rr=r*k if i%2==0 else r*.16;P.append((x+cos(a)*rr,y+sin(a)*rr*1.15))
     c.drawPath(topath(np.array(P)),fillp(col))
 def i5(t):
+    if ACT[0]: from acts import i5;return i5(t)                  # three goes, none of them a walk
     cam=KF(t,[(0,(1010,-330,.86)),(96,(1090,-360,.98),'io')]);fr,c=begin(cam,t);slip=KF(t,[(44,0.),(50,60.,'in'),(54,64.),(66,0.,'io')]);x=KF(t,[(0,560.),(44,900.,'lin'),(54,900.),(96,1190.,'lin')])-slip;g=gy(x);sl=atan2(gy(x+30)-gy(x-30),60.)
     b=dict(mouth='flat',look=(.8,-.35),eye=(bl(t,20,70),)*2,earN=(-.75,.2,1.),earF=(-.25,.2,1.),lean=.16);b.update(walk(t,.60,30,46))
     if 44<=t<56: b.update(mouth='grit',hN=(-60,-10,'open',.5),hF=(150,-20,'flat',.4),fN=(-60,6,.3),fF=(10,4,.3),up=0,lean=.34,eye=(1.1,1.1),earN=(.3,.4,1.),earF=(.6,.4,1.),look=(.7,.2));[puff(c,x-40-26*i,g+6,34,(t-45-i)/12.,i,col='#A08A9B',sh='#7A6177') for i in range(4)]
@@ -142,6 +143,7 @@ def i6up(t):
     if 104<=t<112: px,py=mx-47*S_-6,my-88*S_;[dash(c,px+cos(v)*16,py+sin(v)*16,px+cos(v)*(30+3*(t-104)),py+sin(v)*(30+3*(t-104)),3.4,'#F6E3A8') for v in np.linspace(-2.8,-.3,5)]
     snow(c,cam,t,14);fr.end();vigh(c,.62);return fr.arr()
 def i6(t):
+    if t<66: from acts import i6a;return i6a(t)                  # he wants it, and first he looks whether anybody is looking
     if t>=80: return i6up(t)
     cam=KF(t,[(0,(1408,-404,3.0)),(60,(1412,-404,3.15)),(76,(1400,-416,2.75),'io'),(120,(1398,-416,2.8))]);fr,c=begin(cam,t,king_=False);g=gy(PX)+5
     up=KF(t,[(66,46.),(72,-26.,'out'),(77,0.,'in'),(200,0.)]);sq=KF(t,[(71,1.),(73,1.16),(77,.84),(81,1.06),(86,1.)]);o=bl(t,40,57,62,98) if t>=40 else 1.
@@ -179,6 +181,7 @@ def i7(t):
     dx=KF(t,[(142,0.),(158,-74.,'io'),(200,-74.)])
     if t>=164: q.update(up=30*abs(sin((t-164)*.42)),hN=(-40,-58),hF=(44,-60),eye=(1.15,1.15),tuft=(.2+.5*cos((t-164)*.42),.6,1.1),sy=1+.08*cos((t-164)*.84))
     if t>=158: l_=ez('out',(t-158)/6.);b.update(mouth='laugh',m=.9+.15*sin(t*.9),eye=(.05,.05),sy=1+.035*sin(t*.9),sx=.90-.03*sin(t*.9),hN=(-64+30*0,-66,'fist',-.3),hF=(96,-62,'fist',2.6),eN=.9,eF=-.9,over='F',bend=-.10*l_,earN=(-.6+.1*sin(t*.9),.5,1.),earF=(.42+.1*sin(t*.9+1),.4,1.))
+    if t>=176: b.update(mouth='smile',eye=(bl(t,182),)*2,sy=1.,sx=1.,bend=0.,over='',look=(.8,.4),hN=(-98,-36,'rest',.2),hF=(120,-40,'rest',-.1),earN=(-.36,.3,1.),earF=(.24,.2,1.));q.update(up=0.,sy=1.,hN=(-46,-54),hF=(50,-56),tuft=(-.1,.2,1.15))   # and then both of them just look
     r=q.get('rot',0.);abs(r)<.5 and shadow(c,MX+6,gy(MX)+5,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5)
     if t<62:                                                     # flat on his belly in front of it; whoever tilts his head gets a tilted head back
         kk=.5-.5*cos(t*.16);e=dmix(DR_['bellyA'],DR_['bellyB'],a);o=bl(t,8,58);e['ey']=[(*v[:5],v[5]*o,*v[6:]) for v in e['ey']];e['lN']=dmix({'l':DR_['bellyA']['lN']},{'l':DR_['bellyB']['lN']},kk)['l'];e['lF']=dmix({'l':DR_['bellyA']['lF']},{'l':DR_['bellyB']['lF']},kk)['l'];sl_=atan2(gy(FX+70)-gy(FX-90),160.);e['rot']=sl_;shadow(c,FX-20,gy(FX-20)+5,150,14,SH,.5);special(c,FX-18,gy(FX-18)+6,e,1.,w,1)
@@ -192,7 +195,7 @@ def i7(t):
 MX2=MX-74.
 def i8(t):
     if t>=98: from shoulder import shoulder;return shoulder(t-98)                                              # by B
-    cam=cuts(t,[(0,(1360,-450,1.80),(1360,-450,1.86)),(30,(1268,-452,2.75),(1270,-450,2.85)),(54,(1424,-396,3.3),(1426,-396,3.5)),(91,(1360,-436,2.0),(1366,-430,2.2))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);br=.012*sin(t*.12)
+    cam=cuts(t,[(0,(1356,-444,2.75),(1356,-444,2.75)),(30,(1268,-452,2.75),(1270,-450,2.85)),(54,(1424,-396,3.3),(1426,-396,3.5)),(91,(1360,-436,2.0),(1366,-430,2.2))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);br=.012*sin(t*.12)
     b=dict(mouth='smile',eye=(bl(t,10,96),)*2,look=(.2,.5),earN=(-.36,.3,1.),earF=(.24,.2,1.),hN=(-98,-36,'rest',.2),hF=(116,-60,'open',-.1),eN=.8,eF=-.8,sy=1+br);q=dict(eye=(bl(t,30,84),)*2,look=(.8,-.6),tuft=(.25+.05*sin(t*.1),.7,1.))
     # a flake leaves his hand; he looks after it
     if t<28: b.update(hF=(128,-104,'open',.1),look=KF(t,[(0,(.6,.3)),(10,(.7,.0),'io'),(24,(.9,-.6))]),mouth='smile' if t<12 else 'flat')
@@ -206,6 +209,7 @@ def i8(t):
     shadow(c,MX2+6,gy(MX2)+5,44*(1-.3*min(1,q.get('up',0)/60.)),8,SH,.5);bunny(c,FX,t,w=w,**b);small(c,MX2,t,w=w,sh=False,**q);flakes(c,[(4,FX+146,gy(FX)-118,.9,11),(44,FX-90,gy(FX)-120,-.5,10),(96,FX+60,gy(FX)-170,.5,10),(112,FX-70,gy(FX)-60,-.5,9)],t);return finish(fr,cam,t,30)
 # ------------------------------------------------------------------ 9: he takes it
 def i9(t):
+    if t<28: from acts import i9a;return i9a(t)                  # the hand is already there
     if 28<=t<54: from looks_a import i9_pov;return i9_pov(t-28)
     x=MX2;g=gy(x)+5;cam=KF(t,[(0,(x-44,g-54,5.0)),(60,(x-46,g-52,5.35)),(62,(x-54,g-52,5.2)),(110,(x-66,g-54,4.8))]);fr,c=begin(cam,t,king_=False);w=lwz(cam)*1.12;tw=KF(t,[(22,0.),(34,.35,'io'),(40,.35),(54,1.0,'io'),(60,1.05)]);gone=t>=61
     pull=KF(t,[(52,0.),(60,1.,'in'),(61,1.),(64,-.30,'out'),(74,0.,'io')]);bx,by=x-5,g-39
