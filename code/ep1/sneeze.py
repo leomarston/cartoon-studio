@@ -19,7 +19,7 @@ def sneeze(c,x,y,s,u,t=0,lw=5.4):
     # the dark behind everything, from hinge to hinge
     P.shape([(-B(300)-50*ck,-4),(-B(262),-60-li*.2),(-B(150),-60-li*.7),(p['tip'],-70-li),(B(150),-60-li*.7),(B(262),-60-li*.2),(B(300)+50*ck,-4),(B(258),10),(-B(258),10)],MO,line=False)
     # lower jaw: the bumper. In the hold it is pushed out and wobbles
-    wb=lambda k:hold*9*sin(t*1.9+k*1.7);jb=h+146+26*hold
+    wb=lambda k:hold*9*sin(t*1.45+k*1.7);jb=h+146+26*hold
     P.shape([(-B(292)-54*ck,6),(-B(288)-70*ck,max(h*.7,34)),(-B(236)-34*ck,h+98+wb(0)),(-B(120),jb+wb(1)),(0,jb+8+wb(2)),(B(120),jb+wb(3)),(B(236)+34*ck,h+98+wb(4)),(B(288)+70*ck,max(h*.7,34)),(B(292)+54*ck,6),(B(300)+50*ck,-10,0),(B(262),4),(-B(262),4),(-B(300)-50*ck,-10,0)],RU)
     P.line([(-B(250)-40*ck,h*.66+34),(-B(206),h+80+wb(0)),(-B(110),jb-28+wb(1)),(B(110),jb-28+wb(3)),(B(206),h+80+wb(4)),(B(250)+40*ck,h*.66+34)],4./s*s,(.1,.1),RUL)
     # mouth: gets smaller and rounder while he breathes in, a tight row of teeth in the hold
