@@ -37,7 +37,7 @@
 # Episode 2, "The Cord", about 6:30
 
 1. Morning under the sofa. Fluff hangs up a new find. Mote hangs beside it, by its ear. All well.
-2. They visit the closet. Three knocks. The crocodile opens one lamp. Their game: he sucks, they fly round his hose and out at the bag like a slide, hats on. (He invented it. He'd never admit it.)
+2. They visit the closet. Three knocks. The crocodile opens one lamp. Their game: down his nose like down a slide, and he throws them up again. (He invented it. He'd never admit it.) The cord catches on the door frame, for half a second his lamps are empty. Only Mote sees it.
 3. Slippers. All things. The man's hand takes the handle. The cord goes out of the picture, round the corner, and **goes tight**.
 4. His lamps change. Not angry, worse: empty. The bag stands up like a sail. He doesn't know them.
 5. Room by room everything vanishes behind the slippers. In between, for one blink, he is himself, sees Mote in front of his teeth, and shuts his mouth with all his strength. He gets rounder. His rivets hum.
@@ -47,7 +47,7 @@
 9. The crocodile sees it. He turns his own nozzle round and holds it against his own hose, and with that he pulls himself together, smaller and smaller, until the slippers stop. The man knocks on the bag. Nothing. He shrugs and lets go of the handle.
 10. The cord goes slack. The lamps fill up again. He looks at what he has done: a perfect room, and two very small friends who aren't sure which one he is.
 11. He opens his mouth, quite slowly. Out comes the comb. The stamp. Everything, one by one, set down in front of them like a dog's presents. He can't look at them.
-12. Mote knocks three times. That is the game. He doesn't dare. It gets in by itself.
-13. They fly round the hose, out at the bag, hats on. For the first time he laughs, and all the dust of the whole house comes out at once.
+12. Mote knocks three times. That is the game. He doesn't dare. It climbs up on his nose by itself.
+13. He throws them up. For the first time he laughs, and all the dust of the whole house comes out at once.
 14. Slippers. The man stands in the snow, looks at the vacuum cleaner. Slowly bends down. Writes something in the dust with one finger. Goes.
 15. They look at it from above: it is a smile, with two round eyes. **Last picture:** the three of them in it like in a bed. One lamp goes out, then the other.
