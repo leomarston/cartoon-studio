@@ -250,11 +250,18 @@ def d9(t):
             T0=(n_+.5)*pi/.62+WG+6;u=(t-T0)/9.;sx=gx+50+38*(1 if n_%2==0 else -1)
             if 0<=u<1: [puff(c,sx+12*(i-1),716,13+3*i,u,i,2.6,col='#EADBC4',sh='#C9B598') for i in range(2)]
     if t>=144:                                                   # and he? He comes after it. One can never know
-        XF=KF(t,[(144,-190.),(162,-420.,'lin'),(300,-420.)]);wk_=t<162;a=t*.70;gd_=KF(t,[(162,0.),(168,1.,'io'),(300,1.)]);wv_=KF(t,[(166,0.),(170,1.,'io'),(182,1.),(187,0.,'io'),(300,0.)]);sF=1.42
-        b=dict(mouth='flat' if t<164 else 'smile',look=(-.9 if 0 else .9,-.12) if t<176 else (.55,.75),eye=(1.10,1.10) if t<164 else (bl(t,178),)*2,btn=0,hN=(-92,-40,'rest',.2),hF=(104,-40,'rest',-.1),eN=.8,eF=-.8,sy=1.+.02*sin(t*.4),turn=1.)
+        from looks import snap
+        HP=[(146,-190.,-312.,96.),(154,-312.,-420.,64.)];XF=-190.;uh=0.;sqh=0.
+        for T0,x0_,x1_,h_ in HP:                                 # two hops, the second one smaller. He lands like a sack, twice
+            u=(t-T0)/5.
+            if u>=0: XF=x0_+(x1_-x0_)*min(1.,u);uh=h_*4*max(0.,min(1.,u))*(1-max(0.,min(1.,u)));sqh=(.26,.16,-.06,0.)[min(3,t-T0-5)] if t>=T0+5 else -.10 if 0<u<1 else sqh
+            elif -2<=t-T0<0: sqh=.14
+        wk_=False;a=t*.70;gd_=KF(t,[(162,0.),(168,1.,'io'),(300,1.)]);wv_=KF(t,[(166,0.),(170,1.,'io'),(182,1.),(187,0.,'io'),(300,0.)]);sF=1.42
+        b=dict(mouth='flat' if t<164 else 'smile',look=(-.9 if 0 else .9,-.12) if t<176 else (.55,.75),eye=(1.10,1.10) if t<164 else (bl(t,178),)*2,btn=0,hN=(-92,-40,'rest',.2),hF=(104,-40,'rest',-.1),eN=.8,eF=-.8,sy=1.-sqh,turn=1.,up=uh)
+        if uh>4: b.update(fN=(-54,-16,.4),fF=(60,-12,-.3),hN=(-116,-110,'open',.2),hF=(126,-110,'open',-.1))
         if wk_: b.update(fN=(-26+34*cos(a),-3-30*max(0,sin(a)),-.4*max(0,sin(a))),fF=(40-34*cos(a),-3-30*max(0,-sin(a)),-.4*max(0,-sin(a))),up=4*abs(sin(a)))
         b.update(hF=(104+30*wv_,-40-116*wv_+8*wv_*sin(t*1.25),'open' if wv_>.4 else 'rest',-.1+.35*wv_*sin(t*1.25)),eF=-.8+1.2*wv_)
-        shadow(c,XF+14,Y+2,118*sF,13,'#2A1510',.45);fluff(c,XF,Y+1,sF,3.8*lw,-1,seed=(t//4)%3,**{**b,'hide':'','sx':1.,'thread':t*.09,'earN':(-.30+.04*sin(t*.13),.45,1.),'earF':(.62+.05*sin(t*.16),.55,.97)});sewn(c,XF,Y+1-b.get('up',0.)*sF,sF,3.8*lw,b['sy'],.62+.05*sin(t*.16));u_=b.get('up',0.);cookiebtn(c,XF+34*sF,Y+1-(104+u_)*sF*b['sy'],22*sF,.05,3.8*lw,0.,.25)
+        shadow(c,XF+14,Y+2,118*sF,13,'#2A1510',.45);fluff(c,XF,Y+1,sF,3.8*lw,-1,seed=(t//4)%3,**{**b,'hide':'','sx':1.+.5*sqh,'thread':t*.09,'earN':(-.30+.04*sin(t*.13),.45,1.),'earF':(.62+.05*sin(t*.16),.55,.97)});sewn(c,XF,Y+1-b.get('up',0.)*sF,sF,3.8*lw,b['sy'],.62+.05*sin(t*.16));u_=b.get('up',0.);cookiebtn(c,XF+34*sF,Y+1-(104+u_)*sF*b['sy'],22*sF,.05,3.8*lw,0.,.25)
     shadow(c,X+6,Y+2,60,8,'#2A1510',.45);mote(c,X,Y,s_,3.8*lw,-1,seed=2,**q)
     if t<=GO+4: c.save();c.translate(*ck);c.rotate(math.degrees(r));c.scale(1.21*cs[0],1.21*cs[1]);homecookie(c,0,0,0.,sh=False,hole=True);c.restore()
     if SU<=t<GO+2: [dash(c,X+150-60*((t*3+17*i)%9)/2.,Y-150-46*i,X+70-60*((t*3+17*i)%9)/2.,Y-156-46*i,3.4,'#FFF1D0',.7) for i in range(4)]

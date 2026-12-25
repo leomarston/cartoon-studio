@@ -306,8 +306,8 @@ def mouthrun(t,Z_=None,who=None,floor=None,lk=None,out=None,speed=1.,layer=None)
     (out or (lambda c_: vignette(c_,WARM,.55)))(c);return fr.arr()
 def cB(t):
     """down where the wheel is. The wheel is what one sees when one is that small"""
-    X=2330+30.*t;cam=(X+KF(t,[(0,40.),(30,170.)]),628,1.34);cam=shake(cam,t,8);fr,c=dbeg(cam);q=fs(868)
-    fringe(c,cam,SX0,-.10*sin(t*.4),t);runner(c,2620+29.*t,868,t,q,w=LW*.9);HD.air(c,cam,t,.6);fr.end();vignette(c,WARM,.35);k=shk(t,7)
+    X=1230+30.*t;cam=(X+KF(t,[(0,40.),(30,170.)]),628,1.34);cam=shake(cam,t,8);fr,c=dbeg(cam);q=fs(868)
+    fringe(c,cam,SX0,-.10*sin(t*.4),t);runner(c,1520+29.*t,868,t,q,w=LW*.9);HD.air(c,cam,t,.6);fr.end();vignette(c,WARM,.35);k=shk(t,7)
     WX=KF(t,[(0,-560.),(8,330.,'out'),(18,400.,'io'),(27,640.,'in')])+k[0];b=16*abs(sin(t*.9));R=430.;WY=690-b+k[1]*.6;P=Pen(c,11.);a=t*.62
     shadow(c,WX+30,1112,560,46,a=.5)
     # the belly of the thing, hanging over it
@@ -346,6 +346,7 @@ def stretched(c,hx,hy,q,L,t,w,**k):
     try: fluff(c,hx,hy,q,w,1,seed=1+(t//3)%2,**{**KB,'turn':1.,'nod':0.,'sx':SX,'sy':SY,'taper':0.,'es':.92,'legs':False,'hide':'c','form':.8,**k})
     finally: F.body=old
 def c5(t):
+    if 22<=t<54: from looks import c5_noodle;return c5_noodle(t-22)   # from the biscuit's side
     """he dives for the fringe. The front half is home"""
     cam=(C5[0]+KF(t,[(0,-110.),(14,-60.,'io')]),C5[1],KF(t,[(0,1.66),(14,1.84,'io'),(62,1.95)]));cam=shake(cam,t,3. if t>20 else 9*math.exp(-(t-15)*.6) if t>=15 else 0);fr,c=dbeg(cam);e=edge(cam);w=LW*min(1.,1.95/cam[2])
     X=KF(t,[(3,1560.),(16,2235.,'out'),(20,MX5B-128),(24,MX5B-150)]);k,hop=gallop(t);wd=KF(t,[(16,0.),(22,-1.,'in'),(62,-1.05)])

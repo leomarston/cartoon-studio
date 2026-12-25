@@ -241,12 +241,13 @@ def d8_tongue(t):
     u=K_(t,(0,0.),(9,0.),(12,1.,'out'),(99,1.));mote(c,1560,1330-190*u,5.2,9.,-1,seed=2,eye=(1.35,1.35),look=(.5,-.9),tuft=(-.3,-.2,1.3),sy=1.05,hN=(-34,-52) if t>=15 else (-26,-20),hF=(36,-52) if t>=15 else (30,-20))
     vignette(c,WARM,.6);return fr.arr()
 def d9_gap(t):
+    from apart import homecookie                                 # with the piece missing, on his other side: we stand opposite
     """t 0..32. What he sees, from in there in the dark: a strip of day, and in the middle of it a biscuit with legs"""
     cam=(-1010,712,2.35);w=lwz(cam)*1.2;fr=Frame('#000000');fr.world(cam);c=fr.c
     c.drawRect(skia.Rect(-3000,-1500,2000,740),fillp('#5E7488'));[c.drawRect(skia.Rect(-1500+i*96,-1500,-1452+i*96,740),fillp('#6A8094')) for i in range(14)];c.drawRect(skia.Rect(-3000,640,2000,740),fillp('#4A5E70'));c.drawRect(skia.Rect(-3000,740,2000,1400),fillp('#C28B55'));[Pen(c,3.).stroke(np.array([(-1010+(i-6)*70,740),(-1010+(i-6)*190,1300)],float),3.4,False,col='#8A5A38') for i in range(13)];c.drawPath(topath(np.array([(-1120,740),(-860,740),(-700,1300),(-1300,1300)])),fillp('#F0C27A',.85));c.drawPath(topath(np.array([(-1080,-200),(-960,-200),(-1010,520),(-1130,520)])),fillp('#F4DDA6',.55))
     up=K_(t,(0,0.),(5,0.),(8,1.,'out'),(24,1.),(26,-.3,'out'),(29,.0));j=3*(1 if t%4<2 else -1)*(10<=t<22);X,Y=-1006+j,888;shadow(c,X+8,Y+2,64,9,'#5E3826',.5)
     b=dict(tuft=(.2,.4,1.1),eye=(1.05,1.05) if t<24 else (1.35,1.35),look=(0,-.75) if t<24 else (0.,-.2),sy=.94+.12*up,sx=1.04-.06*up)
-    if t<27: q=(X,Y-150-54*up);crumbck_(c,q[0],q[1],66);b.update(hN=(-30,-86-34*up),hF=(34,-86-34*up))
+    if t<27: q=(X,Y-150-54*up);c.save();c.translate(q[0],q[1]);c.scale(-.80,.80);homecookie(c,0,0,0.,sh=False,hole=True);c.restore();b.update(hN=(-30,-86-34*up),hF=(34,-86-34*up))
     else: b.update(hN=(-44,-60),hF=(48,-60))
     mote(c,X,Y,1.5,w,-1,seed=2,**b);fr.end();P=Pen(c,9.)
     if 26<=t<31: [dash(c,960+30*i,470+20*i,300+120*i,240+60*i,13,'#F4E3C0',.9) for i in(-1,0,1)];

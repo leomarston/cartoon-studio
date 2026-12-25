@@ -72,9 +72,13 @@ def l3(t):
         # the knight wobbles; his snow falls on somebody else's head
         cy=KF(t,[(18,0.),(20,-16.,'out'),(26,20.,'in'),(200,20.)]);tk=KF(t,[(46,0.),(52,.5,'io'),(58,1.,'io'),(68,1.9,'io'),(200,1.9)]);mx=X+118-(X+118-1618)*ez('io',(t-26)/6.) if t<46 and t>=26 else 1618-262*ez('io',(t-46)/22.) if t>=46 else X+118;peek=KF(t,[(26,0.),(32,1.,'back'),(46,1.)])
         q=dict(eye=(1.15,1.15) if t>=30 else (.9,.9),look=(-.8,-.9) if t<40 or t>=58 else (-.2,-.95),tuft=(.05+.25*sin(t*.9)*(46<=t<68),.3,1.15),lean=-.10*peek if t<46 else -.05,hN=(-30,-24),hF=(30,-24));fl=-1
-        if 46<=t<68: a=t*1.0;q.update(fN=(-13+12*sin(a),-8*max(0,cos(a))),fF=(17-12*sin(a),-8*max(0,-cos(a))),up=2*abs(sin(a)))
-        back=t<52
-        def small_(): shadow(c,mx+4,G+8,50,8,'#4A4460',.5);mote(c,mx-16*peek*(t<46),G+8,1.2,w,fl,seed=2,**q)
+        CP=None
+        if t>=46:                                                # over him, since there is no way round: grip, up, on his head, jump, flat
+            from looks import snap
+            CP=snap(t,[(46,(1640.,970.)),(48,(1668.,846.)),(53,(1452.,806.)),(58,(1392.,690.)),(60,(1352.,970.))],.10);ph='wait' if t<48 else 'grip' if t<53 else 'top' if t<58 else 'air' if t<60 else 'flat' if t<64 else 'stand'
+            q.update({'wait':dict(sy=.84,sx=1.1),'grip':dict(hN=(-40,-70),hF=(20,-76),lean=-.25,sy=1.12,sx=.92,fN=(-22,8),fF=(26,14)),'top':dict(sy=.90,sx=1.06,hN=(-44,-50),hF=(44,-50),look=(-.7,.5)),'air':dict(sy=1.22,sx=.86,hN=(-50,-86),hF=(50,-86),fN=(-22,16),fF=(26,20),tuft=(.9,-.3,1.2)),'flat':dict(sy=.56,sx=1.34,hN=(-58,-4),hF=(58,-4),tuft=(-.5,.2,1.1)),'stand':dict(sy=1.06 if t<67 else 1.,sx=.97 if t<67 else 1.)}[ph]);fl=-1
+        back=t<48
+        def small_(): x_,y_=CP or (mx-16*peek*(t<46),G+8);shadow(c,x_+4,G+8,50,8,'#4A4460',.5 if y_>G else .25);mote(c,x_,y_,1.2,w,fl,seed=2,**q)
         back and small_()
         b=dict(mouth='grit',eye=(1.15,1.15),look=(.7,-.9),pup=.55,earF=(-.3,.3,1.),lean=-.08,brow=(.3,.3),browa=(-.4,.35),hN=(-150,-86,'open',.15),hF=(158,-88,'open',-.15),eN=.3,eF=-.3)
         if t<18: a=t*.75;b.update(fN=(-34+12*sin(a),-8*max(0,cos(a)),0.),fF=(50-12*sin(a),-8*max(0,-cos(a)),0.),hN=(-104,-60,'open',.3),hF=(126,-60,'open',-.3))
@@ -84,7 +88,7 @@ def l3(t):
         LU=26
         if t<LU: shadow(c,X-20,G+2,120*s,14,'#4A4460',.5);hero(c,X+tr*.5,G,s,w,-1,(EA-.10,EB,EL),**b)
         else:                                                    # not one step further. His own ear for a sword
-            z=t-LU;st=math.exp(-z*.34)*cos(z*.9);a=dict(DR_['lunge']);a['sy']=1-.13*st;a['sx']=1+.10*st;XL=KF(t,[(LU,1560.),(LU+4,1506.,'out'),(200,1506.)]);dn=KF(t,[(60,0.),(66,1.,'io'),(300,1.)])
+            z=t-LU;st=math.exp(-z*.34)*cos(z*.9);a=dict(DR_['lunge']);DIP=(.10,.16,.12,.08,.06)[min(4,t-53)] if 53<=t<58 else -.06 if t in(58,59) else 0.;a['sy']=1-.13*st-DIP;a['sx']=1+.10*st+.6*DIP;XL=KF(t,[(LU,1560.),(LU+4,1506.,'out'),(200,1506.)]);dn=KF(t,[(60,0.),(66,1.,'io'),(300,1.)])
             a['ey']=[(q[0],q[1],q[2],q[3],q[4],q[5]*bl(t,44),KF(t,[(58,.90),(64,.15,'io'),(300,.15)]),KF(t,[(58,-.55),(64,.95,'io'),(300,.95)]),0,0,0) for q in a['ey']];a['mouth']='grit' if t<62 else 'o';a['m']=.8
             a['aF']=[(88,-122),(130,-116+14*dn),(166-8*dn,-150+46*dn)];tq=.045*sin(t*1.46)*(1-.5*dn);ga=-.62+.62*dn+tq;gx,gy_=a['aF'][-1]
             def sword(P): u=lambda r,o=0.:(gx+16*cos(ga)+r*cos(ga)-o*sin(ga),gy_+16*sin(ga)+r*sin(ga)+o*cos(ga));sear(P,[u(-22),u(8,-2),u(48,-6),u(92,-4),u(136,10+10*sin(t*1.46)*(1-dn))],.86)
@@ -124,7 +128,7 @@ def l5(t):
     return nend(fr,cam,t,1.,60)
 # ------------------------------------------------------------------ 6: once more, with feeling; and a click
 def l6(t):
-    if 28<=t<48: from looks import l6_wind;return l6_wind(t-28)
+    if 28<=t<50: from looks import l6_wind;return l6_wind(t-28)
     cam=KF(t,[(0,(1130,640,1.03)),(200,(1140,642,1.08))]);fr,c=nbegin(cam,1.);w=5.0;CL=50;on=t>=CL;mx=1330;ro=6<=t<20;j=sin(t*1.44);u=ez('io',(t-22)/14.);wind=22<=t<CL
     with nlayer(c):
         things(c);ja=.10+1.0*u if not on else 1.05;k=dict(hd='34',hx=205+20*u,hy=-196-40*u,hr=.12-.10*u,jaw=ja,snarl=u,lid=(.10,.10) if t<22 else (.26,.26),lida=(0,0) if t<22 else (.4,.4),look=(.7,.8),pup=.8,bag=-.05+.9*u,lean=.06+.05*u,sx=1+.04*u)

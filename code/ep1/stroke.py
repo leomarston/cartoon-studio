@@ -6,8 +6,9 @@ PA=(58,69,106,118,130)                                        # when the small h
 def stroke(t):
     if t>=98: from curl import curl;return curl(t-98)              # B: it comes round, one shape
     cam=cuts(t,[(0,(1040,706,1.46),(1050,706,1.54)),(48,(1226,858,3.1),(1220,856,3.3)),(84,(1050,690,1.62),(1056,688,1.74))]);w=LW*min(1.,2.1/cam[2])*1.08;fr,c=nbegin(cam,1.)
-    nz=max(math.exp(-((t-8)/3.6)**2),math.exp(-((t-22)/4.2)**2));sad=KF(t,[(28,0.),(38,1.,'io'),(84,1.),(86,0.)]);pt=sum(math.exp(-(t-T)*.45)*cos((t-T)*.9) for T in PA if t>=T);hap=KF(t,[(98,0.),(110,1.,'io'),(300,1.)]);pur=(1.5 if t%4<2 else -1.5)*hap
-    k=dict(lamp=1.,hy=-66-44*nz+4*sad+3*pt,hr=-.02-.10*nz+.03*sad,hx=78+10*nz,look=KF(t,[(0,(-.10,-.98)),(24,(-.10,-.98)),(32,(.25,.75),'io'),(84,(.25,.75)),(87,(.95,.70),'io'),(300,(.95,.70))]),lid=(.14+.30*sad,)*2,lida=(-.10-.25*sad,.10+.25*sad),pup=1.25,bag=.32+.03*sin(t*.12))
+    from looks import snap
+    nz=snap(t,[(0,0.),(7,.42),(13,-.34),(20,0.)],.1);sad=KF(t,[(84,1.),(86,0.)]);pt=sum(math.exp(-(t-T)*.45)*cos((t-T)*.9) for T in PA if t>=T);hap=KF(t,[(98,0.),(110,1.,'io'),(300,1.)]);pur=(1.5 if t%4<2 else -1.5)*hap
+    k=dict(lamp=1.,hy=-66-44*nz+4*sad+3*pt,hr=-.02-.10*nz+.03*sad,hx=78+10*nz,look=KF(t,[(0,(.10,.80)),(24,(.10,.80)),(32,(.25,.75),'io'),(84,(.25,.75)),(87,(.95,.70),'io'),(300,(.95,.70))]),lid=(.14+.30*sad,)*2,lida=(-.10-.25*sad,.10+.25*sad),pup=1.25,bag=.32+.03*sin(t*.12))
     if 84<=t: o=KF(t,[(84,.44),(88,.0,'out'),(98,.0),(110,.46,'io'),(300,.46)]);k.update(lid=(o,o),lida=(0,0) if t<98 else (.10*hap,-.10*hap),low=.24*hap,pup=KF(t,[(84,1.2),(88,.62,'out'),(97,.62),(108,1.35,'io')]),bagsway=.05*sin(t*1.1)*hap,bag=.32+.16*hap+.05*sin(t*.5)*hap)
     if t in(16,17,62,63): k['lid']=(1.,1.)
     X=KF(t,[(0,1452.),(12,1452.),(32,1322.,'lin'),(38,1322.),(47,1296.,'io'),(300,1296.)]);wk=12<=t<32 or 38<=t<47;a=t*.9;up_=KF(t,[(49,0.),(55,1.,'io'),(300,1.)]);d_=max([0]+[1-abs(t-T)/3.2 for T in PA if abs(t-T)<3.2]);hit=max([0]+[math.exp(-((t-T)/2.4)**2) for T in PA])
