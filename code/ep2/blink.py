@@ -14,12 +14,17 @@ def lampf(P,c,x,y,r,o,look,pup,low=0.):
     P.clip(X,ins);P.stroke(X,None,True)
 def face(c,x,y,s,op=-.2,L=((1.,(0,0),1.),(1.,(0,0),1.)),puff=0.,squash=1.,rr=(1.,1.),rivet=0.,tilt=0.,g=0.,brow=0.):
     """him from the front. L: for each lamp (open, look, pupil). puff 0..1: what is in there wants to come out"""
-    c.save();c.translate(x,y);c.rotate(tilt);c.scale(s*(1+.10*puff),s*squash);mf_(c,0,op=op,lid=-.03,look=(0,0),sw=0.,pup=0.,bag=1.25+.35*puff,snarl=0.,sl=0.)
+    c.save();c.translate(x,y);c.rotate(tilt);c.scale(s*(1+.10*puff),s*squash)
+    hid=puff<-.02 or min(rr)<.97
+    if hid:                                                # the lamps move together: the old ones must not stay where they were
+        X=Pen(c,5.);Q=X.shape([(-20,-600,0),(-6,-640),(16,-610),(34,-646),(54,-600),(116,-520),(140,-400,0),(-140,-400,0),(-110,-500)],'#8F3B3F');c.save();c.clipRect(skia.Rect(-900,-436,900,900));puff<0 and c.scale(1+.075*puff,1.)
+    mf_(c,0,op=op,lid=-.03,look=(0,0),sw=0.,pup=0.,bag=1.25+.35*puff,snarl=0.,sl=0.);hid and c.restore()
     if op<-.05: shut_(c,g)
     c.translate(0,-250);c.scale(.98,.98);P=Pen(c,5.4)
     if puff>.02:                                                 # cheeks. A machine hasn't got any. Now it has
         for sg in(-1,1):
             r=60+110*puff;X=P.shape(ell(sg*(236+44*puff),10-6*puff,r,r*.92,n=20),RU);P.clip(X,lambda:P.fill(ell(sg*(236+44*puff)-26,-16-6*puff,r*.62,r*.5,n=16),'#3E3848'));P.stroke(X,None,True);P.line([(sg*(236+44*puff-r*.4),20),(sg*(236+44*puff),34),(sg*(236+44*puff+r*.4),18)],4.,(.3,.3),RUL)
+    if abs(puff)>.02 or hid:
         H=P.shape([(-304,-6),(-330-30*puff,-78),(-290-40*puff,-176-22*puff),(-160,-226-44*puff),(0,-240-56*puff),(160,-226-44*puff),(290+40*puff,-176-22*puff),(330+30*puff,-78),(304,-6),(230,-34),(120,-52),(0,-58),(-120,-52),(-230,-34)],EN);P.clip(H,lambda:P.fill([(-380,-44),(-230,-72),(0,-96),(230,-72),(380,-44),(380,30,0),(-380,30,0)],END));P.stroke(H,None,True);P.stroke(cr([(-326,-46),(-230,-72),(0,-96),(230,-72),(326,-46)],False),4.4,False,(.05,.05))
         [P.line([(sg*(150+30*i),-170-8*i),(sg*(176+30*i),-186-8*i),(sg*(204+30*i),-176-4*i)],4.6,(.4,.4)) for sg in(-1,1) for i in range(2)]
     for sg in(-1,1): ry=-8-(26*rivet);P.shape(ell(sg*(300+30*puff),ry,25,25,n=16),GUL);P.line([(sg*(300+30*puff)-10,ry-10+6*rivet),(sg*(300+30*puff)+10,ry+10-6*rivet)],4.6,(0,0));rivet>.1 and P.fill([(sg*(300+30*puff)-9,ry+24,0),(sg*(300+30*puff)+9,ry+24,0),(sg*(300+30*puff)+9,8,0),(sg*(300+30*puff)-9,8,0)],'#7B7486')
