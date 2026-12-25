@@ -46,10 +46,18 @@ def under(c,t=0,cap=True,things=('comb','key','marble','tooth','domino','stamp',
     for i in range(-9,13):
         x0,x1=VX+(i*96-120),VX+(i*96-120)*2.65;c.drawPath(topath(np.array([(x0,716),(x0+96,716),(x1+254,1100),(x1,1100)])),fillp((z.fl,z.fl2,z.fl3)[i%3]));Pen(c,3.).stroke(np.array([(x0,716),(x1,1100)]),3.4,False,(0,0),col=z.gap)
     for i in range(10): x=700+i*140;w_=48+30*hs(i,2);c.drawPath(topath(np.array([(x+210+sl*.6,716),(x+210+w_*.7+sl*.6,716),(x-560+w_*2.2-sl*.9,1100),(x-560-sl*.9,1100)])),fillp(lc,.62*lit))
+    # knots, nails, crumbs: somebody lives here
+    for i in range(16): x=-60+2050*hs(i,21);y=735+330*hs(i,22)**1.2;d_=.45+.75*(y-716)/340.;Pen(c,2.).shape([(x+13*d_*cos(v)*(1+.2*sin(3*v)),y+4.6*d_*sin(v)) for v in np.linspace(0,2*pi,9,endpoint=False)],mix(z.fl2,z.deep,.35),1.6*d_);Pen(c,2.).stroke(cr([(x-34*d_,y+2),(x-10*d_,y-8*d_),(x+16*d_,y-8*d_),(x+44*d_,y+1)],False,5),2.2*d_,False,(.4,.4),col=z.gap,a=.7)
+    for i in range(34): x=360+1560*hs(i,31);y=728+330*hs(i,32);d_=.45+.75*(y-716)/340.;r=(3.+5.*hs(i,33)**2)*d_;c.drawPath(topath(np.array([(x+r*(1+.3*sin(i+m*2))*cos(m*1.05),y+r*.7*(1+.3*cos(i+m*3))*sin(m*1.05)) for m in range(6)])),fillp(('#C08B52','#A5713F','#D2A469')[i%3] if i%4 else '#6B5A78'))
+    Pen(c,3.2).stroke(cr([(1016,1000),(1044,984),(1070,996),(1100,980),(1140,990),(1190,972),(1196,984),(1150,1000),(1110,994)],False,8),4.4,False,(.02,.02),col='#8F8A9A')                                                                  # a hairpin
     c.restore();b.line([(300,716),(1330,716)],4.,.9,(0,0));b.line([(300,196),(300,716)],3.4,.8,(0,0));b.line([(300,716),(-10,1000)],3.4,.8,(0,0))
     # sofa from below: cloth, slats, one tired spring
     c.drawPath(topath(np.array([(-10,-60),(1930,-60),(1930,40),(1330,196),(300,196)])),fillp('#3B2029'))
     for i in range(5): y0=196-i*i*13-i*16;y1=y0-16-i*7;xl=300-(196-y0)*1.30;xr=1330+(196-y0)*3.6;b.area(cor([(xl,y0),(xr,y0),(xr+30,y1),(xl-12,y1)]),'#6B4433' if i%2==0 else '#5E3B2E')
+    # what hangs down from a sofa: threads, and in the corner somebody who also lives here
+    for i,(x,l) in enumerate(((410,120),(452,74),(1180,150),(1222,60),(1262,104))): s_=5*sin(t*.045+i);Pen(c,2.6).stroke(cr([(x,176),(x+4+s_*.3,176+l*.5),(x-3+s_,176+l)],False,8),2.6,False,(0,.4),col='#6B4A52');Pen(c,2.2).shape([(x-3+s_+7*cos(v)*(1+.3*sin(3*v+i)),176+l+7*sin(v)) for v in np.linspace(0,2*pi,9,endpoint=False)],'#7F6A92',1.8)
+    W_=[(300,196)];[Pen(c,1.8).stroke(np.array([(300,196),(300+q[0],196+q[1])]),1.8,False,(0,0),col='#B8A6B4',a=.45) for q in((92,2),(84,34),(62,62),(34,82),(2,92))]
+    for r in(.34,.58,.84): Pen(c,1.6).stroke(cr([(300+92*r,196+2*r),(300+74*r,196+26*r),(300+84*r*.97,196+34*r),(300+60*r,196+50*r),(300+62*r,196+62*r),(300+42*r,196+62*r),(300+34*r,196+82*r),(300+16*r,196+76*r),(300+2*r,196+92*r)],False,4),1.6,False,(0,0),col='#B8A6B4',a=.45)
     P=Pen(c,5.);X=[(520+44*sin(q*2*pi)+q*5,34+q*34) for q in np.linspace(0,4.6,60)];P.stroke(cr(X,False,3),12.,False);P.stroke(cr(X,False,3),6.,False,col='#8F8A7E')
     # the fringe: day behind, dark tassels in front
     c.drawPath(topath(np.array([(1330,196),(1930,-10),(1930,1120),(1330,716)])),fillp(fc[0]));c.drawPath(topath(np.array([(1330,610),(1930,860),(1930,1120),(1330,716)])),fillp(fc[1]))
@@ -61,6 +69,11 @@ def under(c,t=0,cap=True,things=('comb','key','marble','tooth','domino','stamp',
     for k,(x,y,a) in PL.items(): outline(c,k,x,y,a,1.10)
     for k in things: x,y,a=PL[k];c.drawPath(shift(topath(cr(R_(SIL[k],a,x,y,1.1),True,5)),-12,14),fillp(z.deep,.45));thing(c,k,x,y,a,1.10)
     return PL
+def denfront(c,t=0,lit=1.):
+    """nearest to us and nearly black: the foot of the sofa, lint in the corners"""
+    k='#1B0F18';e='#5A3A34' if lit>.5 else '#3A3450'
+    A=[(-40,-80,0),(112,-80,0),(120,60),(96,150),(60,250),(84,340),(104,420),(74,520),(50,640),(66,760),(96,820),(100,884),(-40,900,0)];Pen(c,4.).shape(A,k,4.);Pen(c,4.).stroke(cr([(108,40),(86,150),(52,250),(74,340),(92,420),(62,520),(40,640),(56,760),(84,824)],False,7),5.,False,(.1,.2),col=e);Pen(c,3.).stroke(cr([(-10,300),(40,310),(70,300)],False,6),3.,False,(.1,.3),col=e,a=.6);Pen(c,3.).stroke(cr([(-10,790),(40,800),(74,790)],False,6),3.,False,(.1,.3),col=e,a=.6)
+    for X,Y,s_,sd in((40,1100,1.5,1),(1840,1120,1.7,5),(1640,1130,1.0,9)): L=[];n=22;[L.extend([(X+150*s_*cos(a)*1.0,Y+92*s_*sin(a),0),(X+(168+30*hs(i,sd))*s_*cos(a+.10),Y+(104+26*hs(i,sd+1))*s_*sin(a+.10))]) for i,a in enumerate(np.linspace(pi,2*pi,n))];c.drawPath(topath(np.vstack([cr(L,False,4),[(X+170*s_,Y+200),(X-170*s_,Y+200)]])),fillp(k));[Pen(c,2.6).stroke(cr([(X+(q-2)*52*s_,Y-86*s_),(X+(q-2)*62*s_+10,Y-118*s_-10*q),(X+(q-2)*80*s_+24,Y-112*s_)],False,6),2.6,False,(0,.5),col=k) for q in range(4)]
 B_=Zone(wall='#7E2C33',wall2='#6E242D',line='#2A0D14',deep='#33101A',dark='#4A1721',fl='#8D7488',fl2='#7A6177',fl3='#A08A9B',gap='#4B2C3B',lit='#C9584A',lit2='#E08A5C',base='#5B1C27')
 def bagin(c,t=0,breath=0.):
     """inside the bag: seams run up into the dark like the ribs of a church; one patch of light where a lamp shines through the cloth"""
