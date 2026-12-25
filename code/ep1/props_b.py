@@ -41,13 +41,16 @@ def marble(c,cx,cy,R,t=0,who=None,w=9.,warm='#E0985A'):
     G=lambda a0,a1,r0,r1:[(cx+R*r*cos(a),cy+R*r*sin(a)) for r,A in((r1,np.linspace(a0,a1,9)),(r0,np.linspace(a1,a0,9))) for a in A]
     c.drawPath(topath(np.array(G(-2.62,-2.22,.66,.88))),fillp('#FBF3DC',.92));c.drawPath(topath(np.array(G(-2.17,-1.86,.66,.88))),fillp('#FBF3DC',.92));c.drawPath(topath(np.array(G(.45,.95,.80,.88))),fillp('#BFE0DA',.45));c.restore()
 def lintbit(c,x,y,r,a=0.,w=3.,seed=0,col=None):
-    """what falls off him: a bit of fluff, not a petal. The same soft lobes as he has, and a wisp or two"""
+    """what falls off him: a pinch of lint. Round and scruffy, no two alike, one wisp and a few loose hairs"""
     from fluff2 import FU,FUD
-    n=4+(r>12)+(r>24);O=[];wi=int(hs(1,seed)*n);q=lambda t,k:(r*k*cos(t)*1.12,r*k*sin(t)*.86)
+    n=6+int(2*hs(5,seed));O=[];wi=int(hs(1,seed)*n);ax,ay=1.0+.30*hs(2,seed),.78+.22*hs(4,seed);q=lambda t,k:(r*k*cos(t)*ax,r*k*sin(t)*ay)
     for i in range(n):
-        d=2*pi/n;t=i*d+.5*(hs(i,seed)-.5);h=.92+.22*hs(i,seed+3);O+=[(*q(t,.66),0),q(t+d*.25,h*.96),q(t+d*.52,h),q(t+d*.80,h*.92)]
-        if i==wi or (i==(wi+2)%n and r>9): O[-1:]=[(*q(t+d*.78,h*1.62),0)]
-    c.save();c.translate(x,y);c.rotate(math.degrees(a));P=Pen(c,w);P.shape(O,col or FU);r>11 and P.line([(-r*.30,-r*.10),(-r*.02,r*.10),(r*.06,r*.36)],w*.6,(.3,.5));c.restore()
+        d=2*pi/n;t=i*d+.35*(hs(i,seed)-.5);h=.84+.20*hs(i,seed+3);O+=[q(t,.80),q(t+d*.5,h+.10)]
+        if i==wi: O[-1:]=[q(t+d*.35,h+.08),(*q(t+d*.75,1.42),0),q(t+d*.95,.84)]
+    c.save();c.translate(x,y);c.rotate(math.degrees(a));P=Pen(c,w)
+    for k in range(2+(r>12)):                                  # hairs
+        t=2*pi*hs(k,seed+7);u=t+.9*(hs(k,seed+8)-.5);P.line([q(t,.7),q((t+u)/2+.25,1.25),q(u+.1,1.55+.25*hs(k,seed+9))],max(1.1,w*.45),(.05,.5))
+    P.shape(O,col or FU);r>8 and P.line([(-r*.34,-r*.08),(-r*.05,r*.10),(r*.02,r*.34)],w*.6,(.3,.5));r>13 and P.line([(r*.18,-r*.38),(r*.36,-r*.26),(r*.40,-r*.06)],w*.55,(.3,.5));c.restore()
 def sqrt_(q): return math.sqrt(max(0.,q))
 if __name__=='__main__':
     from fluff2 import fluff
