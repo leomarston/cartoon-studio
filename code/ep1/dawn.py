@@ -35,7 +35,12 @@ def d1_(t,z0=24.):
         if t<17: shadow(c,890,964,430,20,'#4A4460',.5);c.save();c.translate(560,960);c.scale(1.62,1.62);CU.HD_.HEADS['34'](Pen(c,6.4/1.62,None,1),{**CU.VB,**PARK,'lamp':1.,'pup':1.,**kh},kh['hx'],kh['hy'],kh['hr']);c.restore()
         else:
             if 34<=t<56: kh.update(hx=kh['hx']-34*an+40*ko,hy=kh['hy']-46*an+26*ko,hr=kh['hr']-.16*an+.10*ko,jaw=.0 if an>.3 else kh['jaw']+.34*ko,lid=(.62,.62) if an>.3 else (1.,1.) if ko>.4 else kh['lid'],bag=kh['bag']+.45*an-.35*ko,look=(.1,-.8) if an>.3 else kh['look'])
-            kh['hx']-=dx/1.62;mbig(c,t,x=560+dx,**kh);t<27 and [puff(c,560+dx-250-60*i,952,44+8*i,((t*1.3+i*2.4)%9)/9.,i+t//7,4.,col='#E4DEEA',sh=SNC) for i in range(3)]
+            kh['hx']-=dx/1.62;mbig(c,t,x=560+dx,**kh)
+            if t<42:                                             # the print of the hand is still there. Then it coughs
+                import light;ddx,ddy,rr=((0,0,0.),(34,-86,.16))[t>=40];c.save();c.translate(dx+ddx,ddy);c.rotate(0);light.dusttop(c,{**kh,'hr':kh['hr']+rr});c.restore()
+            if 41<=t<54: [puff(c,560+1.62*(kh['hx']-60+70*i)+dx+(10+5*i)*(t-41),960+1.62*(kh['hy']-150)-60-(16-3*(i%2))*(t-41)+1.1*(t-41)**2,50+12*(i%3),(t-41)/13.,i,4.,col='#F3EFF9',sh='#CFC5DC') for i in range(5)]
+            pass
+            t<27 and [puff(c,560+dx-250-60*i,952,44+8*i,((t*1.3+i*2.4)%9)/9.,i+t//7,4.,col='#E4DEEA',sh=SNC) for i in range(3)]
         [puff(c,560+1.62*400+(60+210*k/3.)*min(1.,(t-T)/3.)+26*(t-T),960-1.62*(150-26*(k%2))-14*(k-1)*(t-T)*.4,(46+16*(k%3))*(1. if T<45 else 1.45),(t-T)/13.,k,4.,col='#F1ECF6',sh=SNC) for T in(40,50) for k in range(3 if T<45 else 5) if 0<=t-T<13]
         X,s=LX,1.12;sq=.05*math.exp(-abs(t-41)*.4)+.06*math.exp(-abs(t-51)*.4);X-=22*on;bw_=ko if 40<=t else 0.;X+=26*bw_;hero(c,X,G,s,w,1,(EA+.25*ha+.5*bw_,EB,EL),look=(-.9,-.35),eye=(.05,.05) if bw_>.3 else (bl(t,78)*KF(t,[(0,.0),(7,.0),(13,1.,'io')]),)*2,lean=-.10*on+.20*bw_,mouth='smile' if t<36 else 'grit' if bw_>.3 else 'flat' if t<66 else 'o',m=.4,earF=(.05-.25*ha,.2,1.05),hN=(-98-56*on,-36-92*on,'open' if on>.5 else 'rest',.2-.9*on),hF=(122,-34,'rest',-.1),eN=.8,eF=-.8,sy=1-sq)
         t>=52 and (snowcap(c,X+6,G-212*s,1.25,-.06),snowcap(c,X-96,G-118*s,.62,-.5));t>=42 and t<52 and snowcap(c,X+10,G-212*s,.7,.05)
@@ -125,9 +130,10 @@ def d6(t):
             shadow(c,X,y+2,130,12,'#4A4460',.4);hero(c,X,y,sc,w,1,(EA+.4,EB,EL),**b);rider(c,X,y,sc,w,t,b['up'],EA+.4,EB,EL,None,eye=(.08,.08),hN=(-34,-70),hF=(38,-72),tuft=(-1.,-.4,1.1),fN=(-18,2),fF=(22,2))
     if t<16: sofafront()
     with nlayer(c):
-        hx_=KF(t,[(0,1500.),(17,HX-1130.,'lin'),(20,HX-1124.),(22,HX-1290.,'out'),(26,HX-1240.,'io'),(200,HX-1240.)]);bk=KF(t,[(46,0.),(70,1.,'in')]);x=hx_-900*bk;dn=KF(t,[(22,0.),(30,1.,'io'),(38,1.),(45,0.,'io')])
-        ld=KF(t,[(0,.0),(17,1.,'in'),(21,1.),(24,.10,'io'),(40,.10),(47,.40,'io'),(200,.40)]);wh=t*.9*(t<17)-.5*max(0,t-46)
-        mbig(c,t,x=x,hx=235-40*(t>=17)-110*ez('io',(t-46)/12.),hy=-128-30*bmp+36*dn-60*ez('io',(t-46)/12.),hr=.02-.22*bmp+.12*dn,jaw=.5*(t<16)+.04+.16*bmp,lid=(ld,ld),lida=(-.10,.10) if t>=22 else (0,0),low=.16 if t<16 or t>44 else .0,look=(.85,.1) if t<22 else (.75,.55) if t<44 else (.5,-.3),snarl=0.,bag=1.0,bagsway=(.3*bmp if not 17<=t<27 else (-.5,-.9,-1.1,-.8,-.3,.35,.2,.05,0.,0.)[t-17]),pole=KF(t,[(0,.6),(17,.6),(19,2.0,'out'),(21,2.15),(25,-.20,'in'),(28,.05,'io'),(200,.05)]),sx=((.58,.52,.60,.86,1.12,1.04,.98)[t-17] if 17<=t<24 else 1.),sy=((1.26,1.32,1.22,1.06,.92,.97,1.01)[t-17] if 17<=t<24 else 1.),lean=.20*(t<17)+.0,wheel=wh,dizzy=0.)
+        hx_=KF(t,[(0,1500.),(17,HX-1130.,'lin'),(20,HX-1124.),(22,HX-1290.,'out'),(26,HX-1240.,'io'),(200,HX-1240.)]);from looks import snap;GO_=[(54,0.),(58,.20),(63,.50),(68,1.02)];bk=snap(t,GO_,.06) if t>=46 else 0.;bh=snap(t-3,GO_,.03) if t>=46 else 0.;drg=(bk-bh)*900/1.62;x=hx_-900*bk;dn=KF(t,[(22,0.),(30,1.,'io'),(38,1.),(45,0.,'io')])
+        ld=KF(t,[(0,.0),(17,1.,'in'),(21,1.),(24,.10,'io'),(40,.10),(47,.40,'io'),(200,.40)]);wh=t*.9*(t<17)-900*bk/60.
+        SAD=t>=54;hd_=min(190.,drg)                                # it goes home. The motor goes; the head doesn't want to and is dragged along on its chin
+        mbig(c,t,x=x,hx=(235-40*(t>=17)) if not SAD else 150+hd_,hy=(-128-30*bmp+36*dn) if not SAD else -58-10*(hd_>60),hr=(.02-.22*bmp+.12*dn) if not SAD else .13-.10*min(1.,hd_/120.),jaw=.5*(t<16)+.04+.16*bmp,lid=(ld,ld) if not SAD else (.56,.56),lida=(.22,-.22) if SAD else (-.10,.10) if t>=22 else (0,0),low=.16 if t<16 or t>44 else .0,look=(.85,.1) if t<22 else (.75,.55) if t<44 else (.62,.62),snarl=0.,bag=1.0-.35*SAD,bagsway=(-.006*hd_) if SAD else (.3*bmp if not 17<=t<27 else (-.5,-.9,-1.1,-.8,-.3,.35,.2,.05,0.,0.)[t-17]),pole=KF(t,[(0,.6),(17,.6),(19,2.0,'out'),(21,2.15),(25,-.20,'in'),(28,.05,'io'),(200,.05)]),sx=((.58,.52,.60,.86,1.12,1.04,.98)[t-17] if 17<=t<24 else 1.),sy=((1.26,1.32,1.22,1.06,.92,.97,1.01)[t-17] if 17<=t<24 else 1.),lean=.20*(t<17)+.0,wheel=wh,dizzy=0.)
         if 17<=t<27: [dash(c,HX-150+cos(a)*70,640+sin(a)*70,HX-150+cos(a)*(110+9*(t-17)),640+sin(a)*(110+9*(t-17)),8,'#F6F2FA') for a in(-2.6,-2.1,-1.6,-1.1)]
     lintfall(c,cam,t,14);nair(c,cam,t);fr.end();nvig(c,.6);return dw(fr.arr())
 # ------------------------------------------------------------------ 7: home. One place was empty

@@ -129,7 +129,7 @@ def l5(t):
         things(c,False)
         if t>=70:                                                # he is still there: lint, one eye, and then an arm after it
             X3=1548.;shadow(c,X3,G+2,140,13,'#4A4460',.5)
-            r_=(.3,1.12,.94,1.)[min(3,t-78)] if t>=78 else .0;hero(c,X3,G,1.12,LW,1,EAR,mouth='grit',m=.8,look=(-.9,.1),eye=(1.15,1.15),pup=.6,sy=.84,sx=1.06,lean=-.20*r_,earF=(-.45,.5,1.),hN=(-98-94*r_,-36-24*r_,'open',.1),hF=(122,-24,'flat',-.1),eN=.4,eF=-.8)
+            r_=(.3,1.12,.94,1.)[min(3,t-78)] if t>=78 else .0;hero(c,X3,G,1.12,LW,1,EAR,mouth='grit',m=.8,look=(-.9,.1),eye=(1.15,1.15),pup=.6,sy=.84,sx=1.06,lean=-.20*r_,earF=(-.45,.5,1.),hN=(-98-94*r_,-36-24*r_,'open',.1),hF=(122,-24,'flat',-.1),eN=.4,eF=-.8);snowcap(c,X3+2,G-206*1.12*.84,1.12,-.06)
         shadow(c,470,962,330,24,'#4A4460',.5);big(c,420,960,1.62,t,**k);q=dict(eye=(bl(t,18,84),)*2,look=(-.5,-.95),tuft=(.12,.45,1.1),hN=(-28,-22),hF=(30,-22));z=KF(t,[(42,0.),(48,1.,'io'),(64,1.),(70,0.,'io')])
         q.update(lean=.34*z,look=(-.5-.4*z,-.95+.75*z),sy=1+.08*z,tuft=(.12+.5*z,.45,1.1));shadow(c,1306,970,50,8,'#4A4460',.5);mote(c,1300,970,1.2,LW,-1,seed=2,**q)       # it also wants to know who's there
     return nend(fr,cam,t,1.,60)
@@ -203,8 +203,12 @@ def l7(t):
         shadow(c,x+50,962,300,20,'#4A4460',.5);big(c,x,960,1.62,t,**k)
         # he
         if t<4: X=1590-20*t;hero(c,X,G,1.12,w,-1,(EA+.3,EB,EL),mouth='o',eye=(1.3,1.3),pup=.35,look=(-.9,-.1),earF=(-.05,.0,1.15),hN=(-110,-150,'open',0.),hF=(130,-150,'open',0.),eN=-.5,eF=.5,up=26*sin(t/4.*pi))
-        elif t<9: q=(t-4)/5.;ball(c,1510+(LX-1510)*q,G,1.12,1-.1*sin(q*pi),-q*5.,w)
-        else: z=math.exp(-(t-9)*.5)*cos((t-9)*1.4);shadow(c,LX,G+2,150,12,'#4A4460',.5);lump(c,LX,G,1.12,w,1+.25*z)
+        if t<9:                                                  # and there goes the helmet
+            q=max(0.,t-1)/4.;hx_=1584+70*q;hy_=G-212*1.12-26*sin(min(3,t)/4.*pi)*1.12-(150*4*q*(1-q) if q<1 else 0)+(212*1.12)*min(1.,q)**2;hy_=min(G+4,hy_)
+            if t<6: snowcap(c,hx_,hy_,1.12,1.5*q)
+            else: [puff(c,hx_+26*(i-1),G-4,20+6*i,(t-6)/4.,i,3.4,col='#F0ECF6',sh=SNC) for i in range(3)]
+        if 4<=t<9: q=(t-4)/5.;ball(c,1510+(LX-1510)*q,G,1.12,1-.1*sin(q*pi),-q*5.,w)
+        elif t>=9: z=math.exp(-(t-9)*.5)*cos((t-9)*1.4);shadow(c,LX,G+2,150,12,'#4A4460',.5);lump(c,LX,G,1.12,w,1+.25*z)
         if t<5: mote(c,1330-8*t,G+8,1.2,w,-1,up=20*sin(t/5.*pi),seed=2,eye=(1.35,1.35),look=(.9,0.),tuft=(0,0,1.35),hN=(-50,-60),hF=(52,-60))
         else: mheap(c,MXL,G+8,w,min(1.,(t-5)/4.))
         if 4<=t<20: puff(c,LX-10,G-30,110,(t-4)/16.,4,4.5,col='#E4DEEA',sh=SNC);puff(c,MXL,G-10,60,(t-5)/14.,6,4.,col='#E4DEEA',sh=SNC) if t>5 else None
@@ -220,6 +224,9 @@ def over(f,cam,fn,mul='#FCF1E2',add='#030100'):
 def l8(t):
     if t>=64: from looks import l8_top;return l8_top(t-64)       # an itch, from above
     cam=cuts(t,[(0,(1700,668,.99),(1710,668,1.0)),(38,(1500,846,2.16),(1506,846,2.26)),(64,(1790,712,1.16),(1784,714,1.20))]);fr,c=nbegin(cam,1.);w=4.8;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
+    jy=(9,-6,3,-1)[t-T1] if T1<=t<T1+4 else (6,-4,2)[t-T2] if T2<=t<T2+3 else 0
+    if jy and t<38: fr=Frame('#000000');cam=(cam[0],cam[1]+jy/cam[2],cam[2]);fr,c=nbegin(cam,1.)
+    ES_KN=(.20,-.14,.09,-.05,.02)[(t-T1)//2] if T1<=t<T1+10 else (.12,-.08,.04)[(t-T2)//2] if T2<=t<T2+6 else 0.;KNI[:]=[1770.,ES_KN]
     pk=KF(t,[(41,0.),(44,1.,'out'),(49,1.),(51,0.)]) if t<60 else KF(t,[(101,0.),(103,1.,'out'),(107,1.),(109,0.)]);lg=0. if t<64 else KF(t,[(64,0.),(67,1.),(103,1.),(105,0.)])
     with nlayer(c):
         things(c);parked(c,t);sh_=1.6*math.exp(-max(0,t-34)*.4)*sin(t*1.44) if t>=34 else 0
@@ -230,6 +237,9 @@ def l8(t):
     else: x=X1;k=dict(scratch=(t-SC[0])/(SC[1]-SC[0]) if SC[0]<t<SC[1] else 0.)
     def him(c): c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);HU.slippers(c,x,1010,S,w=5.2,sh='#3A2018',**k);c.restore()
     f=over(f,cam,him,'#F8E8D2').arr()
+    for T_,k_ in((T1,1.),(T2,.7)):                                # it weighs something
+        if T_<=t<T_+13 and t<38:
+            fr=over(f,cam,lambda c:[puff(c,X1+sg*(300+16*(t-T_)+40*i)*S,956-8*i-3*(t-T_),(44+12*i)*k_,(t-T_)/13.,i+3*(sg>0),4.6,col='#FFF4DC',sh='#E6C79C') for sg in(-1,1) for i in range(3)],'#FFFFFF');f=fr.arr()
     # the snow in front of his feet
     fr=Frame('#000000');fr.world(cam);snownear(fr.c,cam,1.);fr.end();g=fr.arr();m=(g.max(2)>12).astype(np.uint8)*255;g=lit_(g,[scr(cam,door_poly())]);m3=cv2.merge([m]*3);return cv2.add(cv2.bitwise_and(g,m3),cv2.bitwise_and(f,255-m3))
 def door_poly(o=1.): return [(3600,-870.+700*(1-o)),(3600,1400),(200,1400),(-60+900*(1-o),1010),(420+700*(1-o),560+240*(1-o))]

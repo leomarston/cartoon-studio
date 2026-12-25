@@ -116,19 +116,20 @@ def e10_clumps(t):
     T0=min(t+50,97);A=ES.e10_(T0,0.);LAND=((8,1330,2050,1560,1.),(20,640,1420,960,1.12),(32,-160,760,330,1.35))
     if t<LAND[0][0]: f=A
     else:
-        B=ES.e10_(T0,1.);m=np.zeros((1080,1920),np.uint8);EDG=[]
-        for T,x0,x1,xc,k in LAND:
-            u=t-T
-            if u<0: continue
-            sp=(.62,1.08,1.)[min(2,u)];a,b=xc-(xc-x0)*sp,xc+(x1-xc)*sp;yy=np.linspace(0,1100,24);W=lambda x,sg,i:[(x+sg*(-46*(1-y/1100.)+22*sin(y*.021+i)+10*sin(y*.047+2*i)),y) for y in yy]
-            P_=np.array(W(a,1,T)+W(b,-1,T+3)[::-1],np.float32);cv2.fillPoly(m,[np.round(P_*16).astype(np.int32)],255,cv2.LINE_AA,4);EDG+=[(W(a,1,T),a),(W(b,-1,T+3),b)]
+        B=ES.e10_(T0,1.);m=np.zeros((1080,1920),np.uint8);LV=[q for q in LAND if t>=q[0]]
+        def hill(xl,xr,sp,i):                                    # flat at the back, a round nose at each end
+            xc,rx=(xl+xr)/2.,(xr-xl)/2.*sp;A_=np.linspace(0,2*pi,90,endpoint=False);return np.array([(xc+rx*abs(cos(a))**.62*(1 if cos(a)>0 else -1)*(1+.03*sin(5*a+i)),905+(290 if sin(a)>0 else 285*sp)*abs(sin(a))**.80*(1 if sin(a)>0 else -1)*(1+.04*sin(7*a+i))) for a in A_],np.float32)
+        full=len(LV)==3 and t>=LV[-1][0]+2
+        if full: m[:]=255
+        else:
+            for n_,(T,x0,x1,xc,k) in enumerate(LV): H_=hill(x0,LV[n_-1][2] if n_ and t>=T+2 else x1+(200 if x1>1900 else 0),(.70,1.05,1.)[min(2,t-T)],T);cv2.fillPoly(m,[np.round(H_*16).astype(np.int32)],255,cv2.LINE_AA,4)
         m3=cv2.merge([m]*3);f=cv2.add(cv2.multiply(B,m3,scale=1/255.),cv2.multiply(A,255-m3,scale=1/255.))
     fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0)
-    if t>=LAND[0][0]:                                            # the rim of a clump, as long as no other one lies beside it
-        for L,x in EDG:
-            if not 0<x<1920: continue
-            x_=lambda y:float(np.interp(y,[q[1] for q in L],[q[0] for q in L]));o=lambda d,y:not(0<=int(x_(y))+d<1920) or m[min(1079,int(y)),int(x_(y))+d]>128
-            S=[q for q in L if q[1]>690 and not(o(26,q[1]) and o(-26,q[1]))];len(S)>3 and Pen(c,4.).stroke(cr(S,False),4.4,False,(.2,.2),col=NIGHT.line)
+    if t>=LAND[0][0] and not full:                               # its rim, and below the rim a little shade
+        CN,_=cv2.findContours(((m>128)*255).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+        for q in CN:
+            Q=q[:,0,:].astype(float);S=[tuple(a) for a in Q if 700<a[1]<1076 and 3<a[0]<1916]
+            if len(S)>40: k0=max(range(len(S)),key=lambda i:abs(S[i][0]-S[i-1][0])+abs(S[i][1]-S[i-1][1]));S=S[k0:]+S[:k0];S=S[::9];seg=[[S[0]]];[(seg[-1].append(b) if abs(a[0]-b[0])+abs(a[1]-b[1])<60 else seg.append([b])) for a,b in zip(S,S[1:])];[(c.drawPath(ribbon([(a,b+12) for a,b in g],[20]*len(g),3),fillp('#0B0A1C',.30)),Pen(c,4.6).stroke(cr(g,False,3),4.8,False,(.05,.05),col=NIGHT.line)) for g in seg if len(g)>5]
     with nlayer(c):
         for T,x0,x1,xc,k in LAND:
             u=t-T
@@ -137,4 +138,56 @@ def e10_clumps(t):
             elif 0<=u<14:
                 for i in range(8): sg=-1 if i%2 else 1;v=1-(1-min(1.,u/9.))**2;puff(c,xc+sg*(120+(300+40*(i//2))*v)*k,770-30*(i//2)*v+34*(i%3),(70+18*(i%3))*k,u/14.,i,5.,col='#F0ECF4',sh='#CFC6DA')
     return fr.arr()
-SHOTS=[('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]
+def c1_door(t):
+    """t: 0..26. We stand in front of him. He holds quite still. Behind him a gap. In the gap a lamp. Another one. Then something much too wide wants to come through it"""
+    import chase as CH
+    cam=Cam((2010,205,-1870),(-150,355,-800),1350,-3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1150,-240,1.25)));OUT=9
+    GX=1066.;gap=lambda z:min(((abs(cam.p(x,0,z)[0]-GX),x) for x in range(-1500,600,10)))[1]        # the gap, in the picture
+    if t<OUT-3:                                                  # who's there
+        for i,(x,y,r,T) in enumerate(((GX-6,236,40,0),(GX+14,330,33,3))):
+            if t>=T: o=(.35,1.1,1.)[min(2,t-T)];P=Pen(c,4.);P.shape(ell(x,y,r*1.12,r*1.12),GU);P.shape(ell(x,y,r*.92,r*.92*o),'#F2C73E');P.fill(ell(x+9,y+7,r*.24,r*.34*o),INK)
+    else:
+        if t<OUT: X,Z,sx,sy,op,hop=gap(-300.),-300.,(.44,.50,.60)[t-OUT+3],(1.22,1.28,1.20)[t-OUT+3],.0,0.
+        else:                                                    # plop. And then three leaps, each one larger
+            u=(t-OUT)/17.;L=((0,gap(-520.)-40,-520.),(4,-560.,-700.),(8,-300.,-900.),(12,60.,-1130.),(16,640.,-1430.));i=max(j for j,q in enumerate(L) if t-OUT>=q[0]);f=min(1.,(t-OUT-L[i][0])/3.);n=L[min(4,i+1)];X=L[i][1]+(n[1]-L[i][1])*f;Z=L[i][2]+(n[2]-L[i][2])*f;hop=70*sin(pi*f) if i<4 else 0;sx,sy=((1.30,.78) if t-OUT<2 else (.93,1.10) if .2<f<.9 else (1.12,.90));op=(.10,.25,.60,.75,.95)[i]
+        k0=cam.k(X,0,Z);blot(c,cam,X+40,Z-190,470*(1-hop/300.),300,a=.66)
+        # what it drags after it, all the way out of the gap
+        A=cam.p(X-60,30,Z+80);B=(GX,690.);D=[(A[0],A[1]),(A[0]-150*k0,A[1]+30*k0),((A[0]+B[0])/2+60,(A[1]+B[1])/2+46),(B[0]-50,B[1]+30),(B[0],B[1]-10)];Pen(c,1.).stroke(cr(D,False,8),17.*k0+9,False,col=INK);Pen(c,1.).stroke(cr(D,False,8),17.*k0+1,False,col='#4B4757')
+        if t>=OUT: [(lambda q:puff(c,q[0],q[1],66*k0,((t+i*3)%9)/9.,i+t//9))(cam.p(X-190+190*i,40,Z+40)) for i in range(3)]
+        c.save()
+        if t<OUT: c.clipRect(skia.Rect(GX-84-16*(t-OUT+3),-60,GX+84+16*(t-OUT+3),760))
+        with stand(c,cam,X,Z,Y=hop,k=.25,s=1.16): c.scale(sx,sy);mf_(c,t,op=op,lid=.26 if t>=OUT else -.02,look=(.10,.15) if t>=OUT else ((-.5+(t%2)),.3),sw=(-1.,1.)[(t//4)%2]*(t>=OUT+4),pup=1. if t>=OUT else .6)
+        c.restore()
+        if t<OUT and t%2==0: [dash(c,GX+sg*(132+8*(t-OUT+3)),120+130*i,GX+sg*(180+16*(t-OUT+3)),110+130*i,6,'#FFF1D2',.85) for sg in(-1,1) for i in range(3)]
+    sx_=1.8*(1 if t%4<2 else -1)*(t>8);b=dict(turn=.12,sx=.94,mouth='grit',m=.8,look=(.0,.0) if t<6 else (.85,.0) if t<19 else (.0,.05),eye=(1.12,1.12),pup=.8 if t<6 else .55 if t<19 else .40,earN=snap(t,[(0,(-.62,.25,1.10)),(6,(-1.0,-.5,1.05)),(19,(-1.2,-.7,1.0))],.3),earF=snap(t,[(0,(.66,-.2,1.10)),(7,(.95,.6,1.05)),(20,(1.15,.8,1.0))],.3),fN=(-40,0,0.),fF=(40,0,0.),sy=1.03,btn=19.,**CH.ON(7.))
+    c.save();c.translate(1440+sx_,1210);c.scale(2.28,2.28);CH.crumbck(c,7,-300,82);fluff(c,0,0,1.,5.6/2.28,1,seed=(t//6)%3,**b);c.restore()
+    for i in range(3): v=((t+i*7)%20)/20.;drop(c,1440+[-250,240,205][i]*1.05,640+[40,-20,150][i]+260*v*v,1.7*(1-.4*v))
+    lens(c,fr,WARM,.62);return fr.arr()
+def c5_noodle(t):
+    """t: 0..32. From under the sofa, from the biscuit's side. He holds on to it. The rest of him holds on to him, and gets longer: once, twice, a third time"""
+    import chase as CH
+    cam=Cam((3640,190,-1640),(2300,285,-820),1130,-4);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
+    g=snap(t,[(0,.10),(10,.52),(20,1.)],.12);w8=(1.,.5,-.3,.1)[min(3,min([t-T for T in(0,10,20) if t>=T]))];X,Z=2130.-330*g,-1130.;sh=4*(1 if t%4<2 else -1)
+    monster_front(c,cam,X,Z,t,1.30,op=.95+.08*w8,lid=.12,look=(.30,.25),hop=0,sw=.5*w8,pup=.8)
+    M=cam.p(X+30,232,Z-60);HX,HY=1300.+sh-30*g,600.;P=Pen(c,6.)
+    # his back end: as wide as he is where it starts, two legs where it ends, and those run
+    n=15;sag=30*(1-g);L=[];W=[]
+    x0,y0=HX-60,HY+128;x1,y1=M[0]+128,M[1]+6
+    for i in range(n): u=i/(n-1.);L.append((x0+(x1-x0)*u,y0+(y1-y0)*u+sag*sin(u*pi)+7*sin(u*10-t*2.)*u));W.append((345-60*g)*(1-u)**1.25+(128-34*g)*u+ (18 if i in(4,8,12) else 0)*(1-g))
+    for q in(-1,1):
+        a=(t//2)*1.7+(q>0)*pi;kx,ky=x1-40,y1+q*26;fx,fy=M[0]-26+34*cos(a),M[1]+10+q*40+30*sin(a);P.tube([(kx,ky),((kx+fx)/2,(ky+fy)/2-14*q),(fx,fy)],(52,42,36),FU,ends=(False,False));P.shape([(fx+26,fy-20),(fx-6,fy-30),(fx-40,fy-22),(fx-52,fy),(fx-38,fy+20),(fx-4,fy+26),(fx+24,fy+16)],LI)
+    P.tube(L,W,FU,ends=(False,True))
+    for i in(3,5,7,9,11): h=W[i]*.5;P.line([(L[i][0]+14,L[i][1]-h*.45),(L[i][0]-10,L[i][1]-h*.40),(L[i][0]-22,L[i][1]-h*.05)],4.8,(.3,.5));P.line([(L[i][0]+4,L[i][1]+h*.5),(L[i][0]-16,L[i][1]+h*.45),(L[i][0]-22,L[i][1]+h*.2)],4.4,(.3,.5))
+    if w8>.4: [dash(c,x1+260+170*i,y0-190+20*i,x1+100+170*i,y0-200+20*i,8,'#FFF1D2',.8) for i in range(3)]
+    k=2.05;c.save();c.translate(HX,HY+250);c.scale(k*(1-.05*g),k*(1+.04*g));bl=t in(8,9,18)
+    b=dict(turn=-.05,sx=1.,sy=.98,legs=False,mouth='grit' if t<20 else 'scream',m=1.,look=(-.85,.05) if t<7 else (-.2,.35) if t<13 else (-.85,.05) if t<17 else (0.,.45) if t<20 else (.0,.05),eye=(.05,.05) if bl else (1.1+.15*g,)*2,pup=.45,browa=(.35,-.35),brow=(.02,.02),earN=(-1.35-.1*g,.25,1.05),earF=(1.35+.1*g,.25,1.05),btn=19.,hN=(-8,-96,'fist',.0),hF=(8,-96,'fist',.0),over='n');fluff(c,0,0,1.,5.8/k,1,seed=(t//4)%3,**b);c.restore()
+    CX,CY=1400.+sh*.4-14*w8,1030.-24*g;P=Pen(c,6.6)
+    for sg in(-1,1): P.tube([(HX+sg*150,HY+120),(HX+sg*310,HY+170-20*g),(CX+sg*250,CY-110)],(50,58,62),FU,ends=(False,False))
+    CH.crumbck(c,CX,CY+60,300,.04*w8)
+    for sg in(-1,1):
+        for i in range(4): a=-pi/2+sg*(.72+i*.20);x,y=CX+cos(a)*286,CY+60+sin(a)*286;P.shape([(x+cos(a+q)*r1-0,y+sin(a+q)*r1) for q,r1 in((0.,34),(1.2,28),(2.2,40),(pi,62),(-2.2,40),(-1.2,28))],FU)
+    P=Pen(c,6.);P.shape([(-80,-80,0),(2000,-80,0),(2000,60),(-80,40)],'#7A2C2E')
+    for i in range(24): x=-30+i*84;h=120+46*hs(i,3)+(26*sin(t*1.7+i))*.5;lean=-34-22*sin(t*1.9+i*.8);P.shape([(x-34,36,0),(x+34,40,0),(x+16+lean*.6,h*.7),(x+lean,h,0),(x-14+lean*.6,h*.7)],'#C98A4A' if i%2 else '#B87A3E')
+    for i in range(12): u=((t*.13+hs(i,91))%1);x0,y0=1900*hs(i,92),300+700*hs(i,93);dash(c,x0+(M[0]-x0)*u,y0+(M[1]-y0)*u,x0+(M[0]-x0)*min(1,u+.12),y0+(M[1]-y0)*min(1,u+.12),6*(1-u)+2,'#FFF1D2',.7)
+    lens(c,fr,WARM,.62);return fr.arr()
+SHOTS=[('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]

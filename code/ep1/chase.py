@@ -62,7 +62,7 @@ def lint(c,x,y,s,w=LW,u=1.,cook=True,capx=-176,earup=0.,peek=0.,look=(0,0),t=0):
 # ------------------------------------------------------------------ 1: caught
 def c1(t):
     """he stands with one foot in the air. The closet opens. He tips his cap"""
-    if 8<=t<34: from looks import c1_door;return c1_door(t-8)
+    if 8<=t<34: from looks_b import c1_door;return c1_door(t-8)
     if 48<=t<66: from looks import c1_down;return c1_down(t-48)
     if t>=82: from looks import c1_gulp;return c1_gulp(t-82)
     cam=cuts(t,[(0,(1040,590,.86),(1060,594,.90)),(34,(1300,660,1.40),(1310,662,1.46)),(66,(1180,600,1.00),(1200,600,1.02))]);cam=shake(cam,t,9*math.exp(-(t-66)*.12) if t>=66 else 0);CR_=48
@@ -119,7 +119,10 @@ def c2(t):
         if b: up_cookie(c,x,BY,BS,t);fb(c,x,BY,t=t,**b);[puff(c,x+90+20*i,BY-10,44,((t-25)*.5+i)%7/7.,i) for i in range(3)]
         elif t<25: runner(c,x,BY-4,t)
         elif duck:                                           # flat on the belly, underneath, the cookie rolls ahead
-            ck=x-175*BS-6*(t-37);shadow(c,ck,BY+4,90,13,a=.4);crumbck(c,ck,BY-88,90,-(t-37)*.75);fb(c,x,BY+6,flip=-1,t=t,**{**FLAT,'mouth':'grit','look':(.5,-.9),'eye':(1.1,1.1),'pup':.5,'hN':(70,-46,'open',-.2),'hF':(150,-60,'open',-.2),'eN':.4,'eF':-.3,'earN':(-1.5,-.2,1.),'earF':(-1.3,-.2,1.),'fN':(-90,-4,-.3),'fF':(-60,-14,-.4)});[dash(c,x+110+30*i,BY-20-26*i,x+260+50*i,BY-20-26*i,5) for i in range(3)]
+            ck=x-175*BS-6*(t-37);kk=((t-37)//2)%2;shadow(c,ck,BY+4,90,13,a=.4)
+            if t<39:                                             # thrown round: one drawing, very long, the feet still where he was
+                shadow(c,x,BY+4,200,14,a=.35);crumbck(c,ck+40,BY-150,90,.6);fb(c,x+40,BY-46,flip=-1,t=t,**{**FLAT,'sx':1.55,'sy':.66,'rot':-.30,'mouth':'scream','look':(.6,-.4),'eye':(1.25,1.25),'pup':.5,'hN':(110,-90,'open',-.2),'hF':(170,-120,'open',-.2),'earN':(-1.7,-.3,1.15),'earF':(-1.5,-.3,1.15),'fN':(-150,-40,-.6),'fF':(-140,26,-.2)});[dash(c,x+150+30*i,BY-160+44*i,x+330+40*i,BY-190+44*i,8) for i in range(4)];return
+            crumbck(c,ck,BY-88,90,-(t-37)*.75);fb(c,x,BY+6,flip=-1,t=t,**{**FLAT,'mouth':'grit','look':(.5,-.9),'eye':(1.1,1.1),'pup':.5,'hN':(70,-46,'open',-.2),'hF':(150,-60,'open',-.2),'eN':.4,'eF':-.3,'earN':(-1.5,-.2,1.),'earF':(-1.3,-.2,1.),'fN':(-104,-4-52*kk,-.3-.5*kk),'fF':(-92,-56+52*kk,-.8+.5*kk)});[dash(c,x+110+30*i,BY-20-26*i,x+260+50*i,BY-20-26*i,5) for i in range(3)]
         else: runner(c,x,BY,t,flip=-1)
     d1();d2()
     if t<26 or t>=59:
@@ -352,7 +355,7 @@ def stretched(c,hx,hy,q,L,t,w,**k):
     try: fluff(c,hx,hy,q,w,1,seed=1+(t//3)%2,**{**KB,'turn':1.,'nod':0.,'sx':SX,'sy':SY,'taper':0.,'es':.92,'legs':False,'hide':'c','form':.8,**k})
     finally: F.body=old
 def c5(t):
-    if 22<=t<54: from looks import c5_noodle;return c5_noodle(t-22)   # from the biscuit's side
+    if 22<=t<54: from looks_b import c5_noodle;return c5_noodle(t-22)   # from the biscuit's side
     """he dives for the fringe. The front half is home"""
     cam=(C5[0]+KF(t,[(0,-110.),(14,-60.,'io')]),C5[1],KF(t,[(0,1.66),(14,1.84,'io'),(62,1.95)]));cam=shake(cam,t,3. if t>20 else 9*math.exp(-(t-15)*.6) if t>=15 else 0);fr,c=dbeg(cam);e=edge(cam);w=LW*min(1.,1.95/cam[2])
     X=KF(t,[(3,1560.),(16,2235.,'out'),(20,MX5B-128),(24,MX5B-150)]);k,hop=gallop(t);wd=KF(t,[(16,0.),(22,-1.,'in'),(62,-1.05)])
@@ -416,7 +419,7 @@ C7=(2930,600,1.18)
 def c7(t):
     """home he is. And up there something golden turns"""
     if t>=40: from looks import c7_sofa;return c7_sofa(t-40)
-    cam=C7;cam=shake(cam,t,10*math.exp(-t*.4));fr,c=dbeg(cam);e=edge(cam);u=KF(t,[(36,0.),(42,1.,'out')]);wd=-1.*math.exp(-t*.16)*cos(t*.75)-.42*KF(t,[(36,0.),(40,1.),(60,1.)])*0
+    cam=C7;cam=shake(cam,t,10*math.exp(-t*.4));fr,c=dbeg(cam);e=edge(cam);u=0.;wd=-1.*math.exp(-t*.16)*cos(t*.75)-.42*KF(t,[(36,0.),(40,1.),(60,1.)])*0
     TL=30;p=lambda t:(KF(t,[(0,e-60),(TL,2470.,'lin'),(38,2400.,'lin'),(44,2352.,'lin'),(64,2140.,'lin')]),650-0 if t<=0 else (650+(934-650)*(t/TL)-600*4*(t/TL)*(1-t/TL) if t<TL else 934-(46*sin(pi*(t-TL)/8.) if t<38 else 14*sin(pi*(t-38)/6.) if t<44 else 0)))
     fringe(c,cam,SX0,wd,t,peeker(c,cam,t,u,(.95,.10) if t<46 else (.95,.25)),u)
     if t<4: streak(c,e-80,e+60,690,34,FU,t)

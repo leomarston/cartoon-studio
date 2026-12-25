@@ -384,12 +384,15 @@ def d4_front(t):
     cam=Cam((980,150,-2300),(980,250,0),1190,1.2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);b=KF(t,[(0,1.02),(12,1.02),(15,.40,'out'),(26,.40),(28,1.02,'in'),(60,1.02)]);lk=KF(t,[(12,(.75,-.2)),(18,(.75,-.2)),(21,(.0,.0),'io'),(30,(.0,.0))]);br=8*max([0]+[math.exp(-((t-q)/2.2)**2) for q in(3,33)])
     with stand(c,cam,900,-560,k=.2,tint=NT): vac(c,0,0,1.9,4.6,1,nohead=True,bag=.55,pole=.0,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
     frontface(c,(1.02,b),lk,True,1.,br,False);falling(c,t,22,33,.6);lens(c,fr,NIGHT,.6);return dw(fr.arr())
+def from_l6_cap(c,t):
+    from light import snowcap
+    snowcap(c,8,-206*1.5*.88,1.7,-.10+.10*(1 if t%4<2 else -1),4.)
 def l6_wind(t):
     """t: 0..20. Between the teeth we look at them, and everything flies towards us: snow, coins, an ear. They hold on"""
     from light import wrong,EA,EB,EL
     cam=Cam((820,120,-1890),(1560,215,-1240),1250,-4+1.2*sin(t*.9));fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);X=1500-2.4*t;Z=-1290.;j=sin(t*2.3);blot(c,cam,X,Z,200,70,'#4A4460',.5)
     with stand(c,cam,X,Z,k=.35,tint=NT):
-        c.save();c.scale(-1,1);wrong(c,0,0,1.5,5.2,(EA+.35+.10*j,EB+.3*sin(t*1.9),EL),mouth='grit',m=.9,look=(.6,.1),eye=(1.05,1.05),lid=(.25,.25),browa=(-.4,.4),brow=(.02,.02),earF=(.85+.08*j,.5+.2*sin(t*2.1),1.05),hN=(-92,-10,'flat',.2),hF=(150,-54,'fist',-.1),eN=.7,eF=-.5,lean=-.16,bend=-.10,sy=.88+.02*j,sx=1.02,fN=(-46,-6,.3),fF=(66,-10,-.35));c.restore()
+        c.save();c.scale(-1,1);wrong(c,0,0,1.5,5.2,(EA+.35+.10*j,EB+.3*sin(t*1.9),EL),mouth='grit',m=.9,look=(.6,.1),eye=(1.05,1.05),lid=(.25,.25),browa=(-.4,.4),brow=(.02,.02),earF=(.85+.08*j,.5+.2*sin(t*2.1),1.05),hN=(-92,-10,'flat',.2),hF=(150,-54,'fist',-.1),eN=.7,eF=-.5,lean=-.16,bend=-.10,sy=.88+.02*j,sx=1.02,fN=(-46,-6,.3),fF=(66,-10,-.35));from_l6_cap(c,t);c.restore()
         mote(c,-268,-62-6*sin(t*2.),1.65,5.,-1,seed=2,eye=(1.25,1.25),look=(-.3,.1),tuft=(1.0+.12*j,.4,1.25),hN=(-20,-46),hF=(56,-40),rot=1.15+.10*j,up=0,fN=(-26,6),fF=(30,8))
     for i in range(18):                                          # the wind, and what it brings
         u=((t*.075+hs(i,31))%1);a0=(960+900*(hs(i,32)-.5)*.5,520+260*(hs(i,33)-.5));a1=(960+2600*(hs(i,32)-.5),560+1900*(hs(i,33)-.5));v=u**2.2;x,y=a0[0]+(a1[0]-a0[0])*v,a0[1]+(a1[1]-a0[1])*v;L=.10+.12*u;x2,y2=a0[0]+(a1[0]-a0[0])*max(0,v-L*v),a0[1]+(a1[1]-a0[1])*max(0,v-L*v);dash(c,x2,y2,x,y,3+9*v,'#E6E1F0',.75) if i%3 else c.drawPath(circle(x,y,5+20*v,4+17*v),fillp('#D9D3E4',.9))
@@ -852,11 +855,11 @@ def l5_who(t):
     lostreal(c,cam,[('knight',2560,-820,1.),('die',2420,-1120,1.),('coin',900,-1300,1.),('coin',1900,-960,1.),('domino',1610,-900,1.),('duck',700,-900,1.)])
     # Fluff, behind the knight, as flat as he can, one arm out: come here. And when it looks down: lint
     ph=0 if t<9 else 1 if t<20 else 2 if t<31 else 3;hX,hZ=2190.,-1210.;blot(c,cam,hX,hZ,150,54,'#4A4460',.5)
-    from light import hero as LH_,lump as LL_,EA,EB,EL
+    from light import hero as LH_,lump as LL_,snowcap as snowcap_,EA,EB,EL
     with stand(c,cam,hX,hZ,k=.35,tint=NT):
-        if ph==3 and t<40: LL_(c,0,0,1.5,4.8,1.)
+        if ph==3 and t<40: LL_(c,0,0,1.5,4.8,1.);snowcap_(c,40,-104,1.5,.05)
         else:
-            pop=t>=41;LH_(c,0,0,1.42*(1. if not pop else 1.),4.8,1,(EA,EB,EL),mouth='grit',m=.8,look=(-.9,.25) if not pop else (-.9,-.3),eye=(1.15,1.15),pup=.6,sy=(.80,.72,.84,.62)[ph],sx=(1.06,1.12,1.02,1.16)[ph],lean=(-.10,-.26,-.18,0.)[ph],earF=(-.35-.3*(ph==1),.5,1.),hN=((-130,-56),(-196,-40),(-168,-84),(-98,-30))[ph]+('open',.1),hF=(110,-20,'flat',-.1),eN=.4,eF=-.8)
+            pop=t>=41;LH_(c,0,0,1.42*(1. if not pop else 1.),4.8,1,(EA,EB,EL),mouth='grit',m=.8,look=(-.9,.25) if not pop else (-.9,-.3),eye=(1.15,1.15),pup=.6,sy=(.80,.72,.84,.62)[ph],sx=(1.06,1.12,1.02,1.16)[ph],lean=(-.10,-.26,-.18,0.)[ph],earF=(-.35-.3*(ph==1),.5,1.),hN=((-130,-56),(-196,-40),(-168,-84),(-98,-30))[ph]+('open',.1),hF=(110,-20,'flat',-.1),eN=.4,eF=-.8);snowcap_(c,6,-212*1.42*(.80,.72,.84,.62)[ph],1.58,-.05)
     # Button, far behind. Leans to the left, to the right, stands on tiptoe
     ln=snap(t,[(0,0.),(9,-.34),(20,.38),(31,0.)],.18);tp=snap(t,[(0,0.),(31,1.),(38,0.)],.2);bX,bZ=1830.,-1290.;blot(c,cam,bX,bZ,70,28,'#4A4460',.5)
     with stand(c,cam,bX,bZ,Y=16*tp,k=.35,tint=NT): mote(c,0,0,2.15,4.8,1,seed=2,eye=(1.15,1.15) if t not in(17,18) else (.05,.05),look=(-.8,-.35),tuft=(.15-.9*ln,.45,1.1+.12*tp),lean=ln,hN=(-30,-24-20*tp),hF=(32,-24-20*tp),sy=1+.12*tp)
