@@ -94,17 +94,18 @@ def behindteeth(c,t,sh=0.,op=0.,bump=(0.,0.),mid=None,back_=True):
     c.clear(C(MOU['back']));c.save();c.translate((hs(t,1)-.5)*2*sh,(hs(t,2)-.5)*2*sh);P=Pen(c,6.)
     c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,1200),(620,900)])),fillp('#8FA6C8'));c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,240),(620,330)])),fillp('#B4C6DE'));mid and mid()                    # whoever stands outside
     P.shape([(-40,-60,0),(1990,-60,0),(1990,60),(1500,120),(1000,210),(560,250),(200,230),(-40,180,0)],MOU['mid']);[P.stroke(cr([(80+i*330,-40),(130+i*320,60),(150+i*310,150+8*i)],False),5.,False,(.1,.6),col='#1C0A16') for i in range(6)]
+    from tickle import throat,uvula
+    throat(c)
     if back_:
-        from tickle import throat,uvula
-        throat(c);c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#9A8AA0','#0C0508')));uvula(c,330,190,250,-.10*sin(t*.12),0.);c.restore()
+        c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#9A8AA0','#0C0508')));uvula(c,330,190,250,-.10*sin(t*.12),0.);c.restore()
     # teeth, small at the back, huge in front; closed they lock into each other
     n=9
     for i in range(n):
         u=i/(n-1.);x=640+1330*u**1.35;w=66+178*u;h=330+330*u;y0=238-190*u-op*(120+90*u);P.shape([(x-w*.52,y0-60,0),(x+w*.52,y0-60,0),(x+w*.40,y0+h*.62),(x+w*.05,y0+h,0),(x-w*.34,y0+h*.62)],mix('#8A7F86','#D8CFC4',u**.7));P.line([(x+w*.16,y0+30),(x+w*.12,y0+h*.4)],4.,(.3,.5),'#8A7F86')
-    GT=[(x_,(238-190*u_-op*(120+90*u_))) for u_,x_ in((u_,640+1330*u_**1.35) for u_ in np.linspace(0,1,9))];P.shape([(560,60-op*120,0)]+[(560,262-op*120)]+[(x_+ (20 if q%2 else -20),y_+(44 if q%2 else 14)) for q,(x_,y_) in enumerate(GT)]+[(2040,60),(2040,-120,0)],MOU['gum']);P.line([(700,180),(1100,110),(1600,10)],5.,(.3,.5),'#8A4058')
+    GT=[(x_,(238-190*u_-op*(120+90*u_))) for u_,x_ in((u_,640+1330*u_**1.35) for u_ in np.linspace(0,1,9))];P.shape([(560,60-op*120,0)]+[(560,262-op*120)]+[(x_+ (20 if q%2 else -20),y_+(44 if q%2 else 14)) for q,(x_,y_) in enumerate(GT)]+[(2040,60),(2040,-120,0)],MOU['gum']);P.line([(700,176-op*130),(1100,104-op*160),(1600,-4-op*190)],5.,(.3,.5),'#8A4058')
     for i in range(n-1):
-        u=(i+.5)/(n-1.);x=640+1330*u**1.35;w=64+172*u;h=250+280*u;y0=800+190*u+op*(110+90*u);P.shape([(x-w*.52,y0+80,0),(x+w*.52,y0+80,0),(x+w*.38,y0-h*.62),(x,y0-h,0),(x-w*.36,y0-h*.62)],mix('#746A74','#BFB5AE',u**.7))
-    tb_=lambda x_:float(np.interp(x_,[-60,160,520,900,1240,1560],[800,752,742,764,820,930]))-bump[1]*math.exp(-((x_-bump[0])/170.)**2);TP=[(x_,tb_(x_)) for x_ in np.linspace(-60,1560,24)];T=P.shape([(-60,1140,0)]+TP+[(1700,1140,0)],'#8E2B38')
+        u=(i+.5)/(n-1.);x=640+1330*u**1.35;w=64+172*u;h=250+280*u;y0=800+190*u+op*(110+90*u);P.shape([(x-w*.52,y0+520,0),(x+w*.52,y0+520,0),(x+w*.38,y0-h*.62),(x,y0-h,0),(x-w*.36,y0-h*.62)],mix('#746A74','#BFB5AE',u**.7))
+    tb_=lambda x_:float(np.interp(x_,[-60,160,520,900,1240,1560],[800,752,742,764,820,930]))-bump[1]*math.exp(-((x_-bump[0])/170.)**2);TP=[(x_,tb_(x_)) for x_ in np.linspace(-60,1560,24)];T=P.shape([(-60,1500,0)]+TP+[(1700,1140),(1860,1500,0)],'#8E2B38')
     P.clip(T,lambda:(P.fill(TP+[(x_-24,y_+42) for x_,y_ in TP[::-1]],'#B4434C'),[P.stroke(cr([(-40+i*190,1130),(40+i*190,960),(60+i*196,860),(130+i*192,744+i*i*2.4)],False),9.,False,(.1,.2),col=BR_T) for i in range(9)]))
     c.restore()
 BR_T='#D9C49A'
@@ -231,16 +232,19 @@ def lost_(c,k):
     from fishing import specs,brushy
     specs(c,0,-22,.12,.86,4.6) if k=='specs' else brushy(c,120,-8,-1.52,.9,4.6)
 KNI=[1770,0.]                                                 # where the knight stands, and how far it leans
+PEN=[True]
 def things10(c,t,k):
     """where everything lands. After the flight it stays, with a cap of snow"""
     M=(760,600)
-    def it(t0,d,to,h,sp,f,cap_=None):
+    def it(t0,d,to,h,sp,f,cap_=None,lip=None):
         if t<t0: return
         x,y,u=arc(t,t0,d,M,to,h);w=0 if u<1 else 9*math.exp(-(t-t0-d)*.25)*sin((t-t0-d)*1.1);c.save();c.translate(x,y);c.rotate(sp*(1-u)*360+w);f();c.restore()
-        if cap_ and k>.5: a=min(1,(k-.5)*2.5);w_,yy,*q_=cap_;x+=q_[0] if q_ else 0;P=Pen(c,3.2);P.shape([(x-w_,yy+y+4),(x-w_*.7,yy+y-16*a),(x-w_*.1,yy+y-25*a),(x+w_*.6,yy+y-15*a),(x+w_,yy+y+4),(x,yy+y+9)],SNL)
-    it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5));it(2,24,(2452,652),420,1.3,lambda:pencil(c,0,-10,.86,.17))
-    it(7,27,(2700,GR-36),470,-1.5,lambda:bigsock(c,0,0,.40));it(10,24,(2010,GR-66),420,1.7,lambda:reel(c,0,8,.52,.0),(46,-104));it(6,25,(2370,GR-72),360,2.1,lambda:lost_(c,'specs'));it(5,26,(560,GR+30),300,-1.7,lambda:lost_(c,'brush'));GLOVE[0] and it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05))
-    it(4,22,(KNI[0],GR),360,2.2,lambda:knight(c,0,0,1.05,.02+KNI[1]),(34,-205) if KNI[1]==0 else None);it(8,26,(838,GR+64),500,-2.4,lambda:duck(c,0,-38,1.22,0),(40,-150,48));it(5,28,(1064,GR-52),430,1.8,lambda:thing(c,'domino',0,-30,.52,.82),(31,-78));it(9,24,(1956,GR+58),380,-1.9,lambda:die(c,0,-30,1.42,.1),(44,-90))
+        if cap_ and k>.5: a=min(1,(k-.5)*2.5);w_,yy,*q_=cap_;q_=(q_+[0,0])[:2];P=Pen(c,3.2);P.shape(R_([(-w_,4),(-w_*.7,-16*a),(-w_*.1,-25*a),(w_*.6,-15*a),(w_,4),(w_*.3,8),(-w_*.3,10)],q_[1],x+q_[0],y+yy,1.),'#FFFFE9')
+        if lip and k>.45 and u>=1:                               # it has snowed since: nothing simply stands on top, everything stands in it
+            a=min(1,(k-.45)*2.2);w_,yy=lip;P=Pen(c,3.4,None,int(w_));L=[(-w_,16),(-w_*.72,2-8*a),(-w_*.30,-5-13*a),(w_*.16,-2-9*a),(w_*.58,-4-10*a),(w_,14)];X_=cr([(to[0]+q,to[1]+yy+v) for q,v in L],False,7);c.drawPath(topath(np.vstack([X_,[(to[0]+w_*.8,to[1]+yy+26),(to[0],to[1]+yy+32),(to[0]-w_*.8,to[1]+yy+26)]])),fillp('#EAD3C9'));c.drawPath(topath(np.vstack([X_,(X_+np.array([-4,9]))[::-1]])),fillp('#FFFFE9'));P.stroke(X_,3.5,False,(.16,.16),col=INK)
+    it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5),None,(70,66));PEN[0] and it(2,24,(2452,652),420,1.3,lambda:pencil(c,0,-10,.86,.17),None,(56,24))
+    it(7,27,(2700,GR-36),470,-1.5,lambda:bigsock(c,0,0,.40));it(10,24,(2010,GR-66),420,1.7,lambda:reel(c,0,8,.52,.0),(46,-104),(66,4));it(6,25,(2370,GR-72),360,2.1,lambda:lost_(c,'specs'));it(5,26,(560,GR+30),300,-1.7,lambda:lost_(c,'brush'));GLOVE[0] and it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05),None,(108,24))
+    it(4,22,(KNI[0],GR),360,2.2,lambda:knight(c,0,0,1.05,.02+KNI[1]),(34,-205) if KNI[1]==0 else None,(76,-4) if KNI[1]==0 else None);it(8,26,(838,GR+64),500,-2.4,lambda:duck(c,0,-38,1.22,0),(40,-150,48),(104,14));it(5,28,(1064,GR-52),430,1.8,lambda:thing(c,'domino',0,-30,.52,.82),(31,-74,30,.50),(50,8));it(9,24,(1956,GR+58),380,-1.9,lambda:die(c,0,-30,1.42,.1),(44,-90),(66,8))
     for i in range(9): it(4+i,20+3*(i%4),((690,985,1152,1560,1676,1862,2052,2330,2540)[i],GR+CY_[i]),260+260*hs(i,3),2.5*(1 if i%2 else -1),lambda:coin(c,0,-10,38*(1+CY_[i]/260.),.1*(i%3-1),.42*(1-(i in(1,6))*.0)))
     if t>=10 and RINGTHERE[0]:                                   # the ring takes its time
         x,y,u=arc(t,10,44,M,(1600,GR+18),700)
@@ -281,7 +285,10 @@ def e11(t):
 def ball(c,x,y,s,g,rot=0.,w=LW):
     c.save();c.translate(x,y-104*s*g);c.rotate(math.degrees(rot));c.scale(s*g,s*g);P=Pen(c,w/(s*g),None,1);X=P.shape([(a,b+110,*r) for a,b,*r in body(0,1)],FU);abs(rot)<.05 and (formshade(c,X,1),P.stroke(X,None,True));[P.line([(a,b+110) for a,b in L[0]],P.w*.8,(.45,.55)) for L in FUZZ];c.restore()
 EA,EB,EL=1.05,-.35,1.0                                        # where the second ear ends up: a handle, by B
-def bellyear(c,x,y,s,at,a,b,l,w=LW,px=104,py=-40): c.save();c.translate(x,y);c.scale(s,s);q=at(px,py);ear(Pen(c,w/s,None,1),q[0],q[1],a,b,l);c.restore()
+def bellyear(c,x,y,s,at,a,b,l,w=LW,px=104,py=-40):
+    c.save();c.translate(x,y);c.scale(s,s);q=at(px,py);P=Pen(c,w/s,None,1);ear(P,q[0],q[1],a,b,l);an=a-pi/2;ex,ey=q[0]+cos(an)*17,q[1]+sin(an)*17;nx,ny=-sin(an),cos(an);O=[]
+    for i,(u,v) in enumerate(((-24,-15),(-27,-2),(-15,9),(-7,4),(4,15),(11,5),(21,10),(25,-3),(20,-14))): O.append((ex+nx*u+cos(an)*v,ey+ny*u+sin(an)*v,*((0,) if i in(3,5) else ())))
+    P.shape(O+[(q[0]+nx*16-cos(an)*20,q[1]+ny*16-sin(an)*20),(q[0]-nx*16-cos(an)*20,q[1]-ny*16-sin(an)*20)],FU,P.w*.85);c.restore()
 def wrong(c,x,y,s,w,be,**k):
     at=fluff(c,x,y,s,w,1,seed=1,**{**THIN,'hide':'ce','sx':.98,**k});up=k.get('up',0.);bellyear(c,x,y-up*s,s,at,*be,w=w);return at
 def e12(t):
