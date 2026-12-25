@@ -238,15 +238,16 @@ def m7(t):
         z=math.exp(-(u-26)*.26);b.update(sy=1-.38*z*cos((u-26)*.7),sx=1+.30*z*cos((u-26)*.7),mouth='flat' if u<34 else 'smile',eye=(.05,.05) if u<32 else (1.,1.),look=(.1,-1.) if u<50 else (.4,-.6),hN=(-78,-226,'flat',-.9),hF=(96,-230,'flat',.9))
     fl_=-1 if u<52 else 1                                        # he turns round and bows to the man
     B=KF(u,[(56,0.),(63,1.,'io'),(80,1.),(86,0.,'io')])
-    if 52<=u<86: b.update(look=(.6,-.8+1.4*B),bend=.10*B,lean=.20*B,eye=(1-.95*B if B>.6 else 1.,)*2,hN=(-60+40*B,-222+14*B,'flat',-.6),hF=(110+40*B,-226+30*B,'flat',.9),mouth='smile',earN=(-.75-.3*B,.6,1.),earF=(.6-.3*B,.6,1.))
+    if 52<=u<86: b.update(look=(.6,-.8+1.4*B),bend=.10*B,lean=.20*B,eye=(1-.95*B if B>.6 else 1.,)*2,hN=(-58+34*B,-228+14*B,'fist',.62),hF=(86+36*B,-228+30*B,'fist',-.62),eN=-1.05,eF=1.05,over='nr',mouth='smile',earN=(-1.0-.3*B,-.2,1.),earF=(1.0-.3*B,.2,1.))
     if u>=86: b.update(look=(.3,-.9),eye=(bl(u,108,126),)*2,rot=.03*sin(u*.22),hN=(-78,-226+3*sin(u*.22),'flat',-.9),hF=(96,-230-3*sin(u*.22),'flat',.9))
     if 26<=u<52 or u>=86:
         if u<52: z=u-26;st=math.exp(-z*.24)*cos(z*.72);o=0. if u<33 else 1.;carry(c,X,GY,s_,w*1.03,-1,'carryA','carryB',KF(u,[(26,0.),(38,.0),(46,.45,'io'),(60,.45)]),t,sq=.34*st if st>0 else .16*st,rot=.03*sin(u*.5)*(u>32),cr_=.10*sin(u*.55),**(dict(ey=[(18,-108,28,30,0,.0,0,0,0,0,0),(66,-110,18.5,26,0,.0,0,0,0,0,0)]) if u<33 else {}))
         else: q_=(u-86)/64.*2*pi;k=.5-.5*cos(q_*1.5);carry(c,X,GY,s_,w*1.03,1,'carryC','carryA',k,t,rot=-.045+.09*k,cr_=.16*sin(q_*1.5+.6),dx=6*sin(q_*1.5))
         if 26<=u<34: [dash(c,X+cos(a)*130,GY-300+sin(a)*90,X+cos(a)*(160+6*(u-26)),GY-300+sin(a)*(112+5*(u-26)),7,'#FFF0C8') for a in(-2.7,-2.2,-.95,-.45)]
         return dayend(fr,cam,t)
-    bnd(c,X,s_,w*1.03,fl_,t,**b)
-    sy_=b.get('sy',1.);q=(X+fl_*(8+50*B),(cy if u<26 else GY-262*s_*sy_+34*B)-22);c.save();c.translate(*q);c.rotate((u*9 if u<26 else 0)+(4*sin(u*.22) if u>=86 else 0)+fl_*16*B);HU.crumb(c,0,-40*1.45,1.45);c.restore()
+    52<=u<86 or bnd(c,X,s_,w*1.03,fl_,t,**b)
+    sy_=b.get('sy',1.);q=(X+fl_*((14 if 52<=u<86 else 8)+50*B),(cy if u<26 else GY-(282 if 52<=u<86 else 262)*s_*sy_+34*B)-22);c.save();c.translate(*q);c.rotate((u*9 if u<26 else 0)+(4*sin(u*.22) if u>=86 else 0)+fl_*16*B);HU.crumb(c,0,-40*1.45,1.45);c.restore()
+    52<=u<86 and bnd(c,X,s_,w*1.03,fl_,t,**b)                # the biscuit stands behind the cap, and two fists hold it
     if 26<=u<34: [dash(c,X+cos(a)*130,GY-300+sin(a)*90,X+cos(a)*(160+6*(u-26)),GY-300+sin(a)*(112+5*(u-26)),7,'#FFF0C8') for a in(-2.7,-2.2,-.95,-.45)]
     return dayend(fr,cam,t)
 # ---------------------------------------------------------------- 8: the plank
