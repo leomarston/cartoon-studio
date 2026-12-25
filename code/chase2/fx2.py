@@ -1,5 +1,4 @@
 """Effects and small things in the new hand."""
-import sys,os;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','ink'))
 from ink import *
 import contextlib
 @contextlib.contextmanager
@@ -17,7 +16,7 @@ def puff(c,x,y,r,u,seed=0,w=3.4,col='#E9DCC4',sh='#C9B598',rise=.7):
     for i in range(6):
         a=i*2*pi/6+seed*1.3;d=r*(.50+.60*u);q=circle(x+cos(a)*d*1.2,y+sin(a)*d*.58-r*u*rise,max(1.,r*k*(.42+.32*hs(i,seed))));p=q if p is None else pop(p,q)
     if u<.45: p=pop(p,circle(x,y-r*u*rise,r*k*.62))
-    c.drawPath(p,strokep(INK,2*w));c.save();c.clipPath(p,doAntiAlias=True);c.drawPath(p,fillp(sh));c.drawPath(shift(p,-r*.10,-r*.16),fillp(col));c.restore()
+    w and c.drawPath(p,strokep(INK,2*w));c.save();c.clipPath(p,doAntiAlias=True);c.drawPath(p,fillp(sh));c.drawPath(shift(p,-r*.10,-r*.16),fillp(col));c.restore()
 def burst(c,x,y,r,n=11,k=.52,rot=0.,col='#F6D24A',w=5.,seed=0):
     P=[];[P.append((x+cos(rot+i*pi/n)*r*(1-.26*hs(i,seed) if i%2==0 else k*(.8+.35*hs(i,seed+3))),y+sin(rot+i*pi/n)*r*(1-.26*hs(i,seed) if i%2==0 else k*(.8+.35*hs(i,seed+3))),0)) for i in range(2*n)];p=topath(np.array([q[:2] for q in P]));w and c.drawPath(p,strokep(INK,2*w));c.drawPath(p,fillp(col))
 def dash(c,x0,y0,x1,y1,w,col='#FFF4DC',a=.85): c.drawPath(ribbon([(x0,y0),((x0*2+x1)/3,(y0*2+y1)/3),(x1,y1)],[.5,w,.5],4),fillp(col,a))
