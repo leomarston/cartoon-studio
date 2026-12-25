@@ -50,6 +50,12 @@ Fixed map picture, sailing ship, the answer as what he wants, the crab hidden un
 2. 5:25: how does the monster know about the bell? It sees where Gale looks. Is that enough?
 3. Safety: the ladder and the climbing are his job, nobody jumps into water, we only see him standing in it.
 
+## Pictures that exist
+
+`work/bell/`: `dog-and-tower.png` (dog in six poses, bell and tower), `ship-deck.png` (captain, ship's boy, horn), `town.png` (the twelve instruments), `sleep.png` (1:40, the Dredger asleep, the clapper round its neck, the small claw polishes). Map picture: `work/episodes/map.png`.
+
+Still missing: the crab outside with the kettle, Gale swollen in four steps, the man with the sack, the street with laundry seen from the side, two giants on crates.
+
 ## New drawings it needs
 
 Bell and tower, map picture in three states, street with laundry, weathercock, scrapyard, ship near and far, ship's boy, captain, dog (six poses), man with sack, the Dredger asleep, sitting and switched off, Gale swollen in four steps, Wick listening, crab with rag and with kettle, twelve instruments of the town.
