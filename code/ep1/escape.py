@@ -34,6 +34,7 @@ def dance(t,on=1.):
     """two bumps in the bag, and they aren't lying still. By B"""
     a=t*.575;h1,h2=abs(sin(a))*on,abs(cos(a))*on;return (('him',.84-.13*h1,70+5*sin(a)*on,42-3*h1),('btn',.84-.17*h2,12-5*sin(a)*on,22))
 def e2(t):
+    if t<42: from looks import e2_bag;return e2_bag(t)            # it is asleep. The bag isn't
     cam=cuts(t,[(0,(330,640,1.05),(350,640,1.12))]);fr,c=nbegin(cam);g_=1. if t<42 else 0.;w=sin(t*1.15);h=t-58
     k=dict(hx=150+6*w*g_,hy=-128+8*w*g_,hr=.10+.03*w*g_,jaw=.10+.10*max(0,w)*g_,lid=(1.,1.),lida=(0,0),bag=.95+.16*w*g_,bagsway=.10*sin(t*1.45)*g_,sx=1-.04*w*g_,sy=1+.05*w*g_,pole=.05+.07*w*g_,low=.0,look=(0,0))
     if t>=42: o=KF(t,[(42,1.),(45,.05,'out')]);k.update(lid=(o,o),look=KF(t,[(46,(.2,.2)),(49,(-.85,0.),'io'),(53,(-.85,0.)),(56,(.8,0.),'io')]),jaw=.08,hy=-150,lida=(-.12,-.12),pup=.8)
@@ -149,6 +150,7 @@ class nlayerw:
 from night import _LT as _LT_
 # ------------------------------------------------------------------ 6: who squeaks?
 def e6(t):
+    if t>=16: from looks import e6_under;return e6_under(t)        # it has a look under itself
     cam=(380,600,1.30);fr,c=nbegin(cam);S=[6,13,30,37,50,56];s_=max([max(0,1-(t-T)/6.) for T in S if t>=T] or [0.])
     k=dict(hx=150,hy=-190-14*s_,hr=.06-.05*s_,jaw=.05,lid=(.22,.22),lida=(.10,.10),look=KF(t,[(0,(.2,.1)),(8,(.2,.1)),(13,(-.9,-.1),'io'),(26,(-.9,-.1)),(34,(.9,-.2),'io'),(46,(.9,-.2)),(54,(.55,.95),'io')]),bag=.9+.05*sin(t*.3),pole=.05,pup=1-.35*s_)
     if t>=9 and t<28: k.update(hr=-.10,hx=130)
