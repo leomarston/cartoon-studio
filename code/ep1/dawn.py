@@ -174,6 +174,7 @@ def pull(t):
     return denend(fr,cam,t,12)
 def d8(t):
     if 130<=t<158: from looks_a import d8_tongue;return d8_tongue(t-130)
+    if 8<=t<36: from looks import d8_hole;return d8_hole(t-8)
     if t<48: return pull(t)
     if 87<=t<114: from looks import d8_marble;return d8_marble(t-87)
     return d8_(int(round(float(np.interp(t-48,(0,26,44,66,110,148),(36,62,84,112,182,221))))))

@@ -764,4 +764,38 @@ def e5_duck(t):
     if sq>.4: [dash(c,740+cos(a)*300,800+sin(a)*250,740+cos(a)*(390+30*sq),800+sin(a)*(330+30*sq),11,'#F6E3A8') for a in(-2.3,-1.85,-1.4,-.95,-.5)]
     if t>=21: [dash(c,1180+cos(a)*420,470+sin(a)*330,1180+cos(a)*(500+18*(t-21)),470+sin(a)*(400+18*(t-21)),10,'#F6E3A8',.9) for a in(-2.6,-2.2,-.9,-.5)] if t<26 else None
     nvig(c,.72);return fr.arr()
-SHOTS=[('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def d8_hole(t):
+    """t: 0..28. From behind the biscuit, where the light comes from. Somebody works at it from the other side. Three tugs, and there's a window"""
+    import dawn as DA;from morning import den
+    from fx2 import cookie
+    cam=(1235.,DA.FYM-120,3.0);fr,c,PL=den(t,cam,things=(),cap_=False);f=DA.denend(fr,cam,t,10);f=cv2.convertScaleAbs(f,alpha=.62)
+    fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);T=(4,11,18);O=21;out=t>=O
+    tg=0.
+    for i,q in enumerate(T):
+        if 0<=t-q<4 and not out: tg=(.5,1.,.7,.2)[t-q]*(.6,.8,1.2)[i]
+    CX,CY,K=850.-14*tg,452.+6*tg,6.5;a=-.10-.03*tg+(.05*math.exp(-(t-O)*.35)*cos((t-O)*1.5) if out else 0);R=82*K;hx,hy,hr=CX+39*K,CY+31*K,27.5*K
+    c.save();c.translate(CX,CY);c.rotate(math.degrees(a)+0.);c.translate(-CX,-CY);n=22;H=[(hx+(hr+9*sin(i*2.3))*cos(v),hy+(hr+9*sin(i*3.1))*sin(v)) for i,v in enumerate(np.linspace(0,2*pi,n,endpoint=False))];HP=topath(np.array(H))
+    # whoever is on the other side
+    if out:
+        c.save();c.clipPath(HP,doAntiAlias=True);c.drawColor(C('#C98A5A'));c.drawPath(topath(np.array([(hx-260,hy+40),(hx+260,hy-60),(hx+260,hy+10),(hx-260,hy+120)])),fillp('#8A5A52'));c.drawPath(topath(np.array([(hx-260,hy+170),(hx+260,hy+50),(hx+260,hy+110),(hx-260,hy+240)])),fillp('#8A5A52'))
+        u=t-O
+        if u<2: r=(.75,.45,.3)[u];X,Y=hx-(0,60,96)[u],hy+(20,40,52)[u];c.save();c.translate(X,Y+60*r);c.rotate((20,120,250)[u]);mote(c,0,40*r*2,1.9*r*2,5.,1,seed=2,eye=(1.2,1.2),look=(0,0),tuft=(-.4,.4,1.1),hN=(-40,-60),hF=(44,-60));c.restore()
+        else: v=snap(t,[(O+1,0.),(O+2,1.)],.16);X,Y=hx+4,hy+600-318*v;c.save();c.translate(X,Y);mote(c,0,0,5.6,6.,1,seed=2,eye=(1.25,1.25) if t!=O+5 else (.05,.05),look=(-.1,-.05),tuft=(.1,.4,1.1),hN=(-30,-24),hF=(30,-24));c.restore()
+        c.restore();c.save();c.clipPath(HP,skia.ClipOp.kDifference,True)
+    cookie(c,CX,CY,R,0.,0,w=9.);D=topath(np.array([(CX+R*cos(v),CY+R*sin(v)) for v in np.linspace(0,2*pi,60)]));c.save();c.clipPath(D,doAntiAlias=True);c.drawPath(D,fillp('#3A1C18',.34));c.drawPath(topath(np.array([(CX-R*1.1,CY-R),(CX-R*.30,CY-R),(CX-R*.72,CY+R),(CX-R*1.1,CY+R)])),fillp('#F0C27A',.30));c.restore()
+    out and c.restore()
+    P=Pen(c,7.)
+    if not out:                                                  # it gives, a little more each time
+        n_=sum(t>=q for q in T);dx,dy=-20*tg,8*tg
+        if n_: P.stroke(cr(H,True,4)[:int((.34,.68,1.)[n_-1]*88)],9.+5*(tg>.6),False,(.1,.2))
+        for i in range(n_*3): v=i*2.2+.7;p0=(hx+hr*cos(v),hy+hr*sin(v));P.line([p0,(p0[0]+(26+14*hs(i,4))*cos(v+.3),p0[1]+(26+14*hs(i,4))*sin(v+.3)),(p0[0]+(58+30*hs(i,5))*cos(v),p0[1]+(58+30*hs(i,5))*sin(v))],6.,(.0,.6))
+        if tg>.3: [P.shape(ell(hx+q[0]+dx,hy+q[1]+dy,17,15),FU) for q in((-hr*.98,-30),(-hr*1.02,6),(-hr*.94,42))] if n_>=2 else None
+    else: P.stroke(cr(H,True,4),9.,True)
+    c.restore()
+    if out: k=.42+.10*math.exp(-(t-O)*.5);c.drawPath(topath(np.array([(hx-hr*.7,hy-hr*.72),(hx+hr*.8,hy-hr*.6),(hx+hr+560,1160),(hx-hr*.5+120,1160)])),fillp('#F6D79A',k*.55))
+    if O<=t<O+5: [dash(c,hx+cos(v)*(hr+30+22*(t-O)),hy+sin(v)*(hr+30+22*(t-O)),hx+cos(v)*(hr+90+42*(t-O)),hy+sin(v)*(hr+90+42*(t-O)),10,'#F6E3B0') for v in np.linspace(0,2*pi,11)[:-1]]
+    for i in range(16):
+        T_=T[i%3] if i<9 else O;u=t-T_
+        if 0<=u<13: vx,vy=9*(hs(i,1)-.5)*2,-9-7*hs(i,2);x,y=hx+hr*cos(i*2.4)+vx*u,hy+hr*sin(i*2.4)*.6+vy*u+1.7*u*u;y<1100 and Pen(c,4.6).shape(ell(x,y,8+7*hs(i,3),7+6*hs(i,4)),'#C08B4F')
+    lens(c,fr,WARM,.55);return fr.arr()
+SHOTS=[('d8_hole',28),('e5_duck',26),('e5_out',30),('f5_in',10),('c10_theft',26),('l9_peek',24),('l3_sword',20),('f4_glasses',20),('f6_cheek',34),('d9_walk',44),('d8_marble',27),('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
