@@ -2,6 +2,8 @@
 import sys,os;_d=os.path.dirname(os.path.abspath(__file__));[sys.path.insert(0,os.path.join(_d,q)) for q in('..'+os.sep+'ink','..'+os.sep+'chase2','.')]
 from looks import *
 from looks import _LT_,_n
+from chase import vignette
+def lintbit(*a): __import__('props_b').lintbit(*a)
 def m8_foot(t):
     """t: 0..58. The end of the plank that talks, right in front of us: it's up in the air, because he stands on the other one. He'd like to have his foot back. Very quietly"""
     import chase as CH
@@ -190,4 +192,179 @@ def c5_noodle(t):
     for i in range(24): x=-30+i*84;h=120+46*hs(i,3)+(26*sin(t*1.7+i))*.5;lean=-34-22*sin(t*1.9+i*.8);P.shape([(x-34,36,0),(x+34,40,0),(x+16+lean*.6,h*.7),(x+lean,h,0),(x-14+lean*.6,h*.7)],'#C98A4A' if i%2 else '#B87A3E')
     for i in range(12): u=((t*.13+hs(i,91))%1);x0,y0=1900*hs(i,92),300+700*hs(i,93);dash(c,x0+(M[0]-x0)*u,y0+(M[1]-y0)*u,x0+(M[0]-x0)*min(1,u+.12),y0+(M[1]-y0)*min(1,u+.12),6*(1-u)+2,'#FFF1D2',.7)
     lens(c,fr,WARM,.62);return fr.arr()
-SHOTS=[('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]
+def m4_stretch(t):
+    """t: 0..50. He's as big as a fist. But in the morning, for one second, he goes all the way up to the ceiling. From the floor, where his feet are"""
+    from looks_a import denp
+    cam=Cam((130,46,-1500),(60,330,-560),1010,-3);fr=Frame(U_.deep);c=fr.c;X,Z=60.,-760.;UPT,CR,DN=9,33,35
+    with plane(c,__import__('stage').wallp(cam)):
+        for i in range(-14,20): c.drawRect(skia.Rect(i*86,-900,i*86+86,-66),fillp((U_.wall,U_.wall2)[i%2]))
+        for i in range(-6,12): x=i*170;c.drawPath(topath(np.array([(x+300,-900),(x+370,-900),(x-60,-66),(x-140,-66)])),fillp('#CC7644',.42))
+        c.drawRect(skia.Rect(-1300,-66,1800,0),fillp(U_.base));c.drawRect(skia.Rect(-1300,-70,1800,-62),fillp(INK));c.drawRect(skia.Rect(-1300,-4,1800,2),fillp(INK))
+    with plane(c,floorp(cam)):
+        for i in range(-12,17): c.drawRect(skia.Rect(i*110,0,i*110+110,1440),fillp((U_.fl,U_.fl2,U_.fl3)[i%3]));c.drawRect(skia.Rect(i*110-3,0,i*110+3,1440),fillp(U_.gap))
+        for i in range(10): x=-900+i*250;c.drawPath(topath(np.array([(x+560,0),(x+660,0),(x+70,1440),(x-90,1440)])),fillp('#CC7644',.60))
+    # the ceiling of the den is the underside of the sofa: a plank, and springs that hang out of it
+    P=Pen(c,6.);cy=150.;hit=t-UPT;jo=(16,-9,5,0)[hit] if 0<=hit<4 else 0
+    q=[cam.p(x,560,z) for x,z in((-1100,0),(1500,0),(1500,-1200),(-1100,-1200))];c.drawPath(topath(np.array(q)),fillp('#4A2A2E'));[P.line([cam.p(x,560,0),cam.p(x,560,-1200)],5.,(.1,.1),'#35202A') for x in range(-900,1500,240)]
+    for x,k in((-300,1.),(420,.8)):
+        a=cam.p(x,560,-600);P.shape(ell(a[0],a[1]+2,44*k,13*k),'#6B4A50');L=[(a[0]+(26 if i%2 else -26)*k,a[1]+i*13*k+jo*(i/8.)) for i in range(11)];P.stroke(cr(L,False,4),8.,False,(.05,.05));P.stroke(cr(L,False,4),3.4,False,(.05,.05),col='#A9A59A')
+    # small; small and smaller; all the way up; it trembles; crack; and small again, a little smaller than before
+    ph='a' if t<3 else 'b' if t<UPT-2 else 'm' if t<UPT else 'up' if t<CR else 'cr' if t<DN else 'dn'
+    if ph=='up': o=(1.10,.96,1.03,1.)[min(3,(t-UPT)//2)];sy,sx=1.72*o,.66/o**.4;tr=(1.5 if t%4<2 else -1.5)*(t>UPT+7)
+    else: sy,sx=dict(a=(1.,1.),b=(.74,1.18),m=(1.40,.76),cr=(1.80,.62),dn=(1.,1.))[ph];tr=0.
+    if ph=='dn': u=t-DN;sy=(.58,.72,1.06,.96)[min(3,u//2)];sx=(1.34,1.20,.96,1.02)[min(3,u//2)]
+    hi=ph in('m','up','cr')
+    b=dict(turn=0.,stance=0.,btn=19.,hide='',seed=1);sd=b.pop('seed')
+    b.update(sy=sy,sx=sx,mouth='smile' if ph=='a' else 'flat' if ph=='b' else 'grit' if hi else 'smile' if t>=DN+8 else 'o',m=.7,look=(.0,.0) if t<3 else (.0,.3) if t<DN+8 else (.35,-.1),eye=(.05,.05) if hi or t in(DN+13,DN+14) else (.55,.55) if ph=='b' else (1.25,1.25) if DN<=t<DN+7 else (.95,.95),
+        earN=(-.35,.3,1.) if ph=='a' else (-1.2,.9,1.) if ph=='b' else (-.42,-.9,.80) if hi else snap(t,[(DN,(-1.7,1.2,1.)),(DN+3,(-.2,.0,1.1)),(DN+6,(-.40,.35,1.))],.2),earF=(.35,.3,1.) if ph=='a' else (1.2,.9,1.) if ph=='b' else (.42,-.9,.80) if hi else snap(t,[(DN,(1.7,1.2,1.)),(DN+3,(.2,.0,1.1)),(DN+6,(.38,.35,1.))],.2),
+        hN=(-100,-40,'rest',.2) if ph in 'a' else (-70,-60,'fist',.2) if ph=='b' else (-74,-372,'fist',-.2) if hi else (-118,-30,'rest',.2),hF=(100,-40,'rest',-.2) if ph=='a' else (70,-60,'fist',-.2) if ph=='b' else (74,-372,'fist',.2) if hi else ((118,-30,'rest',-.2) if t<DN+8 else (34,-56+(8 if t%4<2 else 0),'flat',2.7)),eN=.6 if not hi else -.4,eF=-.6 if not hi else .4,fN=(-42,0,0.),fF=(42,0,0.),over='F' if ph=='dn' and t>=DN+8 else '')
+    blot(c,cam,X+26,Z,150*(1.15 if sx>1 else .9),84,'#120A12',.5)
+    with stand(c,cam,X+tr,Z,k=.05): fluff(c,0,0,1.42,5.,1,seed=sd,**b)
+    if 0<=hit<5: [dash(c,960+sg*(330+30*hit)+0,120+26*i,960+sg*(420+46*hit),96+40*i,8,'#FFF1D0') for sg in(-1,1) for i in range(3)]
+    for i in range(14):                                          # what comes down when somebody knocks at the ceiling
+        u=t-UPT-1-i%4;x_=560+800*hs(i,41);y_=150+5*u+.9*u*u
+        if 0<=u<30 and y_<900: lintbit(c,x_,y_,9+7*hs(i,42),u*.2+i,3.,i)
+    if ph=='cr': a=cam.p(X,215,Z);[dash(c,a[0]+cos(g)*190,a[1]+sin(g)*110,a[0]+cos(g)*300,a[1]+sin(g)*180,11,'#FFF1D0') for g in(-.5,.1,.6,2.6,3.1,3.7)]
+    if DN<=t<DN+9: a=cam.p(X,0,Z-40);[puff(c,a[0]+sg*(150+14*(t-DN)),a[1]-10,34+8*i,(t-DN)/9.,i,4.,col='#C99A72',sh='#8A5E4C') for i,sg in enumerate((-1,1))]
+    vignette(c,WARM,.7);return fr.arr()
+def a1_floor(t):
+    """t: 0..20. The boards, from as near as one can lie on them. Then he lies on them too"""
+    from looks_a import denp
+    cam=Cam((90,70,-1240),(60,150,-560),1080,2);fr,c=denp(cam);HIT=2;u=t-HIT;X,Z=60.,-790.
+    with plane(c,__import__('stage').wallp(cam)):
+        for i in range(-14,20): c.drawRect(skia.Rect(i*86,-900,i*86+86,-66),fillp((U_.wall,U_.wall2)[i%2]))
+        for i in range(-6,12): x=i*170;c.drawPath(topath(np.array([(x+300,-900),(x+370,-900),(x-60,-66),(x-140,-66)])),fillp('#CC7644',.42))
+        c.drawRect(skia.Rect(-1300,-66,1800,0),fillp(U_.base));c.drawRect(skia.Rect(-1300,-70,1800,-62),fillp(INK));c.drawRect(skia.Rect(-1300,-4,1800,2),fillp(INK))
+    B_=lambda x,y,q:(*cam.p(x,y,-q),0);P=Pen(c,6.);P.shape([B_(-560,0,520),B_(-190,0,520),B_(-190,90,520),B_(-560,90,520)],'#A8763E');P.shape([B_(-190,0,150),B_(-190,0,520),B_(-190,90,520),B_(-190,90,150)],'#8A5A30');P.shape([B_(-560,90,520),B_(-190,90,520),B_(-190,116,470),B_(-560,120,470)],'#7C8FA8')
+    b_=cam.p(330,86,-560);k_=cam.k(330,86,-560);blot(c,cam,350,-560,110,60,'#120A12',.5);__import__('chase').crumbck(c,b_[0],b_[1]+(0,-22,-9,0)[min(3,max(0,u))]*(u>=0),92*k_,.10)
+    if u<0:                                                      # he comes down like a pillow
+        a=cam.p(X,(330,120)[t],Z);blot(c,cam,X,Z,150,70,'#120A12',.4);k=cam.k(X,0,Z);c.save();c.translate(a[0],a[1]);c.scale(k*1.5,k*1.5);fluff(c,0,0,1.,5./(k*1.5),1,seed=1,btn=0,hide='',turn=0.,stance=0.,mouth='flat',look=(0,.6),eye=(.6,.6),sy=1.16,sx=.88,earN=(-.10,-.2,1.15),earF=(.10,-.2,1.15),hN=(-120,-150,'open',0.),hF=(120,-150,'open',0.),fN=(-40,6,0.),fF=(40,6,0.));c.restore()
+    else:
+        sy=(.38,.50,.44,.46)[min(3,u//2)];sx=(1.66,1.46,1.55,1.52)[min(3,u//2)];blot(c,cam,X,Z-20,330,90,'#120A12',.55)
+        one=snap(t,[(0,0.),(HIT+9,.62),(HIT+15,.40)],.1);lk=(.0,.7) if u<13 else (.75,.35)
+        with stand(c,cam,X,Z,k=.05): fluff(c,0,0,1.55,5.4,1,seed=1,btn=0,hide='',turn=0.,stance=0.,mouth='flat',m=.8,look=lk,eye=(.05,max(.05,one)),sy=sy,sx=sx,earN=snap(t,[(HIT,(-.9,-.5,1.15)),(HIT+3,(-1.62,.25,1.08))],.12),earF=snap(t,[(HIT,(.5,-.6,1.2)),(HIT+5,(1.62,.25,1.08))],.12),hN=(-128,-14,'rest',.2),hF=(128,-14,'rest',-.2),fN=(-70,2,.4),fF=(70,2,-.4),cap=(0,-26 if u<2 else 0,0.))
+        if u<11: [(lambda a:puff(c,a[0]+sg*(20*u+40*i),a[1]-14-8*i,(62-12*i)*1.2,u/11.,i+(sg>0)*3,5.,col='#C99A72',sh='#8A5E4C'))(cam.p(X+sg*250,0,Z-30)) for sg in(-1,1) for i in range(2)]
+    for i in range(9):                                           # crumbs lie here since yesterday. They hop
+        x,z=-250+640*hs(i,71),-900-190*hs(i,72);k=cam.k(x,0,z);h=max(0.,(46+40*hs(i,73))*4*(u/7.)*(1-u/7.)) if 0<=u<7 else 0.;a=cam.p(x,h,z)
+        if i%3==0: lintbit(c,a[0],a[1]-8*k,15*k,i+h*.05,4.,i);continue
+        P=Pen(c,5.);r=13*k*(.7+.6*hs(i,74));P.shape([(a[0]+(1+.28*(j%2)+.2*hs(i,j))*r*cos(j*.9+i+h*.05),a[1]-7*k+(1+.28*(j%2)+.2*hs(i,j))*r*.8*sin(j*.9+i+h*.05),0) for j in range(7)],'#C08B4F');P.fill(ell(a[0]-r*.2,a[1]-7*k-r*.1,r*.24,r*.18),'#5A3A2C')
+    vignette(c,WARM,.7);return fr.arr()
+def a3_hole(t):
+    """t: 0..40. From where the button was. Somebody comes and closes the shutters. Very nice, but they don't hold"""
+    from looks_a import denp
+    from morning import cork_
+    from fluff2 import FUD,hand
+    cam=Cam((60,190,-700),(560,150,-430),760,-4);fr,c=denp(cam,bed=False);BX,BY=985.,520.;ON,GO,OFF=8,16,27
+    # his room, sideways; the fringe with the evening in it; the biscuit
+    [c.drawPath(topath(np.array([(1130+i*120,-20),(1236+i*120,-20),(1210+i*120+10*sin(i),700),(1150+i*120,650+60*(i%2))])),fillp(('#8E4A3C','#B5653F')[i%2])) for i in range(8)];__import__('chase').crumbck(c,560,600,150,.1)
+    c.drawRect(skia.Rect(0,0,1920,1080),fillp('#2A1420',.30))
+    # what comes: from far on the right, too high, then straight at us
+    if t<ON: x,y,s_,ro=[snap(t,L,.12) for L in([(0,1500.),(3,1180.),(ON-2,1010.)],[(0,980.),(3,330.),(ON-2,470.)],[(0,2.4),(3,4.2),(ON-2,7.6)],[(0,.9),(3,-.35),(ON-2,-.05)])]
+    elif t<OFF: d=t-GO;sl=snap(t,[(0,0.),(GO+3,.06),(GO+7,.15),(OFF-1,.40)],.06);x,y,s_,ro=BX+(4 if t in(ON+3,ON+6) else 0),BY+10+640*sl*.55,11.4+(.5 if t in(ON,ON+3,ON+6) else 0),.05+sl*.6
+    else: u=t-OFF;x,y,s_,ro=BX+20*u,BY+240+70*u+22*u*u,10.-.9*u,.4+.5*u
+    if t<GO+4:                                                   # the hand behind it
+        if t<GO: q=(x+30*s_*.5,y+6*s_);P=Pen(c,7.);P.tube([(1750,1240),(1480+(x-960)*.3,880),(q[0]+12*s_,q[1]+10*s_)],(150,120,20*s_*.5),FU,ends=(False,False)) if t<ON else None
+        else: u=t-GO;P=Pen(c,7.);P.tube([(1750+60*u,1240),(1600+70*u,980+40*u),(1500+110*u,800+90*u)],(150,120,90),FU,ends=(False,False));hand(P,1490+110*u,780+90*u,-2.1,'open',1,4.6,FU)
+    if t<OFF+7: c.save();c.translate(x,y);c.scale(s_,s_);cork_(c,0,0,ro,1.,7./s_);t<ON and hand(Pen(c,7./s_),19,22,-2.3,'fist',1,.62,FU);t>=ON and t<OFF and c.drawRect(skia.Rect(-60,-60,60,60),fillp('#1A0C16',.0));c.restore()
+    if t>=OFF+5:                                                 # is it still in? A finger looks
+        fy=snap(t,[(OFF+5,1240.),(OFF+7,640.),(OFF+10,560.)],.1);fx=BX+30+(26 if t%6<3 else -26)*(t>=OFF+8);P=Pen(c,8.);P.tube([(fx+330,1500),(fx+150,fy+420),(fx+40,fy+190)],(190,170,140),FU,ends=(False,False));hand(P,fx+44,fy+200,-pi/2-.2,'point',-1,4.6,FU)
+    # it's dark in here as long as something is in the door
+    dk_=1. if ON<=t<OFF else .0
+    # the rim: fur from the inside
+    A=np.linspace(0,2*pi,46,endpoint=False);R=lambda a,i:(BX+(452+(-58 if i in(3,11,12,20,29,37) else 34*hs(i,87)*(1 if i%2 else -.4))+16*sin(3*a))*cos(a),BY+(392+(-52 if i in(3,11,12,20,29,37) else 32*hs(i,88)*(1 if i%2 else -.4))+14*sin(2*a+1))*sin(a));H=[(*R(a,i),0) if i in(3,11,20,29,37) else R(a,i) for i,a in enumerate(A)]
+    rim=skia.Path();rim.addRect(skia.Rect(-60,-60,1980,1140));q=skia.Op(rim,topath(cr(H,True,5)),skia.kDifference_PathOp);c.drawPath(q,fillp('#5A4A82' if not dk_ else '#40335F'));Pen(c,9.,None,2).stroke(cr(H,True,5),10.,True)
+    P=Pen(c,6.)
+    for i in range(40): a=hs(i,81)*2*pi;r=1.16+.75*hs(i,82);P.line([(BX+470*r*cos(a),BY+405*r*sin(a)),(BX+470*(r+.05)*cos(a+.04),BY+405*(r+.05)*sin(a+.04)),(BX+470*(r+.10)*cos(a+.02),BY+405*(r+.10)*sin(a+.02))],6.,(.2,.6),'#3A2D58')
+    if dk_:                                                      # light only through the crack, and the crack gets larger
+        c.drawPath(topath(cr(H,True,5)),fillp('#160A14',.42))
+    # the two threads
+    for sg in(-1,1):
+        sw=(26*math.exp(-(t-OFF)*.2)*sin((t-OFF)*1.1) if t>=OFF else 0)
+        L=[(BX+sg*46,BY-392),(BX+sg*70+sw*.4,BY-230),(BX+sg*52+sw,BY-90),(BX+sg*84+sw*1.4,BY+20)] if not dk_ else [(BX+sg*46,BY-392),(BX+sg*150,BY-330),(BX+sg*330,BY-250),(BX+sg*372,BY-120)]
+        X=cr(L,False);P.stroke(X,30.,False,(0,.1));P.stroke(X,17.,False,(0,.1),col='#D9AE57')
+    if t in(ON,ON+1): [dash(c,BX+cos(a)*(500),BY+sin(a)*430,BX+cos(a)*620,BY+sin(a)*540,13,'#F6E3B0') for a in np.linspace(.3,2*pi+.3,9)[:-1]]
+    vignette(c,WARM,.6);return fr.arr()
+def l9_top(t):
+    """t: 0..28. What he sees, the one who lives upstairs: his own hand, and lint. One corner of it is so nice and soft"""
+    import light as LI_,human as HU
+    from above import fuzz
+    fr=Frame(SNC);c=fr.c;ZO=1.62;GR,LT,SL=8,14,20;c.save();c.translate(960,540);c.rotate(-5);c.scale(ZO,ZO);c.translate(-700,-600);SD='#4A4460'
+    c.drawPath(topath(np.array([(-100,-300),(700,-300),(1500,1400),(500,1400)])),fillp('#EFEBF6',.6))
+    for i in range(14): y=-60+i*92;X=[(x,y+24*sin(x*.0046+i*1.7)+11*sin(x*.011+i*.9)) for x in np.linspace(-120,2040,44)];a,b=int(3+22*hs(i,5)),int(16+20*hs(i,6));Pen(c,3.6/ZO*1.5).stroke(np.array(X[a:a+b]),3.6,False,(.3,.4),col=NIGHT.line)
+    LX_,LY_=600.,620.;up=snap(t,[(0,0.),(LT,.55),(LT+3,1.),(SL,0.)],.14);op=snap(t,[(0,0.),(SL+2,1.)],.1);c.drawPath(topath(cr([(LX_+250*cos(a)+18,LY_+112*sin(a)+24) for a in np.linspace(0,2*pi,12,endpoint=False)],True,6)),fillp(SD,.42))
+    tip=(LX_+300+40*up,LY_-70-150*up)
+    with nlayer(c):
+        P=Pen(c,4.6);c.save();c.translate(LX_+20,LY_);c.rotate(-6)
+        # the ear he lies on, and the one that sticks out
+        P.shape([(-60,40),(-150,96),(-236,128),(-268,150,0),(-214,84),(-140,30)],FU);c.restore()
+        a0=(LX_+120,LY_-34);m=((a0[0]+tip[0])/2+30*up,(a0[1]+tip[1])/2+44*up);wd=44;d=np.array([tip[0]-a0[0],tip[1]-a0[1]],float);d/=np.hypot(*d);n=np.array([-d[1],d[0]]);q=lambda p,k:(p[0]+n[0]*k,p[1]+n[1]*k);P.shape([q(a0,-wd*.7),q(m,-wd),(tip[0],tip[1],0),q(m,wd),q(a0,wd*.7)],FU);P.fill([q(a0,-wd*.3),q(m,-wd*.5),(tip[0]-d[0]*30,tip[1]-d[1]*30),q(m,wd*.5),q(a0,wd*.3)],FUD)
+        c.save();c.translate(LX_+20,LY_);c.rotate(-6);fuzz(P,0,0,205,96,15,3,(1,3,5,8,10,13),FU,.24);[P.line(L,4.2,(.4,.5)) for L in([(-110,-20),(-92,-10),(-90,10)],[(-20,30),(0,38),(8,56)],[(110,10),(126,20),(124,38)])]
+        if op>.05: E=P.shape(ell(-30,-16,46,46*op),'#FBF6EA');P.clip(E,lambda:P.fill(ell(-30+16,-26,15,17),INK));P.line([(-72,-20-32*op),(-30,-30-36*op),(14,-20-32*op)],4.6,(.2,.3))
+        else: P.line([(-70,-16),(-30,-4),(10,-16)],4.6,(.2,.3))
+        c.restore();x,y=LX_-250,LY_+92;fuzz(Pen(c,4.2),x,y,60,46,10,5,(1,4,7),FU,.3);P=Pen(c,4.2);P.shape(ell(x+6,y+4,30,22),'#D0A24A');P.stroke(cr(ell(x+6,y+4,22,15),True),3.,True,col='#8E6528');[P.fill(ell(x+6+q_,y+4,4,4.4),'#4A2F1A') for q_ in(-8,8)]
+        for x,y in((940,430),(330,360),(1010,880)): P.shape(ell(x,y,34,30),'#C98A4A');P.stroke(cr(ell(x,y,23,20),True),3.4,True)
+    c.restore();f=LI_.lit_(fr.arr(),[np.array([(-60,-60),(1980,-60),(1980,1140),(-60,1140)])],[],1.,[])
+    # the hand, from above and from the right: down; takes hold; weighs it; lint. Lets go
+    M=c.getTotalMatrix();ca=math.radians(-5);tp=lambda p:(960+ZO*((p[0]-700)*cos(ca)-(p[1]-600)*sin(ca)),540+ZO*((p[0]-700)*sin(ca)+(p[1]-600)*cos(ca)));T_=tp(tip);T0=tp((LX_+300,LY_-70))
+    if t<GR: hx,hy=[snap(t,L,.10) for L in([(0,T0[0]+260),(3,T0[0]+60),(GR-2,T0[0])],[(0,T0[1]-330),(3,T0[1]-90),(GR-2,T0[1])])];pn=(.10,.35,.8,1.)[min(3,max(0,t-GR+4))]
+    elif t<SL: hx,hy=T_;pn=1.
+    else: hx,hy=[snap(t,L,.10) for L in([(SL,T_[0]+30),(SL+3,T0[0]+190)],[(SL,T_[1]-20),(SL+3,T0[1]-190)])];pn=(.5,.2)[min(1,t-SL)]
+    def him(c):
+        lf=60 if t<GR else 40+90*up;c.drawPath(topath(cr([(hx+150+lf+230*cos(a),hy-60+lf+120*sin(a)) for a in np.linspace(0,2*pi,16,endpoint=False)],True,5)),fillp('#5A3A2C',.26));c.save();c.translate(hx,hy);c.rotate(52);c.translate(-hx,-hy);HU.handdown(c,hx,hy,1.9,pn,1.,w=6.,tilt=.0);c.restore()
+    f=LI_.over(f,(960,540,1.),him).arr();fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0)
+    if SL<=t<SL+5: a=T0;[dash(c,a[0]+cos(g)*60,a[1]+sin(g)*60,a[0]+cos(g)*(120+10*(t-SL)),a[1]+sin(g)*(120+10*(t-SL)),8,'#FFF8E4') for g in(.4,1.2,2.,2.8)]
+    nvig(c,.35);return fr.arr()
+def d3_above(t):
+    """t: 0..26. Two of them, and one wants to run there and one wants to run there. From straight above one sees who is right: nobody"""
+    from dawn import dw
+    from above import fuzz
+    fr=Frame(SNC);c=fr.c;c.save();c.translate(960,540);c.rotate(5);c.scale(1.18,1.18);c.translate(-960,-540);SD='#4A4460'
+    c.drawPath(topath(np.array([(200,-300),(1000,-300),(1800,1400),(900,1400)])),fillp('#EFEBF6',.6))
+    for i in range(14): y=-60+i*92;X=[(x,y+24*sin(x*.0046+i*1.3)+11*sin(x*.011+i*.7)) for x in np.linspace(-120,2040,44)];a,b=int(3+22*hs(i,55)),int(16+20*hs(i,56));Pen(c,3.6).stroke(np.array(X[a:a+b]),3.6,False,(.3,.4),col=NIGHT.line)
+    GO_,ST,BK,TU,EN=7,11,16,18,23
+    x=snap(t,[(0,1090.),(GO_-2,1070.),(GO_,1230.),(GO_+2,1390.),(BK,1130.)],.08);mx=snap(t,[(0,840.),(GO_-2,850.),(GO_,760.),(GO_+2,650.),(BK,650.),(TU+1,760.),(EN,880.)],.08);y=560.
+    ST_=GO_<=t<ST or BK<=t<BK+2
+    # what stays where they ran
+    for i,(px,T,k) in enumerate(((1150,GO_+1,1.),(1260,GO_+2,1.),(1340,GO_+3,1.),(800,GO_+1,.5),(740,GO_+2,.5),(690,GO_+3,.5))):
+        if t>=T:
+            for sg in(-1,1): c.drawPath(topath(np.array(ell(px+20*k*sg,y+44*sg*k,24*k,15*k),float)),fillp(SD,.34))
+            t<T+9 and puff(c,px,y+(70 if i%2 else -60)*k,(40+20*k),(t-T)/9.,i,4.4,col='#F0ECF4',sh='#CFC6DA')
+    with nlayer(c):
+        # he: faces right; looks back; comes; turns the other one round; right
+        back=ST+1<=t<TU+5;w_=5.2;rot=0. if not back else (.0 if t<ST+3 else pi) ;cr_=1.06 if t<GO_ or t>=EN else .94
+        c.drawPath(topath(cr([(x+150*cos(a)+16,y+118*sin(a)+26) for a in np.linspace(0,2*pi,12,endpoint=False)],True,6)),fillp(SD,.42));c.save();c.translate(x,y);c.rotate(math.degrees(rot));c.scale((1.12 if ST_ else 1.),(.92 if ST_ else 1.));P=Pen(c,w_)
+        fst=(t%2)*2-1 if ST_ else 0
+        [P.shape([(70+30*sg*fst,sg*44-20),(118+30*sg*fst,sg*44-22),(134+30*sg*fst,sg*44),(118+30*sg*fst,sg*44+22),(70+30*sg*fst,sg*44+20)],LI) for sg in(-1,1)]
+        if t<GO_ or t>=EN: P.tube([(40,-88),(110,-118),(178,-96)],(38,32,28),FU);P.tube([(-20,92),(-90,116),(-130,96)],(38,32,28),FU)
+        elif TU<=t<TU+5: P.tube([(40,-80),(140,-70),(212,-26)],(38,32,28),FU);P.tube([(40,80),(130,60),(176,30)],(38,32,28),FU)
+        else: P.tube([(30,-88),(86,-108),(104,-70)],(38,32,28),FU);P.tube([(30,88),(86,108),(104,70)],(38,32,28),FU)
+        fuzz(P,0,0,126*cr_,112,13,3,(5,7,9),FU,.2)
+        # one ear, laid back by the wind of it; and the other one, where it was put: at the side
+        E=lambda an,l_,wd,ox,oy:(lambda q:(P.shape([q(0,-wd*.6),q(l_*.45,-wd),(*q(l_,0),0),q(l_*.45,wd),q(0,wd*.6)],FU),P.fill([q(l_*.16,-wd*.35),q(l_*.45,-wd*.55),q(l_*.86,0),q(l_*.45,wd*.55),q(l_*.16,wd*.35)],FUD)))(lambda r,o:(ox+cos(an)*r-sin(an)*o,oy+sin(an)*r+cos(an)*o))
+        ea=pi-.25 if ST_ else (-2.5 if t<ST else -1.9 if t<BK else -2.3);E(ea,200,36,-10,-34);E(1.9 if not ST_ else 2.5,150,30,-16,84)
+        # his eyes, from above: two domes at the front
+        [P.shape(ell(78,sg*34,30,33),'#FBF6EA') for sg in(-1,1)];[P.fill(ell(94,sg*34,11,13),INK) for sg in(-1,1)];P.shape(ell(112,0,14,16),'#5B4468')
+        [P.line(L,4.2,(.4,.5)) for L in([(-60,-20),(-48,-8),(-50,8)],[(-20,40),(-6,46),(-2,60)])];c.restore()
+        # Button: faces left, and is quite sure of it
+        mr=pi if t<TU+1 else (pi*.62,pi*.22,-.12,0.)[min(3,t-TU-1)];mu=1.+(.22 if TU<=t<EN-1 else 0.);my=y+(-16 if TU<=t<EN-1 else 0)
+        c.drawPath(topath(np.array(ell(mx+14,y+22,64,52),float)),fillp(SD,.42));c.save();c.translate(mx,my);c.rotate(math.degrees(mr));c.scale(mu*(1.14 if GO_<=t<ST else 1.),mu);P=Pen(c,4.8)
+        fst=(t%2)*2-1 if GO_<=t<ST or TU<=t<EN-1 else 0
+        [P.shape(ell(44+16*sg*fst,sg*24,17,11),LI) for sg in(-1,1)];fuzz(P,0,0,62,54,11,5,(4,5,7),FU,.3);P.shape([(-30,-12),(-70,-16),(-104,-2,0),(-70,12),(-30,12)],FU);P.shape(ell(50,0,17,40),'#D0A24A');P.shape(ell(56,0,13,33),'#E0B45C',3.2);[P.fill(ell(60,q_,4.4,5),'#4A2F1A') for q_ in(-11,11)];c.restore()
+        for px,py in((330,300),(1560,260),(1180,900),(520,860)): P=Pen(c,5.);P.shape(ell(px,py,34,30),'#C98A4A');P.stroke(cr(ell(px,py,23,20),True),3.4,True)
+    if GO_<=t<GO_+4: [dash(c,x-190-20*i,y-60+60*i,x-330-40*i,y-60+60*i,8,'#F6F2FA') for i in range(3)];[dash(c,mx+90+14*i,y-30+30*i,mx+190+20*i,y-30+30*i,6,'#F6F2FA') for i in range(3)]
+    if ST+1<=t<ST+4: [dash(c,x+cos(a)*180,y+sin(a)*150,x+cos(a)*230,y+sin(a)*196,8,'#FFF1D2') for a in(2.7,3.14,3.6)]
+    if EN-1<=t<EN+3: [dash(c,mx+cos(a)*96,y+sin(a)*84,mx+cos(a)*140,y+sin(a)*122,7,'#FFF1D2') for a in np.linspace(.4,6.3,8)]
+    c.restore();nvig(c,.45);return dw(fr.arr())
+def d7_float(t):
+    """t: 0..30. The picture from the evening the button went: from behind him, up to the one place on the wall. Something goes there. By itself, and yawning"""
+    import dawn as DA,chase as CH
+    cam=(DA.MX_-40,DA.MY_-70,2.15);w=DA.lwz(cam);th=tuple(k for k in DA.ALL if k not in('thimble','marble'));fr,c,PL=DA.den(t,cam,things=th,cap_=False);DA.outline(c,'cap',*DA.CAPX,0,1.10)
+    # up in five goes: a yawn, a lift; a yawn, a lift
+    k=snap(t,[(0,0.),(6,.26),(12,.52),(18,.78),(25,1.)],.08);mx=DA.MX_+150*max(0.,1-k)**1.3;my=DA.MY_+240*(1-k);y_=max([0]+[(.4,1.,.8,.3)[t-a] for a in(2,8,14,20) if 0<=t-a<4])
+    MS=DA.MS*(1.+.10*(1-k));shy=.10*(1-2*((t//6)%2))
+    mote(c,mx,my,MS,w*.9,1 if k<.5 else -1,seed=2,eye=(.5-.42*y_,)*2 if t<25 else (.3,.3),look=(0,-.3),tuft=(.25-.3*y_,.7,1.+.1*y_),hN=(-28,-22-26*y_),hF=(30,-22-14*y_),lean=shy,rot=shy,sy=1+.12*y_-.10*(t in(6,12,18,25)),fN=(-14,6),fF=(16,8))
+    [dash(c,mx+q*26,my+34,mx+q*28,my+62,4,'#F6E3B0',.8) for q in(-1,0,1)] if t in(6,7,12,13,18,19,25,26) else None
+    # he looks after it. The ear that's left goes up with it
+    CH.fback(c,cam[0]-170,cam[1]+478-10*(t>=12),1.75,w*1.1,0,cook=False,broken=True,still=-.30+snap(t,[(0,.55),(6,.42),(12,.24),(18,.10),(25,-.06)],.2),arms=lambda sg:((sg*92,-34),sg*.3,'rest'))
+    fr.end();vignette(c,WARM,.6);return fr.arr()
+SHOTS=[('m4_stretch',50),('a1_floor',20),('a3_hole',40),('l9_top',28),('d3_above',26),('d7_float',28),('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]

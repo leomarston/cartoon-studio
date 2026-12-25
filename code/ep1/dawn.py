@@ -61,6 +61,7 @@ def d2(t):
     return dw(nend(fr,cam,t,1.,30))
 # ------------------------------------------------------------------ 3: ah!
 def d3(t):
+    if 18<=t<44: from looks_b import d3_above;return d3_above(t-18)      # he there, the other one there
     if t>=44: from looks import d3_dash;return d3_dash(t-44)     # straight through us
     cam=KF(t,[(0,(1390,836,2.0)),(66,(1400,830,2.1))]);w=LW*.92;fr,c=nbegin(cam,1.);X=LX;s=1.12;GO=52
     with nlayer(c):
@@ -141,6 +142,7 @@ MS=1.24;MX_,MY_=988.,718.                                     # somebody who fit
 DAY=dict(lit=1.)
 def d7(t):
     if t<34: from acts3 import d7_home;return d7_home(t)             # three hops, and then all of him is home
+    if 54<=t<82: from looks_b import d7_float;return d7_float(t-54)      # from behind him: something goes to its place
     if 82<=t<112: from looks_a import d7_wall;return d7_wall((t-82)*1.2)
     cam=cuts(t,[(0,(1080,640,1.26),(1010,650,1.36)),(100,(930,716,2.35),(934,712,2.5))]);w=lwz(cam)*1.04;th=tuple(k for k in ALL if k not in('thimble','marble'));fr,c,PL=den(t,cam,things=th,cap_=t<36);t>=36 and outline(c,'cap',*CAPX,0,1.10);asleft(c,w);bedback(c);bedfront(c,up=.0);s=1.15
     fit=t>=84

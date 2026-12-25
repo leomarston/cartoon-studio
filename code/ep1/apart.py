@@ -37,6 +37,7 @@ def tl(M):
     def deco(f): return lambda t:f(int(round(float(np.interp(t,a,b)))))
     return deco
 def a1(t):
+    if 52<=t<72: from looks_b import a1_floor;return a1_floor(t-52)      # we lie where he lands
     from acts import a1;return a1(t)                          # step, stand, step, and then it sits him down
 @tl(((0,0),(62,92),(84,118)))
 def a1old(t):
@@ -87,6 +88,7 @@ def a2(t):
     n=sum(t>=q+30 for q,_ in EV[1:]);trail(c,n,X-190,X+200,9)
     return homeend(fr,cam,t,8)
 def a3(t):
+    if 6<=t<46: from looks_b import a3_hole;return a3_hole(t-6)          # from where the button was
     if 48<=t<92: from acts4 import a3_thimble;return a3_thimble(t-48)   # not again like that: three times, quickly
     if 92<=t<106: from acts2 import a3_marble;return a3_marble(t-92)  # from the floor, where marbles live
     """what else could be a button? A cork. A thimble. A marble"""

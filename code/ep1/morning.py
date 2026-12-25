@@ -122,6 +122,7 @@ def cork_(c,x,y,a=0.,s=1.,w=4.): P=Pen(c,w);T=lambda L:R_(L,a,x,y,s);P.shape(T([
 MAPN,MAPO=[92,100,108,114,118,124,131,136,142,158,166,178,184,214],[92,102,118,130,138,146,158,166,178,196,202,216,222,252]          # his search for what might fit, forty frames shorter
 def m4(t):
     if t>=184: from looks_a import m4_out;return m4_out(t-184)
+    if 14<=t<64: from looks_b import m4_stretch;return m4_stretch(t-14)  # up to the ceiling, for one second
     if 92<=t<142: from looks import m4_wall;return m4_wall(t-92)      # we are the empty place
     if t>92: t=int(round(float(np.interp(t,MAPN,MAPO))))
     cam=cuts(t,[(0,(850,620,1.36),(850,620,1.42)),(92,(1060,752,2.0),(1060,750,2.1)),(222,(1150,668,1.36),(1200,668,1.40))]);w=lwz(cam)*1.04;s_=1.15;OUT=(990,672);th=[k for k in ALL if not(t>=84 and k=='thimble')];fr,c,PL=den(t,cam,things=th,cap_=False);bedback(c);bedfront(c,up=.1)
