@@ -294,6 +294,8 @@ def l15(t):
     return nend(fr,cam,t,1.,50)
 def l8b(t): from stroke import shake;return shake(t)
 def l14s(t): return l14(t)
-def l15s(t): from stroke import stroke;return stroke(t)
+def l15s(t):
+    if 26<=t<52: from looks import l15_nose;return l15_nose(t-26)
+    from stroke import stroke;return stroke(t)
 def l16(t): from stroke import wag;return wag(t)
 SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',92),('l10',62),('l11',84),('l12',34),('l13',58),('l14s',22),('l15s',142),('l16',40)]

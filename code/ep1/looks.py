@@ -233,11 +233,19 @@ def lost(c,cam,L,tint=NT):
             elif k=='coin': P.shape(ellp(0,-8*s,46*s,15*s),'#C9973F');P.stroke(cr(ellp(0,-9*s,33*s,9*s),True),2.6,True,col='#8E6528')
             elif k=='die': P.shape([(-40*s,-78*s,0),(40*s,-78*s,0),(40*s,4,0),(-40*s,4,0)],'#E9DFC8');[P.fill(ellp(x*s,y*s,8*s,8*s),INK) for x,y in((-18,-58),(18,-18),(0,-38))]
             c.restore()
+def lostreal(c,cam,L,k=.45,tint=NT):
+    """the same things that lie in the snow in the other pictures: (name, X, Z, size)"""
+    from places import thing,knight;from hall import glove,duck
+    import escape as ES
+    F=dict(knight=lambda:knight(c,0,0,1.05,.02),glove=lambda:glove(c,0,0,.85,.05),duck=lambda:duck(c,0,-38,1.22,0),reel=lambda:ES.reel(c,0,8-66,.52,.0),specs=lambda:(c.translate(0,-30),ES.lost_(c,'specs')),domino=lambda:thing(c,'domino',0,-46,.52,.82),die=lambda:ES.die(c,0,-30,1.42,.1),coin=lambda:ES.coin(c,0,-10,38,.1,.42))
+    for n,X,Z,s in sorted(L,key=lambda v:-v[2]):
+        blot(c,cam,X,Z-8,80*s if n!='glove' else 130*s,24*s,'#4A4460',.45)
+        with stand(c,cam,X,Z,Y=4,k=k,tint=tint): c.save();c.scale(s,s);F[n]();c.restore()
 LOST=[('domino',960,-900,1.,14),('coin',1330,-1580,1.,0),('die',1960,-1050,1.1,-8),('coin',1050,-1300,.9,0),('coin',1880,-1620,1.,0)]
 def l2_above(t):
     """t: 0..32. What it sees: two of them, not large, and its own shadow with the teeth in it"""
     from light import DR_,special,sear,hoodshade
-    cam=Cam((1330,1080,-1560),(1580,60,-1350),1200,-7);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,things=());X,Z=1610.,-1320.;lost(c,cam,LOST)
+    cam=Cam((1330,1080,-1560),(1580,60,-1350),1200,-7);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,things=());X,Z=1610.,-1320.;lostreal(c,cam,[('duck',1000,-1520,1.),('domino',1130,-1130,1.),('coin',1330,-1640,1.),('knight',1870,-1010,1.),('coin',1880,-1560,1.),('coin',1240,-1290,1.)])
     u=ez('io',(t+36)/60.);tr=2.2*sin(t*1.45)
     # its shadow lies on the snow round them
     with plane(c,floorp(cam)): c.save();c.translate(X+40,-Z);c.rotate(20);c.scale(1.7,1.6);c.translate(30,-104);S=hoodshade(0,0,1.,1.+.25*u);c.drawPath(S,fillp('#2A2748',.55));c.restore()
@@ -286,7 +294,7 @@ def l7_door(t):
     """t: 0..28. What somebody sees who comes in at night and turns on the light: a vacuum cleaner, and some lint. Nothing else"""
     import light as LI_
     cam=Cam((4460,1280,-1560),(1620,-40,-1290),1640,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,left=-1500.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.),('sofa',3150,-280,1.05)))
-    lost(c,cam,[('domino',1500,-900,1.1,14),('coin',2300,-1580,1.,0),('die',2560,-980,1.2,-8),('coin',1650,-1400,.9,0),('coin',2050,-1720,1.,0),('domino',2700,-1700,1.,-60)])
+    lostreal(c,cam,[('duck',1330,-1890,1.),('domino',1590,-1830,1.),('knight',2150,-900,1.),('reel',2480,-980,1.),('die',2640,-1560,1.),('glove',2820,-900,1.),('coin',1900,-1700,1.),('coin',2360,-1780,1.),('coin',2900,-1330,1.),('coin',1240,-800,1.)])
     MX,MZ=1500.,-1300.;blot(c,cam,MX,MZ,330,200,'#4A4460',.5);k=cam.k(MX,0,MZ)
     with stand(c,cam,MX-260,MZ+60,k=.3,tint=NT): vac(c,0,0,1.25,4.,1,nohead=True,bag=.32,pole=0.,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
     with stand(c,cam,MX,MZ,k=.5): c.save();c.scale(.42,.42);c.translate(-960,-1010);frontface(c,(0.,0.),(0,0),False,0.,0.,False,ridge=False);P=Pen(c,9.);P.shape([(240,1130),(300,1010),(420,960),(560,985),(720,950),(900,975),(1080,948),(1250,980),(1420,955),(1600,1000),(1700,1130),(960,1180)],SNL,line=False);P.stroke(cr([(240,1130),(300,1010),(420,960),(560,985),(720,950),(900,975),(1080,948),(1250,980),(1420,955),(1600,1000),(1700,1130)],False),9.,False,(.1,.1),col=NIGHT.line);c.restore()
