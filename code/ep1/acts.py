@@ -39,7 +39,7 @@ def i3(t):
     if 26<=t<46:
         from looks_a import faceclose;u=t-26;fr=Frame('#000000');o=step(u,[(0,.62),(4,.62),(6,1.02),(8,1.12),(10,1.08)]);lk=step(u,[(0,(.1,.5)),(4,(.1,.2)),(6,(.0,-.8)),(8,(0.,-1.))]);faceclose(fr.c,0,(o,o),lk,960,step(u,[(0,560),(6,500),(8,520)]),1.05,brow=0.,pup=step(u,[(0,1.),(6,.7),(8,.55)]),stripe=False)
         q=skia.Paint(Color=C('#C9584A',.30),BlendMode=skia.BlendMode.kMultiply);fr.c.drawRect(skia.Rect(0,0,1920,1080),q);HL.vigh(fr.c,.75);return fr.arr()
-    cam=(200,-200,1.55) if t<26 else (330,-620,.70) if t<62 else (350,-1090,.375);v=t if t<26 else t-20;fr,c=begin(cam,0 if t<26 else t);up=step(t,[(0,0.),(12,.55),(14,1.08),(16,1.)]);sq=step(t,[(0,1.),(10,.93),(12,1.06),(14,.98),(16,1.)])
+    cam=(200,-200,1.55) if t<26 else (330,-620,.70) if t<62 else (330,-140,1.75) if 96<=t<114 else (350,-1090,.375);v=t if t<26 else t-20;fr,c=begin(cam,0 if t<26 else t);up=step(t,[(0,0.),(12,.55),(14,1.08),(16,1.)]);sq=step(t,[(0,1.),(10,.93),(12,1.06),(14,.98),(16,1.)])
     j=0.
     if t>=100: r=jump(t,[(100,0,0,70,4,2)],0);j=r['up'];sq=r['sy']
     I.shadow(c,190,gy(170)+5,104,14,SH,.5);back(c,170,gy(170)+5-j,1.,LW,0,look=up,sy=sq,earN=(-.42,-.1,1.),earF=(.30,.2,1.))
@@ -122,14 +122,14 @@ def a2_search(t):
     """t 0..58. It must be somewhere. Four places, each a drawing one can read, and then he knows"""
     cam=(1170,766,2.05);fr,c,PL=home(0,cam,sl=-110.,lc='#D08048',fc=('#DE9A55','#BC7444'));w=LWZ(cam)*1.04;X=SH_X;homecookie(c);T0=[0,8,16,24,32,40]
     base=dict(LOOSE,stance=0.,turn=0.,nod=0.,fN=(-46,0,0.),fF=(46,0,0.),mouth='grit',eye=(1.15,1.15),pup=.8,hN=(-90,-60,'open',.2),hF=(90,-60,'open',-.2),eN=.6,eF=-.6)
-    L=[(0,dict(hN=(-20,-104,'flat',.5),hF=(24,-98,'flat',2.6),over='F',look=(0.,.9),sy=.94,sx=1.03,nod=-.4,earN=(-.9,.6,1.),earF=(.8,.6,1.))),                       # the place itself. No
+    L=[(0,dict(hN=(-94,-106,'flat',.4),hF=(26,-236,'flat',-2.9),eN=.7,eF=.9,look=(0.,-1.),sy=.92,sx=1.05,nod=.2,earN=(-.9,.6,1.),earF=(.8,.6,1.))),                       # the place itself. No
        (8,dict(hN=(-62,-246,'fist',-.3),hF=(100,-90,'open',-.2),eN=.2,look=(-.3,-1.),nod=.5,sy=1.06,sx=.95,mouth='o',m=.6,earN=(-1.1,.6,1.),earF=(1.0,.6,1.),hide='ck')),       # under the cap
        (16,dict(hN=(-160,-150,'fist',-.6),hF=(-6,-176,'point',2.9),eN=.3,eF=.6,over='F',turn=-.8,look=(-.95,-.15),lean=-.16,earN=(-1.75,-.1,1.15),earF=(.2,.5,1.))),   # in the ear
        (24,dict(hN=(-104,-150,'fist',-.9),hF=(148,-196,'open',.4),eN=.2,eF=.5,turn=.9,nod=-.12,look=(.8,.6),lean=.16,earN=(-.5,.9,1.),earF=(.9,.7,1.),mouth='flat')),      # under the arm
        (32,dict(hN=(-46,-64,'open',.4),hF=(50,-64,'open',-.4),look=(0.,.9),mouth='scream',m=1.25,sy=1.12,sx=.92,eye=(1.3,1.3),pup=.5,earN=(-.2,.1,1.2),earF=(.2,.1,1.2)))]  # nowhere
     if t<40:
         b=seqp(t,L,base);i=max(j for j,(a,_) in enumerate(L) if t>=a);v=t-L[i][0]
-        if i==0 and v>=4: b['hN']=(-20,-104+(8 if t%4<2 else 0),*b['hN'][2:])
+        if i==0 and v>=4: b['sy']*=1.03 if t%4<2 else .97
         if i==4 and v>=4: b['sway']=3*(1 if t%4<2 else -1);b['rot']=.02*(1 if t%4<2 else -1)
         if i==2 and v>=4: b['hF']=(-6-(7 if t%4<2 else 0),-176,*b['hF'][2:])
     else:                                                        # everything hangs. Nothing moves but what falls
@@ -263,6 +263,7 @@ def e12_pump(t):
     cam=(1330,800,1.75);w=LW*1.05;fr,c=nbegin(cam,1.);G=962.;X=1420.;s=1.12;d=dict(eye=(1.,1.),look=(.7,-.5),tuft=(.2,.6,1.05));T=[30,37,44,51,58];n=sum(t>=z for z in T)
     with nlayer(c):
         things10(c,400,1.);mr=0.;up=0.
+        if t<16: looseeyes(c,1386,930,1.,step(t,[(0,(-.9,-.1)),(6,(-.9,-.3)),(10,(-.9,-.5))]),0. if t not in(6,7) else 1.)      # his eyes still lie there, and see it coming. It rolls over them
         if t<28:                                                 # push. Push. PUSH. Three goes, and it is bigger each time
             J=[(0,1250.,.26),(2,1268.,.32),(4,1290.,.40),(10,1306.,.44),(12,1332.,.56),(14,1356.,.66),(20,1372.,.72),(22,1396.,.86),(24,1424.,1.04),(26,X,1.)];bx,g=step(t,[(a,(x,g_)) for a,x,g_ in J]);go=t in(0,1,2,3,12,13,14,15,22,23,24,25);pre=t in(10,11,20,21)
             ball(c,bx,G,s,g,(bx-1250)*.021 if t<26 else 0.,w);mx=bx-104*s*g-(40 if pre else 30);d.update(lean=.42 if go else -.10 if pre else .22,sy=.92 if go else .78 if pre else 1.,sx=1.05 if go else 1.14 if pre else 1.,hN=(30,-44),hF=(52,-54),fN=(-34,-4),fF=(4,0),eye=(.08,.08) if go else (.8,.8),slant=(.5,-.5),look=(.6,0.),tuft=(-.4,-.3,1.1) if go else (.7,.8,1.))
@@ -330,7 +331,7 @@ def m7_pov(v):
     c.save();c.translate(x,y);c.rotate(rot);HU.crumb(c,0,-40*s_,s_);c.restore()
     # his hands: left? right? left?
     if v>=6:
-        hx=step(v,[(6,700),(8,560),(12,1180),(14,1330),(18,520),(20,420),(24,900)]);up=step(v,[(6,240),(8,0),(12,-40),(14,0),(18,-40),(20,0),(24,-60)]);tl=step(v,[(6,0),(8,-.1),(12,.2),(14,.12),(18,-.2),(20,-.12),(24,0.)]);k_='open'
+        hx=step(v,[(6,700),(8,560),(10,820),(12,1220),(14,1330),(16,960),(18,540),(20,420),(22,650),(24,900)]);up=step(v,[(6,240),(8,0),(12,-40),(14,0),(18,-40),(20,0),(24,-60)]);tl=step(v,[(6,0),(8,-.1),(12,.2),(14,.12),(18,-.2),(20,-.12),(24,0.)]);k_='open'
         for sg in(-1,1): armup(c,(960+sg*250,1230),(hx+sg*(190 if v<24 else 300),800+up+(26 if sg*tl>0 else 0)),2.0,9.,k_,-pi/2+sg*.18+tl)
     vignette(c,WARM,.6);return fr.arr()
 def i6a(t):

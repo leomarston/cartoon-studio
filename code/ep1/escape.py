@@ -258,7 +258,7 @@ def things10(c,t,k):
         else:
             z=math.exp(-(t-54)*.06);ring(c,x,y-14*z,1.1,.7*z*sin((t-54)*.9),4.6,False);ring(c,x,y-14*z,1.1,.7*z*sin((t-54)*.9),4.6,True)
 def e10(t):
-    if 50<=t<98: from looks_b import e10_clumps;return e10_clumps(t-50)   # three clumps, each of them lands
+    if 50<=t<98: from acts5 import e10_heaps;return e10_heaps(t-50)      # three heaps, each of them lands, and the third one is all the rest
     return e10_(t)
 def e10_(t,kk=None):
     if t>=98: from acts2 import e10_front;return e10_front(t-98)     # one flake, and it takes its time
@@ -290,7 +290,7 @@ def e11(t):
             if t>=96: q.update(look=KF(t,[(96,(.8,.1)),(200,(.8,.1))]));
             if t>=102: z=KF(t,[(102,0.),(104,1.,'out'),(110,.2)]);q.update(eye=(1.3,1.3),sy=1+.16*z,sx=1-.1*z,tuft=(-.2,-.1,1.2+.2*z),hN=(-38,-50),hF=(42,-52))
             c.save();c.clipRect(skia.Rect(0,-2000,4000,G+4));mote(c,x,G+tuftup,1.3,5.,1,seed=2,rot=.14*j,sway=2*j,**q);c.restore()
-    if 82<=t<100: puff(c,1236,950,60,(t-82)/18.,2,4.,col='#E4DEEA',sh=SNC)
+    if 82<=t<100: puff(c,1236,950,60,.30+(t-82)/12.,2,4.,col='#E4DEEA',sh=SNC)
     return nend(fr,cam,t,k,150)
 # ------------------------------------------------------------------ 12: put together again, more or less
 def ball(c,x,y,s,g,rot=0.,w=LW):
@@ -336,6 +336,11 @@ def e12(t):
             v=t-10                                                       # from here on in the wide picture
             bw=KF(v,[(156,0.),(164,1.,'io'),(176,1.),(184,0.,'io')])
             if bw>0: b.update(bend=-.34*bw,lean=-.10*bw,look=(-.6,.45+.4*bw),eye=(1-.95*bw if bw>.6 else 1.,)*2,hN=(-98+112*bw,-36-34*bw,'flat',.2),hF=(122+24*bw,-34-14*bw,'open',.2*bw),earF=(.2-.9*bw,.3-.4*bw,1.));ea=EA+.7*bw;eb=EB+.5*bw
+            if 166<=t<192:                                       # a bow, as he has bowed to every thing on his wall: up, down to the knees, and it lasts
+                from jump import step as S_
+                b.update(bend=0.,lean=0.);b.update(S_(t-166,[(0,dict(sy=1.12,sx=.93,look=(-.8,.5),eye=(1.05,1.05),hN=(-120,-110,'open',.0),eN=.1,hF=(140,-110,'open',.0),eF=-.1,earF=(.05,.0,1.1))),(4,dict(sy=.80,sx=1.10,bend=-.42,lean=-.26,nod=-.35,look=(-.6,.9),eye=(.05,.05),hN=(-6,-40,'flat',.3),eN=.5,over='n',hF=(176,-84,'open',.1),eF=-.2,earF=(-1.5,.9,1.05))),
+                    (6,dict(sy=.86,sx=1.06,bend=-.40,lean=-.24,nod=-.35,look=(-.6,.9),eye=(.05,.05),hN=(-6,-42,'flat',.3),eN=.5,over='n',hF=(170,-76,'open',.1),eF=-.2,earF=(-1.25,.7,1.))),(20,dict(sy=1.08,sx=.95,look=(-.85,.35),eye=(1.05,1.05),hN=(-98,-50,'rest',.2),hF=(122,-50,'rest',-.1),earF=(.3,.0,1.08))),(22,dict(look=(-.85,.35),eye=(1.,1.),hN=(-98,-36,'rest',.2),hF=(122,-34,'rest',-.1),earF=(.2,.3,1.)))]))
+                ea=EA+S_(t-166,[(0,-.2),(4,-.9),(6,-.7),(20,.15),(22,0.)]);eb=EB
             if t>=158 and v<176: q.update(eye=(.08,.08),puff=1.2,hN=(-12,-20),hF=(16,-20),tuft=(.05,.2,1.2),rot=.05*sin(t*1.48))
             if v>=176: u=KF(v,[(176,0.),(184,.95,'io'),(188,1.02),(193,1.62,'in')]);q.update(rot=u,hN=(-34,-14),hF=(36,-14),eye=(.1,.1),tuft=(.2+.6*u,.8,1.05))
             if v>=196: b.update(mouth='laugh',m=.7,eye=(.05,.05),sy=1+.03*sin(t*.8))
@@ -343,7 +348,7 @@ def e12(t):
         r=q.pop('rot',0.);shadow(c,mx+6,G+8,50,8,'#4A4460',.5)
         if r>.6: c.save();c.translate(mx,G+8-30);c.rotate(math.degrees(r));mote(c,0,30,1.2,w,1,seed=2,**q);c.restore()
         else: mote(c,mx,G+8,1.2,w,1,seed=2,rot=r,**q)
-    if t>=202: puff(c,mx+50,G-4,50,(t-202)/16.,3,4.,col='#E4DEEA',sh=SNC)
+    if t>=202: puff(c,mx+50,G-4,50,.25+(t-202)/11.,3,4.,col='#E4DEEA',sh=SNC)
     return nend(fr,cam,t,1.,70)
 def e2b(t): return e2(56+t)
 def e3a(t): from acts import e3a;return e3a(t)                # everything hangs until they look down

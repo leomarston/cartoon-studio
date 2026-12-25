@@ -54,7 +54,7 @@ def bedfront(c,x=BED[0],y=BED[1],s=1.12,bl_=1.,up=0.):
     if bl_>0: P.shape(T([(10-20*up,-118-50*up),(96,-140-40*up),(190,-108),(224,-40),(228,0,0),(60,10),(40,-40)]),'#7E8FA3');[P.line(T([(50+i*44,-116+i*6-30*up),(76+i*42,-56),(86+i*42,2)]),3.2,(.1,.2),'#56657A') for i in range(4)]
     P.shape(T([(-190,-62,0),(-160,-24,0),(-160,44,0),(-190,4,0)]),'#7D5A3B');F=P.shape(T([(-160,-24,0),(214,-34,0),(214,36,0),(-160,46,0)]),'#A97C4C');P.clip(F,lambda:(P.fill(T([(-130,-16,0),(120,-22,0),(120,30,0),(-130,38,0)]),'#8E3E3A'),P.fill(T([(54,-6),(20,-14),(-20,10),(0,24),(44,20)]),'#D9A63E')))
 def m2(t):
-    if 64<=t<100: from looks_a import m2_eye;return m2_eye(t-64)
+    if 62<=t<100: from looks_a import m2_eye;return m2_eye(max(0,t-64))
     """first an arm, then an ear, then the rest"""
     cam=KF(t,[(0,(600,700,1.95)),(60,(600,690,2.0)),(74,(600,650,1.80),'io'),(140,(600,648,1.84))]);w=lwz(cam)*1.05;fr,c,PL=den(t,cam,things=FULL);x,y=BED[0]+20,BED[1]-86;bedback(c);br=sin(t*.105+15)
     if t<62:
@@ -233,6 +233,7 @@ def m6(t):
     return dayend(fr,cam,t)
 # ---------------------------------------------------------------- 7: something round falls from the sky
 CKX=1640.
+from jump import step as step_
 def m7(t):
     if 54<=t<82: from acts import m7_pov;return m7_pov(t-54)     # what he sees
     if 142<=t<192: from acts2 import m7_top;return m7_top(max(0,t-146))     # from above: a biscuit with ears
@@ -244,7 +245,9 @@ def m7(t):
         if v>=0: fy=1.7*v*v;c.save();c.translate(0,fy);c.rotate(v*2.4,hx,hy+60);ck();c.restore()
         HU.rub(c,hx,hy,1.95,u,6.4,ck);return fr.arr()
     u=t-56;s_=1.15;cam=cuts(u,[(0,(1790,716,1.06),(1790,716,1.10)),(86,(1640,800,1.75),(1630,798,1.85))]);fr,c=day(cam);w=lwz(cam);PLKd=plankd(c,cam);SX=2220.
-    if u>=86: c.save();c.translate(0,-86);u<150 and slip_(c,SX-120-HU.STRIDE*SS*(u-86)/PER,step=((u-86)/PER+.30)%1. or 1e-3);c.restore()      # he passes behind him
+    if u>=136:                                                   # and there he goes: a heel, a trouser leg, out of the picture
+        c.save();c.translate(0,-86);d_=step_(u,[(136,0.),(140,60.),(142,170.),(146,300.),(148,430.)]);u<150 and slip_(c,1090-d_,step=.62+.0009*d_);c.restore()
+    elif u>=86: c.save();c.translate(0,-86);u<150 and slip_(c,SX-120-HU.STRIDE*SS*(u-86)/PER,step=((u-86)/PER+.30)%1. or 1e-3);c.restore()      # he passes behind him
     else: slip_(c,SX)
     X=KF(u,[(0,CKX+110),(6,CKX+110),(11,CKX-80,'io'),(15,CKX-80),(19,CKX+50,'io'),(23,CKX,'io'),(200,CKX)]);cy=KF(u,[(0,-160.),(26,GY-262*s_,'in')]) if not far else -900.;b=dict(mouth='o',m=.5,look=(.2,-1.),eye=(1.15,1.15),hN=(-96,-196,'open',-.4),hF=(120,-200,'open',.4),eN=-.6,eF=.6,earN=(-.75,.6,1.),earF=(.6,.6,1.));up=0.;fl_=-1
     if u<26 and u%8<4: b.update(fN=(-40,-10,0.))

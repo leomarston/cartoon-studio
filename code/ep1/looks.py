@@ -621,14 +621,14 @@ def d8_marble(t):
 def d9_walk(t):
     """t: 0..44. A very small one with something very large, on the way through a very large hall. We walk behind it, on the floor"""
     from dawn import homecookie
-    cam=Cam((420,54,-2150),(-1090,470,-330),1180,2.5);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1000,-240,1.25)))
+    cam=Cam((420,54,-2150),(-1090,470,-330),1180,2.5);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('gap',-1000,-240,1.25)))
     # three careful steps, every one a step: a foot up, a foot down. It tips, and the feet run after it. Then quickly, before it does that again
     n_=min(21,int(t)//2);K=(.4,1.,1.5,2.,2.5,3.,3.,3.,3.1,3.2,3.2)[n_] if n_<11 else 3.2+.58*(n_-10);g=(472./.893**K-300)/1010.;UP=n_%2==0 if n_<6 else n_ in(6,8) if n_<11 else n_%2==1;hop=1. if UP else 0.
     sg=(1 if (n_//2)%2 else -1) if n_<11 else (1 if (n_//2)%2 else -1);tip=(0.,.03,-.04,.05,.12,.26,.52,.66,-.44,-.26,.04)[n_] if n_<11 else (.05 if n_%2 else -.05);ln=(0.,0.,0.,0.,-3.,-6.,-11.,-13.,10.,6.,0.)[n_] if n_<11 else 0.;SDX=(0.,0.,0.,0.,0.,6.,44.,78.,40.,-14.,0.)[n_] if n_<11 else 0.
-    # who sits in the gap, with the lights off
-    c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#8A8FB0','#07060C')));P=Pen(c,5.)
-    for x,y,r in((1252,372,86),(1352,430,74)): P.shape([(x-22,y+r*.8),(x+22,y+r*.8),(x+32,y+r*1.7),(x-32,y+r*1.7)],GU);P.shape(ell(x,y,r,r*1.02),GU);P.shape(ell(x-5,y,r*.80,r*.84),'#8C8798')
-    X_=P.shape([(1128,740,0),(1130,640),(1176,560),(1270,516),(1375,520,0),(1375,760,0),(1250,744)],EN);P.shape([(1128,740,0),(1250,744),(1375,760,0),(1375,792,0),(1250,776),(1124,770,0)],END);[P.shape([(x-17,776,0),(x+17,778,0),(x+2,826,0)],'#EBDDBE') for x in(1160,1214,1268,1322,1366)];c.restore();c.save();c.restore()
+    # who sits in the gap, with the lights off: the same two dark lamps as in the next picture, one over the other
+    k_=cam.k(-908,380,-232);c.save();A_=cam.p(-1000+1.25*22,0,-240);B_=cam.p(-1000+1.25*132,0,-240);c.clipRect(skia.Rect(min(A_[0],B_[0]),-10,max(A_[0],B_[0]),1090));P=Pen(c,5.)
+    for ex,ey,r in((58,300,50),(96,404,38)): q=cam.p(-1000+1.25*ex,1.25*ey,-236);r=r*1.25*k_;P.shape(ell(q[0],q[1],r,r*1.02),GU);P.shape(ell(q[0]+3,q[1],r*.80,r*.84),'#8C8798')
+    c.restore()
     X=215-800*g+SDX+(10*sg if UP else 0);Z=-1850+1010*g;blot(c,cam,X,Z,78-14*hop,32)
     with plane(c,floorp(cam)): c.drawPath(topath(np.array([(X-76,-Z-46),(X+64,-Z-26),(X+330,-Z+330),(X+300,-Z+470),(X+180,-Z+500),(X+60,-Z+200)])),fillp('#241318',.30))
     with stand(c,cam,X,Z,Y=17*hop,k=.35,s=1.34):

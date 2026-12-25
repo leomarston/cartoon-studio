@@ -228,6 +228,7 @@ def a5(t):
     return _a5(t)
 _a2=a2
 def a2(t):
+    if 34<=t<54: from acts5 import a2_slap;return a2_slap(t-34)     # a hand on it. And it blows out at the top
     if t>=54: from acts import a2_search;return a2_search(t-54)   # four places, four drawings, and then he knows
     return _a2(t)
 SHOTS=[('a1',84),('a2',112),('a3',134),('a4',46),('a5',118),('a6',66),('a7',182)]

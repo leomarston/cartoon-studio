@@ -92,7 +92,7 @@ def sliptop(c,x,y,rot,s,lift=0.,w=7.):
     Y=P.shape(ell_(168,0,104,92),'#E4E0D6');P.clip(Y,lambda:[P.fill([(q,-120,0),(q+18,-120,0),(q+18,120,0),(q,120,0)],'#6F86A8') for q in range(74,280,42)]);P.stroke(Y,None,True);c.restore()
 def m7_top(v):
     """v 0..46. From above: a biscuit with ears. And a man who doesn't look where he goes"""
-    LD=[(10,1500.,160.),(26,820.,322.),(44,120.,160.)];hit=max([a for a,_,_ in LD if v>=a] or [-99]);z=v-hit;k=(9,-6,3,0)[min(3,z//2)] if z<8 else 0
+    LD=[(-99,1740.,160.),(-98,1530.,322.),(10,1090.,160.),(26,820.,322.),(44,120.,160.)];hit=max([a for a,_,_ in LD if v>=a] or [-99]);z=v-hit;k=(9,-6,3,0)[min(3,z//2)] if z<8 else 0
     fr=Frame('#8E5A34');c=fr.c;c.save();c.translate(960,560+k);c.rotate(-4)
     for i in range(-6,7): c.drawRect(skia.Rect(i*230,-900,i*230+230,900),fillp(('#A5683C','#9A6036','#A96E40')[i%3]));Pen(c,5.).stroke(np.array([(i*230,-900),(i*230,900)],float),6.,False,(0,0),col='#5E3820');[c.drawPath(topath(np.vstack([cr([(i*230+40+70*hs(i,m),-700+500*m),(i*230+60+70*hs(i,m),-560+500*m),(i*230+44+70*hs(i,m),-420+500*m)],False)]*1)),strokep('#8A5632',5.)) for m in range(3)]
     c.drawPath(topath(np.array([(-1200,-300),(-200,-900),(260,-900),(-1200,420)])),fillp('#F0BE74',.55));c.drawPath(topath(np.array([(-1200,620),(420,-900),(700,-900),(-1000,900)])),fillp('#F0BE74',.45))
@@ -109,9 +109,9 @@ def m7_top(v):
     for q,(a,x,y) in enumerate(LD):
         n=LD[q+2][0]-6 if q+2<len(LD) else 999;f=0.
         if v<a-6 or v>=n: continue                             # two feet: what lands on the left is the one that stood on the right
-        if v<a: f=(260.,230.,110.)[(v-a+6)//2];xx=x+((420,220,70) if q<2 else (1010,560,170))[(v-a+6)//2]
+        if v<a: f=(260.,230.,110.)[(v-a+6)//2];xx=x+((420,220,70) if q<3 else (460,240,76) if q==3 else (1010,560,170))[(v-a+6)//2]
         else: xx=x;f=0.
-        yy=y-560;X_=xx-960;c.drawPath(shift(topath(np.array(ell_(X_,yy,330,160))),40+f*.4,60+f*.6),fillp('#3A1F14',.42 if f<20 else .28));sliptop(c,X_,yy,(-3,2,-2)[q],1.12,f)
+        yy=y-560;X_=xx-960;c.drawPath(shift(topath(np.array(ell_(X_,yy,330,160))),40+f*.4,60+f*.6),fillp('#3A1F14',.42 if f<20 else .28));sliptop(c,X_,yy,(-2,3,-3,2,-2)[q],1.12,f)
         if 0<=v-a<4: [P.line([(X_+cos(b)*400,yy+sin(b)*230),(X_+cos(b)*(450+20*(v-a)),yy+sin(b)*(270+14*(v-a)))],9.,(.1,.4),'#FFF0C8') for b in(.5,1.1,2.0,2.7,3.5,5.8)]
     if z<8 and hit>0: [lintbit(c,BX+cos(a)*(210+14*z),BY+sin(a)*(200+12*z),13,a+z*.2,3.4,i) for i,a in enumerate((.3,1.5,2.7,4.0,5.2))]
     c.restore();vignette(c,WARM,.6);return fr.arr()

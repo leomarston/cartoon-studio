@@ -32,7 +32,7 @@ def d1_(t,z0=24.):
         bw=KF(t,[(57,0.),(63,1.12,'io'),(67,1.,'io'),(200,1.)]);wg_=sin(t*1.05)*bw;from looks import snap
         an=snap(t,[(0,0.),(35,.55),(37,1.),(40,0.),(46,1.),(50,0.)],.06);ko=max([0]+[(.7,1.15,.8,.45,.2)[t-T] for T in(40,50) if 0<=t-T<5])               # it breathes in. Once small, once large. Hrrm
         kh=dict(hx=78+70*r+10*ha-10*bw,hy=-66-130*r+16*ha+(112+5*abs(wg_))*bw,hr=.02-.10*r+.08*ha-.10*bw,jaw=.02+.34*ha+.26*bw,lid=(ld,ld),lida=(.05,.05),snarl=0.,low=.16*bw,look=lk,pole=.06*ha-.26*bw+.14*wg_,bag=.32+.25*r-.2*ha+.10*bw,bagsway=.22*wg_,lean=.05*bw)
-        if t<17: shadow(c,890,964,430,20,'#4A4460',.5);c.save();c.translate(560,960);c.scale(1.62,1.62);CU.HD_.HEADS['34'](Pen(c,6.4/1.62,None,1),{**CU.VB,**PARK,'lamp':1.,'pup':1.,**kh},kh['hx'],kh['hy'],kh['hr']);c.restore()
+        if t<17: shadow(c,890,964,430,20,'#4A4460',.5);c.save();c.translate(560,960);c.scale(1.62,1.62);CU.HD_.HEADS['34'](Pen(c,6.4/1.62,None,1),{**CU.VB,**PARK,'lamp':1.,'pup':1.,**kh},kh['hx'],kh['hy'],kh['hr']);c.restore();__import__('light').dusttop(c,kh)
         else:
             if 34<=t<56: kh.update(hx=kh['hx']-34*an+40*ko,hy=kh['hy']-46*an+26*ko,hr=kh['hr']-.16*an+.10*ko,jaw=.0 if an>.3 else kh['jaw']+.34*ko,lid=(.62,.62) if an>.3 else (1.,1.) if ko>.4 else kh['lid'],bag=kh['bag']+.45*an-.35*ko,look=(.1,-.8) if an>.3 else kh['look'])
             kh['hx']-=dx/1.62;mbig(c,t,x=560+dx,**kh)
@@ -281,7 +281,8 @@ def d9(t):
         if wk_: b.update(fN=(-26+34*cos(a),-3-30*max(0,sin(a)),-.4*max(0,sin(a))),fF=(40-34*cos(a),-3-30*max(0,-sin(a)),-.4*max(0,-sin(a))),up=4*abs(sin(a)))
         b.update(hF=(104+30*wv_,-40-116*wv_+8*wv_*sin(t*1.25),'open' if wv_>.4 else 'rest',-.1+.35*wv_*sin(t*1.25)),eF=-.8+1.2*wv_)
         shadow(c,XF+14,Y+2,118*sF,13,'#2A1510',.45);fluff(c,XF,Y+1,sF,3.8*lw,-1,seed=(t//4)%3,**{**b,'hide':'','sx':1.+.5*sqh,'thread':t*.09,'earN':(-.30+.04*sin(t*.13),.45,1.),'earF':(.62+.05*sin(t*.16),.55,.97)});sewn(c,XF,Y+1-b.get('up',0.)*sF,sF,3.8*lw,b['sy'],.62+.05*sin(t*.16));u_=b.get('up',0.);cookiebtn(c,XF+34*sF,Y+1-(104+u_)*sF*b['sy'],22*sF,.05,3.8*lw,0.,.25)
-    shadow(c,X+6,Y+2,60,8,'#2A1510',.45);mote(c,X,Y,s_,3.8*lw,-1,seed=2,**q)
+    back_=44<=t<72;back_ and q.update(button=False)               # it stands before the door, so we see its back
+    shadow(c,X+6,Y+2,60,8,'#2A1510',.45);mote(c,X,Y,s_,3.8*lw,-1,seed=2,**q);back_ and Pen(c,3.4*lw).shape(ellp(X+4,Y-24*s_,12,10,12),LI)
     if t<=GO+4: c.save();c.translate(*ck);c.rotate(math.degrees(r));c.scale(1.21*cs[0],1.21*cs[1]);homecookie(c,0,0,0.,sh=False,hole=True);c.restore()
     if SU<=t<GO+2: [dash(c,X+150-60*((t*3+17*i)%9)/2.,Y-150-46*i,X+70-60*((t*3+17*i)%9)/2.,Y-156-46*i,3.4,'#FFF1D0',.7) for i in range(4)]
     for T in(109,116,123,130):                                   # one hears it, and one sees it

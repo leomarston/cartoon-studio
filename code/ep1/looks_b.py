@@ -66,7 +66,7 @@ def d8_cheek(t):
     from props_b import cookiebtn
     from fluff2 import FUD
     from chase import vignette
-    fr=Frame('#000000');c=fr.c;HIT=10;h=t-HIT;sq=(.90,1.07,.97,1.)[min(3,h)] if h>=0 else 1.;c.save();c.translate(960,1080);c.scale(2-sq,sq);c.translate(-960,-1080);P=cheek(c);bx,by,R=960.,500.,178.;Y='#D9AE57'
+    fr=Frame('#000000');c=fr.c;HIT=10;h=t-HIT;sq=(.90,1.07,.97,1.)[min(3,h)] if h>=0 else 1.;c.save();c.translate(960,1080);c.scale(2-sq,sq);c.translate(-960,-1080);c.save();c.translate(1920,0);c.scale(-1,1);P=cheek(c);bx,by,R=960.,500.,178.;Y='#D9AE57'
     pat=max([0]+[(1.,.4)[t-q] for q in(15,18) if 0<=t-q<2])
     P.shape([(bx+R*cos(a)*(1+.05*sin(5*a)),by+R*.94*sin(a)*(1+.05*sin(4*a+1))) for a in np.linspace(0,2*pi,24,endpoint=False)],FUD);[P.line([(bx+R*cos(a),by+R*.94*sin(a)),(bx+R*.70*cos(a+.05),by+R*.66*sin(a+.05)),(bx+R*.38*cos(a+.1),by+R*.36*sin(a+.1))],6.,(.1,.6)) for a in(.4,1.2,2.2,3.0,4.1,5.0,5.8)]
     # the two threads: hang; then they stick out at the side, and one of them waves
@@ -74,6 +74,7 @@ def d8_cheek(t):
         w_=20*math.exp(-max(0,h)*.25)*sin(h*1.6) if h>=0 else 0
         X=cr([(bx+sg*28,by),(bx+sg*62,by+80),(bx+sg*34,by+170),(bx+sg*70,by+250)] if h<0 else [(bx+sg*R*.8,by+R*.72),(bx+sg*(R+22),by+R*1.02+w_),(bx+sg*(R+6),by+R*1.40+w_*1.4)],False);P.stroke(X,24.,False,(0,.1));P.stroke(X,13.,False,(0,.1),col=Y)
     cl=t>=20;lk=(.80,.92) if t<HIT else (.95,.78);bigeye(P,c,330,120,250,310 if not cl else 310,.95 if not(cl or t in(6,7) or h in(0,1)) else .0,lk)
+    c.restore()                                                  # (the face is mirrored: he looks to the right here)
     # too high; too low; a run-up; in
     x,y,ro=[snap(t,L,.10) for L in([(0,560.),(2,850.),(5,1040.),(7,800.),(HIT-1,bx)],[(0,1300.),(2,330.),(5,690.),(7,760.),(HIT-1,by)],[(0,-.6),(2,.25),(5,-.22),(7,-.35),(HIT-1,0.)])]
     cookiebtn(c,x,y,R*1.06*(1+.05*(h==0)-.03*pat),ro,9.,0.,1.)

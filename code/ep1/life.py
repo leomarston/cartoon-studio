@@ -74,7 +74,7 @@ def _dist(kind,a,b):
 def prepare(m,name,n):
     """the whole shot once, behind a closed window: who is where, and how"""
     import toon,numpy as np,skia
-    I=toon.Frame.__init__;A=toon.Frame.arr;Z=np.zeros((1080,1920,3),np.uint8);L=[];PLAN.clear();_M.clear()
+    I=toon.Frame.__init__;A=toon.Frame.arr;Z=np.zeros((1080,1920,3),np.uint8);L=[];PLAN.clear();LASTB.clear();_M.clear()
     def shut(s,bg='#000000'): s.s=skia.Surface(16,16);s.c=s.s.getCanvas();s.c.clipRect(skia.Rect(0,0,.001,.001))
     toon.Frame.__init__=shut;toon.Frame.arr=lambda s:Z;LOG[0]=L
     try:
@@ -124,7 +124,8 @@ def _plan(key,r):
         if 'look' in K[i] and 'look' in K[i-1] and kind!='vac':
             a_,b_=_nums(K[i-1]['look']),_nums(K[i]['look']);d=math.hypot(a_[0]-b_[0],a_[1]-b_[1])
             e=_nums(K[i].get('eye',(1.,1.)))
-            if d>.42 and min(e)>.6 and not PLAN.get((key,r[max(0,i-1)][0]),{}).get('shut') and not PLAN.get((key,r[max(0,i-2)][0]),{}).get('shut'): _add(key,r[i][0],shut=1.)
+            if d>.42 and min(e)>.6 and not PLAN.get((key,r[max(0,i-1)][0]),{}).get('shut') and not PLAN.get((key,r[max(0,i-2)][0]),{}).get('shut') and r[i][0]-LASTB.get(key,-99)>=20: _add(key,r[i][0],shut=1.);LASTB[key]=r[i][0]       # and not every time: whoever blinks at every thought looks nervous
+LASTB={}
 def _g(k,n): v=_nums(k.get(n,0.));return v[0] if v else 0.
 def act(kind,key,t,k):
     """what the shot says, plus what the plan knows"""

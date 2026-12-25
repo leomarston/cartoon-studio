@@ -223,7 +223,9 @@ def d7_wall(t):
     """t 0..36. From the place where the button used to hang: it hangs there again. And far below, somebody who can't believe it"""
     cam=Cam((60,700,110),(40,120,-560),1050,-4);fr,c=denp(cam);X,Z=-40,-600;blot(c,cam,X+30,Z,150,110,'#120A12',.5);jo=t>=22
     with stand(c,cam,X,Z,k=.62):
-        fluff(c,0,0,1.45,5.,-1,seed=2,btn=0,mouth='flat' if t<12 else 'o' if t<22 else 'smile',m=.7,look=(-.75,.4) if t<10 else (.12,-1.),eye=((.08,.08) if t in(10,11,20,21) else (1.15,1.15)),turn=0. if t>=10 else .6,nod=.42 if t>=10 else 0.,stance=0.,sy=.98 if not jo else 1.05,earN=(-.3,.3,1.),earF=(.3,.3,1.) if 0 else (.9,1.5,1.),hN=(-100,-40,'rest',.2) if not jo else (-66,-92,'flat',.5),hF=(100,-40,'rest',-.2) if not jo else (66,-92,'flat',-.5),fN=(-40,0,0.),fF=(40,0,0.))
+        fluff(c,0,0,1.45,5.,-1,seed=2,btn=0,mouth='flat' if t<12 else 'o' if t<22 else 'smile',m=.7,look=(-.75,.4) if t<10 else (.12,-1.),eye=((.08,.08) if t in(10,11,20,21) else (1.15,1.15)),hide='e',turn=0. if t>=10 else .6,nod=.42 if t>=10 else 0.,stance=0.,sy=.98 if not jo else 1.05,earN=(-.3,.3,1.),earF=(.3,.3,1.) if t<22 else (.12,.1,1.08),hN=(-100,-40,'rest',.2) if not jo else (-66,-92,'flat',.5),hF=(100,-40,'rest',-.2) if not jo else (66,-92,'flat',-.5),fN=(-40,0,0.),fF=(40,0,0.))
+        from escape import bellyear,EA,EB,EL                     # one ear is on his hip, here too
+        c.save();c.scale(-1,1);bellyear(c,0,0,1.45,lambda a_,b_:(a_,b_),EA+(.15 if t%8<4 else 0.)*(t>=22),EB,EL,w=5.);c.restore()
     sw=math.exp(-t*.10)*sin(t*.55)*.16;P=Pen(c,7.);nx,ny=1560,60;P.shape(ellp(nx,ny,20,18,14),'#A9A59A');c.save();c.translate(nx,ny);c.rotate(math.degrees(sw));mote(c,10,600,5.4,8.,-1,seed=2,tuft=(.02,.0,1.42),eye=(.45,.45) if t<16 else (.08,.08),look=(-.5,.7),hN=(-34,-12),hF=(36,-12),fN=(-13,8),fF=(17,7));c.restore();P.shape([(nx-16,ny-6),(nx+16,ny-6),(nx+12,ny+22),(nx-12,ny+22)],'#C9C3B4')
     if 2<=t<11: u=t-2;[dash(c,nx+cos(a)*(56+9*u),ny+10+sin(a)*(56+9*u),nx+cos(a)*(96+15*u),ny+10+sin(a)*(96+15*u),10,'#F6E3B0') for a in(1.2,1.9,2.6,3.2,.5,0.)]
     for k,x,y,a,s in(('stamp',300,120,-.08,4.2),): thing(c,k,x,y,a,s,6.)

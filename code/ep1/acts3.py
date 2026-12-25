@@ -93,7 +93,9 @@ def i7_touch(t):
     if 6<=t<10: q.update(look=(-1.,-.2),eye=(1.2,1.2),lean=-.06)
     if 10<=t<17: q.update(look=(-.3,.1),eye=(1.05,1.05) if t<13 else (.08,.08),sx=.92 if t<12 else .97,sy=1.05 if t<12 else 1.01,lean=-.12 if t<12 else -.07,tuft=(-.5,-.3,1.1),rot=-.05)
     if t>=17: q.update(eye=(1.3,1.3) if t<22 else (1.,1.),sy=1.12 if t<20 else 1.,sx=.92 if t<20 else 1.,tuft=(-.05,.1,1.25) if t<22 else (.25,.7,1.))
-    him(c,x,t,w=w,**{**b,'sx':b['sx']*.80});it(c,M,t,w=w,**q)
+    near=8<=t<17
+    if near: it(c,M+22,t,w=w,**q);him(c,x-22,t,w=w,**{**b,'sx':b['sx']*.80})      # his cheek lies on the button, not the button on his face
+    else: him(c,x,t,w=w,**{**b,'sx':b['sx']*.80});it(c,M,t,w=w,**q)
     if 9<=t<13: hx,hy=M-34,gy(M)-46;[dash(c,hx+cos(a)*(26+5*(t-9)),hy+sin(a)*(26+5*(t-9)),hx+cos(a)*(46+8*(t-9)),hy+sin(a)*(46+8*(t-9)),4,'#F6E3B0') for a in(-2.4,-1.9,-1.4,-.9)]
     return finish(fr,cam,0,20,front=False)
 def i10_low(v):

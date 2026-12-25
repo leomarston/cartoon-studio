@@ -128,6 +128,9 @@ def f3_(t):
         if t<T[2]:
             e=hk or (m[0]+20,m[1]);sag=0 if tug else 46;line_(c,[h,((h[0]+e[0])/2,(h[1]+e[1])/2+sag),e],3.2);hk and hook(c,e[0],e[1]+8,.3,1.1,w)
             if tug: [dash(c,h[0]-30-50*i,h[1]-34+6*i,h[0]-50-50*i,h[1]-60+6*i,5,'#F0ECF4') for i in range(3)] if (t//3)%2 else None
+    if t<30 or t>=T[1]:                                          # the thread he has pulled out: it lies where he sat down
+        with nlayer(c):
+            for i in range(5): Pen(c,3.4).stroke(cr(ellp(1352-3*i+(5 if i%2 else 0),GY+4-11*i,72-7*i,15-1.5*i,20),True),11.,True);Pen(c,3.4).stroke(cr(ellp(1352-3*i+(5 if i%2 else 0),GY+4-11*i,72-7*i,15-1.5*i,20),True),5.6,True,col='#D9AE57')
     zz(c,tt) if t<T[1] else None
     return nend(fr,cam,t)
 def f4in(t):
@@ -172,6 +175,7 @@ def f5(t):
     """third try. And then a lamp goes on"""
     if 16<=t<44: from looks import f5_back;return f5_back(t-16)
     if t<62: return f5_(t)
+    if 68<=t<72: from acts5 import f5_wind;return f5_wind(t-68)     # and then there is a wind
     if t<72: from looks import f5_in;return f5_in(t-62)         # in, up to the ears
     if t<78: return f5_(64+t-72)                                # and out again, backwards
     if t<136: from angles import lampclose;return lampclose(t-72)
@@ -314,7 +318,7 @@ def f8_(t,T):
     if T>=56:
         c.drawColor(C('#07040A',KF(T,[(56,0.),(58,.93),(78,.93),(86,.80)])))                              # dark
         ex,ey=X-38*s,ty(max(0,X))+30-(lift*.4 if t<74 else 0)-150*s;lx=KF(T,[(58,-.8),(62,-.8),(65,.8,'io'),(69,.8),(72,0.,'io'),(76,0.),(79,.8,'io')]);o=0. if T<59 or 66<=T<=67 else 1. if T<72 else 1.25;P=Pen(c,3.)
-        if t<74 and o>0: [(c.drawPath(topath(cr(ellp(ex+q*r_,ey,(26 if q<0 else 21)*s*.95,(36 if q<0 else 31)*s*o,18),True)),fillp('#DCE2F2')),c.drawPath(topath(cr(ellp(ex+q*r_+lx*9*s,ey+(4 if T<72 else -6)*s,9*s,13*s,14),True)),fillp('#07040A'))) for q,r_ in((-1,28*s),(1,24*s))]
+        if o>0: [(c.drawPath(topath(cr(ellp(ex+q*r_,ey,(26 if q<0 else 21)*s*.95,(36 if q<0 else 31)*s*o,18),True)),fillp('#DCE2F2')),c.drawPath(topath(cr(ellp(ex+q*r_+lx*9*s,ey+(4 if T<72 else -6)*s,9*s,13*s,14),True)),fillp('#07040A'))) for q,r_ in((-1,28*s),(1,24*s))]
     c.restore();vigh(c,.75);return fr.arr()
 @tl(((0,0),(36,38),(37,44),(62,84)))
 def f9(t):
