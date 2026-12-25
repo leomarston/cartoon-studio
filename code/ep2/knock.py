@@ -114,6 +114,7 @@ def spikes(c,x,y,s,w,n=9,L=92,sg=1,j=0,col=FU,r=(98,96),y0=-110):
         P.shape([(x+hx*s,y+(hy-h)*s,0),(x+(bx+l*.55*sg)*s,y+(by-h*.7-4)*s),(x+(bx+l*sg)*s,y+(by-3+7*(hs(i,3+j)-.5))*s,0),(x+(bx+l*.5*sg)*s,y+(by+h*.8)*s),(x+hx*s,y+(hy+h)*s,0)],col)
 def k3(v):
     """v 0..86. How it looks from the other side. Then quiet. Then: bravo"""
+    if v<30: return __import__('game').k3a(v)                 # B, from where nobody stands
     if v>=30: v=int(np.interp(v,[30,50,70],[30,62,86]))//2*2                                       # what they have to say to each other they say quickly
     cam=(1350,628,1.42);fr=Frame('#000000');fr.world(cam);c=fr.c;HD.back(c,cam);w=lwz(cam);W_=v<30;q=(v//2)%2;tr=(4,-4)[q] if W_ else 0;X,Y=1290.,G_;M=1570.
     sl=step(v,[(0,0),(4,10),(10,24),(18,36),(26,46)]);X+=sl
@@ -145,6 +146,7 @@ CLP=lambda k:dict(hN=((66,-46,'flat',-.4),(-4,-42,'open',-.2))[k],hF=((80,-50,'f
 def tail4(): return [(-430,-440),(-620,-250),(-760,-40),(-1100,-20),(-1700,-30)]
 def k4(v):
     """v 0..78. They clap. He looks the other way. He lays his nose on the floor. If it must be. Is anybody coming?"""
+    if v>=42: return __import__('game').k4b(v)                 # B, from where nobody stands
     cam=(1120,640,1.12);w=lwz(cam);fr,c=room(cam)
     b=step(v,[(0,dict(hx=175,hy=-250,hr=-.10,jaw=.22,look=(.75,.35),lid=(.05,.05),lida=(.1,.1))),(12,dict(hx=182,hy=-258,hr=-.12,jaw=.08,look=(.75,.40),lid=(0.,0.),pup=.6)),(18,dict(hx=150,hy=-262,hr=-.30,jaw=.02,look=(-.7,-.55),lid=(.28,.28),lida=(-.25,-.25))),(20,dict(hx=140,hy=-268,hr=-.36,jaw=.02,look=(-.85,-.6),lid=(.34,.34),lida=(-.3,-.3))),
         (30,dict(hx=140,hy=-268,hr=-.36,jaw=.02,look=(.7,.5),lid=(.40,.40),lida=(-.3,-.3))),(35,dict(hx=140,hy=-268,hr=-.36,jaw=.02,look=(-.85,-.6),lid=(.34,.34),lida=(-.3,-.3))),(42,dict(hx=150,hy=-300,hr=-.42,jaw=.10,look=(-.6,-.7),lid=(.7,.7),bag=1.2)),(46,dict(hx=232,hy=-170,hr=.26,jaw=.0,look=(.3,.4),lid=(.8,.8))),(48,dict(hx=258,hy=-112,hr=.40,jaw=.0,look=(.3,.5),lid=(1.,1.),sy=.96)),(50,dict(hx=248,hy=-134,hr=.33,jaw=.02,look=(.3,.5),lid=(1.,1.))),(52,dict(hx=252,hy=-126,hr=.36,jaw=.0,look=(.3,.5),lid=(1.,1.))),
@@ -227,6 +229,7 @@ def k6(v):
 # ---------------------------------------------------------------- 7: hop. hop, hop. and gone
 def k7(v):
     """v 0..96. One hop for the small one. Two for him. The third is higher than the picture. Nobody there. The lamps go up after them. And come down again"""
+    if v>=52: return __import__('game').k7b(v)                 # B, from where nobody stands
     cam=(1090,430,.80);w=lwz(cam)*1.1;fr,c=room(cam);NX_,NY_=1190.,770.
     # the nose: down and wait, tip up, over it, back
     dn=dict(hx=250,hy=-150,hr=.24,jaw=0.);sq=dict(hx=256,hy=-112,hr=.36,jaw=0.,sy=.95,sx=1.03);up=dict(hx=190,hy=-300,hr=-.48,jaw=.10);ov=dict(hx=205,hy=-270,hr=-.30,jaw=.04)

@@ -8,6 +8,7 @@ LINE=[(-430,-440),(-900,-485),(-1500,-540),(-2300,-620)]
 def mixl(a,b,u): return [(p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u) for p,q in zip(a,b)]
 def c1(v):
     """v 0..44. The best throw there ever was. Up. He goes back for it, one step, and one more. Tak"""
+    if v>=20: return __import__('game').c1b(v)                 # B, from where nobody stands
     cam=(1090,430,.80);w=lwz(cam)*1.1;fr,c=room(cam);X=step(v,[(0,770.),(20,820.),(22,850.),(28,905.),(30,945.),(36,952.),(38,938.),(40,945.)]);hop=step(v,[(0,0.),(20,16.),(22,0.),(28,16.),(30,0.)])
     dn=dict(hx=250,hy=-150,hr=.24,jaw=0.);ov=dict(hx=205,hy=-270,hr=-.42,jaw=.04)
     b=step(v,[(0,dict(dn,look=(.6,-.5),lid=(.1,.1))),(2,dict(hx=258,hy=-92,hr=.46,jaw=0.,sy=.88,sx=1.08,look=(.6,.0),lid=(.55,.55))),(10,dict(hx=258,hy=-78,hr=.52,jaw=0.,sy=.84,sx=1.11,look=(.6,.0),lid=(.7,.7))),(12,dict(hx=165,hy=-372,hr=-.82,jaw=.12,sy=1.14,sx=.92,look=(.3,-1.),lid=(0.,0.))),(14,dict(ov,look=(.3,-1.),lid=(0.,0.))),(20,dict(ov,hr=-.5,jaw=.3,look=(.25,-1.),lid=(0.,0.))),(28,dict(ov,hr=-.5,jaw=.75,look=(.25,-1.),lid=(0.,0.))),(30,dict(ov,hx=195,hr=-.46,jaw=.9,look=(.25,-1.),lid=(0.,0.))),
@@ -89,6 +90,7 @@ def c6(v):
     vignette(c,WARM,.55);return fr.arr()
 def c7(v):
     """v 0..36. Softly. On the nose. And next to it somebody comes down who has nobody to catch him"""
+    if v>=14: return __import__('game').c7b(v)                 # B, from where nobody stands
     cam=(1120,640,1.12);w=lwz(cam);fr,c=room(cam)
     b=step(v,[(0,dict(hx=230,hy=-250,hr=.05,jaw=0.,look=(.6,-.9),lid=(0.,0.))),(4,dict(hx=244,hy=-190,hr=.16,jaw=0.,look=(.75,-.2),lid=(.1,.1))),(6,dict(hx=248,hy=-150,hr=.22,jaw=0.,look=(.75,-.1),lid=(.2,.2))),(8,dict(hx=246,hy=-162,hr=.20,jaw=0.,look=(.75,-.15),lid=(.15,.15))),(18,dict(hx=246,hy=-162,hr=.20,jaw=0.,look=(.95,.3),lid=(.0,.0))),(20,dict(hx=242,hy=-172,hr=.16,jaw=.04,look=(.95,.45),lid=(.0,.0)))])
     croc(c,640,t=v,tail=tail4(),bag=.7,pole=-.05,**b);S=1.18;nx=640+S*(b['hx']+ (250*cos(b['hr'])+20*sin(b['hr'])));ny=G_+S*(b['hy']+250*sin(b['hr'])-52)

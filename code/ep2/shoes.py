@@ -17,6 +17,7 @@ def lintm(c,x,y,s,w,open_=0.): mo(c,x,y,s,1,w,button=True,heap=.92,sy=.44,sx=1.5
 def slip_r(c,x,**k): HU.slippers(c,x,MO.SY,MO.SS,w=5.,sh='#3A2018',**k)
 def d2(v):
     """v 0..46. Three things drop where they stand. Click"""
+    if v>=12: return __import__('game').d2b(v)                 # B, from where nobody stands
     cam=(1050,620,1.0);w=lwz(cam);fr,c=room(cam);X=700.
     if v<4: b=dict(hx=246,hy=-186,hr=.16,jaw=.06,look=(-.95,-.1),lid=(0.,0.),pup=.6)
     else: b=step(v,[(4,dict(hx=200,hy=-190,hr=.3,jaw=.0,look=(-.4,.2),lid=(.5,.5))),(6,dict(OFF,hy=-40.,hx=84.,sy=.93,sx=1.04)),(8,dict(OFF,hy=-78.)),(10,dict(OFF))])
@@ -86,6 +87,7 @@ def d6(v):
     lamps(c,[(610,470,300,max(.02,o),0.,[(px,py,1.,s)]),(1330,500,232,max(.02,o),0.,[(px,py,1.,s)])]);c.restore();vignette(c,WARM,.55);return fr.arr()
 def d7(v):
     """v 0..64. The slippers go round the corner. Nothing. Nothing. Snap"""
+    if v>=26: return __import__('game').d7b(v)                 # B, from where nobody stands
     cam=(330,560,.86);w=lwz(cam);fr,c=room(cam);X=760.
     b=dict(hx=78.,hy=-70.,hr=.0,jaw=.0,look=(-.9,-.1),lid=(0.,0.),lida=(-.25,-.25),pup=.7) if v<46 else step(v,[(46,dict(hx=78.,hy=-110.,hr=-.06,jaw=.0,look=(-.9,-.1),lid=(0.,0.),pup=.35,sy=1.06)),(48,dict(hx=78.,hy=-92.,hr=-.02,jaw=.0,look=(-.9,-.1),lid=(0.,0.),pup=.4))])
     croc(c,X,t=v,bag=.32,tail=[(-430,-440),(-560,-330),(-700,-60),(-960,10),(-1040,-30),(-930,-60),(-860,-10),(-1060,24),(-1300,-20),(-1700,-20)],**b)
