@@ -19,19 +19,32 @@ HN=dict( # hands: the wrist is (0,0), the fingers point to the right
 FT=[(-24,-10),(18,-16),(60,0),(104,28),(104,44),(52,50),(-14,46),(-30,20)]
 P0=dict(b='stand',b2=None,u=1.,neck=(0,-470),rot=0.,sq=(1.,1.),h={},hv=0,la=((-6,-440),(-60,-330),(-96,-240),'splay',100.),ra=((10,-436),(-10,-330),(40,-250),'splay',70.),lf=((34,-140),(40,-80),(42,-48),0.),rf=((-34,-140),(-34,-80),(-36,-48),0.),tick=1,shift=(0,0),flat=1.)
 def place(P,x,y,a=0.,s=1.,fl=1): c_,s_=cos(a),sin(a);return [(x+(p[0]*c_-p[1]*fl*s_)*s,y+(p[0]*s_+p[1]*fl*c_)*s)+tuple(p[2:]) for p in P]
-def hand(I,kind,x,y,a,c_=G,fl=1):
-    P=place(HN[kind],x,y,math.radians(a),1.,fl);I.fill(P,c_);I.line(P)
-    if kind=='fist': [I.line(place([(26,-14+k*11),(44,-12+k*10)],x,y,math.radians(a),1.,fl),2.8,(.2,.5)) for k in(0,1,2)]
+def hand(I,kind,x,y,a,c_=G,fl=1,v=(0,0)):
+    P=smear(place(HN[kind],x,y,math.radians(a),1.,fl),x,y,v);I.fill(P,c_);I.line(P)
+    if kind=='fist' and math.hypot(*v)<40: [I.line(place([(26,-14+k*11),(44,-12+k*10)],x,y,math.radians(a),1.,fl),2.8,(.2,.5)) for k in(0,1,2)]
 def foot(I,x,y,a,c_=G,fl=1):
     P=place(FT,x,y,math.radians(a),1.,1)
     if fl<0: P=[(2*x-p[0],p[1])+tuple(p[2:]) for p in P]
     I.fill(P,c_);sl=place([(-40,30),(50,36),(120,30),(120,70,0),(-40,70,0)],x,y,math.radians(a));sl=[(2*x-p[0],p[1])+tuple(p[2:]) for p in sl] if fl<0 else sl;I.clip(P,lambda:I.fill(sl,GL if c_==G else G));I.line(P[1:]+[P[0]])
     for t in(68,86): k=place([(t,12),(t-6,26)],x,y,math.radians(a));k=[(2*x-p[0],p[1]) for p in k] if fl<0 else k;I.line(k,3.)
+def swing(P,r,a,L):
+    """bends an ear: the root stays, the tip goes furthest"""
+    o=[]
+    for p in P: dx,dy=p[0]-r[0],p[1]-r[1];u=min(1.4,math.hypot(dx,dy)/L);t=a*u**1.35;o.append((r[0]+dx*cos(t)-dy*sin(t),r[1]+dx*sin(t)+dy*cos(t))+tuple(p[2:]))
+    return o
+def smear(P,x,y,v,R=46.,k=.85):
+    """what is fast gets long: the points at the back stay behind"""
+    s=math.hypot(*v)
+    if s<34: return P
+    ux,uy=v[0]/s,v[1]/s;g=min(1.,(s-34)/50)*k
+    return [(p[0]-v[0]*g*w,p[1]-v[1]*g*w)+tuple(p[2:]) for p in P for w in[min(1.,max(0.,-((p[0]-x)*ux+(p[1]-y)*uy)/R+.35))]]
 def head(c,I,q,T):
     """the head from the sheet (crumb.py), wherever the neck is"""
-    th=T.a;e2=T([(676,282,0),(672,204),(692,146),(734,112),(770,116),(782,146,0),(764,158,0),(774,172,0),(760,226),(734,286,0)]);I.fill(e2,GS);I.fill(T([(692,280,0),(692,214),(706,166),(738,140),(752,162),(744,216),(724,280,0)]),'#A98F8C');I.line(e2)
+    th=T.a;w2=q.get('sw2',0.);Z=lambda P:T(swing(P,(704,284),w2,170.) if w2 else P);e2=Z([(676,282,0),(672,204),(692,146),(734,112),(770,116),(782,146,0),(764,158,0),(774,172,0),(760,226),(734,286,0)]);I.fill(e2,GS);I.fill(Z([(692,280,0),(692,214),(706,166),(738,140),(752,162),(744,216),(724,280,0)]),'#A98F8C');I.line(e2)
     a,b=EL[q['ear']]
     if q['ear2']: a2,b2=EL[q['ear2']];a,b=lp(a,a2,q['eu']),lp(b,b2,q['eu'])
+    if q.get('earP'): a,b=q['earP']
+    if q.get('sw'): a,b=swing(a,(606,330),q['sw'],270.),swing(b,(606,330),q['sw'],270.)
     a,b=T(a),T(b);I.fill(a,G);I.fill(b,'#B79D98');I.line(a[1:-1]+T([(618,276)]),ends=(.8,.6));j=q.get('jaw',0.)
     hh=T([(578,330),(604,284),(664,258),(730,262),(778,294),(796,346,0),(846,362),(896,390),(920,430),(904,474),(856,512+j),(808,548+j*1.15),(738,574+j*.7),(652,578),(590,556),(562,512),(566,482,0),(528,478,0),(556,454,0),(530,430,0),(562,414,0),(564,368)]);mz=T([(800,352,0),(846,362),(896,390),(920,430),(904,474),(856,512+j),(808,548+j*1.15),(748,580+j*.7),(712,556),(704,508),(730,456),(770,424),(792,392)])
     I.fill(hh,G);I.clip(hh,lambda:(I.fill(T([(540,300,0),(580,340),(580,440),(600,520),(660,566),(740,560+j*.6),(760,640+j,0),(500,640,0)]),GS),I.fill(mz,GL)))
@@ -63,11 +76,11 @@ class TT:
     def __init__(s,x,y,a,sx=1.,sy=1.): s.x,s.y,s.a,s.sx,s.sy=x,y,math.radians(a),sx,sy
     def __call__(s,P): r=[];c_,s_=cos(s.a),sin(s.a);[r.append((s.x+(p[0]-680)*s.sx*c_-(p[1]-560)*s.sy*s_,s.y+(p[0]-680)*s.sx*s_+(p[1]-560)*s.sy*c_)+tuple(p[2:])) for p in P];return r
 def full(c,p,legs=True,front=None):
-    p={**P0,**p};q={**F0,'px':0.,**p['h']};I=Pen(c,4.1,sd(p));sx,sy=p['shift'];bd=B_[p['b']] if isinstance(p['b'],str) else p['b']
+    p={**P0,**p};q={**F0,'px':0.,**p['h']};I=Pen(c,4.1,p.get('seed') or sd(p));sx,sy=p['shift'];bd=B_[p['b']] if isinstance(p['b'],str) else p['b']
     if p['b2']: bd=lp(bd,B_[p['b2']],p['u'])
     S=lambda P:[(a[0]+sx,a[1]+sy)+tuple(a[2:]) for a in P];bd=S(bd);cx=np.mean([a[0] for a in bd]);cy=np.mean([a[1] for a in bd])
     def arm(A,c_,sh,near):
-        Q=S(A[:3]);limb(I,Q,(52,46,40,34),c_,sh,((.2 if near else 1,.9),(.2 if near else 1,.9)));hand(I,A[3],*Q[2],A[4],c_,A[5] if len(A)>5 else 1)
+        Q=S(A[:3]);limb(I,Q,(52,46,40,34),c_,sh,((.2 if near else 1,.9),(.2 if near else 1,.9)));hand(I,A[3],*Q[2],A[4],c_,A[5] if len(A)>5 else 1,p.get('va',{}).get('ra' if near else 'la',(0,0)))
     def leg(L,c_,sh):
         Q=S(L[:1])+[tuple(a) for a in L[1:3]];limb(I,Q,(54,46,38),c_,sh);foot(I,*Q[2],L[3],c_,L[4] if len(L)>4 else 1)
     if 'behind' in p: p['behind'](I)

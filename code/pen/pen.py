@@ -58,8 +58,8 @@ class Pen:
         for q in L:
             x,y=q[:2];g=(q[2] if len(q)>2 else ang)+s.R.randn()*.12;m=l*(1+s.R.randn()*.18);s.line([(x-cos(g)*m/2,y-sin(g)*m/2),(x+cos(g)*m/2+1,y+sin(g)*m/2)],w or s.w*.8,(.5,.2),c_,wob=.2,a=a)
 # ------------------------------------------------------------------ water and paper
-def fbm(seed,s0,o=5,W=W,H=H,asp=1.):
-    R=np.random.RandomState(seed);A=np.zeros((H,W),np.float32);a=1.;t=0;s=s0
+def fbm(seed,s0,o=5,W=None,H=None,asp=1.):
+    W=W or globals()['W'];H=H or globals()['H'];R=np.random.RandomState(seed);A=np.zeros((H,W),np.float32);a=1.;t=0;s=s0
     for i in range(o): A+=a*cv2.resize(R.rand(max(3,int(H/s)+3),max(3,int(W/s/asp)+3)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC);t+=a;a*=.55;s/=2.1
     A/=t;return np.clip(.5+(A-A.mean())/(A.std()*4.2),0,1)
 class Water:

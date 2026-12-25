@@ -51,3 +51,27 @@ He said: "There's certain type of things that they do that make them actually lo
 Paula Spence, art director of Regular Show, to her own team: "Don't render so much."
 
 `code/pen/` draws like that: outlines are points put by hand (a corner is a corner), `python3 code/pen/still1.py bg`. **Everything in `code/vol/` is finished with as a way of drawing.** What it taught (timing, spacings, who does what in a scene) stays.
+
+## How it moves (26 December)
+
+The owner's words: ours move "like robots" and "like slideshows". Looked at real clips one picture after the other, then measured ours.
+
+**What the shows do**
+
+* Somebody who stands still (Regular Show): the body holds, only the head sways a little, about six drawings in a circle, slowly.
+* Somebody who hits the air (Regular Show): head and body stay completely still, both arms go round in big bows, opposite to each other, bent like a hose.
+* Somebody who is busy (Ben 10): head and body don't move at all. One hand does something exact and small. **Behind him the sky slides.**
+* Somebody who charges (Ben 10): from tiny at the back to a mouth that swallows the picture, in about one second.
+* A blow (an old public domain film, seen by A): half a second nearly still, then a quarter of a second with three quite different silhouettes, then settled, leaning the opposite way.
+
+**What was wrong with ours:** one thing happened in one to three drawings, then everybody stood. All parts of a body left at the same time and arrived at the same time. Hands went in straight lines. The camera stood, always from the side.
+
+**What `code/pen/act.py` does about it**
+
+1. Poses stay what they are. A *track* says when which **part** of a pose arrives: eyes two pictures early, then the body, head 1.5 late, upper arm 1, forearm 2.6, hand 4.2. The ear is a spring and comes last.
+2. Arms are mixed in their joints, not from point to point: hands go in bows by themselves.
+3. Every move has a shape: `pop` (back a bit, over it, back), `snap`, `big` (long wind-up), `fall`, `soft`.
+4. A pose may be a function of time: a run cycle, legs that spin on the spot. One can go over from any pose into it.
+5. What is very fast gets long (`smear`): the points at its back stay behind.
+6. Fast scenes: every picture a new drawing. Quiet acting: every second one. The camera always moves on every picture.
+7. Cut in the middle of a movement, never after it.
