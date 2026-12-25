@@ -17,6 +17,12 @@ def cr(P,closed,n=7):
             t=np.array(T[k]);l=np.hypot(*t)+1e-9;return t*min(1.,1.15*L/l)
         out.append(h1*A+h2*tan(a,i,0)+h3*B+h4*tan(b,(i+1)%N,1))
     r=np.vstack(out);return r if closed else np.vstack([r,[Q[-1][:2]]])
+def light2(c,X,dark,light,kd=.4,kl=.5,sh=(24,-20),rim=(0,9)):
+    """two more tones for a closed shape X: what is turned away from the light (the shape minus itself moved by sh), and a thin bright rim (moved by rim)"""
+    B=topath(np.asarray(X)[:,:2])
+    for (dx,dy),col,k in((sh,dark,kd),(rim,light,kl)):
+        if k<=0: continue
+        A=skia.Path();A.addPath(B);A.offset(dx,dy);q=skia.Op(B,A,skia.PathOp.kDifference_PathOp);q and c.drawPath(q,skia.Paint(AntiAlias=True,Color=C(col,k)))
 def even(X,step,closed):
     Y=np.vstack([X,X[:1]]) if closed else X;d=np.hypot(*(np.diff(Y,axis=0)).T);s=np.r_[0,np.cumsum(d)];n=max(4,int(s[-1]/step));t=np.linspace(0,s[-1],n+1);t=t[:-1] if closed else t;return np.c_[np.interp(t,s,Y[:,0]),np.interp(t,s,Y[:,1])],s[-1]
 def topath(X,closed=True): p=skia.Path();p.addPoly([skia.Point(float(a),float(b)) for a,b in X],closed);return p
