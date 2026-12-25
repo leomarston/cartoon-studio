@@ -518,4 +518,31 @@ def f7_cave(t):
     with nlayer(c):                                              # breath, warm: it moves the lint on the floor
         for k in range(3): u=((t*1.1+k*12)%36)/36.;Q=cam.p(X+90+380*u,24,Z-260-520*u);c.drawPath(ribbon([(Q[0]-130-60*u+30*i*(1+u),Q[1]-6*sin(i*1.1+k)) for i in range(9)],[1,3,5,6,6,6,5,3,1],3),fillp('#C9D3EA',.34*sin(pi*u)))
     lens(c,fr,NIGHT,.75);return fr.arr()
-SHOTS=[('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def d1_nest(t):
+    """t: 0..24. That's how they slept, from the ceiling: a ring of monster, and in the ring two bits of lint. Then a crack of light wakes the ring"""
+    from dawn import dw;from angles import fluff_top,fuzz
+    fr=Frame(SNC);c=fr.c;c.save();c.translate(960,540);c.rotate(-5);c.translate(-960,-540);SD='#4A4460';br=sin(t*.26);go=0.;ld=KF(t,[(0,1.02),(17,1.02),(19,.52,'out'),(30,.45)])
+    c.drawPath(topath(np.array([(1130,-300),(1520,-300),(1010,1400),(620,1400)])),fillp('#EFEBF6',.75));c.drawPath(topath(np.array([(1620,-300),(1900,-300),(1390,1400),(1110,1400)])),fillp('#EFEBF6',.75))
+    for i in range(13):
+        y=-40+i*98;X=[(x,y+26*sin(x*.0046+i*1.7)+12*sin(x*.011+i*.9)) for x in np.linspace(-120,2040,44)];a,b=int(3+22*hs(i,5)),int(16+20*hs(i,6));Pen(c,3.6).stroke(np.array(X[a:a+b]),3.6,False,(.3,.4),col=NIGHT.line)
+    HX,HY=520.,590.;MX,MY=1440.+480*go,590.-230*go;sh=lambda L:c.drawPath(topath(cr(L,True,6) if len(L)>6 else np.array(L)),fillp(SD,.42))
+    O=(40,58);sh([(HX-280+O[0],HY-90+O[1]),(HX-190+O[0],HY-190+O[1]),(HX+130+O[0],HY-180+O[1]),(HX+330+O[0],HY-40+O[1]),(HX+320+O[0],HY+80+O[1]),(HX+120+O[0],HY+200+O[1]),(HX-190+O[0],HY+190+O[1])]);sh([(MX+150*cos(a)+O[0],MY+150*sin(a)+O[1]) for a in np.linspace(0,2*pi,12,endpoint=False)]);sh([(1090+240*cos(a)+24,640+130*sin(a)+34) for a in np.linspace(0,2*pi,12,endpoint=False)])
+    for x,y,r,k in((250,250,30,0),(1690,900,32,1),(420,930,28,0),(1560,190,30,1)): sh([(x+r*cos(a)+8,y+r*sin(a)+10) for a in np.linspace(0,2*pi,10,endpoint=False)])
+    with nlayer(c):
+        P=Pen(c,4.6)
+        for x,y,r,k in((250,250,30,0),(1690,900,32,1),(420,930,28,0),(1560,190,30,1)):
+            if k: P.shape([(x-38,y-22,0),(x+34,y-30,0),(x+40,y+22,0),(x-32,y+30,0)],'#EBDDBE');[P.fill(ell(x+a,y+b,5,5),INK) for a,b in((-18,-4),(14,-10),(18,10))]
+            else: P.shape(ell(x,y,r,r),'#C98A4A');P.stroke(cr(ell(x,y,r*.68,r*.68),True),3.4,True)
+        # the ring: neck over the top, tail round below
+        P=Pen(c,6.6);N=[(HX-190,HY),(HX-290,HY-170-10*go),(HX-120,HY-360),(HX+280,HY-440-20*go),(MX-150,MY-380),(MX+30,MY-220),(MX+10,MY-60)];NN=cr(N,False,10);P.tube([tuple(q) for q in NN],[128+5*br]*len(NN),RU);d_=np.gradient(NN,axis=0);d_/=np.maximum(1e-6,np.hypot(d_[:,0],d_[:,1]))[:,None]
+        for i in range(3,len(NN)-3,3): n_=np.array([-d_[i][1],d_[i][0]]);P.line([tuple(NN[i]+n_*54),tuple(NN[i]+d_[i]*13),tuple(NN[i]-n_*54)],4.6,(.15,.15),RUL)
+        tw=11*sin(t*1.6)*(8<=t<15);T=cr([(MX-20,MY+110),(MX-40-60*go,MY+290),(MX-330,MY+370-40*go),(HX+400,HY+300+tw),(HX+230,HY+250+tw)],False,8);Pen(c,1.).stroke(T,24.,False,col=INK);Pen(c,1.).stroke(T,14.,False,col='#3A3546');q=(HX+230,HY+250+tw);P=Pen(c,5.4);P.shape([(q[0]+14,q[1]-26),(q[0]-44,q[1]-24),(q[0]-60,q[1]),(q[0]-44,q[1]+24),(q[0]+14,q[1]+26)],'#EBDDBE');[P.tube([(q[0]-58,q[1]+a),(q[0]-92,q[1]+a)],(11,11),GUL) for a in(-12,12)]
+        c.save();c.translate(MX,MY);c.rotate(-62-20*go);P=Pen(c,6.4)
+        for sg in(-1,1): P.shape([(-74,sg*106-17,0),(50,sg*106-17,0),(50,sg*106+17,0),(-74,sg*106+17,0)],RU)
+        X_=P.shape([(-130,-60),(-90,-106),(80,-106),(112,0),(80,106),(-90,106),(-130,60)],GU);light2(c,X_,GUD,GUL,.45,.6,(6,-20),(-2,8));P.stroke(X_,None,True);B=P.shape([(0,-50),(110,-98),(260,-78-6*br),(312,0),(260,78+6*br),(110,98),(0,50),(-30,0)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.55,(4,-18),(-2,7));P.stroke(B,None,True);P.line([(16,-6),(130,-14),(290,-4)],4.4,(.1,.2),'#6C2A31');c.restore()
+        # the two in the middle
+        wk=0;P=Pen(c,5.);X,Y=1130.,618.;fluff_top(c,X,Y,5.6,104,92,.10-.45*wk,.30,True,1.26*(1+.012*br),0.);x,y=X-206,Y+34;c.save();c.translate(x,y);c.scale(1.12+.02*br,1.12+.02*br);fuzz(Pen(c,4.8),0,0,54,49,9,5,(1,4,7),FU,.24);P=Pen(c,4.8);P.shape([(-14,-40),(-26,-78),(-4,-100),(16,-122,0),(14,-84),(16,-42)],FU);P.shape(ell(4,20,31,20),'#D0A24A');P.stroke(cr(ell(4,20,23,14),True),3.,True,col='#8E6528');[P.fill(ell(4+a,20,4.2,3.4),'#4A2F1A') for a in(-8,8)];c.restore()
+        hoodtop(c,HX,HY,.08,.84*(1+.008*br),6.6,.0,max(0.,1.25*ld-.02))
+    for i in range(34): xx=2200*hs(i,11)-140+18*sin(t*.05+i);yy=1300*hs(i,12)-100+12*cos(t*.04+i);r=2.6+4*hs(i,13)**2;c.drawPath(circle(xx,yy,r,r*.8),fillp('#FFFFFF',.55))
+    c.restore();nvig(c,.6);return dw(fr.arr())
+SHOTS=[('d1_nest',24),('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]

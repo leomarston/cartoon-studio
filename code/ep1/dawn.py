@@ -20,7 +20,7 @@ def things(c,*a,**k): from curl import KNO;ES.KNI[0]=KNO;_things(c,*a,**k);ES.KN
 def mbig(c,t,x=560,y=960,s=1.62,**k): shadow(c,x+50,y+2,300,20,'#4A4460',.5);return big(c,x,y,s,t,**{**PARK,'lamp':1.,'pup':1.,**k})
 # ------------------------------------------------------------------ 1: hrrm
 def d1(t):
-    if t<24: f=d1_(0,t);return f
+    if t<24: from looks import d1_nest;return d1_nest(t)
     if t>=84: from looks import d1_tail;return d1_tail(t-84)
     return d1_(t-24)
 def d1_(t,z0=24.):
