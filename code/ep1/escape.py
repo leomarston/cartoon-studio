@@ -89,11 +89,14 @@ def e4(t):
     vigh(c,.7);return fr.arr()
 # ------------------------------------------------------------------ 5: closed
 MOU=dict(back='#2A1020',mid='#3A1628',gum='#5E2338')
-def behindteeth(c,t,sh=0.,op=0.,bump=(0.,0.),mid=None):
+def behindteeth(c,t,sh=0.,op=0.,bump=(0.,0.),mid=None,back_=True):
     """inside the mouth: the tongue is the floor, the teeth a fence with moonlight behind"""
     c.clear(C(MOU['back']));c.save();c.translate((hs(t,1)-.5)*2*sh,(hs(t,2)-.5)*2*sh);P=Pen(c,6.)
     c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,1200),(620,900)])),fillp('#8FA6C8'));c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,240),(620,330)])),fillp('#B4C6DE'));mid and mid()                    # whoever stands outside
     P.shape([(-40,-60,0),(1990,-60,0),(1990,60),(1500,120),(1000,210),(560,250),(200,230),(-40,180,0)],MOU['mid']);[P.stroke(cr([(80+i*330,-40),(130+i*320,60),(150+i*310,150+8*i)],False),5.,False,(.1,.6),col='#1C0A16') for i in range(6)]
+    if back_:
+        from tickle import throat,uvula
+        throat(c);c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#9A8AA0','#0C0508')));uvula(c,330,190,250,-.10*sin(t*.12),0.);c.restore()
     # teeth, small at the back, huge in front; closed they lock into each other
     n=9
     for i in range(n):
@@ -224,6 +227,9 @@ def arc(t,t0,d,a,b,h):
 GLOVE=[True]
 CY_=[-44,40,-58,24,-50,-30,62,20,-46]                          # some lie near, some far
 RINGTHERE=[True]                                             # until somebody finds it
+def lost_(c,k):
+    from fishing import specs,brushy
+    specs(c,0,-22,.12,.86,4.6) if k=='specs' else brushy(c,120,-8,-1.52,.9,4.6)
 def things10(c,t,k):
     """where everything lands. After the flight it stays, with a cap of snow"""
     M=(760,600)
@@ -231,7 +237,8 @@ def things10(c,t,k):
         if t<t0: return
         x,y,u=arc(t,t0,d,M,to,h);w=0 if u<1 else 9*math.exp(-(t-t0-d)*.25)*sin((t-t0-d)*1.1);c.save();c.translate(x,y);c.rotate(sp*(1-u)*360+w);f();c.restore()
         if cap_ and k>.5: a=min(1,(k-.5)*2.5);w_,yy=cap_;P=Pen(c,3.2);P.shape([(x-w_,yy+y+4),(x-w_*.7,yy+y-16*a),(x-w_*.1,yy+y-25*a),(x+w_*.6,yy+y-15*a),(x+w_,yy+y+4),(x,yy+y+9)],SNL)
-    it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5));it(2,24,(2440,470),420,1.3,lambda:pencil(c,0,40,.95,.16));GLOVE[0] and it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05))
+    it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5));it(2,24,(2452,652),420,1.3,lambda:pencil(c,0,-10,.86,.17))
+    it(7,27,(2700,GR-36),470,-1.5,lambda:bigsock(c,0,0,.40));it(10,24,(2010,GR-66),420,1.7,lambda:reel(c,0,8,.52,.0),(46,-104));it(6,25,(2370,GR-72),360,2.1,lambda:lost_(c,'specs'));it(5,26,(560,GR+30),300,-1.7,lambda:lost_(c,'brush'));GLOVE[0] and it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05))
     it(4,22,(1770,GR),360,2.2,lambda:knight(c,0,0,1.05,.02),(34,-205));it(8,26,(838,GR+64),500,-2.4,lambda:duck(c,0,-38,1.22,0),(40,-138));it(5,28,(1064,GR-52),430,1.8,lambda:thing(c,'domino',0,-30,.52,.82),(31,-78));it(9,24,(1956,GR+58),380,-1.9,lambda:die(c,0,-30,1.42,.1),(44,-90))
     for i in range(9): it(4+i,20+3*(i%4),((690,985,1152,1560,1676,1862,2052,2330,2540)[i],GR+CY_[i]),260+260*hs(i,3),2.5*(1 if i%2 else -1),lambda:coin(c,0,-10,38*(1+CY_[i]/260.),.1*(i%3-1),.42*(1-(i in(1,6))*.0)))
     if t>=10 and RINGTHERE[0]:                                   # the ring takes its time
@@ -317,8 +324,11 @@ def e12(t):
         else: mote(c,mx,G+8,1.2,w,1,seed=2,rot=r,**q)
     if t>=202: puff(c,mx+50,G-4,50,(t-202)/16.,3,4.,col='#E4DEEA',sh=SNC)
     return nend(fr,cam,t,1.,70)
+def e2b(t): return e2(56+t)
+def e3a(t): return e3(t)
+def e3b(t): return e3(62+t)
 def e5b(t): from tickle import tickle;return tickle(t)
 def e7b(t): from tickle import cling;return cling(t)
 def e7s(t): return e7(int(round(float(np.interp(t,(0,40,52,80,88),(0,46,54,88,98))))))
 def e9s(t): return e9(t+8)
-SHOTS=[('e1',156),('e2',72),('e3',92),('e4',52),('e5',92),('e6',60),('e5b',78),('e7s',88),('e7b',48),('e9s',56),('e10',150),('e11',138),('e12',232)]
+SHOTS=[('e1',156),('e2',72),('e3a',62),('e2b',12),('e3b',30),('e4',52),('e5',92),('e6',60),('e5b',78),('e7s',88),('e7b',48),('e9s',56),('e10',150),('e11',138),('e12',232)]
