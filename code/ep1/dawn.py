@@ -67,7 +67,7 @@ def d3(t):
 # ------------------------------------------------------------------ 4: it doesn't give anybody a head start
 def d4(t):
     if t<38: from looks import d4_front;return d4_front(t)
-    cam=(934,552,1.38+.0008*t);k_=shk(t,5 if t>=44 else 0);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr,c=nbegin(cam,1.)
+    cam=(934,552,1.40);k_=shk(t,5 if t>=44 else 0);cam=(cam[0]+k_[0],cam[1]+k_[1],cam[2]);fr,c=nbegin(cam,1.)
     a,b=1.,1.;lk=(.7,.5);pp=1.
     if 12<=t<30: b=KF(t,[(12,1.),(15,.40,'out'),(26,.40),(28,1.,'in')]);lk=KF(t,[(12,(.95,.0)),(18,(.95,.0)),(21,(.05,.15),'io'),(30,(.05,.15))])          # one lamp looks where they've got to. Then it sees us
     if t>=38: a=b=KF(t,[(38,1.),(40,.0,'out'),(200,.0)]);lk=(.95,.05);pp=.8
@@ -123,6 +123,7 @@ def d6(t):
 MS=1.24;MX_,MY_=988.,718.                                     # somebody who fits
 DAY=dict(lit=1.)
 def d7(t):
+    if 64<=t<100: from looks_a import d7_wall;return d7_wall(t-64)
     cam=cuts(t,[(0,(1080,640,1.26),(1010,650,1.36)),(100,(930,716,2.35),(934,712,2.5))]);w=lwz(cam)*1.04;th=tuple(k for k in ALL if k not in('thimble','marble'));fr,c,PL=den(t,cam,things=th,cap_=t<36);t>=36 and outline(c,'cap',*CAPX,0,1.10);asleft(c,w);bedback(c);bedfront(c,up=.0);s=1.15
     fit=t>=84
     # the little one: on foot, nearly asleep
@@ -171,6 +172,7 @@ def pull(t):
     crumbs(c,[(P_,ch_[0]+8,ch_[1],-1.6+.5*i,-3-2*hs(i,1),2.2+1.6*hs(i,2)) for i in range(6)],t,g=.5,col='#C08B4F',floor=Y+4,life=18)
     return denend(fr,cam,t,12)
 def d8(t):
+    if 130<=t<158: from looks_a import d8_tongue;return d8_tongue(t-130)
     if t<48: return pull(t)
     return d8_(int(round(float(np.interp(t-48,(0,26,44,66,110,148),(36,62,84,112,182,221))))))
 def d8_(t):
@@ -215,6 +217,7 @@ def sewn(c,x,y,s,w,sy,a):
         u=-20+10*i;p0=(ex+nx*u-cos(an)*8,ey+ny*u-sin(an)*8);p1=(ex+nx*(u+(3 if i%2 else -3))+cos(an)*9,ey+ny*(u+(3 if i%2 else -3))+sin(an)*9);P.stroke(np.array([p0,p1]),4.6+w/s*.9,False);P.stroke(np.array([p0,p1]),4.2,False,col='#D9AE57')
     P.stroke(cr([(ex+nx*21,ey+ny*21),(ex+nx*30+4,ey+ny*30+8),(ex+nx*26+8,ey+ny*26+20)],False),2.8,False,(0,.3),col='#D9AE57');c.restore()
 def d9(t):
+    if 72<=t<104: from looks_a import d9_gap;return d9_gap(t-72)
     """the same picture as in the morning. But this time somebody brings something, and somebody takes it"""
     from vrumm2 import plug;from morning import gaplamps
     cam=GAPCAM;SU,GO,BU,WG,END=94,101,136,148,214;V=cuts(t,[(0,GAPCAM,GAPCAM),(72,(-806,640,2.42),(-812,640,2.50)),(174,ENDC,ENDC)]) if not 144<=t<174 else KF(t,[(144,(-811,640,2.476)),(162,(-722,616,2.00),'io'),(174,(-720,616,2.02))]);lw=GAPCAM[2]/V[2];on=t>=66;d=dk(690);x0=cam[0]+(-1150-cam[0])*d;gx=x0+70*d
