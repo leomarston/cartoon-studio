@@ -22,10 +22,10 @@ def shoulder(t):
     cam=KF(t,[(0,(1290,-1330,.66)),(34,(1300,-1300,.70),'lin')]);fr=Frame('#000000');c=fr.c;fr.world(cam);hall(c,cam,t,sin(t*.052),1.);snow(c,cam,t,30,seed=3,k=1.5);fr.end()
     # --- he, against the light, from far below
     shade_=skia.Paint(ColorFilter=skia.ColorFilters.Blend(C('#D9B9BE'),skia.BlendMode.kModulate));c.saveLayer(None,shade_)
-    hx,hy,s,a=KF(t,HAND);near=KF(t,[(0,0.),(5,0.),(20,1.,'io')]);EL=(1720-20*near-6*max(0,s-2.05),1190-10*near-50*max(0,min(2,s-2.05)));P=Pen(c,min(13.,6.2+1.0*s),None,1);P.tube([(1500,842),(1590,900),EL],(100,96,92+6*s),FU,ends=(False,False))
+    hx,hy,s,a=KF(t,HAND);near=KF(t,[(0,0.),(5,0.),(20,1.,'io')]);EL=(1784-20*near-6*max(0,s-2.05),1190-10*near-50*max(0,min(2,s-2.05)));P=Pen(c,min(13.,6.2+1.0*s),None,1);P.tube([(1590,842),(1672,900),EL],(100,96,92+6*s),FU,ends=(False,False))
     c.save();persp(c,.00046,1240,1150)
-    S=4.75+.22*near;X,Y=1340-24*near,1112+10*near
-    fluff(c,X,Y,S,7.4,seed=1+(t//6)%2,**{**THIN,'thread':t*.09},mouth='smile',m=.8,eye=(bl(t,2),)*2,look=KF(t,[(0,(-.35,.80)),(34,(-.48,.95),'lin')]),lean=-.05-.07*near,bend=-.04,earN=KF(t,[(0,(-.62,.9,1.)),(34,(-.86,1.0,1.),'lin')]),earF=KF(t,[(0,(.52,.8,1.)),(34,(.70,1.0,1.),'lin')]),brow=(.05,.05),browa=(-.38,.38),hN=(-104,-30,'rest',.2),eN=.8,hF=(30,-74,'fist',0.))
+    S=4.75+.22*near;X,Y=1436-24*near,1112+10*near
+    fluff(c,X,Y,S,7.4,seed=1+(t//6)%2,**{**THIN,'thread':t*.09},mouth='smile',m=.8,eye=(bl(t,2),)*2,look=KF(t,[(0,(-.35,.80)),(34,(-.48,.95),'lin')]),lean=-.05-.07*near,bend=-.04,earN=KF(t,[(0,(-.40,.75,1.)),(34,(-.58,.9,1.),'lin')]),earF=KF(t,[(0,(.52,.8,1.)),(34,(.70,1.0,1.),'lin')]),brow=(.05,.05),browa=(-.38,.38),hN=(-104,-30,'rest',.2),eN=.8,hF=(30,-74,'fist',0.))
     c.restore()
     flakes(c,[(2,1500,420,1.6,26)],t,life=60)
     # --- his hand: an offer, low, open. It waits. Then it is all there is

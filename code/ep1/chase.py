@@ -2,6 +2,7 @@
 The new joke: the plank that talks. It creaks, and in half a second there is nothing in the room but a vacuum cleaner and some lint."""
 import sys,os;_d=os.path.dirname(os.path.abspath(__file__));[sys.path.insert(0,os.path.join(_d,q)) for q in('..'+os.sep+'ink','..'+os.sep+'chase2','.')]
 from shots3 import *
+from props_b import lintbit
 from light import lump as lump_,PARK,LE
 import night,human as HU,morning as MO
 BS,BY=1.15,962                                               # his size and his line, as in the morning
@@ -160,7 +161,11 @@ def c3(t):
 def tiptoe(t,T0,n,per):
     """n careful steps: how far (0..1), how high, which foot"""
     u=max(0.,min(n-1e-6,(t-T0)/float(per)));i=int(u);f=u-i;return (i+ez('io',min(1.,f/.7)))/n,sin(pi*min(1.,f/.7)) if 0<u<n-1e-5 else 0.,i%2,f
+HOLD=(78,22)
 def c4(t):
+    """... and then a look, a second too long. Both know"""
+    a,n=HOLD;return c4_(t,-1) if t<a else c4_(a,t-a) if t<a+n else c4_(t-n+2,-1)
+def c4_(t,ho=-1):
     """nobody wants to wake him. They pass each other on tiptoe, with a nod"""
     cam=CAM3 if t<74 else (KF(t,[(74,1600.),(84,1760.,'io'),(104,2300.,'in')]),600,KF(t,[(74,.88),(84,.98,'io')]));cam=shake(cam,t,8 if 82<=t<90 else 0);fr,c=dbeg(cam);N0=22;n=5;per=8
     # it
@@ -172,6 +177,7 @@ def c4(t):
     if t>=62: k.update(look=(.6,.1),lid=(.0,.0) if t>=68 else (.3,.3),pup=.4 if t>=68 else 1.,lida=(-.15,-.15) if t>=68 else (0,0))
     if t>=72:
         fl=1 if t>=74 else -1;z=KF(t,[(72,0.),(74,1.),(77,0.)]);k.update(sx=1-.35*z,look=(.8,.1),lid=(.02,.02),pup=.4,tail=TAILR)
+        if ho>=0: v=ez('io',(ho-7)/7.);k.update(lid=(.02+.24*v,)*2,lida=(-.1+.40*v,)*2,pup=.4+.4*v,bag=1.15+.05*sin(ho*.5),look=(.8,.1),hy=k['hy']+3*sin(ho*.4),jaw=.04+.05*v,snarl=1. if v>.6 else 0.)      # it remembers what it was about
         if t>=80: H=KF(t,[(80,(110,-330,-.06)),(83,(270,-250,.10),'in'),(90,(276,-240,.08))]);k.update(hx=H[0],hy=H[1],hr=H[2],jaw=KF(t,[(80,.05),(83,1.15,'in')]),snarl=1.,lid=(.24,.24),lida=(.32,.32),pup=.8,bag=1.3)
     hop=0;Xm=X
     if t>=88: k,hop=gallop(t);Xm=X+2.2*(t-88)**2+10*(t-88)
@@ -185,6 +191,7 @@ def c4(t):
         if 36<=t<50: a=sin(pi*(t-36)/14.);fb_.update(bend=.06+.20*a,look=(.0,-.85) if a<.5 else (.1,-.2),mouth='smile',lid=(.3*a,.3*a))
         if 65<=t<72: fb_.update(look=(.05,.05),eye=(1.05,1.05),pup=.7 if t<68 else .4,mouth='flat',earN=(-.3,-.1,1.1),earF=(.25,.1,1.1))
         if t>=72: flp=-1 if t<84 else 1;fb_.update(look=(.9,-.1),eye=(1.2,1.2),pup=.38,mouth='flat' if t<83 else 'scream',m=1.1,earN=(-.3,-.1,1.25),earF=(.2,.1,1.25),sy=KF(t,[(72,.8),(74,1.10,'out'),(77,1.)]),sx=KF(t,[(72,1.1),(74,.93),(77,1.)]),fN=(-26,0,0.),fF=(44,-3,0.),lean=0.,bend=0.)
+        if ho>=0: fb_.update(sy=1.,sx=1.,mouth='flat' if ho<5 else 'smile' if ho<12 else 'wobble',m=.7,look=(.9,-.1) if ho<14 else (.9,-.25),pup=.38,lid=(.0,.0),earN=(-.3-.25*max(0,sin((ho-6)*.7))*(6<=ho<11),-.1,1.25),brow=(.2,.2) if ho>=5 else (0,0),browa=(-.3,.25))        # a smile. That was worth a try
         if t>=84:
             xx=x+30*(t-84)+3.4*(t-84)**1.7;runner(c,xx,BY,t);[puff(c,x-60+60*i,BY-16-14*(i%2),60,(t-84+i)/12.,i) for i in range(3)]
         else: up_cookie(c,x,BY,BS,0,0,flp);fb(c,x,BY,t=t//2*2,flip=flp,**fb_)
@@ -303,31 +310,52 @@ def cB(t):
 # ------------------------------------------------------------------ 5: nearly through
 C5=(3050,650,2.05)
 MX5B=2430.
-def stuck(c,cx,cy,q,t,a,w,**k):
-    """he lies on his belly, head to the right; (cx,cy) is the middle of him"""
-    c.save();c.translate(cx,cy);c.rotate(math.degrees(a));at=fluff(c,-2*q,110*q,q,w,1,seed=(t//3)%4,**{**KB,'turn':1.,'nod':0.,**k});c.restore()
+def longbody(L,t):
+    """the outline of somebody who is being pulled like a rubber band: the head stays a ball, behind it everything gets long and thin"""
+    def f(sway=0.,seed=0):
+        V=[-86,-60,-38,-16,8,30,54,78];q=lambda a,r:(2+96*r*cos(math.radians(a)),-110+97*r*sin(math.radians(a)));O=[]
+        for m,a in enumerate(V[:-1]): d=V[m+1]-a;h=.06+.05*hs(m,3);O+=[(*q(a,.985),0),q(a+d*.2,1+h*.6),q(a+d*.5,1+h),q(a+d*.82,1+h*.66)]
+        hw=lambda u:26+70*(1-ez('io',min(1.,u*1.5)))+14*math.exp(-((u-.93)/.10)**2)+(1-u)*4;cy=lambda u:-110+16*u+7*sin(u*5.2-t*1.46)*u
+        def edge_(sg,U,k0):
+            R=[]
+            for m,(u,v) in enumerate(zip(U[:-1],U[1:])):
+                pt=lambda z,o:(2-(L+60)*z,cy(z)+sg*(hw(z)*.985+o));h=6+7*hs(m+k0,5);R+=[(*pt(u,0),0),pt(u+(v-u)*.22,h*.6),pt(u+(v-u)*.52,h),pt(u+(v-u)*.82,h*.7)]
+                if hs(m+k0,8)>.62: R[-1:]=[(pt(v,0)[0]-(16 if v>u else -2),pt(v,h+13)[1],0)]                      # wisps, all of them blown the same way
+            return R
+        U=[0.,.14,.27,.40,.53,.66,.79,.92];O+=edge_(1,U,0);x=2-(L+60);y=cy(1.);O+=[(x+16,y+30,0),(x-8,y+27),(x-34,y+22,0),(x-10,y+12),(x-46,y+2,0),(x-12,y-8),(x-32,y-24,0),(x-6,y-26),(x+16,y-30,0)];return O+edge_(-1,U[::-1],20)
+    return f
+def stretched(c,hx,hy,q,L,t,w,**k):
+    """head and arms are home. The rest isn't. (hx,hy) = where the ball would stand, L = how much longer than usual"""
+    import fluff2 as F;SX,SY=1.10,.70;P=Pen(c,w/q);c.save();c.translate(hx,hy);c.scale(q,q);ex,ey=(2-(L+60))*SX,(-94+7*sin(5.2-t*1.46))*SY
+    for sg,ph in((1,0.),(-1,2.4)):                          # feet: flying in the wind, soles towards the teeth
+        fl=sin(t*1.46+ph);fx,fy=ex-84-8*fl,ey+sg*24+20*fl;P.tube([(ex+30,ey+sg*8),(ex-30,ey+sg*16+8*fl),(fx+14,fy)],(24,20,18),FU,ends=(False,False));F.foot(P,fx,fy+sg*8,sg*(pi/2+.30*fl),sg,.92)
+    c.restore();old=F.body;F.body=longbody(L,t)
+    try: fluff(c,hx,hy,q,w,1,seed=1+(t//3)%2,**{**KB,'turn':1.,'nod':0.,'sx':SX,'sy':SY,'taper':0.,'es':.92,'legs':False,'hide':'c','form':.8,**k})
+    finally: F.body=old
 def c5(t):
     """he dives for the fringe. The front half is home"""
-    cam=(C5[0]+KF(t,[(0,-110.),(14,0.,'io')]),C5[1],KF(t,[(0,1.72),(14,2.05,'io'),(62,2.16)]));cam=shake(cam,t,3. if t>20 else 9*math.exp(-(t-15)*.6) if t>=15 else 0);fr,c=dbeg(cam);e=edge(cam);w=LW*min(1.,1.95/cam[2])
-    X=KF(t,[(3,1650.),(16,2390.,'out'),(20,MX5B+26),(24,MX5B)]);k,hop=gallop(t);wd=KF(t,[(16,0.),(22,-1.,'in'),(62,-1.05)])
+    cam=(C5[0]+KF(t,[(0,-110.),(14,-60.,'io')]),C5[1],KF(t,[(0,1.66),(14,1.84,'io'),(62,1.95)]));cam=shake(cam,t,3. if t>20 else 9*math.exp(-(t-15)*.6) if t>=15 else 0);fr,c=dbeg(cam);e=edge(cam);w=LW*min(1.,1.95/cam[2])
+    X=KF(t,[(3,1560.),(16,2235.,'out'),(20,MX5B-128),(24,MX5B-150)]);k,hop=gallop(t);wd=KF(t,[(16,0.),(22,-1.,'in'),(62,-1.05)])
     if t>=14: u=min(1.,(t-14)/6.);k.update(hx=290,hy=-150+5*sin(t*1.46),hr=-.02+.02*sin(t*1.47),jaw=KF(t,[(14,.5),(20,1.2,'out')])+.04*sin(t*1.48),bag=KF(t,[(14,1.),(22,1.45),(62,1.6)])+.05*sin(t*1.44),bagsway=.05,pole=.2,rotb=-.02,wheel=9.,sx=1.,sy=1.,lid=(.2,.2),lida=(.4,.4),tail=TAILR);hop*=1-u
-    Y=720+222*(1-ez('io',t/11.));q=fs(Y);Q=fs(716)*1.12
+    Y=720+222*(1-ez('io',t/11.));q=fs(Y);Q=fs(716)*.98
     def he():
-        d=t-11
-        if d<0: return
-        xx=KF(t,[(11,e-120),(15,e+34,'out'),(18,e+16),(23,e-6,'io'),(30,e+12),(38,e-14),(46,e+4),(54,e-20),(62,e-12)])+(1.6*sin(t*1.45) if t>20 else 0);yy=KF(t,[(11,634.),(13,622.),(15,650.,'in'),(200,650.)]);a=KF(t,[(11,.45),(15,1.36,'out'),(200,1.36)])+(.05*sin(t*.9) if t>18 else 0);kk=t*1.45;st=1 if t>=20 else 0
-        # feet: two of them, very busy, his back end round and in the way
-        b=dict(mouth='grit',eye=(1.1,1.1),look=(.8,.0),pup=.6,earN=(.25,.2,1.05),earF=(.35,.2,1.05),hN=(-60+20*sin(t*.8),-226,'flat',.2),hF=(104-20*sin(t*.8),-232,'flat',-.2),eN=-.6,eF=.6,fN=(-40-16*cos(kk),14+18*sin(kk),.5*sin(kk)),fF=(40+16*cos(kk),14-18*sin(kk),-.5*sin(kk)),sway=-1.6*st+.6*sin(t*1.46),thread=t*.9,sy=1+(.10+.02*sin(t*1.47))*st,sx=1-.05*st)
-        cq=KF(t,[(11,(e-40,560.,-.2)),(14,(e+70,690.,1.4),'in'),(19,(e+196,686.,3.6),'out'),(200,(e+196,686.,3.6))]);crumbck(c,cq[0],cq[1],64*fs(714)/BS*1.15,cq[2])       # the cookie goes first
-        stuck(c,xx,yy,Q,t,a,w,**b)
-    shadow(c,e-20,720,120,12,a=.4) if t>=13 else None
+        if t<11: return
+        GX=e+306*Q                                               # the foot of the sofa: what he holds on to
+        Pen(c,4.).shape([(GX-24,592,0),(GX+26,592,0),(GX+17,718,0),(GX-14,718,0)],'#4A2C28')
+        cq=KF(t,[(11,(e-40,560.,-.2)),(14,(e+110,690.,1.4),'in'),(19,(e+372,686.,3.6),'out'),(200,(e+372,686.,3.6))]);crumbck(c,cq[0],cq[1],64*fs(714)/BS*1.15,cq[2])       # the cookie goes first
+        L=KF(t,[(14,0.),(18,40.,'in'),(23,215.,'out'),(30,186.,'io'),(38,232.,'io'),(45,206.,'io'),(53,250.,'io'),(62,240.,'io')]);xx=KF(t,[(11,e-130),(15,e+112*Q,'out'),(200,e+112*Q)])+(1.5*sin(t*1.46) if t>20 else 0);yy=KF(t,[(11,690.),(13,664.),(15,718.,'in'),(200,718.)]);pl=ez('io',(t-14)/6.);ww=.10*sin(t*1.46)
+        b=dict(mouth='grit',eye=(1.12,1.12),look=(-.88,.10),pup=.55,brow=(.2,.2),browa=(-.32,.28),earN=(-1.30-.18*pl+ww,-.25+ww,1.08),earF=(-1.12-.20*pl-ww,-.20,1.08),hN=(150+30*pl,-52,'fist',.1),hF=(168+30*pl,-104,'fist',-.1),eN=.55,eF=-.35,over='F',thread=t*.9)
+        stretched(c,xx,yy,Q,L,t,w,**b)
+    shadow(c,e-120,722,230,12,a=.36) if t>=16 else None
     if t>=9: fringe(c,cam,SX0,wd,t,he if t>=11 else None)
     if t<11: runner(c,e-170-420*(1-t/11.),Y,t,q,w=LW*.9)
     mon(c,X,MY5,ms(MY5),1,t,up=hop*.8,w=w,**k);lx,ly=tipm(X,MY5,ms(MY5),k,1,250,40)
     if t>=17:
+        ox=e-300
         for i in range(10):
-            u=((t*.09+i/10.)%1);x0=e-60-(e-80-lx)*u;y0=(588+13*i)*(1-u)+(ly-24+5*i)*u;L=46+60*u;dash(c,x0,y0,x0-L,y0+(ly-y0)*.12,4.4,a=.8*sin(pi*u))
-        for i in range(4): u=((t*.05+i*.25+.1)%1);x0=e-70-(e-100-lx)*u;y0=(690-22*i)*(1-u)+ly*u;r=6+4*hs(i,2);Pen(c,2.8).shape([(x0-r*1.4,y0),(x0,y0-r),(x0+r*1.3,y0+r*.2),(x0+r*.2,y0+r)],FU)
+            u=((t*.09+i/10.)%1);x0=ox-10-(ox-lx)*u;y0=(598+14*i)*(1-u)+(ly-24+5*i)*u;Ld=40+50*u;dash(c,x0,y0,x0-Ld,y0+(ly-y0)*.12,4.4,a=.8*sin(pi*u))
+        for i in range(5):
+            u=((t*.05+i*.2+.1)%1);x0=e-120-(e-120-lx)*u;y0=(690-26*i)*(1-u)+ly*u;lintbit(c,x0,y0,7+4*hs(i,2),t*.2+i,2.6,i)
         if t<21: puff(c,e-40,704,34,(t-14)/8.,3)
     return dend(fr,cam,t)
 # ------------------------------------------------------------------ 6: pop
@@ -385,19 +413,33 @@ def c7(t):
     mon(c,X,MY5,ms(MY5),1,t,w=4.6,**k);bt()
     return dend(fr,cam,t)
 # ------------------------------------------------------------------ 8: the only thing that moves
-def rollx(t): return 2260-19.5*t+.055*t*t
+PLX0,PLW=PX-60.,170.
+def seesaw(c,cam,a):
+    """the plank that talks can do something else: a = how far its left side is up"""
+    if a<=0: return
+    f=lambda X,y:cam[0]+(X-cam[0])*dk(y);ya,yb=770,1078;h=78*a;A,B=PLX0,PLX0+PLW;c.drawPath(topath(np.array([(f(A,ya),ya),(f(B,ya),ya),(f(B,yb),yb),(f(A,yb),yb)])),fillp('#23120F'))
+    P=Pen(c,3.6);u=9*a;top=[(f(A+u,ya),ya-h*dk(ya)),(f(B,ya),ya+3*a),(f(B,yb),yb+5*a),(f(A+u,yb),yb-h*dk(yb))]
+    side=[top[0],top[3],(top[3][0]-3,top[3][1]+20*dk(yb)),(top[0][0]-3,top[0][1]+17*dk(ya))];c.drawPath(topath(np.array(side)),fillp('#7E5432'));P.stroke(np.array(side),3.,True,col=WARM.line)      # its edge
+    fr_=[top[3],top[2],(top[2][0],top[2][1]+15),(top[3][0],top[3][1]+19)];c.drawPath(topath(np.array(fr_)),fillp('#8F6239'));P.stroke(np.array(fr_),3.,True,col=WARM.line)                    # and the end that looks at us
+    c.drawPath(topath(np.array(top)),fillp('#C08A58'));c.drawPath(topath(np.array([top[0],(top[0][0]*.7+top[1][0]*.3,top[0][1]*.7+top[1][1]*.3),(top[3][0]*.7+top[2][0]*.3,top[3][1]*.7+top[2][1]*.3),top[3]])),fillp('#D3A06A',.55));P.stroke(np.array(top),3.4,True,col=WARM.line)
+    for q in(26,144):
+        for y in(792,1060): k=1-q/PLW;c.drawCircle(f(A+q,y),y-h*k*dk(y),5*dk(y),fillp(WARM.line))
+def rollx(t): return KF(t,[(0,2104.),(32,1534.,'lin'),(45,1446.,'out'),(47,1445.),(57,1534.,'in'),(90,2330.,'lin')])
 def c8(t):
-    """through the whole room, on its edge"""
-    if t>=88: return watch(t-88)
-    bx_=rollx(t);cam=(bx_+KF(t,[(0,-96.),(88,34.,'io')]),905,3.9);on=1360<bx_<1530;T0=next(i for i in range(200) if rollx(i)<1530);T1=next(i for i in range(200) if rollx(i)<1360);dip=KF(t,[(T0,0.),(T0+3,.55,'out'),(T1,.55),(T1+4,0.)]);hopb=5*sin(pi*(t-T0)/5.) if T0<=t<T0+5 else 0;fr,c=dbeg(cam,dip);y=946.
-    bshadow(c,bx_,y,BR_);[dash(c,bx_+34+30*i,y-14-13*i,bx_+90+48*i,y-14-13*i,3.6,'#FFE9A8',.5) for i in range(3)];lean=.10*sin(t*.16);button3(c,bx_,y,BR_*1.12,pi/2-lean,1.28+.12*sin(t*.11),(2260-bx_)/BR_,3.4,hopb)
-    if T0<=t<T0+8: [Pen(c,3.).stroke(np.array([(bx_+sg*cos(a)*r*1.5,y+4+sin(a)*r*.32) for a in np.linspace(-.5,.5,7)]),3.*(1-(t-T0)/8.)+.5,False,(.4,.4),col='#FFF4DC') for sg in(-1,1) for r in(34+4*(t-T0),52+4*(t-T0))]
-    lit=1020<bx_-(-200)<2100 and hs(int(t/9),3)>.45
-    if lit and t%9<5: twinkle(c,bx_+9,y-BR_*1.9,[4,8,10,7,3][t%9],t*.1,'#FFF1C0',1.2)
+    """through the whole room, on its edge. Up onto the plank that talks. The plank says: no"""
+    if t>=90: return watch(t-90)
+    bx_=rollx(t);a=KF(t,[(33,0.),(40,1.,'back'),(56,1.),(60,0.,'in'),(63,.16,'out'),(66,0.,'in')]);cx=KF(t,[(0,2008.),(30,1500.,'lin'),(44,1448.,'out'),(54,1462.,'io'),(66,1660.,'in'),(90,2270.,'lin')]);cam=(cx,KF(t,[(0,905.),(18,905.),(32,951.,'io'),(60,951.),(76,905.,'io')]),KF(t,[(0,3.9),(18,3.9),(32,3.15,'io'),(60,3.15),(76,3.9,'io')]));cam=shake(cam,t,3*math.exp(-(t-60)*.5) if t>=60 else 0);fr,c=dbeg(cam);seesaw(c,cam,a);y=946.
+    on=PLX0<bx_<PLX0+PLW;k=max(0.,min(1.,1-(bx_-PLX0)/PLW));lift=78*a*k*dk(y) if on else 0.;y_=y-lift;v=rollx(t+.5)-rollx(t-.5);sl=-.42*a if on else 0.
+    bshadow(c,bx_,y_,BR_)
+    if abs(v)>6: sg=-1 if v>0 else 1;[dash(c,bx_+sg*(34+30*i),y_-14-13*i,bx_+sg*(90+48*i),y_-14-13*i,3.6,'#FFE9A8',.5) for i in range(3)]
+    lean=.10*sin(t*.16);c.save();c.translate(bx_,y_);c.rotate(math.degrees(-sl*.6));c.translate(-bx_,-y_);button3(c,bx_,y_,BR_*1.12,pi/2-lean,1.28+.12*sin(t*.11),(2260-bx_)/BR_,3.4,0.);c.restore()
+    if 33<=t<41: [Pen(c,3.).stroke(np.array([(PLX0-14+cos(q)*r*1.2,y-34*a-60*z+sin(q)*r*.6) for q in np.linspace(pi-.6,pi+.6,7)]),3.2*(1-(t-33)/8.)+.5,False,(.4,.4),col='#FFF4DC') for z in(0,1) for r in(16+3*(t-33),30+3*(t-33))]
+    if 60<=t<66: [dash(c,PLX0-6,y-50+46*i,PLX0-30-8*(t-60),y-58+52*i,3.6) for i in range(3)];puff(c,PLX0-10,y+20,16,(t-59)/8.,3)
+    if t%23<5 and (t<30 or t>62): twinkle(c,bx_+9,y_-BR_*1.9,[4,8,10,7,3][t%23],t*.1,'#FFF1C0',1.2)
     return dend(fr,cam,t)
 def watch(t):
     """both of them. Nobody breathes"""
-    cam=(2850,610,1.42);fr,c=dbeg(cam);L=KF(t,[(0,(.92,.25)),(12,(.96,.30)),(24,(.55,.80),'io'),(36,(-.25,.92),'io'),(48,(-.70,.80),'io')]);fringe(c,cam,SX0,.0,t,peeker(c,cam,t,1.,L),1.)
+    cam=(2850,610,1.42);fr,c=dbeg(cam);L=KF(t,[(0,(.92,.25)),(16,(.94,.25)),(30,(.86,.55),'io'),(48,(.72,.75),'io')]);fringe(c,cam,SX0,.0,t,peeker(c,cam,t,1.,L),1.)
     if t<20: k=dict(hd='back',hx=80,hy=-296,hr=-.02,nd=-.2,nk=1.2,look=L)
     else: v=KF(t,[(20,0.),(28,1.,'io')]);k=dict(hd='34',hx=100+20*v,hy=-296+40*v,hr=.0+.14*v,look=(-L[0],L[1]))
     k.update(lid=(.0,.0) if t not in(8,9) else (1.,1.),lida=(-.1,-.1),pup=.75,jaw=.08,bag=.62+.02*sin(t*.2),pole=.05,tail=TAILR,snarl=0.);mon(c,MX5,MY5,ms(MY5),1,0,w=4.6,**k);return dend(fr,cam,t)
@@ -426,28 +468,32 @@ def inpos():
     import vrumm2 as V;q=V.LASTIN[0] or (-250,-215);return MX10+q[0]*ms(MY10),MY10+q[1]*ms(MY10)
 def c10(t):
     """a very small hand, on tiptoe. A very big nose, likewise. They look at each other. Then it's gone, and everybody saw where to"""
-    SL=52;cam=KF(t,[(0,(2930,712,1.38)),(28,(2926,712,1.42),'io'),(SL,(2924,712,1.45)),(80,(2926,712,1.46))]);cam=shake(cam,t,7*math.exp(-(t-SL-2)*.5) if t>=SL+2 else 0);fr,c=dbeg(cam);w=LW*.92
-    H=KF(t,[(0,(40,-330,-.04)),(8,(40,-330,-.04)),(20,(150,-250,.12),'io'),(32,(176,-196,.13),'io'),(SL-3,(170,-200,.10)),(SL,(190,-168,.16),'in'),(SL+4,(176,-216,.02),'out'),(90,(170,-226,.0))])
+    OP=46;SL=57;IN=67;SH=69;cam=KF(t,[(0,(2930,712,1.38)),(28,(2926,712,1.42),'io'),(SL,(2924,712,1.45)),(90,(2926,712,1.46))]);cam=shake(cam,t,7*math.exp(-(t-SH)*.5) if t>=SH else 0);fr,c=dbeg(cam);w=LW*.92
+    H=KF(t,[(0,(40,-330,-.04)),(8,(40,-330,-.04)),(20,(150,-250,.12),'io'),(32,(176,-196,.13),'io'),(OP-3,(172,-200,.10)),(OP+3,(178,-222,.04),'out'),(SL,(180,-218,.05)),(IN-2,(186,-206,.07),'io'),(SH,(190,-190,.12),'in'),(SH+4,(176,-216,.02),'out'),(99,(170,-226,.0))])
     k=dict(hd='34',hx=H[0],hy=H[1]+2*sin(t*.3),hr=H[2],look=(.72,.85),lid=(.04,.04),lida=(-.08,-.08),pup=.85,jaw=.07,bag=.62+.02*sin(t*.2),pole=.05,tail=TAILR,snarl=0.)
     if 32<=t<46: k.update(look=(.98,-.02),lid=(.0,.0),pup=.6)                                  # oh. You
-    if 46<=t<SL: k.update(look=(.72,.85),lid=(.22,.22),lida=(.1,.1))
-    if t>=SL-2: k['jaw']=KF(t,[(SL-2,.07),(SL,.72,'out'),(SL+2,.72),(SL+3,.0,'in')]);k.update(look=(.9,.0) if t>=SL+4 else (.7,.8),lid=(.40,.40) if t>=SL+4 else (.1,.1),lida=(.0,.0))
-    if t>=SL+3: k['bulge']=None;k['jaw']=.0
+    if OP-2<=t<IN: k.update(look=(.72,.85) if t<SL+3 else (.78,.55),lid=(.16,.16),lida=(.12,.12))
+    if t>=OP: k['jaw']=KF(t,[(OP,.07),(OP+4,.80,'out'),(SL,.74),(IN,.86,'io'),(SH-1,.86),(SH,.0,'in')])
+    if t>=IN: k.update(look=(.9,.0) if t>=SH+1 else (.7,.4),lid=(.40,.40) if t>=SH+1 else (.1,.1),lida=(.0,.0))
+    if t>=SH: k['bulge']=None;k['jaw']=.0
     d,h,_,f=tiptoe(t,1,3,9);x=3474.-276*d if t<30 else 3198.;y=958.;q=fs(958.)*.98
-    R=KF(t,[(0,112.),(9,140.,'io'),(18,150.,'io'),(28,168.,'io'),(46,168.),(50,176.,'io'),(SL+2,206.,'in'),(SL+20,204.)]);hy=KF(t,[(0,-16.),(45,-16.),(49,-52.,'io'),(SL+1,-52.),(SL+3,-2.,'in'),(SL+13,-2.),(SL+17,-44.,'io'),(99,-44.)])
+    R=KF(t,[(0,112.),(9,140.,'io'),(18,150.,'io'),(28,168.,'io'),(46,168.),(50,160.,'io'),(SL+4,160.),(SL+8,206.,'in'),(99,204.)]);hy=KF(t,[(0,-16.),(OP+1,-16.),(OP+5,-50.,'io'),(SL+4,-56.),(SL+8,-2.,'in'),(SH+8,-2.),(SH+12,-44.,'io'),(99,-44.)])
     b=dict(btn=0,mouth='flat',look=(.85,.75),eye=(1.08,1.08),pup=.75,sy=.62+.05*h,sx=1.17-.03*h,lean=.12,bend=.10,earN=(-1.25,-.2,1.),earF=(-.95+.1*h,-.2,1.),hN=(20,-8,'flat',.1),hF=(R-14*h,hy-22*h,'open',-.1),eN=.5,eF=.35,over='F',thread=t*.07,fN=(-46,0,0.),fF=(6,-3,0.),turn=1.45,nod=-.15)
     if 32<=t<46: b.update(look=(.70,-.75),pup=.5,mouth='flat' if t<39 else 'smile',earN=(-.7,.3,1.05),earF=(-.2,.3,1.05),turn=1.25,nod=.30)
-    if 46<=t<SL: b.update(look=(.85,.75))
-    if t>=SL: b.update(eye=(1.18,1.18),pup=.5,look=(.85,.75),earN=(-.25,.1,1.1),earF=(.15,.1,1.1))
-    if t>=SL+18: b.update(look=(.65,-.80),pup=.4,turn=1.2,nod=.32,mouth='o',m=.6)
+    if OP<=t<SL+2: b.update(look=(.80,-.45),eye=(1.16,1.16),pup=.45,mouth='flat',earN=(-.30,.1,1.1),earF=(.05,.1,1.1),turn=1.3,nod=.18)                     # that is a large opening
+    if t>=SL+2: v=KF(t,[(SL+2,0.),(IN,1.),(99,1.)]);b.update(eye=(1.20,1.20),pup=.45,look=(.80,.60-1.05*v) if t<IN+2 else (.85,.75),earN=(-.25,.1,1.1),earF=(.15,.1,1.1),turn=1.35,nod=.25*v if t<IN+2 else -.10,mouth='o' if t<IN else 'flat',m=.5)
+    if t>=SH+13: b.update(look=(.65,-.80),pup=.4,turn=1.2,nod=.32,mouth='o',m=.6)
     # floor: the shadow of the head goes over the button first
     lx,ly=tipm(MX10,MY10,ms(MY10),k,1,225,96);dn=min(1.,max(0.,(H[1]+330)/160.));shadow(c,lx-60,966,(150+80*dn),20+8*dn,a=.10+.30*dn)
     if t<SL: bshadow(c,BP[0],BP[1],BR_);button3(c,BP[0],BP[1],BR_*1.12,0.,.9,17.,3.6)
     if t in range(3,11): twinkle(c,BP[0]+14,BP[1]-14,[8,14,19,21,18,12,8,4][t-3],.1*t,'#FFF1C0',2.4)
     shadow(c,x+4,y+4,170*q,15,a=.42);fluff(c,x,y,q,w,-1,seed=(t//6)%3,**b);mon(c,MX10,MY10,ms(MY10),1,0,w=w,**k)
-    if SL<=t<SL+3: u=ez('in',(t-SL+1)/3.5);button3(c,BP[0]+(lx-BP[0])*u,BP[1]+(ly-BP[1])*u-40*sin(pi*u),BR_*1.12,1.2,t*.9,t*1.1,3.8)
-    if SL-2<=t<SL+3: [dash(c,BP[0]+30-(BP[0]-lx)*v,BP[1]-6-(BP[1]-ly)*v+14*sg,BP[0]+30-(BP[0]-lx)*(v+.45),BP[1]-6-(BP[1]-ly)*(v+.45)+14*sg,6) for v,sg in((.0,-1),(.2,1),(.4,-1))]
-    if SL+3<=t<SL+9: hx_,hy_=x-(R+26)*q,y;[dash(c,hx_+sg*(34+5*(t-SL)),hy_-4,hx_+sg*(58+9*(t-SL)),hy_-14,4.) for sg in(-1,1)]
+    if SL<=t<SH:                                             # it trembles, hops, turns round once in the air as if it wanted to say something, and in
+        u=min(1.,(t-SL)/float(IN-SL));h_=sin(pi*min(1.,u*1.02));bx_=BP[0]+(lx-22-BP[0])*ez('io',u);by_=BP[1]+(ly-6-BP[1])*u**1.5-120*h_*(1-.35*u);u<.9 and bshadow(c,bx_,BP[1],BR_,.5);button3(c,bx_,by_,BR_*1.12,pi/2*min(1.,u*3),1.2+t*.55,17+t*.6,3.8)
+        if .1<u<.95: [dash(c,bx_+(BP[0]-bx_)*v+q_*9,by_+(BP[1]-by_)*v*.8+20,bx_+(BP[0]-bx_)*(v+.3)+q_*9,by_+(BP[1]-by_)*(v+.3)*.8+20,4.4,a=.7) for v,q_ in((.15,-1),(.35,1))]
+    if OP+2<=t<SH-1:
+        for i in range(6): u=((t*.10+i/6.)%1);x0,y0=BP[0]+70-22*i,BP[1]-4;dash(c,x0+(lx-x0)*u,y0+(ly-y0)*u,x0+(lx-x0)*min(1,u+.22),y0+(ly-y0)*min(1,u+.22),4.,a=.7*sin(pi*u))
+    if SL+8<=t<SL+14: hx_,hy_=x-(R+26)*q,y;[dash(c,hx_+sg*(34+5*(t-SL-5)),hy_-4,hx_+sg*(58+9*(t-SL-5)),hy_-14,4.) for sg in(-1,1)]
     return dend(fr,cam,t)
 # ------------------------------------------------------------------ 11: down
 def c11(t):
@@ -518,8 +564,7 @@ def c14(t):
 def R_(L,a,x=0,y=0,s=1.): ca,sa=cos(a),sin(a);return [(x+(q[0]*ca-q[1]*sa)*s,y+(q[0]*sa+q[1]*ca)*s,*q[2:]) for q in L]
 def bl_(t,*T): return min([1.]+[(.05 if abs(t-q)<=1 else .5) for q in T if abs(t-q)<=2])
 def c2b(t): return c2(t+12)
-def c8b(t): return c8(t+8)
-SHOTS=[('c1',92),('cA',36),('c2b',58),('c3',138),('c4',104),('cB',26),('c5',62),('c6',58),('c7',64),('c8b',120),('c9',82),('c10',76),('c11',60),('c12',28),('c13',106),('c14',108)]
+SHOTS=[('c1',92),('cA',36),('c2b',58),('c3',138),('c4',124),('cB',26),('c5',62),('c6',58),('c7',64),('c8',130),('c9',82),('c10',88),('c11',60),('c12',28),('c13',106),('c14',108)]
 if __name__=='__main__':
     import time;N=dict(SHOTS);q=sys.argv[1] if len(sys.argv)>1 else 'c1';F=[]
     for t in ([int(z) for z in sys.argv[2].split(',')] if len(sys.argv)>2 else range(0,N[q],max(1,N[q]//20))):

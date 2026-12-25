@@ -32,7 +32,7 @@ def hole(b,z):
     """somebody lives here too. Another story"""
     b.area([(0,0,0),(0,-40),(20,-74),(48,-84),(76,-74),(96,-40),(96,0,0)],z.deep);b.area([(100,-4,0),(148,-14,0),(150,-70,0),(134,-92),(112,-92),(100,-72,0)],mix(z.base,'#C08B4F',.35),w=2.4);b.area([(140+4*cos(t),-46+4*sin(t)) for t in np.linspace(0,2*pi,8,endpoint=False)],'#D8A648',w=1.4);b.area([(-14,4,0),(110,4,0),(126,20,0),(-30,20,0)],'#8E5A62',w=2.)
 KINDS.update(radiator=(radiator,(-50,-1510,610,20)),umbrellas=(umbrellas,(-90,-1210,170,20)),basket=(basket,(-110,-530,540,20)),papers=(papers,(-40,-230,350,20)),vent=(vent,(-10,-100,240,0)),hole=(hole,(-40,-110,170,30)))
-MORE=[('radiator',420,664,1.),('umbrellas',-1360,694,.92),('basket',2830,738,.86),('papers',4796,742,.95)]
+MORE=[('radiator',420,664,1.),('umbrellas',-1360,694,.92),('basket',1880,738,.86),('papers',4796,742,.95)]
 ONWALL=[('vent',2060,0),('hole',5000 if 0 else -620 if 0 else 2590,0)]
 RUG=(3960.,806.,700.,70.)
 def wallpaper(c,z,X,step,yy,k):
