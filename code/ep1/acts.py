@@ -344,10 +344,10 @@ def i6a(t):
     if t<38: star(c,PX+38,g-24,20*(1-t/60.) if t%8<4 else 11,0)
     if 42<=t<48: [dash(c,x+30+cos(a)*(120+7*(t-42)),gh-210+sin(a)*(70+6*(t-42)),x+30+cos(a)*(150+12*(t-42)),gh-210+sin(a)*(92+10*(t-42)),4,'#F6E3B0') for a in(-2.7,-2.2,-.9,-.4)]
     return finish(fr,cam,0,26,front=False)
-if __name__=='__main__':
-    import cv2,toon
-    for a in sys.argv[1:]:
+def show(G,args):
+    for a in args:
         n,r,*q=a.split(':');x,y=map(int,r.split('-'));st=int(q[0]) if q else 2;F=[]
-        for t in range(x,y,st): f=cv2.resize(globals()[n](t),(480,270),interpolation=cv2.INTER_AREA).copy();cv2.putText(f,str(t),(6,22),0,.7,(255,255,255),2);F.append(f)
+        for t in range(x,y,st): f=cv2.resize(G[n](t),(480,270),interpolation=cv2.INTER_AREA).copy();cv2.putText(f,str(t),(6,22),0,.7,(255,255,255),2);F.append(f)
         while len(F)%4: F.append(np.zeros_like(F[0]))
         S=np.vstack([np.hstack(F[i:i+4]) for i in range(0,len(F),4)]);cv2.imwrite(f'/tmp/acts_{n}.jpg',cv2.cvtColor(S,cv2.COLOR_RGB2BGR),[1,86])
+if __name__=='__main__': show(globals(),sys.argv[1:])
