@@ -3,6 +3,7 @@
   handdown(c,x,y,s,pinch,stripe)   his left hand from above, thumb and first finger meet at (x,y)
   ringon(c,x,y,s,u)                the ring goes over the pale stripe at (x,y), then the other hand is laid over it
   pat(c,x,y,s,u)                   the hand comes down flat on (x,y)
+  rub(c,x,y,s,u,obj)               the palm: the thumb lets go of what it holds and strokes twice over the stripe, where a ring has been
 One hand for everything: a pose is a dict of angles, and KF or mixv moves from one pose into the next.
 Fluff is 210 high, a slipper about 620 long, a hand about 400.
 python3 human.py -> human.png"""
@@ -69,11 +70,14 @@ class Hand:
         c.restore()
         m=int(n*lo);a=np.array(h.T([tuple(q) for q in A[m:]]));L=np.vstack([a,h.T(cap),h.T([tuple(q) for q in B[:n-m]])]);P.stroke(L,h.w*h.lw,False,(.05,.05))
         ks=((.345,.52),(.375,.40),(.665,.40)) if k!='t' else ((.40,.44),(.70,.42))
+        if h.palm:                                               # the inside: a pad, two creases, no nail
+            for q in((.36,.66) if k!='t' else (.40,.70)): i=int(n*q);P.line(h.T([D(i,.78),D(i,0,.35),D(i,-.78)]),h.w*.55,(.2,.25),SKF)
+            i=int(n*.86);c.drawPath(topath(cr(h.T([(X[i][0]+w[i]*.62*cos(a),X[i][1]+w[i]*.80*sin(a)) for a in np.linspace(0,2*pi,10,endpoint=False)]),True)),fillp(SKL,.75));ring>0 and k=='r' and h.gold(D,int(n*.180),int(n*.285));return
         for q,r in ks: i=int(n*q);P.line(h.T([D(i,r),D(i,0,-.55),D(i,-r)]),h.w*.55,(.3,.35),SKF)
         # the nail
         i,j=int(n*.835),n-1;q=.60;tip=(X[-1][0]+(X[-1][0]-X[-3][0])*.55,X[-1][1]+(X[-1][1]-X[-3][1])*.55);Y=[D(i,q*.86,.2),D(i,0,-.35),D(i,-q*.86,.2),D(j,-q),tip,D(j,q)];X_=cr(h.T(Y),True);c.drawPath(topath(X_),fillp(SKL));P.stroke(X_,h.w*.42,True,col=SKF)
         if ring>0 and k=='r': h.gold(D,int(n*.180),int(n*.285))
-    lw=1.
+    lw=1.;palm=False
     def gold(h,D,i,j):
         P=h.P;X=cr(h.T([D(i,1.22),D(i,0,-.55),D(i,-1.22),D(j,-1.22),D(j,0,-.55),D(j,1.22)]),True);h.c.drawPath(topath(X),fillp('#D9AC4E'));P.stroke(X,h.w*.8,True);m=(i+j)//2;P.line(h.T([D(m,.9),D(m,.5,-.4)]),h.w*.7,(.2,.3),'#F4DFA0');a=D(m,0,-.4);d=(D(j,0)[0]-D(i,0)[0],D(j,0)[1]-D(i,0)[1]);l=hypot(*d)+1e-9;d=(d[0]/l,d[1]/l);n=(-d[1],d[0]);q=lambda u,v:(a[0]+n[0]*u+d[0]*v,a[1]+n[1]*u+d[1]*v)
         P.shape(h.T([(*q(-13,4),0),(*q(-7,15),0),(*q(7,15),0),(*q(13,4),0),(*q(0,-17),0)]),'#8FC3CC',h.w*.7);P.line(h.T([q(-13,4),q(13,4)]),h.w*.45,(0,0))
@@ -85,6 +89,10 @@ class Hand:
         a=h.p.get('arm',0.);R=lambda L:R_(L,a);lft=[*R([(-56,74),(-54,30)]),(-60,-8),(-80,-70),(-95,-130)];rgt=[(82,-168),(78,-120),(68,-60),(56,-8),*R([(52,30),(54,74)])]
         X=cr(h.T(lft+E+rgt),True);h.flat(X,SK,SKD,10.,cr(h.T(lft+E2+[(150,-150),(130,-20)]+rgt[-3:]),True));P=h.P
         L=cr(h.T(lft+[E[0]]),False);P.stroke(L,h.w*h.lw,False,(.0,.12));P.stroke(cr(h.T([E[-1]]+rgt[:2]),False),h.w*h.lw,False,(.12,.3));P.stroke(cr(h.T(rgt[-3:]),False),h.w*h.lw,False,(.0,.0))
+        if h.palm:
+            for L_ in([(-84,-150),(-40,-168),(10,-176),(46,-196)],[(66,-150),(14,-150),(-30,-116),(-48,-84)],[(58,-146),(18,-112),(4,-60),(8,-18)],[(-50,-6),(-10,2),(40,-4)]): P.line(h.T(L_),h.w*.62,(.25,.35),SKF)
+            for k in 'imrp': J=h.J[k];c_=h.c;c_.drawPath(topath(cr(h.T([(J[0][0]*.97+15*cos(a),J[0][1]+14+9*sin(a)) for a in np.linspace(0,2*pi,9,endpoint=False)]),True)),fillp(SKL,.45))
+            return
         for k in 'imrp': J=h.J[k];b=J[0];P.line(h.T([(b[0]-15,b[1]-2),(b[0]-2,b[1]-13),(b[0]+14,b[1]-3)]),h.w*.6,(.35,.35),SKF);P.line(h.T([(b[0]*.98,b[1]+20),(b[0]*.72,b[1]*.62),(b[0]*.55,b[1]*.40)]),h.w*.5,(.25,.6),SKD)
         for x,y,r in((-46,-118,8),(-28,-96,5),(6,-132,6),(28,-74,7),(-8,-58,4.5)): h.c.drawPath(topath(cr(h.T([(x+r*cos(q)*1.15,y+r*sin(q)) for q in np.linspace(0,2*pi,8,endpoint=False)]),True)),fillp(SKD,.62))
     def thumb(h):
@@ -94,6 +102,8 @@ class Hand:
         h.flat(np.array([z[:2] for z in h.T(O)]),SK,SKD,7.)
         D=lambda i,u,e=0.:(X[i][0]+N[i][0]*w[i]*u+(X[min(n-1,i+1)][0]-X[max(0,i-1)][0])*e,X[i][1]+N[i][1]*w[i]*u+(X[min(n-1,i+1)][1]-X[max(0,i-1)][1])*e)
         m=int(n*.40);h.P.stroke(np.array([z[:2] for z in h.T((a if o1 else a[m:])+cap+(b[:n-m] if o1 else b))]),h.w*h.lw,False,(.0,.14) if o1 else (.14,.0))
+        if h.palm:
+            i=int(n*.64);h.P.line(h.T([D(i,.75),D(i,0,.3),D(i,-.75)]),h.w*.55,(.2,.25),SKF);i=int(n*.86);h.c.drawPath(topath(cr(h.T([(X[i][0]+w[i]*.62*cos(q),X[i][1]+w[i]*.78*sin(q)) for q in np.linspace(0,2*pi,10,endpoint=False)]),True)),fillp(SKL,.75));return
         for q,r in((.66,.42),(.69,.34)): i=int(n*q);h.P.line(h.T([D(i,r),D(i,0,-.55),D(i,-r)]),h.w*.55,(.3,.35),SKF)
         i,j=int(n*.85),n-1;q=.62;tip=(X[-1][0]+(X[-1][0]-X[-3][0])*.5,X[-1][1]+(X[-1][1]-X[-3][1])*.5);X_=cr(h.T([D(i,q*.86,.2),D(i,0,-.35),D(i,-q*.86,.2),D(j,-q),tip,D(j,q)]),True);h.c.drawPath(topath(X_),fillp(SKL));h.P.stroke(X_,h.w*.42,True,col=SKF)
     def sleeve(h,l=1500.,flare=1.):
@@ -134,6 +144,19 @@ def pat(c,x,y,s=1.,u=1.,w=4.8,ring=1.):
         q=min(1.35,f/R);return -20*s-R*sin(q)-(f-R*q)*cos(q)+v*sin(q)+px,R*(1-cos(q))+(f-R*q)*sin(q)+v*cos(q)+py
     h=Hand(c,px+36*s,py-12*s,s,-pi/2-.10-.20*lift,q,1,w,(-10,-150),warp);h.thumb();[h.finger(j,0.,ring) for j in 'imrp'];h.back();h.sleeve()
     return h
+HANG=dict(i=(.16,.10,.10,.93),m=(.03,.08,.08,.93),r=(-.10,.05,.05,.94),p=(-.26,.02,.04,.92),arm=-.12)
+HOLD=dict(i=reach('i',(PQ[0]-8,PQ[1]-20),.96,.75,((-.9,.9),(0.,1.7))),m=(.12,.22,.18,.86),r=(-.02,.20,.18,.88),p=(-.18,.18,.16,.86),t=reach('t',(PQ[0]-6,PQ[1]+16),1.,.6,((.0,1.5),(-1.1,-.02))),arm=-.12)
+def rub(c,x,y,s=1.,u=0.,w=4.8,obj=None):
+    """his left hand hangs down, we see the palm. (x,y) = where thumb and first finger hold something.
+    u 0-.16 holds it, .16-.30 the thumb lets go (what obj() draws has to fall from RUBGO on), .30-.80 strokes twice over the stripe, .80-1 stays there"""
+    g=ez('io',(u-RUBGO)/.16);q=0. if u<.32 else 1. if u>.80 else (u-.32)/.48;st=sin(q*4*pi)*(1-q**3);roll=.10*st*g
+    tgt=(-38+36*st,-232+4*st);p=mixv(HOLD,{**HANG,'t':reach('t',tgt,1.02,.7,TSP)},g)
+    if 0<g<1: p['t']=reach('t',((PQ[0]-6)*(1-g)+tgt[0]*g+26*sin(pi*g),(PQ[1]+16)*(1-g)+tgt[1]*g+34*sin(pi*g)),1.02,.7,TSP)
+    a=p['r'];p['r']=(a[0]+.05*st*g,a[1]+.10*g*abs(st),a[2]+.10*g*abs(st),a[3])
+    at=PQ;h=Hand(c,x,y,s,-(pi-.50)+.46*g*0+roll*.3,p,-1,w,at);h.palm=True
+    for k in 'prm': h.finger(k,1.)
+    obj and u<RUBGO and obj();h.finger('i',1.);h.back();h.sleeve();h.thumb();return h
+RUBGO=.16;TSP=((-.3,1.7),(-1.5,-.02))                       # the thumb only ever bends one way
 # ------------------------------------------------------------------ the slippers
 HALT=404.
 STRIDE=1000.                                                     # so far he comes in one full step 0..1, times s: then no foot slips
