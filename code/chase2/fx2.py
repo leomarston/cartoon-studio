@@ -15,7 +15,7 @@ def puff(c,x,y,r,u,seed=0,w=3.4,col='#E9DCC4',sh='#C9B598',rise=.7):
     k=ez('out3',min(1,u*3.2+.25))*(1-ez('in',max(0,(u-.3)/.7)));p=None
     for i in range(6):
         a=i*2*pi/6+seed*1.3;d=r*(.50+.60*u);q=circle(x+cos(a)*d*1.2,y+sin(a)*d*.58-r*u*rise,max(1.,r*k*(.42+.32*hs(i,seed))));p=q if p is None else pop(p,q)
-    if u<.45: p=pop(p,circle(x,y-r*u*rise,r*k*.62))
+    if u<.72: p=pop(p,circle(x,y-r*u*rise,max(1.,r*k*(.62 if u<.45 else .62+.9*(u-.45)))))
     w and c.drawPath(p,strokep(INK,2*w));c.save();c.clipPath(p,doAntiAlias=True);c.drawPath(p,fillp(sh));c.drawPath(shift(p,-r*.10,-r*.16),fillp(col));c.restore()
 def burst(c,x,y,r,n=11,k=.52,rot=0.,col='#F6D24A',w=5.,seed=0):
     P=[];[P.append((x+cos(rot+i*pi/n)*r*(1-.26*hs(i,seed) if i%2==0 else k*(.8+.35*hs(i,seed+3))),y+sin(rot+i*pi/n)*r*(1-.26*hs(i,seed) if i%2==0 else k*(.8+.35*hs(i,seed+3))),0)) for i in range(2*n)];p=topath(np.array([q[:2] for q in P]));w and c.drawPath(p,strokep(INK,2*w));c.drawPath(p,fillp(col))
