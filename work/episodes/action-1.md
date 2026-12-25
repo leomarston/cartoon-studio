@@ -52,9 +52,9 @@ Fixed map picture, sailing ship, the answer as what he wants, the crab hidden un
 
 ## Pictures that exist
 
-`work/bell/`: `dog-and-tower.png` (dog in six poses, bell and tower), `ship-deck.png` (captain, ship's boy, horn), `town.png` (the twelve instruments), `sleep.png` (1:40, the Dredger asleep, the clapper round its neck, the small claw polishes). Map picture: `work/episodes/map.png`.
+`work/bell/`: `dog-and-tower.png` (dog in six poses, bell and tower), `ship-deck.png` (captain, ship's boy, horn), `town.png` (the twelve instruments), `sleep.png` (1:40, the Dredger asleep, the clapper round its neck, the small claw polishes), `duet.png` (4:40, two giants on crates, the neck is a harp). Map picture: `work/episodes/map.png`.
 
-Still missing: the crab outside with the kettle, Gale swollen in four steps, the man with the sack, the street with laundry seen from the side, two giants on crates.
+Still missing: the crab outside with the kettle, Gale swollen in four steps, the man with the sack, the street with laundry seen from the side.
 
 ## New drawings it needs
 
