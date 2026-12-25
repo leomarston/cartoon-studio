@@ -20,10 +20,11 @@ def hoodshade(x,y,s):
     """what falls over them: a hood with two lamps on it"""
     P_=skia.Path();P_.addPath(topath(cr([(x-2600*s,y+300*s),(x-2600*s,y-240*s),(x-900*s,y-200*s),(x-420*s,y-420*s),(x-60*s,y-330*s),(x+150*s,y-60*s),(x+190*s,y+120*s),(x+120*s,y+300*s)],True)));[P_.addPath(topath(cr(ellp(x+q*s,y-r_*s,95*s,105*s),True))) for q,r_ in((-430,470),(-215,440))];return skia.Simplify(P_)
 def things(c,ring_=True): RINGTHERE[0]=ring_;things10(c,400,1.);RINGTHERE[0]=True
-WM=np.array([[1.00,.02,.12,46],[.05,.95,.05,24],[.0,.02,.80,2]],np.float32)
-def lit_(f,polys,holes=(),k=1.):
+# lamplight: the snow turns yellow, but violet stays violet and green stays green
+WM=np.array([[1.221, -0.042, -0.036, 33.729], [0.064, 1.024, 0.014, 10.934], [-0.282, -0.268, 1.316, -3.182]],np.float32)
+def lit_(f,polys,holes=(),k=1.,again=()):
     """light from the door: the finished night picture, warm, inside a cut edge"""
-    m=np.zeros(f.shape[:2],np.uint8);[cv2.fillPoly(m,[np.round(np.array(p,float)*16).astype(np.int32)],255,cv2.LINE_AA,4) for p in polys];[cv2.fillPoly(m,[np.round(np.array(p,float)*16).astype(np.int32)],0,cv2.LINE_AA,4) for p in holes]
+    m=np.zeros(f.shape[:2],np.uint8);[cv2.fillPoly(m,[np.round(np.array(p,float)*16).astype(np.int32)],255,cv2.LINE_AA,4) for p in polys];[cv2.fillPoly(m,[np.round(np.array(p,float)*16).astype(np.int32)],0,cv2.LINE_AA,4) for p in holes];[cv2.fillPoly(m,[np.round(np.array(p,float)*16).astype(np.int32)],255,cv2.LINE_AA,4) for p in again]
     g=cv2.transform(f,WM);g=cv2.addWeighted(g,k,f,1-k,0) if k<1 else g;m3=cv2.merge([m]*3);return cv2.add(cv2.multiply(g,m3,scale=1/255.),cv2.multiply(f,255-m3,scale=1/255.))
 scr=lambda cam,L:[((q[0]-cam[0])*cam[2]+960,(q[1]-cam[1])*cam[2]+540) for q in L]
 # ------------------------------------------------------------------ 1: something falls over them
@@ -126,9 +127,12 @@ def l6(t):
             for i in range(9): z=(t*.085+hs(i,1))%1;y=700+240*hs(i,2);dash(c,1130+700*z,y,1130+700*z+130,y-6,5,'#E6E9F6',.6*min(1,u*2))
     f=nend(fr,cam,t,1.,50)
     return door(f,cam,1.) if on else f
+def INFRONT():
+    """the glove stands in the light, in front of the wall his shadow falls on"""
+    return cr(R_([(-96,60),(-84,-60),(-104,-190),(-176,-280),(-214,-352),(-190,-384),(-150,-350),(-104,-286),(-92,-420),(-98,-520),(-72,-546),(-48,-520),(-44,-410),(-28,-420),(-26,-560),(0,-590),(26,-560),(28,-420),(42,-410),(58,-530),(84,-552),(106,-524),(96,-400),(106,-380),(140,-470),(166,-480),(180,-452),(150,-330),(112,-200),(90,-70),(100,60)],.05,2170,932,.85),True)
 def door(f,cam,k=1.,o=1.,man=None):
     """the light falls in from the right, off the picture; o = how far the door stands open"""
-    P=door_poly(o);return lit_(f,[scr(cam,P)],[scr(cam,h) for h in man] if man else (),k)
+    P=door_poly(o);return lit_(f,[scr(cam,P)],[scr(cam,h) for h in man] if man else (),k,[scr(cam,INFRONT())] if man else ())
 # ------------------------------------------------------------------ 7: half a second
 LX,MXL=1470.,1290.                                           # where the lint lies
 PARK=dict(hd='34',hx=78.,hy=-66.,hr=.0,jaw=.0,lamp=0,lid=(0,0),lida=(0,0),bag=.32,pole=0.,lean=0.,snarl=0.,bagsway=0.)
@@ -146,7 +150,7 @@ def lump(c,x,y,s,w,u=1.,peek=0.,look=(0,0),leg=0.,seed=1,t=0):
 def mheap(c,x,y,w,u=1.,**k): shadow(c,x+4,y,60,8,'#4A4460',.5);mote(c,x,y,1.2,w,1,seed=2,**{**dict(heap=u,eye=(1.,1.),look=(0,0),tuft=(1.5,.3,.9),tilt=.5*u),**k})
 def man(dx,t=0,b=0.,st=0.):
     """his shadow comes in first, on the wall: a nightcap, a dressing gown, two slippers"""
-    T=lambda L,o=0.:[(q[0]+dx+o,q[1]+b) for q in L];q=26*st
+    MS_=2.15;T=lambda L,o=0.:[(1940+(q[0]+o-1940)*MS_+dx*1.25+90,740+(q[1]-740)*MS_+b*1.6) for q in L];q=26*st
     body_=cr([(1868,236),(1934,226),(1994,250),(2030,330),(2046,470),(2060,622),(1960,640),(1838,630),(1826,480),(1822,330)],True);cap=cr([(1866,146),(1880,92),(1926,62),(1990,66),(2046,100),(2084,160),(2100,214),(2076,222),(2050,172),(2006,140),(1990,150)],True)
     return [T(cr([(1862,140),(1996,140),(2004,196),(1980,240),(1900,246),(1868,206),(1846,190)],True)),T(cap),T(cr(ellp(2090,236,24,24),True)),T(body_),T(cr([(2016,280),(2076,360),(2092,470),(2066,486),(2030,420),(2000,340)],True)),T([(1852,610),(1906,610),(1900,716),(1846,716)],-q),T([(1962,610),(2020,610),(2022,716),(1968,716)],q),T(cr([(1800,722),(1840,696),(1902,694),(1910,734),(1800,736)],True),-q),T(cr([(1924,722),(1964,696),(2026,694),(2034,734),(1924,736)],True),q)]
 def l7(t):
@@ -232,7 +236,7 @@ def l12(t):
 def doorc(f,cam,o,man_=None):
     """the door closes: the wedge gets thinner and thinner"""
     if o<=.01: return f
-    y0,y1=900+(-420-900)*o,900+500*o;P=[(2600,y0),(2600,y1),(200+1000*(1-o),900+500*o),(-60+1300*(1-o),900+110*o),(420+900*(1-o),900-340*o)];return lit_(f,[scr(cam,P)],[scr(cam,h) for h in man_] if man_ else ())
+    y0,y1=900+(-420-900)*o,900+500*o;P=[(2600,y0),(2600,y1),(200+1000*(1-o),900+500*o),(-60+1300*(1-o),900+110*o),(420+900*(1-o),900-340*o)];return lit_(f,[scr(cam,P)],[scr(cam,h) for h in man_] if man_ else (),1.,[scr(cam,INFRONT())] if man_ and o>.8 else ())
 # ------------------------------------------------------------------ 13: it has never been patted
 def l13(t):
     cam=KF(t,[(0,(846,735,1.58)),(80,(846,722,1.66))]);fr,c=nbegin(cam,1.);on=t>=16
@@ -258,4 +262,8 @@ def l15(t):
     k=dict(lamp=1.,lid=lid,lida=(-.12,.12),pup=1.25 if t<9 or t>14 else .6,low=0. if t<20 else .16,look=lk,hr=KF(t,[(0,-.05),(12,-.05),(18,.02,'io'),(200,.03)]),hy=KF(t,[(0,-78.),(12,-84.),(20,-62.,'io'),(200,-60.)]),pole=.05*wa,bagsway=.10*wa,bag=.32+.12*ez('io',(t-20)/10.))
     with nlayer(c): things(c,False);shadow(c,610,962,300,20,'#4A4460',.5);vrm(c,560,960,1.62,t,sh=False,w=4.4,**{**PARK,**k,'plug':True,'tail':[(-150,-330),(-262,-190),(-250,-40),(-300,-14),(-372+20*wa,-60),(-392+64*wa,-150)]})
     return nend(fr,cam,t,1.,50)
-SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',92),('l10',114),('l11',84),('l12',34),('l13',66),('l14',50),('l15',72)]
+def l8b(t): from stroke import shake;return shake(t)
+def l14s(t): return l14(t)
+def l15s(t): from stroke import stroke;return stroke(t)
+def l16(t): from stroke import wag;return wag(t)
+SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l8b',56),('l9',92),('l10',114),('l11',84),('l12',34),('l13',58),('l14s',22),('l15s',142),('l16',40)]
