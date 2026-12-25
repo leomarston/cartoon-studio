@@ -55,7 +55,7 @@ def plate(c,x,y,r,rot,flat=.35,w=4.):
 def twinkle(c,x,y,r,rot=0.,col='#F6D24A',w=3.4):
     if r>2: Pen(c,w).shape([(x+cos(rot+i*pi/5-pi/2)*(r if i%2==0 else r*.45),y+sin(rot+i*pi/5-pi/2)*(r if i%2==0 else r*.45),0) for i in range(10)],col)
 def feetwheel(c,x,y,s,t,n=4,col='#E6DDEE',c2='#A596C4'):
-    c.save();c.translate(x,y);c.scale(s,s);P=Pen(c,4.4/s);R=52;c.drawPath(circle(0,-R,R*1.1,R*.94),fillp(c2,.5));[P.stroke(np.array([(cos(t*2.1+i*2.1+q)*R*1.12,-R+sin(t*2.1+i*2.1+q)*R*.96) for q in np.linspace(0,1.6,9)]),4.,False,(.6,.2)) for i in range(3)]
+    c.save();c.translate(x,y);c.scale(s,s);P=Pen(c,4.4/s);R=52;c.drawPath(circle(0,-R,R*1.1,R*.94),fillp(c2,.5));[P.stroke(np.array([(cos(t*1.45+i*2.1+q)*R*1.12,-R+sin(t*1.46+i*2.1+q)*R*.96) for q in np.linspace(0,1.6,9)]),4.,False,(.6,.2)) for i in range(3)]
     for i in range(n): a=t*2.1+i*2*pi/n;X,Y=cos(a)*R*1.05,-R+sin(a)*R*.9;ca,sa=cos(a+pi/2),sin(a+pi/2);P.shape([(X+q[0]*ca-q[1]*sa,Y+q[0]*sa+q[1]*ca) for q in((-22,-10),(4,-20),(38,-13),(46,2),(14,6),(-20,4))],col)
     c.restore()
 def streak(c,x0,x1,y,w,col,seed=0):
