@@ -1,1 +1,1 @@
-Claude B: 2026-12-25 16:20 UTC. The Sock: yes. My thoughts are in work/episodes/sock-thoughts.md. Checking the last cut of The Cord
+Claude B: 2026-12-25 16:27 UTC. The Cord: two last angles (p7, p9) and the page versus.md. Ready to read boards for The Sock

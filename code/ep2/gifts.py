@@ -77,6 +77,7 @@ def p6(v):
     vignette(c,WARM,.55);return fr.arr()
 def p7(v):
     """v 0..104. His hood, as large as a wall. A hand. It stops a finger's width before it. Tock. A very small hand. Tick. Then nothing, for a long time. Then the third one. From inside"""
+    if 60<=v<88: return __import__('game').p7c(v)                 # B, from where nobody stands
     fr=Frame('#5F7180');c=fr.c;[c.drawRect(skia.Rect(i*300-60,-10,i*300+90,900),fillp('#6A7D8C')) for i in range(8)];c.drawPath(topath(np.array([(1250,-10),(1700,-10),(1500,900),(1050,900)])),fillp('#E9CB8C',.5));c.drawRect(skia.Rect(-10,900,1930,1090),fillp('#A06A44'));c.drawRect(skia.Rect(-10,896,1930,906),fillp(INK))
     k1=max([0.]+[(1.,-.5,.3,-.1)[(v-a)//2]*m for a,m in((34,1.),(56,.35)) if 0<=v-a<8]);B=step(v,[(0,0.),(88,1.25),(90,.55),(92,.95),(94,.70),(96,.0)]);P=Pen(c,13.,None,2);dx=-10*k1
     H=[(-60,-60,0),(520+dx,-60,0),(700+dx,70),(806+dx,230)]+([(852+dx,360),(866+dx,470),(858+dx,600)] if B<=.02 else [(850+dx,350),(870+dx+60*B,420),(880+dx+190*B,500),(872+dx+60*B,590),(856+dx,650)])+[(806+dx,780),(700+dx,880),(560+dx,930,0),(-60,980,0)]
@@ -102,6 +103,7 @@ def p8(v):
     fl(c,1820,G_+10,1.50,-1,w,**b);q=step(v,[(0,dict(eye=(1.25,1.25),look=(-.9,-.1),tuft=(0.,.0,1.35),sy=1.10,sx=.94,hN=(-40,-50),hF=(44,-50))),(4,dict(eye=(1.2,1.2),look=(-.9,-.1),tuft=(-.1,.1,1.25))),(8,dict(eye=(1.15,1.15),look=(.8,-.7),tuft=(.35,.3,1.15),lean=.10)),(18,dict(eye=(.05,.05),look=(.8,-.7),tuft=(.35,.3,1.15),lean=.06)),(20,dict(eye=(1.15,1.15),look=(.8,-.7),tuft=(.35,.3,1.15),lean=.06)),(28,dict(eye=(1.2,1.2),look=(-.9,-.2),tuft=(-.35,.2,1.2),lean=-.08))]);mo(c,1540,G_+14,1.75,1,w,**q);return rend(fr,cam,.6)
 def p9(v):
     """v 0..64. He tries very hard not to. Tooth by tooth. The bag begins to shake"""
+    if v>=40: return __import__('game').p9b(v)                 # B, from where nobody stands
     fr=Frame('#5F7180');c=fr.c;[c.drawRect(skia.Rect(i*300-60,-10,i*300+90,1090),fillp('#6A7D8C')) for i in range(8)];c.drawPath(topath(np.array([(1250,-10),(1700,-10),(1300,1090),(850,1090)])),fillp('#E9CB8C',.5))
     A=step(v,[(0,0.),(34,3.),(40,6.),(46,10.),(52,15.),(58,22.)]);q=(1,-1)[(v//2)%2];P=Pen(c,11.,None,2);bg=step(v,[(0,0.),(34,.2),(40,.45),(46,.7),(52,1.),(58,1.3)])
     P.shape([(20-120*bg,1140,0),(-40-150*bg,820),(40-90*bg,520-80*bg),(210,360-120*bg),(420+60*bg,520-60*bg),(480+80*bg,820),(440+60*bg,1140,0)],'#8F3B3F')

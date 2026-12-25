@@ -132,5 +132,42 @@ def d7b(v):
     if ear: P.shape([(1420,980),(1440-20*ear,980-90*ear),(1400-60*ear,960-190*ear,0),(1470,960-80*ear),(1500,972)],FU)
     if 20<=u<24: hits(c,1450,690,40,100,(-2.6,-2.,-1.3,-.7),10);hits(c,620,560,330,430,(-2.2,-1.6,-1.),12)
     vignette(c,WARM,.62);return fr.arr()
-SHOTS=[('k3a',28),('k4b',78),('k7b',96),('c1b',44),('c7b',36),('d2b',30),('d7b',54)]
+def p7c(v):
+    """p7 60..88. From inside. Two round windows, and in each of them somebody who has just knocked. They wait. The curtain goes down once, and up again. Well?"""
+    fr=Frame('#120B12');c=fr.c;u=v-60;P=Pen(c,12.);bl=step(u,[(0,0.),(10,.55),(12,1.),(14,.30),(16,0.)]);dr=step(u,[(0,0.),(20,.10),(22,.16)])
+    # what holds his head together, seen from the wrong side
+    for x,y in((120,150),(1800,150),(1830,930),(90,930),(985,90)): P.shape(ell(x,y,30,30,n=14),'#2B2533',7.);P.fill(ell(x-6,y-6,12,12,n=10),'#3B3444')
+    c.drawPath(topath(cr([(-20,1090),(-20,960),(420,1010),(960,1024),(1500,1010),(1940,960),(1940,1090)],False)),fillp('#1E141E'))
+    for i,(x,y,r) in enumerate(((1310,500,410),(500,540,330))):
+        c.save();c.clipPath(topath(np.array(ell(x,y,r,r,n=60),float)),doAntiAlias=True)
+        c.drawRect(skia.Rect(0,0,1920,1080),fillp('#7F8F94'));[c.drawRect(skia.Rect(q*170-40,0,q*170+46,760),fillp('#8E9C9C')) for q in range(12)];c.drawPath(topath(np.array([(x-60,0),(x+230,0),(x+60,760),(x-230,760)],float)),fillp('#F1D79A',.6));c.drawRect(skia.Rect(0,y+r*.52,1920,1080),fillp('#C08A52'));P.stroke(np.array([(0.,y+r*.52),(1920.,y+r*.52)]),8.,False)
+        if i==0:
+            b=step(u,[(0,dict(eye=(1.15,1.15),pup=.8,look=(.05,-.1),mouth='flat',earN=(-.45,.2,1.05),earF=(.35,.2,1.05),hN=(-60,-110,'fist',.3))),(8,dict(eye=(1.2,1.2),pup=.9,look=(.05,-.15),mouth='smile',earN=(-.2,.0,1.12),earF=(.25,.0,1.12),hN=(-56,-118,'fist',.3))),(18,dict(eye=(1.25,1.25),pup=.75,look=(.05,-.15),mouth='smile',earN=(-.75,-.1,1.12),earF=(.6,-.1,1.12),hN=(-56,-118,'fist',.3))),(24,dict(eye=(1.1,1.1),pup=.8,look=(.6,.35),mouth='flat',earN=(-.6,.4,1.),earF=(.7,.4,1.),hN=(-60,-90,'fist',.2)))]);fl(c,x+10,y+r*1.02,3.4,1,9.,sh=False,**{**dict(turn=.0,hF=(96,-30,'rest',0.),over='N'),**b})
+        else:
+            k=step(u,[(0,dict(tuft=(.1,.2,1.2),lean=0.,look=(-.1,-.3))),(8,dict(tuft=(-.2,.0,1.35),lean=-.05,look=(-.1,-.35))),(18,dict(tuft=(.3,.0,1.35),lean=.10,look=(-.1,-.35))),(24,dict(tuft=(.35,.3,1.2),lean=.06,look=(-.7,-.2)))]);mo(c,x-6,y+r*.96,4.9,1,9.,sh=False,eye=(1.2,1.2),hN=(-26,-82),hF=(34,-24),**k)
+        # yellow glass between them and us, and the lid, from behind
+        c.drawRect(skia.Rect(0,0,1920,1080),fillp('#F2C73E',.26));h=max(bl,dr if i else dr*1.4)
+        if h>0: yy=y-r+2*r*h;c.drawPath(topath(np.array([(x-r-20,y-r-20),(x+r+20,y-r-20),(x+r+20,yy)]+[(x+r*cos(a),yy+26*sin(a)*(1-h)) for a in np.linspace(0,pi,12)]+[(x-r-20,yy)])),fillp('#2C5A54'));P.stroke(cr([(x+r*1.02*cos(a),yy+26*sin(a)*(1-h)) for a in np.linspace(0,pi,12)],False),9.,False)
+        c.drawPath(topath(np.array([(x-r*.62,y-r*.52),(x-r*.40,y-r*.70),(x-r*.10,y-r*.40),(x-r*.34,y-r*.22)],float)),fillp('#FFF6DC',.22));c.restore()
+        P.stroke(cr(ell(x,y,r+16,r+16,n=40),True),34.,True,col='#3B3444');P.stroke(cr(ell(x,y,r+34,r+34,n=40),True),10.,True);P.stroke(cr(ell(x,y,r,r,n=40),True),10.,True)
+        # the light of it lies on the inside of his nose
+        c.drawPath(topath(ellp(x,1040,r*.62,26,24)),fillp('#F2C73E',.13*(1-h)))
+    vignette(c,WARM,.7);return fr.arr()
+def p9b(v):
+    """p9 40..64. From behind the bag. It has been full before, but it has never hopped. Far away two are looking to see whether he's all right"""
+    cam3=Cam((-900,160,-2300),(1000,330,-900),900,0);fr,c=low3(cam3,things=(('pot',2620,-340,1.),));u=v-40;q=(v//2)%2;k=step(u,[(0,.35),(6,.65),(12,1.),(18,1.4)]);up=(0,46,72,20)[(u//2)%4]*k;sq=(1.10,.98,.93,1.02)[(u//2)%4]
+    # the two, far off
+    p=cam3.p(1500,0,-1250);kk=cam3.k(1500,0,-1250);c.save();c.translate(1700,p[1]+34);fl(c,0,0,1.25*kk*1.5,-1,3.8,turn=.8,look=(.9,-.3),mouth='o' if u<12 else 'smile',m=.6,eye=(1.15,1.15),earN=(-.2,.0,1.12),earF=(.2,.0,1.12));mo(c,-175*kk*1.5,4,1.4*kk*1.5,-1,3.6,look=(-.9,-.3),eye=(1.1,1.1),tuft=(-.2,.1,1.25));c.restore()
+    # his head between us and them. The lamps are shut so tight that they have wrinkles
+    hx,hy=1090+(9 if q else -9)*k,770-10*k*(1 if q else 0);c.drawPath(topath(ellp(hx,hy+88,330,30,24)),fillp('#3A1D14',.45));headbehind(c,hx,hy,.98,8.,look=.06,tilt=(.05 if q else -.05)*k)
+    for i in range(2+int(u>6)+int(u>12)):
+        z=((u//2*2+i*7)%16)/16.;puffy(c,hx+290+120*z,hy-70-230*z-30*i,40+30*z,z*.8,i,w=7.)
+    # the hose, and the bag: here, large, hopping
+    P=Pen(c,12.,None,3);tube_(c,[(560,900-up*.5),(700,930),(830,880),(930,830)],120,9.,30.);c.drawPath(topath(ellp(420,1080,520*(1-.1*up/40.),50,24)),fillp('#3A1D14',.5))
+    T=lambda L:[(400+(a-400)*(2-sq)*(1+.05*k),1090-up+(b-1090)*sq,*r) for a,b,*r in L];X=P.shape(T([(20,1100,0),(-90,820),(-40,520),(130,270),(330,120),(400,60,0),(470,120),(660,270),(820,520),(850,820),(760,1100,0)]),'#8F3B3F');P.fill(T([(520,1100,0),(640,700),(520,300),(700,330),(850,700),(790,1100,0)]),'#6C2A31',.8,X);P.stroke(X,None,True)
+    [P.line(T(L),9.,(.2,.4),'#6C2A31') for L in([(400,80),(330,400),(350,760),(330,1060)],[(410,84),(560,380),(600,760),(580,1050)],[(390,90),(150,420),(90,760)])];P.shape(T([(364,64,0),(436,64,0),(450,-60,0),(350,-60,0)]),'#4B4757')
+    if (u//2)%4==0: [puffy(c,420+g*(430+20*k),1050,46,.35,i,w=8.) for i,g in enumerate((-1,1))]
+    if (u//2)%4==2: hits(c,400,470-up,470,560,(-2.7,-2.2,-.9,-.4),13)
+    vignette(c,WARM,.6);return fr.arr()
+SHOTS=[('k3a',28),('k4b',78),('k7b',96),('c1b',44),('c7b',36),('d2b',30),('d7b',54),('p7c',104),('p9b',64)]
 if __name__=='__main__': AC.show(globals(),sys.argv[1:])
