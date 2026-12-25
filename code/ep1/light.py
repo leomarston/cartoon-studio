@@ -51,14 +51,14 @@ def l2(t):
         things(c);under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.40)
         c.save();loom(c,900,900,-.00030);j=.18+.10*u+.42*ez('io',(t-52)/14.)
         big(c,640,1000,2.02,t,hx=170+22*u,hy=-318+10*u+6*sin(t*.16),hr=.30+.05*u,jaw=j,bag=-.08-.16*g,bagsway=.04*sin(t*.9)*g,lean=.10,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)]);c.restore()
-        X=1610;s=.86;w=4.6;q=dict(eye=(1.2,1.2),look=(-.8,-.9),tuft=(-.1,.2,1.2),hN=(-30,-20),hF=(32,-22));tr=2.2*sin(t*2.6)
+        X=1610;s=.86;w=4.6;q=dict(eye=(1.2,1.2),look=(-.8,-.9),tuft=(-.1,.2,1.2),hN=(-30,-20),hF=(32,-22));tr=2.2*sin(t*1.45)
         shadow(c,X-10,G+2,110*s,12,'#4A4460',.5);
-        hero(c,X+tr*.4,G,s,w,-1,(EA-.10+.02*sin(t*2.6),EB,EL),mouth='grit',eye=(1.2,1.2),look=(.75,-.95),pup=.5,earF=(-.35,.3,1.),lean=-.12,brow=(.3,.3),browa=(-.4,.35),hN=(-118,-92,'open',.3),hF=(120,-60,'open',-.5),eN=.6,eF=-.6);shadow(c,X+92,G+6,44,7,'#4A4460',.5);mote(c,X+88,G+7,s*1.12,w,-1,seed=2,**q)
+        hero(c,X+tr*.4,G,s,w,-1,(EA-.10+.02*sin(t*1.46),EB,EL),mouth='grit',eye=(1.2,1.2),look=(.75,-.95),pup=.5,earF=(-.35,.3,1.),lean=-.12,brow=(.3,.3),browa=(-.4,.35),hN=(-118,-92,'open',.3),hF=(120,-60,'open',-.5),eN=.6,eF=-.6);shadow(c,X+92,G+6,44,7,'#4A4460',.5);mote(c,X+88,G+7,s*1.12,w,-1,seed=2,**q)
     under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.0)
     return nend(fr,cam,t,1.,60)
 # ------------------------------------------------------------------ 3: he spreads his arms. That doesn't help
 def l3(t):
-    cam=cuts(t,[(0,(1590,790,1.78),(1590,792,1.86))]);w=LW*1.02;fr,c=nbegin(cam,1.);s=1.12;X=KF(t,[(0,1500.),(8,1540.,'io'),(9,1540.),(17,1596.,'io'),(18,1604.),(21,1598.),(200,1598.)]);bump=t>=18;tr=1.6*sin(t*2.7)
+    cam=cuts(t,[(0,(1590,790,1.78),(1590,792,1.86))]);w=LW*1.02;fr,c=nbegin(cam,1.);s=1.12;X=KF(t,[(0,1500.),(8,1540.,'io'),(9,1540.),(17,1596.,'io'),(18,1604.),(21,1598.),(200,1598.)]);bump=t>=18;tr=1.6*sin(t*1.47)
     with nlayer(c):
         things(c)
         # the knight wobbles; his snow falls on somebody else's head
@@ -85,7 +85,7 @@ def l4(t):
     q=dict(eye=(bl(t,20),)*2,look=KF(t,[(0,(-.6,-.1)),(12,(-.6,-.1)),(17,(-.35,-.98),'io')]),tuft=(.1,.5,1.05),hN=(-30,-22),hF=(32,-22))
     if t<10: a=t*1.05;q.update(fN=(-13+12*sin(a),-8*max(0,cos(a))),fF=(17-12*sin(a),-8*max(0,-cos(a))),up=2*abs(sin(a)))
     if 22<=t<36: u=ez('io',(t-22)/13.);q.update(sy=1+.24*u,sx=1-.06*u,puff=1.5*u,eye=(.5,.5),slant=(.5*u,-.5*u),tuft=(.1-.5*u,.5-.9*u,1.05),hN=(-30-18*u,-22-18*u),hF=(32+18*u,-22-18*u),lean=.10*u)
-    if ro: j=sin(t*2.9);q.update(sy=1.06+.03*j,sx=1.10,eye=(1.42,1.42),slant=(.7,-.7),look=(-.2,-.6),tuft=(-.05+.1*j,0.,1.5),hN=(-52,-70+3*j),hF=(56,-72-3*j),lean=-.16,puff=.6,rot=.02*j,fN=(-24,0),fF=(28,-1))
+    if ro: j=sin(t*1.48);q.update(sy=1.06+.03*j,sx=1.10,eye=(1.42,1.42),slant=(.7,-.7),look=(-.2,-.6),tuft=(-.05+.1*j,0.,1.5),hN=(-52,-70+3*j),hF=(56,-72-3*j),lean=-.16,puff=.6,rot=.02*j,fN=(-24,0),fF=(28,-1))
     if t>=54: q.update(hN=(-26,-22),hF=(28,-22),tuft=(.15,.4,1.1),look=(-.35,-.95),lean=.05)                                              # so. What do you say now
     with nlayer(c):
         things(c);z=.29+.01*sin(t*.16);c.save();c.clipRect(skia.Rect(900,700,1700,1010));c.drawPath(hoodshade(1322,936,z),fillp('#0B0A1C',.42));c.restore();shadow(c,x+6,G+8,50,8,'#2A2640',.5);mote(c,x,G+8,1.2,w,-1,seed=2,**q)
@@ -107,19 +107,19 @@ def l5(t):
     return nend(fr,cam,t,1.,60)
 # ------------------------------------------------------------------ 6: once more, with feeling; and a click
 def l6(t):
-    cam=KF(t,[(0,(1130,640,1.03)),(200,(1140,642,1.08))]);fr,c=nbegin(cam,1.);w=5.0;CL=50;on=t>=CL;mx=1330;ro=6<=t<20;j=sin(t*2.9);u=ez('io',(t-22)/14.);wind=22<=t<CL
+    cam=KF(t,[(0,(1130,640,1.03)),(200,(1140,642,1.08))]);fr,c=nbegin(cam,1.);w=5.0;CL=50;on=t>=CL;mx=1330;ro=6<=t<20;j=sin(t*1.44);u=ez('io',(t-22)/14.);wind=22<=t<CL
     with nlayer(c):
         things(c);ja=.10+1.0*u if not on else 1.05;k=dict(hd='34',hx=205+20*u,hy=-196-40*u,hr=.12-.10*u,jaw=ja,snarl=u,lid=(.10,.10) if t<22 else (.26,.26),lida=(0,0) if t<22 else (.4,.4),look=(.7,.8),pup=.8,bag=-.05+.9*u,lean=.06+.05*u,sx=1+.04*u)
         if on: k.update(lid=(0,0),lida=(0,0),pup=.32,look=(.75,-.1),snarl=0.,jaw=.9)
         shadow(c,650,962,300,20,'#4A4460',.5);big(c,600,960,1.62,t,**k)
         X=1590;s=1.12;b=dict(mouth='grit',eye=(1.15,1.15),look=(.8,.4),pup=.6,earF=(-.3,.3,1.),lean=.10,brow=(.4,.4),browa=(-.4,.35),hN=(-104,-60,'open',.3),hF=(168,-60,'open',.1),eN=.6,eF=-.4)
-        if wind: b.update(earF=(.5+.1*sin(t*1.7),.6,1.05),lean=-.10,eye=(.05,.05) if t>32 else (1.1,1.1),mouth='grit',look=(.8,-.3))
+        if wind: b.update(earF=(.5+.1*sin(t*1.45),.6,1.05),lean=-.10,eye=(.05,.05) if t>32 else (1.1,1.1),mouth='grit',look=(.8,-.3))
         if on: b.update(mouth='flat',look=(-.95,-.2),eye=(1.25,1.25),pup=.45,lean=0.,earF=(-.05,.05,1.12))
-        shadow(c,X-20,G+2,120*s,14,'#4A4460',.5);hero(c,X,G,s,w,-1,(EA+(.1*sin(t*1.7) if wind else -.1),EB,EL),**b);snowcap(c,X-6,G-212*s,1.12,-.08+(.12*sin(t*1.7) if wind else 0))
+        shadow(c,X-20,G+2,120*s,14,'#4A4460',.5);hero(c,X,G,s,w,-1,(EA+(.1*sin(t*1.46) if wind else -.1),EB,EL),**b);snowcap(c,X-6,G-212*s,1.12,-.08+(.12*sin(t*1.47) if wind else 0))
         q=dict(eye=(1.1,1.1),look=(-.6,-.8),tuft=(.1,.4,1.1),hN=(-28,-22),hF=(30,-22));up=0.
         if 0<=t<6: z=t/6.;q.update(sy=1+.2*z,puff=1.2*z,eye=(.5,.5),slant=(.5,-.5),hN=(-48,-40),hF=(50,-40),lean=.1)
         if ro: up=16*abs(sin((t-6)*.45));q.update(sy=1.08+.04*j,sx=1.08,eye=(1.42,1.42),slant=(.7,-.7),look=(-.2,-.6),tuft=(-.05+.1*j,0.,1.5),hN=(-52,-70+3*j),hF=(56,-72-3*j),lean=-.16)
-        if wind: q.update(tuft=(.9+.15*sin(t*1.9),.5,1.25),lean=.16*u,look=(-.4,-.95),eye=(1.3,1.3))
+        if wind: q.update(tuft=(.9+.15*sin(t*1.48),.5,1.25),lean=.16*u,look=(-.4,-.95),eye=(1.3,1.3))
         if on: q.update(eye=(1.3,1.3),look=(.95,-.1),tuft=(0.,0.,1.3),lean=0.)
         shadow(c,mx+6,G+8,50,8,'#4A4460',.5);mote(c,mx,G+8,1.2,w,-1,up=up,seed=2,**q)
         if ro: [dash(c,mx+cos(a)*78,G-44+sin(a)*78,mx+cos(a)*106,G-44+sin(a)*106,5,'#F6F2FA') for a in(-2.75,-2.35,-1.95)]
@@ -180,8 +180,8 @@ def l8(t):
     cam=KF(t,[(0,(1700,668,.99)),(40,(1710,668,1.0)),(66,(1812,706,1.14),'io'),(110,(1808,708,1.16))]);fr,c=nbegin(cam,1.);w=4.8;S=1.12;X1=2170.;T0,T1,T2=2,22,36;SC=(50,98)
     pk=KF(t,[(41,0.),(44,1.,'out'),(49,1.),(51,0.)]) if t<60 else KF(t,[(101,0.),(103,1.,'out'),(107,1.),(109,0.)]);lg=0. if t<64 else KF(t,[(64,0.),(67,1.),(103,1.),(105,0.)])
     with nlayer(c):
-        things(c);parked(c,t);sh_=1.6*math.exp(-max(0,t-34)*.4)*sin(t*2.) if t>=34 else 0
-        shadow(c,LX,G+2,150,12,'#4A4460',.5);lump(c,LX,G,1.12,w,1+.02*sin(t*1.9)*(lg>0),pk,(.85,-.55) if t<60 else (.2,-.9),lg,t=t if t<101 else 101);mheap(c,MXL,G+8,w)
+        things(c);parked(c,t);sh_=1.6*math.exp(-max(0,t-34)*.4)*sin(t*1.44) if t>=34 else 0
+        shadow(c,LX,G+2,150,12,'#4A4460',.5);lump(c,LX,G,1.12,w,1+.02*sin(t*1.45)*(lg>0),pk,(.85,-.55) if t<60 else (.2,-.9),lg,t=t if t<101 else 101);mheap(c,MXL,G+8,w)
     f=door(nend(fr,cam,t,1.,50,near=False),cam)
     if t<T1: st=.0+1.0+.70*(t-T0)/(T1-T0);x=X1+HU.HALT*S+HU.STRIDE*S*(1.70-st);k=dict(step=st)
     elif t<T2: h=(t-T1)/(T2-T1);x=X1+HU.HALT*S*(1-h);k=dict(halt=max(1e-3,h))
@@ -193,7 +193,7 @@ def l8(t):
 def door_poly(o=1.): return [(3600,-870.+700*(1-o)),(3600,1400),(200,1400),(-60+900*(1-o),1010),(420+700*(1-o),560+240*(1-o))]
 # ------------------------------------------------------------------ 9: he lifts an ear
 def l9(t):
-    cam=KF(t,[(0,(1600,836,1.80)),(40,(1600,836,1.92),'io'),(92,(1606,826,1.92),'io')]);fr,c=nbegin(cam,1.);w=LW*.98;up=KF(t,[(14,0.),(25,1.,'io'),(79,1.),(92,.0,'io')]);tb=.03*sin(t*2.7) if t>=30 else 0.
+    cam=KF(t,[(0,(1600,836,1.80)),(40,(1600,836,1.92),'io'),(92,(1606,826,1.92),'io')]);fr,c=nbegin(cam,1.);w=LW*.98;up=KF(t,[(14,0.),(25,1.,'io'),(79,1.),(92,.0,'io')]);tb=.03*sin(t*1.46) if t>=30 else 0.
     pk=KF(t,[(25,0.),(27,1.,'out'),(32,1.),(34,0.),(49,0.),(52,.8,'out'),(77,.8),(79,0.)]);lk=KF(t,[(25,(.75,-.45)),(49,(.55,.15)),(53,(.55,.15)),(65,(.35,-.75),'io')])
     a_=EA+.52-.98*up+tb;b_=.10-.25*up;taken=t>=42
     with nlayer(c):
@@ -212,8 +212,9 @@ def l9(t):
     if 47<=t<73: flakes(c,[(47,RX-20,G-40,.2,9),(51,RX+34,G-80,-.2,8),(56,RX+6,G-150,.2,8)],t,'#F6E2D2',26)
     fr.end();f=fr.arr();fr=Frame('#000000');fr.world(cam);snownear(fr.c,cam,1.);fr.end();g=fr.arr();m=(g.max(2)>12).astype(np.uint8)*255;g=lit_(g,[scr(cam,door_poly())]);m3=cv2.merge([m]*3);return cv2.add(cv2.bitwise_and(g,m3),cv2.bitwise_and(f,255-m3))
 # ------------------------------------------------------------------ 10: thirty years
-def l10(t):
-    cam=KF(t,[(0,(1660,330,1.25)),(110,(1640,336,1.32))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);lintfall(c,cam,t,26,sp=.6);nair(c,cam,t);fr.end();nvig(c,.5);f=lit_(fr.arr(),[[(2000,-60),(2000,1140),(-60,1140),(-60,960),(900,-60)]])
+def l10(t): return l10_(float(np.interp(t,(0,22,28,36,62),(8,38,46,58,106))))
+def l10_(t):
+    cam=KF(t,[(0,(1660,330,1.25)),(110,(1640,336,1.32))]);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);lintfall(c,cam,t,26,sp=.6);nair(c,cam,t);fr.end();nvig(c,.5);f=lit_(fr.arr(),[[(2000,-60),(2000,1140),(-60,1140),(-60,960),(900,-60)]])
     u=KF(t,[(0,0.),(8,.04),(34,.36,'io'),(44,.4199,'out'),(48,.4199),(49,.421),(57,.545,'io'),(80,.55),(102,1.,'io'),(200,1.)]);z=1.92+.0012*t
     fr=over(f,(960,540,1.),lambda c:HU.ringon(c,950,566+4*sin(t*.07),z,u),'#FDF3E6');c=fr.c;lintfall(c,(960,540,1.),t+300,10,seed=4,sp=.5,col='#FFF0DC');return fr.arr()
 # ------------------------------------------------------------------ 11: twice
@@ -266,4 +267,4 @@ def l8b(t): from stroke import shake;return shake(t)
 def l14s(t): return l14(t)
 def l15s(t): from stroke import stroke;return stroke(t)
 def l16(t): from stroke import wag;return wag(t)
-SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l8b',56),('l9',92),('l10',114),('l11',84),('l12',34),('l13',58),('l14s',22),('l15s',142),('l16',40)]
+SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',92),('l10',62),('l11',84),('l12',34),('l13',58),('l14s',22),('l15s',142),('l16',40)]
