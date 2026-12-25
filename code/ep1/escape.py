@@ -85,10 +85,10 @@ def e4(t):
     vigh(c,.7);return fr.arr()
 # ------------------------------------------------------------------ 5: closed
 MOU=dict(back='#2A1020',mid='#3A1628',gum='#5E2338')
-def behindteeth(c,t,sh=0.,op=0.,bump=(0.,0.)):
+def behindteeth(c,t,sh=0.,op=0.,bump=(0.,0.),mid=None):
     """inside the mouth: the tongue is the floor, the teeth a fence with moonlight behind"""
     c.clear(C(MOU['back']));c.save();c.translate((hs(t,1)-.5)*2*sh,(hs(t,2)-.5)*2*sh);P=Pen(c,6.)
-    c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,1200),(620,900)])),fillp('#8FA6C8'));c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,240),(620,330)])),fillp('#B4C6DE'))
+    c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,1200),(620,900)])),fillp('#8FA6C8'));c.drawPath(topath(np.array([(620,120),(1990,-140),(1990,240),(620,330)])),fillp('#B4C6DE'));mid and mid()                    # whoever stands outside
     P.shape([(-40,-60,0),(1990,-60,0),(1990,60),(1500,120),(1000,210),(560,250),(200,230),(-40,180,0)],MOU['mid']);[P.stroke(cr([(80+i*330,-40),(130+i*320,60),(150+i*310,150+8*i)],False),5.,False,(.1,.6),col='#1C0A16') for i in range(6)]
     # teeth, small at the back, huge in front; closed they lock into each other
     n=9
