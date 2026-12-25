@@ -17,6 +17,7 @@ def _hook():
     world._hooked=1;Frame.world=world
 def _wrap():
     """every module has its own names for KF and cuts: the first thing they give back that looks like a camera is a camera"""
+    import life;L_=[m for n,m in list(sys.modules.items()) if n not in _done and n not in('life','toon') and getattr(m,'__file__',None) and any(q in (m.__file__ or '') for q in('/show/','/ep1/','/chase2/'))];L_ and life.install(L_)
     for n,m in list(sys.modules.items()):
         if n in _done or not getattr(m,'__file__',None) or not any(q in (m.__file__ or '') for q in('/show/','/ep1/','/chase2/')): continue
         _done.add(n)
@@ -37,8 +38,17 @@ def cam_of(m,name,t,ahead=0):
     except Stop: pass
     finally: _S.update(dry=False,ahead=0);_f._ST.clear();_f._ST.update(s)
     return _S['cam']
+_P=[None]
+def whip(f,A,B):
+    """the camera whips: the picture is a stripe"""
+    import cv2
+    dx,dy=(B[0]-A[0])*B[2],(B[1]-A[1])*B[2];d=math.hypot(dx,dy)
+    if not 60<d<1500: return f
+    n=int(min(150,d*.55))|1;K=np.zeros((n,n),np.float32);h=n//2;ux,uy=dx/d,dy/d;cv2.line(K,(int(h-ux*h),int(h-uy*h)),(int(h+ux*h),int(h+uy*h)),1.,1);K/=K.sum();return cv2.filter2D(np.ascontiguousarray(f),-1,K,borderType=cv2.BORDER_REPLICATE)
 def frame(m,name,t,log=None):
-    f=getattr(m,name);_hook();_wrap();ones=any(a<=t<b for a,b in ONES.get(name,()))
+    f=getattr(m,name);_hook();_wrap()
+    if _P[0]!=(m.__name__,name): _P[0]=(m.__name__,name);import life;life.prepare(m,name,dict(m.SHOTS)[name])
+    ones=any(a<=t<b for a,b in ONES.get(name,()))
     if t%2==0 or ones: _f.CLK[:]=[name,t,0];_S.update(cam=None,ahead=0);log is not None and log.append('1' if ones else 'D');return f(t)
     A,B=cam_of(m,name,t-1),cam_of(m,name,t)
     if A is None and B is None: _f.CLK[:]=[name,t-1,0];log is not None and log.append('h');return None                     # no camera: the same picture once more
