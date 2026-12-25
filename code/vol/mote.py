@@ -36,6 +36,13 @@ def drawm(c,vw,p,w=4.0,shcol='#2B1B3A',sha=.35):
         best=pts if len(pts)>len(best) else best;Y=np.array([(a.x(),a.y()) for a in best]);I.flat(Y,FU);c.save();c.clipPath(p,doAntiAlias=True);I.shade(Y,FUD,(-12*k,-14*k));c.restore();I.go(Y,I.w*1.05)
         F=H@V(0,0,1);fz=vw.n(F)[2]
         if fz<-.25: return
+        if q['btn']<.05:                                         # where it sat: a paler round place, and two ends of thread
+            if fz>.0:
+                ct0=T((0,2,41));U=H@V(0,1,0);S_=np.cross(U,F);Z=lambda u,v,z=0.:vw(ct0+S_*u*27+U*v*27+F*(z-3.*(u*u+v*v)))[:2];o_=[Z(cos(t),sin(t)) for t in np.linspace(0,2*pi,30,endpoint=False)];I.flat(np.array(o_),'#C3B3E6');I.go(cr([tuple(a) for a in o_],True,2),I.w*.55,True,(0,0),FUD);tw_=q.get('thr',0.)
+                for sg in(-1,1):
+                    th_=cr([tuple(Z(sg*.27,.04)),tuple(Z(sg*.42+tw_*.2,.20,8)),tuple(Z(sg*.66+tw_*.5,.10,11)),tuple(Z(sg*.70+tw_*.8,-.16,11)),tuple(Z(sg*.54+tw_*.9,-.26,11)),tuple(Z(sg*.46+tw_,-.12,11))],False,7)
+                    I.go(th_,I.w*2.0,False,(.05,.2));I.go(th_,I.w*.95,False,(.05,.2),'#FFD680');I.flat(np.array([Z(sg*.27+cos(t)*.09,.04+sin(t)*.10) for t in np.linspace(0,2*pi,12,endpoint=False)]),INK)
+            return
         # the button: a disc with a rim, sewn on in front. It has a thickness, so it turns
         ctb=T((q['gl'][0]*6,2+q['gl'][1]*6,40));R_=27*q['btn'];U=H@V(0,1,0);S_=np.cross(U,F);D_=lambda z,rr:[ctb+F*z+S_*rr*cos(t)+U*rr*sin(t) for t in np.linspace(0,2*pi,36,endpoint=False)];f_=np.array([vw(x)[:2] for x in D_(6,R_)]);bk=np.array([vw(x)[:2] for x in D_(-3,R_)]);hl=cv2.convexHull(np.vstack([f_,bk]).astype(np.float32))[:,0];I.flat(hl,BUD);I.go(hl,I.w)
         if fz>.03:
@@ -47,6 +54,11 @@ def drawm(c,vw,p,w=4.0,shcol='#2B1B3A',sha=.35):
                 else:
                     g=1 if q['smile']>=.5 else -.3;I.go(cr([tuple(Z(sg*.27-.15,.0)),tuple(Z(sg*.27,.17*g)),tuple(Z(sg*.27+.15,.0))],False,6),I.w*1.05,False,(.15,.15))
     F=vw.n(H@V(0,0,1))[2];hz=vw(hc)[2];J=[(hz-20,ear1),(hz,ball)]+[(vw(W(q['footL' if s>0 else 'footR'][0]))[2]-24,lambda s=s:foot(s)) for s in(1,-1)]+[(vw(W(q['handL' if s>0 else 'handR'][0]))[2]+2,lambda s=s:arm1(s)) for s in(1,-1)];[f() for z,f in sorted(J,key=lambda j:j[0])]
+def loosebtn(c,vw,ct,F,R_=27.,w=4.0,up=(0,1,0)):
+    """the button by itself: middle in the world, which way it looks"""
+    I=Ink(c,w*max(.7,vw.s**.5),None,3);k=vw.s;ct=np.asarray(ct,float);F=unit(np.asarray(F,float));U=np.asarray(up,float);U=unit(U-F*(U@F));S_=np.cross(U,F);s_=1 if vw.n(F)[2]>=0 else -1;D_=lambda z,rr:np.array([vw(ct+F*z*s_+S_*rr*cos(t)+U*rr*sin(t))[:2] for t in np.linspace(0,2*pi,36,endpoint=False)]);f_=D_(5,R_);hl=cv2.convexHull(np.vstack([f_,D_(-5,R_)]).astype(np.float32))[:,0];I.flat(hl,BUD);I.go(hl,I.w)
+    I.flat(f_,BU);c.save();c.clipPath(topath(f_),doAntiAlias=True);I.shade(f_,BUD,(-5*k,-6*k),.7);c.restore();inn=D_(5.5,R_*.76);I.flat(inn,BUL,.35);I.go(cr([tuple(a) for a in inn],True,2),I.w*.45,True,(0,0),BUD);I.go(cr([tuple(a) for a in f_],True,2),I.w*.8)
+    for sg in(-1,1): I.flat(np.array([vw(ct+F*6*s_+S_*R_*(sg*.27+cos(t)*.115)+U*R_*(.02+sin(t)*.21))[:2] for t in np.linspace(0,2*pi,18,endpoint=False)]),INK)
 if __name__=='__main__':
     E1=lambda sp=0.,bk=.1,bb=.2,bo=.15,l=1.:dict(sp=sp,bk=bk,bb=bb,bo=bo,l=l)
     P=[('front',{}),('3/4',dict(yaw=.7)),('side',dict(yaw=1.5)),('back',dict(yaw=2.8)),

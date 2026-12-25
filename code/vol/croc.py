@@ -1,7 +1,7 @@
 """croc.py: the crocodile, constructed. A hood with two jaws, two lamps that are never the same size, a hose for a neck, a motor on wheels, a bag that shows what he feels. drawc(c,view,pose)"""
 from fluff import *
 EN_,END_,ENL_='#4FA79A','#2F7C76','#8AD0BF';HO,HOD,HOL='#4A4560','#322E45','#746D8C';RE,RED,REL='#C4473F','#8E2B35','#E27862';GU_,GUD_,GUL_='#9A93AC','#6B6482','#C6C0D2';LAM,LAMD='#FFD23F','#E9A21E';TE='#FFF6DF';MA,MAD='#4A1230','#2C0A20'
-C0=dict(pos=(0,0,0),yaw=0.,head=(0,150,120),hy=0.,hp=0.,hr=0.,jaw=0.,sq=1.,look=(0,0),pup=1.,lu=(.18,.18),la=(0,0),ll=(0.,0.),on=1.,ls=(1.,1.),stalk=(0.,0.),bag=1.,bsw=(0.,0.),grin=0.,puff=0.,neck=0.,shadow=1.,lk2=None)
+C0=dict(pos=(0,0,0),yaw=0.,head=(0,150,120),hy=0.,hp=0.,hr=0.,jaw=0.,sq=1.,look=(0,0),pup=1.,lu=(.18,.18),la=(0,0),ll=(0.,0.),on=1.,ls=(1.,1.),stalk=(0.,0.),bag=1.,bsw=(0.,0.),grin=0.,puff=0.,neck=0.,shadow=1.,lk2=None,cold=0.,refl=None)
 def sup(a,h,b,e1=.75,e2=.70,up=1,n=26,m=7):
     """half of a rounded box: points on it, and its rim"""
     s=lambda v,e:np.sign(v)*abs(v)**e;P=[]
@@ -77,12 +77,15 @@ def drawc(c,vw,p,w=4.6,shcol='#2B1B3A',sha=.35):
             if vw.n(H@V(sg,0,0))[2]>-.35:
                 rv=T((sg*A*.99,-3,-b_*.42));o=pr(disc(rv+H@V(sg*4,0,0),H@V(sg,0,0),H@V(0,1,0),15)) if abs(vw.n(H@V(sg,0,0))[2])>.25 else np.array(ell(*vw(rv)[:2],7*k,15*k,18));I.flat(o,GU_);I.go(cr([(a_[0],a_[1]) for a_ in o],True,2),I.w*.8);s1=vw(rv+H@V(sg*5,6,-8))[:2];s2=vw(rv+H@V(sg*5,-6,8))[:2];I.go(np.array([s1,s2]),I.w*.7,False,(.1,.1))
         if Uz>-.6: [I.go(cr([tuple(vw(T((x_,D*(.93-.10*j),z0)))[:2]) for x_ in(-26,0,26)],False),I.w*.6,False,(.4,.4)) for j,z0 in enumerate((34,52))] if Fz>-.3 else None
+    LM_=mix(LAM,'#D5E8D2',q['cold']);LMD_=mix(LAMD,'#A9CBBE',q['cold'])
     def lamp(i):
         sg=(-1,1)[i];r=(47,38)[i]*q['ls'][i];F=H@V(0,0,1);U=H@V(0,1,0);ct=T((sg*(46 if i==0 else 44),D+30+q['stalk'][i]*26,-6));st_=[T((sg*40,D*.80,-8)),T((sg*43,D+8,-7)),ct-U*r*.55];tube2(c,I,vw,st_,(26,20,22),GU_,GUD_)
         fr_=disc(ct+F*16,F,U,r);bk=disc(ct-F*24,F,U,r*.66);X=soft(hull(pr(fr_+bk)),k);I.flat(X,GU_);c.save();c.clipPath(topath(X),doAntiAlias=True);I.shade(X,GUD_,(-9*k,-11*k));c.restore();I.go(X)
         if vw.n(F)[2]<-.05: return
-        S_=np.cross(U,F);G_=lambda u,v:vw(ct+F*18+S_*u*r*.82+U*v*r*.82)[:2];O=np.array([G_(cos(t),sin(t)) for t in np.linspace(0,2*pi,40,endpoint=False)]);op=topath(O);on=q['on'];I.flat(O,mix(GUD_,LAM,on) if on<1 else LAM);c.save();c.clipPath(op,doAntiAlias=True)
-        on>.3 and I.flat(np.array([G_(.10+cos(t)*1.0,-.16+sin(t)*1.0) for t in np.linspace(0,2*pi,30)]),LAM) ;on>.3 and I.shade(O,LAMD,(6*k,8*k),.9);on>.3 and I.flat(np.array([G_(-.42+cos(t)*.24,.44+sin(t)*.17) for t in np.linspace(0,2*pi,18)]),'#FFF3B8')
+        S_=np.cross(U,F);G_=lambda u,v:vw(ct+F*18+S_*u*r*.82+U*v*r*.82)[:2];O=np.array([G_(cos(t),sin(t)) for t in np.linspace(0,2*pi,40,endpoint=False)]);op=topath(O);on=q['on'];I.flat(O,mix(GUD_,LM_,on) if on<1 else LM_);c.save();c.clipPath(op,doAntiAlias=True)
+        on>.3 and I.flat(np.array([G_(.10+cos(t)*1.0,-.16+sin(t)*1.0) for t in np.linspace(0,2*pi,30)]),LM_) ;on>.3 and I.shade(O,LMD_,(6*k,8*k),.9);on>.3 and I.flat(np.array([G_(-.42+cos(t)*.24,.44+sin(t)*.17) for t in np.linspace(0,2*pi,18)]),mix('#FFF3B8','#F6FFF4',q['cold']))
+        if q['refl'] is not None:                                # what stands before him, small, in the glass
+            ru_,rv_,rs_=q['refl'][:3];o_=[G_(ru_-sg*.08+cos(t)*rs_*.82,rv_+sin(t)*rs_) for t in np.linspace(0,2*pi,26,endpoint=False)];I.flat(np.array(o_),'#D9932F');I.go(np.array(cr([tuple(a_) for a_ in o_],True,2)),I.w*.6);len(q['refl'])>3 or [I.flat(np.array([G_(ru_-sg*.08+x_*rs_+cos(t)*rs_*.13,rv_+sin(t)*rs_*.2) for t in np.linspace(0,2*pi,12,endpoint=False)]),INK) for x_ in(-.26,.26)]
         lx,ly=q['lk2'] if (i==0 and q['lk2'] is not None) else q['look'];pu=q['pup']
         if pu>0: pc=lambda t,m=1.:G_(np.clip(lx,-1,1)*.52-sg*.08+cos(t)*.25*pu*m,np.clip(ly,-1,1)*.48+sin(t)*.32*pu*m);I.flat(np.array([pc(t) for t in np.linspace(0,2*pi,24,endpoint=False)]),'#1D1426');I.flat(np.array([G_(np.clip(lx,-1,1)*.52-sg*.08-.08*pu+cos(t)*.07*pu,np.clip(ly,-1,1)*.48+.13*pu+sin(t)*.08*pu) for t in np.linspace(0,2*pi,10,endpoint=False)]),'#FFFFFF')
         lu,la,ll=q['lu'][i],q['la'][i],q['ll'][i]
