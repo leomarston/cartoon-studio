@@ -137,7 +137,7 @@ def m4(t):
         k,hx,hy=held;(thing(c,'thimble',hx,hy-10,.05,1.10,w) if k=='thimble' else cork_(c,hx,hy-14,-.1,1.1,w))
     him(c,X,FY,s_,w,fl_,t,**b)
     if held and t<92 or held and t>=92:
-        k,hx,hy=held;c.save();c.clipRect(skia.Rect(hx-60,hy-90,hx+60,hy-8));(thing(c,'thimble',hx,hy-10,.05,1.10,w) if k=='thimble' else cork_(c,hx,hy-14,-.1,1.1,w));c.restore()
+        k,hx,hy=held;(thing(c,'thimble',hx,hy-10,.05,1.10,w) if k=='thimble' else cork_(c,hx,hy-14,-.1,1.1,w));fingers(c,hx+6,hy+4,w,1.02,.05)
     return denend(fr,cam,t,18)
 # ---------------------------------------------------------------- the room by day
 def gapdoor(b,z,open_=.20):
@@ -181,7 +181,7 @@ def m5(t):
 # ---------------------------------------------------------------- 6: behind a slipper, exactly in step
 GY,SY,SS=962.,1012.,1.12
 def slip_(c,x,**k): c.save();c.translate(x,0);c.scale(-1,1);c.translate(-x,0);HU.slippers(c,x,SY,SS,w=5.,sh='#3A2018',**k);c.restore()
-from special import special,D as DR_,mix as dmix
+from special import special,D as DR_,mix as dmix,fingers
 def carry(c,X,y,s,w,flip,A,B,k,t,dx=0.,dy=0.,rot=0.,sq=0.,cr_=0.,**k_):
     """he and the cookie, two of a size. A, B = two of the three drawings, k = between them; the cookie lies on both palms"""
     a=dmix(DR_[A],DR_[B],k);a['rot']=rot;a['sy']=1-sq;a['sx']=1+.7*sq;a['spot']=(*a['spot'][:3],19.);a.update(k_);h1,h2=a['aN'][-1],a['aF'][-1];mx,my=(h1[0]+h2[0])/2+dx,(h1[1]+h2[1])/2-26+dy;tl_=atan2(h2[1]-h1[1],h2[0]-h1[0])*.8+cr_
