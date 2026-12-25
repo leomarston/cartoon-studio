@@ -33,7 +33,7 @@ class Pen:
     def pts(s,P,closed=True,n=7): X=cr(P,closed,n);return s.warp(X) if s.warp else X
     def stroke(s,X,w=None,closed=True,taper=(0.,0.),col=INK,a=1.,swell=1.):
         """a brush line along the points X; taper = share of the length that thins out at start and end"""
-        w=(w or s.w);s.k+=1;L0=float(np.hypot(*np.diff(np.asarray(X),axis=0).T).sum());Y,L=even(X,min(5.5,max(.8,L0/44.)),closed);n=len(Y)
+        w=(w or s.w);s.k+=1;L0=float(np.hypot(*np.diff(np.asarray(X),axis=0).T).sum());Y,L=even(X,min(4.,max(.5,L0/120.)),closed);n=len(Y)
         if n<4: return s
         d=(np.roll(Y,-1,0)-np.roll(Y,1,0)) if closed else np.gradient(Y,axis=0);l=np.hypot(d[:,0],d[:,1])+1e-9;nx,ny=d[:,1]/l,-d[:,0]/l
         if closed and np.sum(Y[:,0]*np.roll(Y[:,1],-1)-np.roll(Y[:,0],-1)*Y[:,1])<0: nx,ny=-nx,-ny     # outwards
