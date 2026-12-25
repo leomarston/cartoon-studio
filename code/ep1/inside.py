@@ -212,7 +212,7 @@ def i9(t):
     if gone: q.update(button=False,sy=KF(t,[(61,.94),(64,1.10,'out'),(72,1.)]),tuft=KF(t,[(61,(.2,.7,1.12)),(65,(-.5,-.6,1.15)),(78,(.3,.9,.95)),(104,(.9,1.4,.85),'io')]))
     if 54<=t<61: q['button']=False
     small(c,x,t,w=w,y=g-5,**q);P=Pen(c,w*.62)
-    off=0. if t<54 else 26*pull if t<61 else KF(t,[(61,26.),(63,44.,'out'),(70,50.),(88,96.,'io'),(300,96.)]);oy=0. if t<61 else KF(t,[(61,0.),(70,-3.),(88,-26.,'io'),(300,-26.)]);sx_=x-5-10*max(0,pull)
+    off=0. if t<54 else 26*pull if t<61 else KF(t,[(61,26.),(63,44.,'out'),(70,50.),(88,76.,'io'),(300,76.)]);oy=0. if t<61 else KF(t,[(61,0.),(70,-3.),(88,6.,'io'),(300,6.)]);sx_=x-5-10*max(0,pull)
     if t>=54:                                                    # the place where the face was; and lint that doesn't want to let go
         P.fill([(sx_+17*cos(a),by+15*sin(a)) for a in np.linspace(0,2*pi,18,endpoint=False)],FUD);[P.line([(sx_+a_,by+b_),(sx_+a_*.5,by+b_*.4),(sx_+a_*.1-2,by+b_*.1+2)],1.3,(.1,.4)) for a_,b_ in((-15,-7),(14,-8),(12,10),(-11,11),(1,-15))]
         if off<44:
