@@ -368,4 +368,107 @@ def d7_float(t):
     # he looks after it. The ear that's left goes up with it
     CH.fback(c,cam[0]-170,cam[1]+478-10*(t>=12),1.75,w*1.1,0,cook=False,broken=True,still=-.30+snap(t,[(0,.55),(6,.42),(12,.24),(18,.10),(25,-.06)],.2),arms=lambda sg:((sg*92,-34),sg*.3,'rest'))
     fr.end();vignette(c,WARM,.6);return fr.arr()
-SHOTS=[('m4_stretch',50),('a1_floor',20),('a3_hole',40),('l9_top',28),('d3_above',26),('d7_float',28),('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]
+HILLC,HILLD,HILLL='#C39797','#8E6A84','#DDB2A2'
+def crest_(c,y,seed=1,w=8.):
+    """the top of the hill, as near as somebody who is buried in it"""
+    L=[(x,y+26*sin(x*.0042+seed)+12*sin(x*.011+2*seed)) for x in np.linspace(-80,2000,30)];c.drawPath(topath(np.vstack([cr(L,False,3),[(2000,1200),(-80,1200)]])),fillp(HILLC));B=cr([(a,b+34) for a,b in L],False,3);c.drawPath(topath(np.vstack([B,[(2000,1200),(-80,1200)]])),fillp('#AE8290'));Pen(c,w).stroke(cr(L,False,3),w,False,(.02,.02))
+    for i in range(16): x,yy=1920*hs(i,seed+3),y+90+(1000-y)*hs(i,seed+4);Pen(c,5.).stroke(cr([(x-26,yy+8),(x,yy-8),(x+28,yy+6)],False,4),5.,False,(.3,.3),col='#6E4C62',a=.7)
+    return lambda x:y+26*sin(x*.0042+seed)+12*sin(x*.011+2*seed)
+def rim_(c,x,y,r,glow=0.):
+    """a button from behind, stuck in the dust. As large as a door"""
+    P=Pen(c,9.,None,2);c.save();c.translate(x,y);c.rotate(-9);c.scale(.94,1.);P.shape(ell(16,6,r,r,40),'#8E6528');P.shape(ell(0,0,r,r,40),'#D0A24A');P.stroke(cr(ell(0,0,r*.80,r*.80,36),True),7.,True,col='#8E6528');P.stroke(cr(ell(0,0,r*.76,r*.76,36),True),4.,True,col='#F0CB6A');[c.drawPath(topath(np.array([(q*r*.2+cos(a)*r*.10,-r*.12+sin(a)*r*.12) for a in np.linspace(0,2*pi,14)])),fillp('#4A2F1A')) for q in(-1,1)];P.line([(-r*.80,-r*.46),(-r*.52,-r*.76),(-r*.20,-r*.90)],11.,(.4,.4),'#FBE9A8');c.restore()
+def glow_(c,x,y,r,a=.34): c.drawCircle(x,y,r,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(skia.Point(x,y),r,[C('#F6D27A',a),C('#F6D27A',a*.5),C('#F6D27A',0.)],[0,.45,1.])))
+def pile_(c,x,y,w=8.):
+    """the dust it's stuck in, in front of it"""
+    L=[(x-420,y+230),(x-330,y+96),(x-230,y+30),(x-120,y+52),(x-20,y-6),(x+110,y+34),(x+230,y-20),(x+330,y+70),(x+440,y+230)];c.drawPath(topath(np.vstack([cr(L,False,5),[(x+440,1200),(x-420,1200)]])),fillp('#B98C95'));Pen(c,w).stroke(cr(L,False,5),w,False,(.1,.1));[Pen(c,5.).stroke(cr([(x+a-24,y+b+8),(x+a,y+b-6),(x+a+26,y+b+6)],False,4),5.,False,(.3,.3),col='#6E4C62') for a,b in((-180,120),(40,90),(200,130),(-40,170))]
+def rimback_(cam=(820,-560,1.45)):
+    """the belly, seen from the hill: only wall, light and the glove"""
+    import inside as IN
+    return IN.begin(cam,0,king_=False)
+def i5_crest(t):
+    """t: 0..24. From behind the thing that glitters. Something comes flying, there's a smack on the other side of the hill, and then ten fingers"""
+    import inside as IN
+    fr,c=rimback_();fr.end();HIT=6;glow_(c,1330,760,760,.40 if t>=HIT+11 else .24)
+    if t<HIT:                                                    # three drawings, each twice as large as the one before
+        x,y,s_=((300,250,.55),(430,330,1.05),(640,560,2.2))[t//2];c.save();c.translate(x,y);c.rotate((-24,-12,4)[t//2]);c.scale(s_,s_);fluff(c,0,100,1.,5./s_,1,seed=t//2,btn=0,hide='c',turn=.2,mouth='scream',m=1.,look=(.3,.3),eye=(1.25,1.25),pup=.5,sy=1.05,sx=.80,hN=(-120,-180,'open',-.3),hF=(130,-190,'open',.3),eN=-.6,eF=.6,earN=(-1.3,-.4,1.15),earF=(-.9,-.4,1.15),fN=(-60,20,-.6),fF=(50,24,-.4));c.restore();[dash(c,x-160*s_-60*i,y-90+70*i,x-330*s_-60*i,y-150+70*i,8,'#F6E3B0',.8) for i in range(3)]
+    u=t-HIT;e=0.
+    if u>=0:                                                     # ears: up from the smack, down, gone; and at last the rest of him
+        eh=snap(t,[(HIT,1.),(HIT+3,.55),(HIT+6,.0),(HIT+11,.62),(HIT+14,1.)],.08);e=snap(t,[(HIT,0.),(HIT+11,.70),(HIT+14,1.)],.10)
+        c.save();c.translate(690,672+330*(1-e));k=2.5;c.scale(k,k)
+        if e>.02: fluff(c,0,100,1.,6./k,1,seed=1,btn=0,hide='c',turn=.12,mouth='smile' if t>=HIT+14 else 'grit',m=.8,look=(.75,.10) if t>=HIT+13 else (0.,-.2),eye=(1.22,1.22) if t>=HIT+14 else (.62,.62),pup=.9,sy=1.,sx=.80,earN=(-.30-.9*(1-e),.2,1.05),earF=(.24+.9*(1-e),.2,1.05),hN=(-96,-60,'rest',.1),hF=(96,-60,'rest',-.1))
+        else:
+            for sg in(-1,1): h=150*eh;P=Pen(c,6./k);P.shape([(sg*22,60),(sg*(34+10*(1-eh)),-h*.6),(sg*(58+50*(1-eh)),-h-14,0),(sg*(76+20*(1-eh)),-h*.4),(sg*66,60)],FU);P.fill([(sg*36,40),(sg*44,-h*.5),(sg*(58+40*(1-eh)),-h),(sg*(68+14*(1-eh)),-h*.3),(sg*58,40)],PK)
+        c.restore()
+    if u in(0,1,2): [dash(c,690+cos(a)*300,690+sin(a)*230,690+cos(a)*(430+40*u),690+sin(a)*(330+34*u),12,'#FFF1D0') for a in(-2.7,-2.2,-1.6,-1.0,-.5)]
+    if 0<=u<11: [puff(c,690+sg*(230+30*u+60*i),690-14*u*(i%2)-10*i,96-14*i,u/11.,i+3*(sg>0),5.4,col='#C9A7A6',sh='#94707F') for sg in(-1,1) for i in range(2)]
+    y_=crest_(c,745);rim_(c,1360,900,300);pile_(c,1370,985)
+    if u>=0:                                                     # and they hold on
+        P=Pen(c,7.)
+        for sg in(-1,1):
+            dg=8*((t//2)%2) if HIT+4<=t<HIT+11 else 0;hx=690+sg*270;hy=y_(hx)-6+dg
+            for i in range(4): x=hx+(i-1.5)*44;P.shape([(x-22,hy-30),(x-14,hy-52),(x+10,hy-54),(x+22,hy-32),(x+22,hy+52+8*(i%2)),(x,hy+72+8*(i%2)),(x-20,hy+54)],FU)
+            P.shape([(hx-96,hy-14),(hx-60,hy-44),(hx+60,hy-46),(hx+96,hy-14)],FU,line=False)
+            [P.line([(hx+(i-1.5)*44,hy+84+8*(i%2)),(hx+(i-1.5)*44+4,hy+104+10*(i%2)+3*dg)],5.,(.1,.6),'#6E4C62') for i in range(4)]
+    if t<HIT and t%4<2 or t>=HIT+14: k=1.+.3*(t%2);[dash(c,1180+cos(a)*20,640+sin(a)*20,1180+cos(a)*90*k,640+sin(a)*90*k,12,'#FFF8E4') for a in(0.,pi/2,pi,-pi/2)]
+    vignette(c,WARM,.62);return fr.arr()
+def i6_rim(t):
+    """t: 0..20. The same place. He has his hand on it already. One look over there, one look at us: does this belong to anybody?"""
+    fr,c=rimback_();fr.end();k=2.75
+    lk=(-1.,.05) if t<7 else (0.,.05) if t<14 else (.62,.55);tr=-.55 if t<7 else .0 if t<14 else .35;pt=max([0]+[(1.,.5)[t-a] for a in(14,17) if 0<=t-a<2])
+    glow_(c,1330,760,820,.42);c.save();c.translate(700,664);c.scale(k,k)
+    fluff(c,0,80,1.,6.2/k,1,seed=1,btn=0,hide='c',turn=tr,mouth='flat' if t<14 else 'smile',m=.7,look=lk,eye=(.05,.05) if t in(6,13,14) else (1.08,1.08),pup=.9,sy=1.03 if t<14 else .97,sx=.80,lean=(-.04,.0,.10)[(t>=7)+(t>=14)],earN=snap(t,[(0,(-.95,.2,1.05)),(7,(-.22,.1,1.12)),(14,(-.62,.6,1.))],.2),earF=snap(t,[(0,(-.35,.2,1.05)),(7,(.20,.1,1.12)),(14,(.30,.5,1.))],.2),hN=(-96,-40,'rest',.1),hF=(96,-60,'rest',-.1));c.restore()
+    crest_(c,745);rim_(c,1360,900,300);pile_(c,1370,985)
+    # the hand. For somebody who is as large as a button it's quite a hand
+    hx,hy=1250.,640.+20*pt;P=Pen(c,8.);P.tube([(890,700),(1010,520-10*pt),(hx-96,hy-64)],(92,102,112),FU,ends=(False,False))
+    P.shape([(hx-150,hy-70),(hx-110,hy-128),(hx+20,hy-140),(hx+110,hy-96),(hx+120,hy-20),(hx-120,hy-4)],FU)
+    for i in range(4): x=hx-84+i*66;ln=(120,150,142,104)[i];P.shape([(x-34,hy-60),(x-36,hy+ln*.6),(x-14,hy+ln),(x+18,hy+ln-4),(x+34,hy+ln*.6),(x+34,hy-60)],FU);P.fill([(x-29,hy-70),(x-29,hy-40),(x+29,hy-40),(x+29,hy-70)],FU)
+    P.line([(hx-120,hy-84),(hx-60,hy-108),(hx+20,hy-112)],6.,(.4,.4),'#7A689F')
+    vignette(c,WARM,.62);return fr.arr()
+def e1_up(t):
+    """t: 0..22. Far above, where the way out is. He has landed, and that was a seesaw: here comes the other one. It stops in front of us, as things do that have been thrown. It has time for one look round. Then it has no more time"""
+    from above import GR,GRL,fuzz,pool
+    from angles import fluff_top
+    fr=Frame('#000000');c=fr.c;c.drawRect(skia.Rect(0,0,1920,1080),fillp(GR));c.save();c.translate(960,560);c.rotate(-6);c.scale(.60,.60);SD='#3E1F33'
+    for i in range(14): X=[(-1900+j*420,-1200+i*190+52*sin(i*1.7+j*1.3)) for j in range(10)];S=cr(X,False,8);c.drawPath(topath(np.vstack([S,(S+np.array([10,48]))[::-1]])),fillp(GRL,.5))
+    pool(c,1.);P=Pen(c,8.)
+    G_=[(-820,420,0),(-790,120),(-812,-60),(-770,-96),(-724,-60),(-700,60),(-690,-170),(-650,-220),(-602,-176),(-596,50),(-560,-190),(-516,-226),(-474,-180),(-486,70),(-430,-90),(-392,-116),(-356,-72),(-380,150),(-330,170),(-250,60),(-206,54),(-196,100),(-270,250),(-370,400),(-400,470,0)];c.drawPath(shift(topath(cr(G_,True,8)),44,58),fillp(SD,.55));P.shape(G_,'#C9963C')
+    for x,y,r in((620,-330,120),): P.shape(ell(x+30,y+44,r,r),SD,line=False);P.shape(ell(x,y,r,r),'#C98F58');P.shape(ell(x,y,r*.74,r*.74),'#7F9C93');P.shape(ell(x,y,r*.2,r*.2),'#3A2832')
+    for x,y in((-60,-420),(260,420),(860,120)): P.shape(ell(x,y,46,46),'#D0A24A');P.stroke(cr(ell(x,y,32,32),True),4.,True,col='#8E6528')
+    P.shape([(560,250,0),(700,220,0),(730,360,0),(590,390,0)],'#E9DFC8')
+    # he. Laughs; looks there; it isn't there; looks here; and then up
+    sq=(1.36,1.22,.94,1.)[min(3,t//2)];lk=0 if t<5 else 1 if t<9 else 2 if t<13 else 3;rot=(0.,-.9,.9,0.)[lk]
+    c.drawPath(topath(np.array(ell(40,60,150*sq,120*sq),float)),fillp(SD,.5));t<9 and [puff(c,cos(a)*(170+16*t),sin(a)*(140+14*t),60,t/9.,i,6.,col='#A08A9B',sh='#7A6177') for i,a in enumerate(np.linspace(.4,5.9,6))]
+    fluff_top(c,0,0,8.,104*sq,96*sq,(.9,.3,.3,-.1)[lk],rot,arms=True,s=1.35)
+    if lk==3: Q=Pen(c,7.);[Q.shape(ell(sg*40,-8,36,40),'#FBF6EA') for sg in(-1,1)];[Q.fill(ell(sg*40+4,-6,13,15),INK) for sg in(-1,1)]
+    c.restore()
+    # the edge of the way out, sewn round
+    R=lambda k,o=0.:[(960+(1010*k+16*sin(5*a+o))*cos(a),540+(600*k+12*sin(4*a+o))*sin(a)) for a in np.linspace(0,2*pi,60,endpoint=False)];pth=skia.Path();pth.addRect(skia.Rect(-60,-60,1980,1140));c.drawPath(skia.Op(pth,topath(cr(R(.985),True,3)),skia.kDifference_PathOp),fillp('#5E2027'));Pen(c,9.).stroke(cr(R(.985),True,3),9.,True)
+    for i in range(34): a=2*pi*i/34;Pen(c,7.).line([(960+960*cos(a),540+566*sin(a)),(960+1050*cos(a+.02),540+640*sin(a+.02))],7.,(.1,.1),'#2A0F14')
+    # and the one who was on the other end
+    s_=snap(t,[(0,1.3),(2,3.0),(4,5.2),(6,6.6),(16,5.0),(18,2.8),(20,1.3)],.06);x=snap(t,[(0,1080.),(2,1180.),(4,1290.),(6,1330.),(16,1240.),(18,1100.),(20,985.)],.05);y=snap(t,[(0,560.),(2,560.),(4,570.),(6,600.),(16,590.),(18,560.),(20,540.)],.05);fl=6<=t<16;bob=(0,-8,-12,-8)[(t//3)%4] if fl else 0
+    lk2=(0.,1.) if t<6 else (-.95,-.1) if t<9 else (.95,-.1) if t<12 else (0.,-.95) if t<14 else (0.,.95);c.drawPath(topath(np.array(ell(960+(x-960)*.4+40,580,30*s_,22*s_),float)),fillp(SD,.20))
+    c.save();c.translate(x,y+bob);c.rotate((-14,-6,4,8)[min(3,t//2)] if t<8 else 3 if t<16 else -8);mote(c,0,30*s_,s_,8.,1,seed=2,eye=(1.05,1.05) if t<14 else (1.4,1.4),look=lk2,tuft=(.0,.0,1.35) if t<6 else (.3,.6,1.1) if fl and t<14 else (-.1,-.2,1.4),hN=(-40,-14) if t<6 else (-58,-40) if t<14 else (-54,-74),hF=(44,-14) if t<6 else (62,-40) if t<14 else (58,-74),fN=(-15,6),fF=(17,6),sy=1.14 if t<6 else 1. if t<14 else 1.10,sx=.90 if t<6 else 1.02 if t<14 else .92);c.restore()
+    if t<6 or t>=16: [dash(c,x+cos(a)*62*s_,y+sin(a)*58*s_,x+cos(a)*100*s_,y+sin(a)*92*s_,5+s_,'#F6E3B0',.75) for a in np.linspace(.2,2*pi+.2,8)[:-1]]
+    vignette(c,WARM,.60);return fr.arr()
+def l1_teeth(t):
+    """t: 0..24. They have a good time. We see that from somewhere where one can see a row of teeth from behind"""
+    import chase as CH
+    from fluff2 import FUD
+    cam=Cam((900,150,-2250),(1500,250,-900),1150,-3);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);z=(t//4)%2 if t<8 or 13<=t<21 else 0;lostreal(c,cam,[('knight',2180,-1000,1.),('duck',820,-1200,1.),('coin',1700,-1330,1.),('domino',1130,-860,1.)])
+    a=cam.p(1400,0,-1290);blot(c,cam,1400,-1290,210,70,'#4A4460',.5);k=1.28
+    with nlayer(c):
+        CH.fback(c,a[0],a[1]+(0,10)[z],k*(1.,1.03)[z],5.2,0,cook=False,capp=False,broken=True,still=(.10,.30)[z] if t<21 else -.05,arms=lambda sg:((sg*104,-34),0.) if sg<0 else (((sg*112,-40),0.) if not 8<=t<13 else ((sg*150,-26),0.)))
+        # the other one laughs with all it has, and falls over
+        cx,cy=a[0]-250,a[1]+22;P=Pen(c,4.6);ro=0. if t<8 else (-30,-74,-88,-84)[min(3,(t-8)//2)] if t<20 else -40;c.save();c.translate(cx,cy);c.rotate(ro);c.scale(.60,.60*(1.,.90)[z]);P=Pen(c,8.)
+        S=[(-22,-190),(-30,-244),(-20,-292),(34,-330,0),(22,-286),(28,-240),(28,-190)];P.shape(S,FU);P.shape([(-60,34),(-40,8),(-10,10),(-8,36)],LI);P.shape([(60,34),(40,8),(12,10),(10,36)],LI);P.shape([(-112,20),(-120,-50),(-138,-80,0),(-106,-96),(-88,-150),(-36,-190),(20,-200),(76,-172),(108,-124),(140,-120,0),(122,-70),(116,16),(60,30),(0,34),(-60,30)],FU);[P.line(L,7.,(.4,.5)) for L in([(-50,-110),(-34,-100),(-30,-80)],[(30,-60),(46,-54),(52,-36)])];c.restore()
+    if t<8 or 13<=t<20: [dash(c,a[0]+cos(g)*(210+14*z),a[1]-170+sin(g)*(190+12*z),a[0]+cos(g)*(262+18*z),a[1]-170+sin(g)*(236+16*z),6,'#F6F2FA',.8) for g in(-2.3,-1.9,-1.2,-.8)]
+    if t>=8 and t<16: [puff(c,cx+sg*60,cy-6,40,(t-8)/8.,i,4.,col='#F0ECF4',sh='#CFC6DA') for i,sg in enumerate((-1,1))]
+    falling(c,t,24,15,.6)
+    # the teeth. They were here all the time; now the upper ones come a little lower
+    dn=snap(t,[(0,0.),(17,34.),(20,70.)],.12)
+    with nlayer(c):
+        P=Pen(c,7.);P.shape([(-60,-60,0),(1980,-60,0),(1980,110+dn),(1500,56+dn),(960,30+dn),(420,56+dn),(-60,110+dn)],END)
+        for i in range(8): x=20+i*270;h=230+60*(i%2)-70*math.exp(-((x-1050)/420.)**2)+dn;P.shape([(x-88,20+dn*.4,0),(x+88,20+dn*.4,0),(x+56,h*.66+dn*.4),(x+4,h+dn*.4,0),(x-52,h*.62+dn*.4)],CREAM)
+        teethrow(c,1130,.80,8,-60,285)
+    lens(c,fr,NIGHT,.72);return fr.arr()
+SHOTS=[('i5_crest',24),('i6_rim',20),('e1_up',22),('l1_teeth',24),('m4_stretch',50),('a1_floor',20),('a3_hole',40),('l9_top',28),('d3_above',26),('d7_float',28),('c1_door',26),('c5_noodle',32),('e10_clumps',48),('c13_no',18),('d8_cheek',23),('m8_foot',58),('a7_wall',57)]

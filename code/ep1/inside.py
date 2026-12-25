@@ -116,6 +116,7 @@ def star(c,x,y,r,t,col='#F9E7B0'):
     for i in range(8): a=i*pi/4+.12*sin(t*.07);rr=r*k if i%2==0 else r*.16;P.append((x+cos(a)*rr,y+sin(a)*rr*1.15))
     c.drawPath(topath(np.array(P)),fillp(col))
 def i5(t):
+    if 72<=t<96: from looks_b import i5_crest;return i5_crest(t-72)   # from behind the thing that glitters
     if ACT[0]: from acts import i5;return i5(t)                  # three goes, none of them a walk
     cam=KF(t,[(0,(1010,-330,.86)),(96,(1090,-360,.98),'io')]);fr,c=begin(cam,t);slip=KF(t,[(44,0.),(50,60.,'in'),(54,64.),(66,0.,'io')]);x=KF(t,[(0,560.),(44,900.,'lin'),(54,900.),(96,1190.,'lin')])-slip;g=gy(x);sl=atan2(gy(x+30)-gy(x-30),60.)
     b=dict(mouth='flat',look=(.8,-.35),eye=(bl(t,20,70),)*2,earN=(-.75,.2,1.),earF=(-.25,.2,1.),lean=.16);b.update(walk(t,.60,30,46))
@@ -143,6 +144,7 @@ def i6up(t):
     if 104<=t<112: px,py=mx-47*S_-6,my-88*S_;[dash(c,px+cos(v)*16,py+sin(v)*16,px+cos(v)*(30+3*(t-104)),py+sin(v)*(30+3*(t-104)),3.4,'#F6E3A8') for v in np.linspace(-2.8,-.3,5)]
     snow(c,cam,t,14);fr.end();vigh(c,.62);return fr.arr()
 def i6(t):
+    if 20<=t<40: from looks_b import i6_rim;return i6_rim(t-20)       # does this belong to anybody?
     if t<66: from acts import i6a;return i6a(t)                  # he wants it, and first he looks whether anybody is looking
     if t>=80: return i6up(t)
     cam=KF(t,[(0,(1408,-404,3.0)),(60,(1412,-404,3.15)),(76,(1400,-416,2.75),'io'),(120,(1398,-416,2.8))]);fr,c=begin(cam,t,king_=False);g=gy(PX)+5

@@ -10,6 +10,7 @@ def hop(t,T,h,d=12.): u=(t-T)/d;return h*4*u*(1-u) if 0<=u<=1 else 0.
 def vrm(c,x,y=905,s=1.18,t=0,up=0.,sh=True,w=LW,**k): sh and shadow(c,x+30,y+2,250*(1-.25*min(1,up/90.)),20,a=.45);return vac(c,x,y-up,s,w,seed=1,**{**dict(tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)],plug=False,hd='34'),**k})
 # ------------------------------------------------------------------ 1: the floor is ticklish
 def e1(t):
+    if 92<=t<114: from looks_b import e1_up;return e1_up(t-92)          # where the way out is: here comes the other end of the seesaw
     if t<44: from looks_a import e1_back;return e1_back(t)
     if t>=66: from acts import e1_bounce;return e1_bounce(t-66)      # small, higher, and the third time only one comes down
     J=[(14,24.),(47,14.)]+[(74+k*13,34.+3*k) for k in range(6)];amp=sum(a*math.exp(-(t-T)*.16) for T,a in J if t>=T and t-T<26);quake(min(58.,amp),t*.95)
