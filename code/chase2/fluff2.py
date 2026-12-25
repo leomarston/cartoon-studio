@@ -40,7 +40,7 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     # behind
     ts=p['thread']
     def leg(f,hx,m): (h:=at(hx,-22));P.warp=None;P.tube([(h[0],h[1]),((h[0]+f[0])/2+4,(h[1]+f[1]-18)/2),(f[0]-6*m,f[1]-16)],(22,19,18),FU,ends=(False,False));P.warp=W;foot(P,*f,m)
-    if p['legs']: leg(p['fF'],42,1);leg(p['fN'],-26,1)
+    if p['legs']: leg(p['fF'],42,1);'L' in p['over'] or leg(p['fN'],-26,1)
     P.line([(-40,-190),(-66,-226),(-104,-232),(-128,-206),(-112,-186)],P.w*.62,(.0,.35));ear(P,34,-196,*p['earF'],far=True)
     hF,hN=p['hF'],p['hN'];back=p['over']
     if 'F' not in back: arm(P,at(80,-86),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
@@ -57,6 +57,8 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     P.warp=W
     face(P,c,p,B)
     if 'c' not in p['hide']: cap(P,c,p,W,at)
+    if 'L' in back:                                              # the near leg in front of him: he scratches himself with it
+        f=p['fN'];h=at(-52,-26);P.warp=None;P.tube([h,(h[0]*.4+f[0]*.6-34,h[1]*.45+f[1]*.55+6),(f[0]-2,f[1]-10)],(24,22,19),FU,ends=(False,False));foot(P,*f,1);P.warp=W
     if 'F' in back: arm(P,at(92,-58),hF[:2],p['eF'],hF[2],hF[3],1,hF[4] if len(hF)>4 else 1.)
     if 'n' not in back:
         S=at(-46,-88);arm(P,S,hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
