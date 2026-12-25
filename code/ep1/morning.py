@@ -80,6 +80,7 @@ def loc(X,s,wx_,wy,flip=-1,y=FY): return ((wx_-X)/s*flip,(wy-y)/s)
 def m3(t):
     if t<20: from acts import m3_start;return m3_start(t)            # he doesn't walk out of bed, he falls out
     if 20<=t<56: from looks_a import m3_wall;return m3_wall(t-20)
+    if 96<=t<144: from acts2 import m3_button;return m3_button(t-96)   # as near as one can get
     return m3_(float(np.interp(t,(0,56,86,208),(0,56,78,200))))
 def m3_(t):
     cam=cuts(t,[(0,(810,668,1.52),(812,668,1.60)),(78,(866,800,3.0),(866,798,3.2)),(136,(860,730,2.2),(860,728,2.3)),(154,(880,738,1.75),(880,734,1.85))]);w=lwz(cam)*1.04;s_=1.15;X=KF(t,[(0,600.),(20,870.,'io'),(300,870.)]);gone=t>=32
@@ -231,6 +232,7 @@ def m6(t):
 CKX=1640.
 def m7(t):
     if 54<=t<82: from acts import m7_pov;return m7_pov(t-54)     # what he sees
+    if 142<=t<192: from acts2 import m7_top;return m7_top(max(0,t-146))     # from above: a biscuit with ears
     far=28<=t<54
     if far: t+=28
     if t<56:
