@@ -221,8 +221,7 @@ def hangs(t,i,h,T1=30,fall=6):
     return h*u,step(t,[(8,.3),(10,.6),(12,.85),(14,1.04),(16,1.)]) if t<T1 else max(0.,u)
 def e3a(t):
     """hic. Everything is in the air, and there it stays until they look down"""
-    if t<8: return E.e3(t)
-    amp=58*math.exp(-(t-8)*.16)+(44*math.exp(-(t-44)*.24) if t>=44 else 0);E.quake(amp if t<16 or t>=44 else 0.,t*1.57);k=(hs(t,1)-.5)*50*math.exp(-(t-8)*.4)+((hs(t,2)-.5)*36*math.exp(-(t-44)*.4) if t>=44 else 0)
+    amp=(58*math.exp(-(t-8)*.16) if t>=8 else 0)+(44*math.exp(-(t-44)*.24) if t>=44 else 0);E.quake(amp if t<16 or t>=44 else 0.,t*1.57);k=((hs(t,1)-.5)*50*math.exp(-(t-8)*.4) if t>=8 else 0)+((hs(t,2)-.5)*36*math.exp(-(t-44)*.4) if t>=44 else 0)
     cam=(620,-420,.95) if t<12 else (610,-520,1.0) if t<20 else (655,-625,2.0) if t<36 else (610,-520,1.0) if t<40 else (590,-420,1.0);cam=(cam[0],cam[1]+k,cam[2]);fr=Frame('#000000');fr.world(cam);c=fr.c;hall(c,cam,0,2.*sin(t*1.57)*min(1,amp/40.),1.)
     H=lambda i,h,T1,f=6:hangs(t,i,h,T1,f)
     for i,(x,r,a,f) in enumerate(((-420,40,.05,.40),(-352,38,-.12,.42),(-385,36,.02,.40),(520,38,-.18,.42),(900,36,.2,.4))): h,u=H(i,430+90*hs(i,1),40+2*i);coin(c,x+60*u*(hs(i,3)-.5),gy(x)+10-(14 if i==2 else 0)-h,r,a+u*2.2*(hs(i,4)-.5),f+(1-f)*u)
@@ -231,7 +230,9 @@ def e3a(t):
     X0,M0,SX=580.,752.,650.;up=0.;w=LWZ(cam);sg=gy(SX)-30
     b=dict(mouth='o',m=.8,eye=(1.2,1.2),look=(.1,.1),hN=(-124,-150,'open',-.2),hF=(150,-154,'open',.2),eN=-.6,eF=.6,earN=(-.5,.4,1.05),earF=(.4,.4,1.05),fN=(-46,18,-.4),fF=(62,14,.4));d=dict(eye=(1.2,1.2),look=(0.,0.),hN=(-42,-54),hF=(46,-56),tuft=(.1,.3,1.15),fN=(-24,4),fF=(28,4))
     ra=rb=0.;sy_=None;sit=False
-    if t<16:
+    if t<8:                                                      # they have come down in a sock, and find that quite good
+        sit=True;S=step(t,[(0,(1.,1.)),(6,(.80,1.12))]);sy_=sg+(14 if t>=6 else 0);b.update(sy=S[0],sx=S[1],hN=(-94,-70,'open',.2),hF=(122,-70,'open',-.2),eN=.6,eF=-.6,fN=(-40,0,0.),fF=(56,0,0.),mouth='smile',eye=(1.05,1.05) if t<6 else (1.25,1.25),look=(.8,.4) if t<4 else (0.,.9),earN=(-.36,.3,1.05) if t<6 else (.1,.5,1.),earF=(.24,.2,1.05) if t<6 else (.6,.5,1.));d.update(sy=S[0],sx=S[1],eye=(1.1,1.1),look=(-.8,-.7) if t<4 else (0.,.8),tuft=(.25,.7,1.),hN=(-36,-40),hF=(40,-42),fN=(-15,0),fF=(15,0));fy=sy_-22;my=sy_-16;boat(c,SX,sy_,.62,0.,5.)
+    elif t<16:
         u=(t-8)//2;h=(150.,340.,470.,540.)[u];fy=gy(X0)-h;my=gy(M0)-h*1.06+30;ra=(-6,-14,-20,-24)[u];rb=(20,48,70,80)[u];b.update(sy=(1.3,1.2,1.08,1.)[u],sx=(.78,.86,.95,1.)[u],earN=((-.1,.9,1.) if u<2 else (-.4,.2,1.1)),earF=((.7,.9,1.) if u<2 else (.4,.2,1.1)),mouth='o');boat(c,SX+60*(1-u/3.),sg-(60.,150.,215.,250.)[u],.62,(.0,.2,.3,.34)[u],5.);u<2 and speed(c,X0,gy(X0)-20,X0,fy+20,5,9)
     elif t<36:
         fy=gy(X0)-530;my=gy(M0)-530;ra=-22;rb=76;boat(c,SX,sg-244,.62,.33,5.);lk=step(t,[(16,(.1,.1)),(18,(.15,1.)),(24,(.95,.05)),(28,(0.,.05))]);b.update(look=lk,mouth='o' if t<20 else 'flat',eye=(1.2,1.2),pup=1. if t<18 else .7);d.update(look=(0.,0.) if t<20 else (0.,1.) if t<24 else (.8,-.4),eye=(1.2,1.2) if t not in(24,25) else (.08,.08))
