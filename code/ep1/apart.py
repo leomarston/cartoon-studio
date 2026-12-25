@@ -39,14 +39,19 @@ def tl(M):
 @tl(((0,0),(62,92),(84,118)))
 def a1(t):
     """home"""
-    cam=KF(t,[(0,(1136,640,1.24)),(124,(1040,650,1.34))]);fr,c,PL=home(t,cam,sl=-90.,lc='#D08048',fc=('#DE9A55','#BC7444'));outline(c,'cap',*CAPX,0,1.10);bedback(c);bedfront(c,up=.1);w=lwz(cam)*1.04
+    cam=KF(t,[(0,(1220,690,1.46)),(92,(1060,690,1.52)),(124,(1050,690,1.54))]);fr,c,PL=home(t,cam,sl=-90.,lc='#D08048',fc=('#DE9A55','#BC7444'));outline(c,'cap',*CAPX,0,1.10);bedback(c);bedfront(c,up=.1);w=lwz(cam)*1.04
     X=KF(t,[(0,1760.),(14,1660.,'lin'),(92,1130.,'lin'),(200,1130.)]);g=t<92;b=dict(LOOSE,mouth='flat',look=(.5,.5),eye=(.72,.7),hN=(-86,-30,'rest',.2),hF=(112,-32,'rest',-.1),eN=.8,eF=-.8)
     if g: k=walkb(t,.42,24,8);b.update(k);b['sy']=.97-.03*abs(cos(t*.42));b['earN']=(-.62+.06*sin(t*.42),1.0,1.)
     if t>=92: b.update(look=KF(t,[(92,(.5,.5)),(98,(-.55,.55),'io'),(200,(-.55,.55))]),sy=.95,eye=(bl(t,108),)*2 if t>=100 else (.8,.8))
     trail(c,max(0,int((1720-X)/62.)),1740,X+70)
     if t<24: kx=X-206;homecookie(c,kx,FY-86-90*ez('io',(t-14)/10.),kx/82.);t<20 and b.update(hF=(150,-92,'flat',.1),eF=-.3)       # he rolls it in front of him, as one rolls a hoop
     else: homecookie(c)
-    him(c,X,FY,1.15,w,-1,t,**b);flakes(c,[(8+i*15,1700-i*92,FY-120-30*hs(i,2),.3-.6*hs(i,1),9+3*hs(i,4)) for i in range(6)],t,life=52)
+    if t<92:                                                     # every step is one too many
+        ph=t*.42;kk=.5-.5*cos(ph);e=dmix(DR_['trudgeA'],DR_['trudgeB'],kk);f1_,f2_=(DR_['trudgeA'],DR_['trudgeB']) if (ph%(4*pi))<2*pi else ({**DR_['trudgeA'],'lN':DR_['trudgeB']['lN']},DR_['trudgeB']);e['rot']=.025*sin(ph);o=bl(t,40,74);e['ey']=[(*v[:5],v[5]*o,*v[6:]) for v in e['ey']]
+        if t<20: e['aF']=[(62,-92),(104,-96),(142,-98)];e['hF']=('flat',.1,1,1.)
+        shadow(c,X+8,FY+3,128,14,'#1A1017',.5);special(c,X,FY+1,e,1.15,w,-1)
+    else: him(c,X,FY,1.15,w,-1,t,**b)
+    flakes(c,[(8+i*15,1700-i*92,FY-120-30*hs(i,2),.3-.6*hs(i,1),9+3*hs(i,4)) for i in range(6)],t,life=52)
     if t<16: k=math.exp(-((t-7)/6.)**2)
     return homeend(fr,cam,t,14)
 SH_X=1130.
