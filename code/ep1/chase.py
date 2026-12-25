@@ -234,11 +234,11 @@ SX0=3150.
 def edge(cam): return cam[0]+(SX0-cam[0])*dk(716.)
 MX5,MY5=2490.,800.
 # ------------------------------------------------------------------ two views that aren't from the side
-def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None,still=None):
+def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None,still=None,leg=None):
     """him from behind, running away from us: soles, a stub of a tail, the ears. broken = the second ear hangs, as after the sneeze"""
     from fluff2 import body,arm,cap,BASE,FUZZ,LI,PKD
     if cook: crumbck(c,x+2*sin(t*.9)*s,y-(up+304)*s,84*s,.07*sin(t*.9))
-    c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*1.45),1+.05*sin(t*1.46),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=t*1.35 if still is None else 0.                         # still = he stands; the number moves his ears
+    c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*1.45),1+.05*sin(t*1.46),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=leg if leg is not None else t*1.35 if still is None else 0.                         # still = he stands; the number moves his ears
     for sg,ph in((-1,0.),(1,pi)):
         q=a+ph;l=max(0.,sin(q));fx,fy=sg*(34+16*l),-4-64*l;h=at(sg*28,-26);P.warp=None;P.tube([h,((h[0]+fx)/2+sg*14,(h[1]+fy)/2+8),(fx,fy-10)],(23,20,18),FU,ends=(False,False));k=.42+.58*l
         P.shape([(fx+sg*q_[0]*1.0,fy+q_[1]*k) for q_ in((-24,6),(-22,-14),(-10,-27),(8,-29),(24,-17),(27,4),(18,17),(-10,18))],LI)

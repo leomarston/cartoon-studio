@@ -539,12 +539,13 @@ def f7_cave(t):
     with stand(c,cam,X,Z,k=.35,tint=NT):
         front(c,0,y,s_,op=op,sw=0.,lid=1.02,look=(0,0),pup=1.,snarl=0.,roll=t*.004)
     # his way: four steps, stop. look up. look up higher
-    w_=ez('io',t/12.);X2,Z2=1215-215*w_,-2010+330*w_;a=t*.7;walk=t<11;blot(c,cam,X2,Z2,90,36,'#0C0B14',.55);G=lambda q:cam.p(X2+q,0,Z2-10)
+    from jump import step as S_
+    w_=S_(t,[(0,.14),(2,.33),(4,.47),(6,.66),(8,.81),(10,1.)]);X2,Z2=1215-215*w_,-2010+330*w_;walk=t<10;leg=S_(t,[(0,pi/2),(2,0.),(4,-pi/2),(6,0.),(8,pi/2),(10,0.)]);sq=S_(t,[(0,1.06),(2,.92),(4,1.06),(6,.92),(8,1.06),(10,.88),(12,1.02),(14,1.)]);a=0.;blot(c,cam,X2,Z2,90,36,'#0C0B14',.55);G=lambda q:cam.p(X2+q,0,Z2-10)
     with plane(c,floorp(cam)): c.drawPath(topath(np.array([(X2-60,-Z2),(X2+60,-Z2),(X2+420,-Z2-900),(X2+150,-Z2-900)])),fillp('#0C0B14',.32))
     gr=snap(t,[(0,0.),(22,.6),(25,1.)],.12);lk=snap(t,[(0,0.),(13,.55),(17,1.),(23,.2)],.15);s2=1.0
-    with stand(c,cam,X2,Z2,Y=(7*abs(sin(a)) if walk else 0),k=.4,tint=NT):
-        c.rotate(3*sin(a) if walk else -3*lk);P=Pen(c,5.)
-        CH.fback(c,0,0,s2,5.,0,cook=False,capp=False,still=.05+.5*lk,arms=lambda sg:((-112,-36),.0) if sg<0 else ((112+34*gr,-36-66*gr),.0,'fist' if gr>.8 else 'open') if gr>.05 else ((112,-36),0.))
+    with stand(c,cam,X2,Z2,Y=(16 if leg else 0),k=.4,tint=NT):
+        c.rotate((6 if leg>0 else -6 if leg<0 else 0) if walk else -3*lk);c.scale(2-sq,sq);P=Pen(c,5.)
+        CH.fback(c,0,0,s2,5.,0,cook=False,capp=False,still=S_(t,[(0,.0),(2,.5),(4,.0),(6,.5),(8,.0),(10,.7),(12,.05)]) if t<13 else .05+.5*lk,leg=leg,arms=lambda sg:((-112,-36),.0) if sg<0 else ((112+34*gr,-36-66*gr),.0,'fist' if gr>.8 else 'open') if gr>.05 else ((112,-36),0.))
     with nlayer(c):                                              # breath, warm: it moves the lint on the floor
         for k in range(3): u=((t*1.1+k*12)%36)/36.;Q=cam.p(X+90+380*u,24,Z-260-520*u);c.drawPath(ribbon([(Q[0]-130-60*u+30*i*(1+u),Q[1]-6*sin(i*1.1+k)) for i in range(9)],[1,3,5,6,6,6,5,3,1],3),fillp('#C9D3EA',.34*sin(pi*u)))
     lens(c,fr,NIGHT,.75);return fr.arr()
@@ -589,9 +590,10 @@ def d8_marble(t):
     from morning import den
     cam=(955.,DA.FYM-70,3.1);w=DA.lwz(cam);fr,c,PL=den(t,cam,things=(),cap_=False);DA.asleft(c,w,True);f=DA.denend(fr,cam,t,14)
     fr=Frame('#000000');c=fr.c;c.drawImage(skia.Image.fromarray(cv2.cvtColor(f,cv2.COLOR_RGB2RGBA),colorType=skia.kRGBA_8888_ColorType),0,0);c.drawPath(topath(np.array([(1010+560*cos(a),985+70*sin(a)) for a in np.linspace(0,2*pi,40,endpoint=False)])),fillp('#1A1017',.55))
-    z=snap(t,[(0,.62),(2,.98)],.10);on=snap(t,[(0,0.),(20,1.)],.2);v=(t-7)*1.5;rub=7<=t<18;q=(8*cos(v),6*sin(v)) if rub else (0,0);bl=t in(5,6)
+    from jump import step as S_
+    z=S_(t,[(0,.60),(2,.76),(4,1.02),(6,.98)]);zs=S_(t,[(0,.86),(2,1.16),(4,.84),(6,1.)]);zu=S_(t,[(0,0.),(2,46.),(4,0.)]);on=snap(t,[(0,0.),(20,1.)],.2);v=(t-7)*1.5;rub=7<=t<18;q=(8*cos(v),6*sin(v)) if rub else (0,0);bl=t in(5,6)
     def who():
-        c.save();c.translate(975,800);c.scale(1.18*z,1.12*z)
+        c.save();c.translate(975,800-zu);c.scale(1.18*z*(2-zs),1.12*z*zs)
         b=dict(hide='',sx=1.02,sy=.97+.03*on,turn=.25,mouth='o' if t<4 else 'flat' if t<7 else 'smile',m=.5+.5*on,look=(-.05,.25) if t<7 else (-.45,.35) if t<20 else (.0,.1),eye=(.05,.05) if bl else (1.15,1.15) if t<4 else (.86,.84) if rub else (1.,1.),earN=(-.62+.12*on,.6,1.02),earF=(.55-.1*on,.5,1.0),hN=(-88+q[0],-92+q[1],'fist',.3) if rub else (-98,-36,'rest',.2),hF=(112,-40,'rest',-.1),eN=.4 if rub else .8,eF=-.8)
         DA.hero_(c,0,0,1.62,6.,1,t,False,**b);cookiebtn(c,-34*1.62,-104*1.62*(.97+.03*on),24*1.62,.05+.06*sin(v)*rub,5.4,0.,1-.6*min(1,max(0,t-7)/10.))
         if rub: P=Pen(c,5.6);x,y=(-88+q[0])*1.62,(-92+q[1])*1.62;P.shape(ell(x+4,y+4,30,27),FU);[P.line([(x-10+i*13,y-16),(x-8+i*13,y-2)],4.4,(.1,.4)) for i in range(3)]
@@ -606,22 +608,20 @@ def d9_walk(t):
     """t: 0..44. A very small one with something very large, on the way through a very large hall. We walk behind it, on the floor"""
     from dawn import homecookie
     cam=Cam((420,54,-2150),(-1090,470,-330),1180,2.5);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1000,-240,1.25)))
-    # two careful steps. It tips. It doesn't fall. Then quickly, before it does
-    ST=[(0,.17),(8,.34),(25,.50),(29,.66),(33,.82),(38,1.)];g=0.;hop=0.;sg=1
-    for i,(T0,G1) in enumerate(ST):
-        if t>=T0: n_=5 if i in(0,1,5) else 4;f=min(1.,(t-T0)/float(n_));G0=ST[i-1][1] if i else 0.;g=G0+(G1-G0)*(0.,.30,.78,1.04,1.,1.)[min(5,int(f*5))];hop=(.0,.8,1.,.35,0.,0.)[min(5,int(f*5))];sg=1 if i%2 else -1
-    tip=snap(t,[(0,0.),(14,.48),(18,-.32),(22,0.)],.2);ln=snap(t,[(0,0.),(14,-13.),(18,10.),(22,0.)],.2)
+    # three careful steps, every one a step: a foot up, a foot down. It tips, and the feet run after it. Then quickly, before it does that again
+    n_=min(21,int(t)//2);K=(.4,1.,1.5,2.,2.5,3.,3.,3.,3.1,3.2,3.2)[n_] if n_<11 else 3.2+.58*(n_-10);g=(472./.893**K-300)/1010.;UP=n_%2==0 if n_<6 else n_ in(6,8) if n_<11 else n_%2==1;hop=1. if UP else 0.
+    sg=(1 if (n_//2)%2 else -1) if n_<11 else (1 if (n_//2)%2 else -1);tip=(0.,.03,-.04,.05,.12,.26,.52,.66,-.44,-.26,.04)[n_] if n_<11 else (.05 if n_%2 else -.05);ln=(0.,0.,0.,0.,-3.,-6.,-11.,-13.,10.,6.,0.)[n_] if n_<11 else 0.;SDX=(0.,0.,0.,0.,0.,6.,44.,78.,40.,-14.,0.)[n_] if n_<11 else 0.
     # who sits in the gap, with the lights off
     c.saveLayer(None,skia.Paint(ColorFilter=_LT_('#8A8FB0','#07060C')));P=Pen(c,5.)
     for x,y,r in((1252,372,86),(1352,430,74)): P.shape([(x-22,y+r*.8),(x+22,y+r*.8),(x+32,y+r*1.7),(x-32,y+r*1.7)],GU);P.shape(ell(x,y,r,r*1.02),GU);P.shape(ell(x-5,y,r*.80,r*.84),'#8C8798')
     X_=P.shape([(1128,740,0),(1130,640),(1176,560),(1270,516),(1375,520,0),(1375,760,0),(1250,744)],EN);P.shape([(1128,740,0),(1250,744),(1375,760,0),(1375,792,0),(1250,776),(1124,770,0)],END);[P.shape([(x-17,776,0),(x+17,778,0),(x+2,826,0)],'#EBDDBE') for x in(1160,1214,1268,1322,1366)];c.restore();c.save();c.restore()
-    X=215-800*g;Z=-1850+1010*g;blot(c,cam,X,Z,78,32)
+    X=215-800*g+SDX+(10*sg if UP else 0);Z=-1850+1010*g;blot(c,cam,X,Z,78-14*hop,32)
     with plane(c,floorp(cam)): c.drawPath(topath(np.array([(X-76,-Z-46),(X+64,-Z-26),(X+330,-Z+330),(X+300,-Z+470),(X+180,-Z+500),(X+60,-Z+200)])),fillp('#241318',.30))
-    with stand(c,cam,X,Z,Y=9*hop,k=.35,s=1.34):
-        c.rotate(3.4*sg*hop+ln);P=Pen(c,3.8);lift=1. if 14<=t<18 else 0.
-        for q in(-1,1): l=15*hop*(q==sg)+22*lift*(q==-1);P.tube([(q*17,-26),(q*22,-14-l*.6),(q*23,-6-l)],(12,11,10),FU,ends=(True,True));P.shape([(q*25-19,3-l),(q*25-15,-11-l),(q*25,-16-l),(q*25+15,-11-l),(q*25+20,2-l),(q*25+10,8-l),(q*25-10,8-l)],LI)
+    with stand(c,cam,X,Z,Y=17*hop,k=.35,s=1.34):
+        c.rotate(6.*sg*hop+ln);c.scale(.95 if UP else 1.05,1.07 if UP else .93);P=Pen(c,3.8);lift=0.
+        for q in(-1,1): l=(26 if q==sg else -9)*hop;P.tube([(q*17,-26),(q*22,-14-l*.6),(q*23,-6-l)],(12,11,10),FU,ends=(True,True));P.shape([(q*25-19,3-l),(q*25-15,-11-l),(q*25,-16-l),(q*25+15,-11-l),(q*25+20,2-l),(q*25+10,8-l),(q*25-10,8-l)],LI)
         from above import fuzz
-        fuzz(P,0,-62,57,50,12,3,(1,4,7,9),FU,.12);[P.line(L,3.4,(.4,.5)) for L in([(-30,-78),(-22,-74),(-21,-64)],[(22,-86),(30,-82),(31,-72)],[(-4,-48),(4,-44),(5,-35)])];P.shape(ell(3,-30,11,9),LI,3.);c.save();c.translate(4*sg*hop+60*tip,-168-3*hop);c.rotate(4*sg*hop+math.degrees(tip));c.scale(.84,.84);homecookie(c,0,0,0.,sh=False,hole=True);c.restore();j=6*sg*hop
+        fuzz(P,0,-62,57,50,12,3,(1,4,7,9),FU,.12);[P.line(L,3.4,(.4,.5)) for L in([(-30,-78),(-22,-74),(-21,-64)],[(22,-86),(30,-82),(31,-72)],[(-4,-48),(4,-44),(5,-35)])];P.shape(ell(3,-30,11,9),LI,3.);c.save();c.translate(4*sg*hop+60*tip,-168-3*hop);c.rotate(4*sg*hop+math.degrees(tip));c.scale(-.84,.84);homecookie(c,0,0,0.,sh=False,hole=True);c.restore();j=6*sg*hop
         P.shape([(-15,-90),(-20+j*.5,-122),(-8+j,-150),(24+1.6*j,-176,0),(14+j,-142),(17+j*.5,-112),(16,-90)],FU);P.line([(-2,-100),(-3+j*.5,-122),(6+j,-144)],3.,(.4,.6))
         for q in(-1,1): hy_=-128+q*46*tip;hx_=q*50+30*tip;P.tube([(q*46,-46),(q*70+14*tip,-84+q*20*tip),(hx_+2*q,hy_+2)],(16,15,14),FU,ends=(True,True));P.shape(ell(hx_,hy_,12,11),FU)
     lens(c,fr,WARM,.62);return fr.arr()
