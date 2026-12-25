@@ -55,7 +55,7 @@ def hand3(c,I,vw,p,kind,X,roll,sg,arm_,Fw=V(0,0,1)):
     for P,w in sorted(fr_,key=lambda f:ff(*f)): tube2(c,I,vw,P,w,FU,FUD if kind not in('fist',) else None,lw=I.w*.85)
 def ell(x,y,a,b,n=20,r=0.): return [(x+a*cos(t)*cos(r)-b*sin(t)*sin(r),y+a*cos(t)*sin(r)+b*sin(t)*cos(r)) for t in np.linspace(0,2*pi,n,endpoint=False)]
 def arm(c,I,vw,q,G,sg):
-    p,kind,X,roll=q['handL' if sg>0 else 'handR'];sp,f=G['at'](.36);sh=sp+f@V(sg*54*G['rk'],0,6);h=G['W'](p) if len(p)==3 else np.asarray(p[:3],float);X=G['B']@np.asarray(X,float);wr=h-unit(X)*16;d=wr-sh;L=112;D=np.linalg.norm(d);e=np.asarray(q['elL' if sg>0 else 'elR'],float);e=G['B']@e;e=e-unit(d)*(e@unit(d));e=unit(e);o=math.sqrt(max(0,(L/2)**2-(D/2)**2));el=(sh+wr)/2+e*o*1.05
+    p,kind,X,roll=q['handL' if sg>0 else 'handR'];sp,f=G['at'](.36);sh=sp+f@V(sg*54*G['rk'],0,6);h=G['W'](p) if len(p)==3 else np.asarray(p[:3],float);X=G['B']@np.asarray(X,float);wr=h-unit(X)*16;d=wr-sh;L=112;D=np.linalg.norm(d);e=np.asarray(q['elL' if sg>0 else 'elR'],float);e=G['B']@e;e=e-unit(d)*(e@unit(d));e=unit(e);o=min(40.,math.sqrt(max(0,(L/2)**2-(D/2)**2)));el=(sh+wr)/2+e*o*1.05
     Qh=vw(h);kh=vw.k(h);hand3(c,I,vw,h,kind,X,roll,sg,lambda:tube2(c,I,vw,[sh,sh*.45+el*.55+e*o*.10,el,el*.45+wr*.55+e*o*.05,wr],(27,24,21,20,21),FU,FUD,extra=[(Qh[0],Qh[1],(25 if kind in('fist','point','up') else 23)*kh)],kk=7.),G['B']@V(0,0,1))
 def leg(c,I,vw,q,G,sg):
     p,yw,pt=q['footL' if sg>0 else 'footR'];sp,f=G['at'](0.);hp=sp+f@V(sg*27,-30,0);R=G['B']@RY(yw)@rot((1,0,0),pt);a=G['W'](p);An=a+R@V(0,30,-14)
