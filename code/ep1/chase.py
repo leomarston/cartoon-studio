@@ -65,7 +65,7 @@ def c1(t):
     if 8<=t<34: from looks import c1_door;return c1_door(t-8)
     if 48<=t<66: from looks import c1_down;return c1_down(t-48)
     if t>=82: from looks import c1_gulp;return c1_gulp(t-82)
-    cam=cuts(t,[(0,(1040,590,.86),(1060,594,.90)),(38,(1300,660,1.40),(1310,662,1.46)),(66,(1180,600,1.00),(1200,600,1.02))]);cam=shake(cam,t,9*math.exp(-(t-66)*.12) if t>=66 else 0);CR_=48
+    cam=cuts(t,[(0,(1040,590,.86),(1060,594,.90)),(34,(1300,660,1.40),(1310,662,1.46)),(66,(1180,600,1.00),(1200,600,1.02))]);cam=shake(cam,t,9*math.exp(-(t-66)*.12) if t>=66 else 0);CR_=48
     dip=max(0.,math.exp(-(t-CR_)*.35)*cos((t-CR_)*1.1)) if t>=CR_ else 0.;fr,c=dbeg(cam,dip,HGAP if t<6 else HGAP2 if t<9 else HD);x,y=1490.,BY
     if t<8: MO.gaplamps(c,cam,(1,1),(.85,.05),lid=(.18,.18))
     # it comes out of the dark
@@ -170,7 +170,7 @@ def c3(t):
 # ------------------------------------------------------------------ 4: after you
 def tiptoe(t,T0,n,per):
     """n careful steps: how far (0..1), how high, which foot"""
-    u=max(0.,min(n-1e-6,(t-T0)/float(per)));i=int(u);f=u-i;g=(0.,.45,1.04,1.02,1.,1.,1.,1.)[min(7,int(f*8))];return (i+g)/n,(.55,1.,.35,0.,0.,0.,0.,0.)[min(7,int(f*8))] if 0<u<n-1e-5 else 0.,i%2,f              # up, over, down, and then nobody breathes for half a second
+    u=max(0.,min(n-1e-6,(t-T0)/float(per)));i=int(u);f=u-i;return (i+ez('io',min(1.,f/.7)))/n,sin(pi*min(1.,f/.7)) if 0<u<n-1e-5 else 0.,i%2,f
 HOLD=(78,22)
 def c4(t):
     """... and then a look, a second too long. Both know"""
@@ -194,7 +194,7 @@ def c4_(t,ho=-1):
     hop=0;Xm=X
     if t>=88: k,hop=gallop(t);Xm=X+2.2*(t-88)**2+10*(t-88)
     # he
-    d2,h2,ft,f2=tiptoe(t,N0+4,n,per);x=ML+880*d2;fb_=dict(**ON(12.,-302.),mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
+    d2,h2,ft,f2=tiptoe(t,N0+3,n,per);x=ML+880*d2;fb_=dict(**ON(12.,-302.),mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
     mb=lambda:mon(c,Xm,VY,VS,fl,t//2*2 if t<72 else t,up=hop,rotb=k.pop('rotb',0.)+ang*(-1 if fl<0 else 1)*-1,**k)
     mb()
     if t<N0-8: e=KF(t,[(3,0.),(7,1.,'back')]);lint(c,ML,BY,BS,earup=e,peek=KF(t,[(7,0.),(10,1.)]),look=(.6,-.2),t=t)
