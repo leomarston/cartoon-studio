@@ -30,7 +30,7 @@ def mote(c,x,y,s=1.,w=4.,flip=1,seed=0,**k):
     a,b,l=p['tuft'];n=5;X,Y=0,-66;an=a-pi/2;S=[]                                                   # the tuft: like his ears, but it has only just learned it
     for i in range(n+1): S.append((X,Y,an));X+=cos(an)*9.*l;Y+=sin(an)*9.*l;an+=b*(.3+1.5*i/n)/n*1.6
     wd=[5,8.5,10,8.5,6,2];P.shape([(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)]+[(S[-1][0]+cos(an)*7,S[-1][1]+sin(an)*7,0)]+[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in list(zip(S,wd))[::-1]],FU);P.fill([(q[0]+sin(q[2])*(v*.5-1),q[1]-cos(q[2])*(v*.5-1)) for q,v in zip(S[1:],wd[1:])]+[(q[0]-sin(q[2])*(v*.5+1),q[1]+cos(q[2])*(v*.5+1)) for q,v in list(zip(S[1:],wd[1:]))[::-1]],PK)
-    B=P.shape(mbody(p['sway'],seed,p['puff']),FU)
+    B=P.shape(mbody(p['sway'],seed,p['puff']),FU);formshade(c,B,flip,.9,11*KK,10*KK,True,2.6*KK);P.stroke(B,None,True)
     [P.line(L,P.w*.75,(.45,.55)) for L in([(-25,-52),(-20,-47),(-19,-40)],[(-24,-26),(-17,-24),(-13,-18)],[(20,-14),(14,-12),(11,-7)])]
     if p['button']: q=at(p['bx'],p['by']);P.warp=T4;button(P,q[0],q[1],20.5,p['tilt'],p['eye'],p['slant'],p['look']);P.warp=W
     for h,S_ in((p['hN'],(-24,-32)),(p['hF'],(28,-32))):
