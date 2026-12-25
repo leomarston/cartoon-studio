@@ -132,7 +132,7 @@ def camx(t):
 def runpose(t):
     """full speed, the cookie over his head"""
     a=t*1.35;fl=lambda q:(74*cos(q)+6,-8-38*max(0,sin(q)),-.55*sin(q+.6)-.05);k=.5+.5*sin(2*a)
-    return dict(bend=.30,lean=.16+.03*sin(2*a),mouth='scream',m=.80+.12*sin(t),eye=(1.12,1.10),pup=.62,look=(-.92,-.05) if (t//16)%2==0 else (.75,.0),brow=(.25,.25),browa=(-.3,.25),fN=fl(a),fF=fl(a+pi),hN=(-34,-262+6*k,'open',.0),hF=(128,-258+6*k,'open',.0),eN=-.7,eF=.7,over='n',earN=(-1.45+.14*sin(t*1.48),-.45+.35*sin(t*1.44+1),1.12),earF=(-1.22+.14*sin(t*1.45+.8),-.45+.35*sin(t*1.46+2),1.12),sy=1+.05*sin(2*a),sx=1-.04*sin(2*a),up=12+12*abs(sin(a)),cap=(0,-3-5*abs(sin(a)),0.),thread=t*1.1)
+    return dict(bend=.30,lean=.16+.03*sin(2*a),mouth='scream',m=.80+.12*sin(t),eye=(1.12,1.10),pup=.62,look=(-.92,-.05) if (t//16)%2==0 else (.75,.0),brow=(.25,.25),browa=(-.3,.25),fN=fl(a),fF=fl(a+pi),hN=(-22,-226+8*k,'open',.55),hF=(114,-222+8*k,'open',-.55),eN=-1.35,eF=1.35,over='n',earN=(-1.45+.14*sin(t*1.48),-.45+.35*sin(t*1.44+1),1.12),earF=(-1.22+.14*sin(t*1.45+.8),-.45+.35*sin(t*1.46+2),1.12),sy=1+.05*sin(2*a),sx=1-.04*sin(2*a),up=12+12*abs(sin(a)),cap=(0,-3-5*abs(sin(a)),0.),thread=t*1.1)
 
 TS,TP=28,83
 def cupboard_over(c,cam):

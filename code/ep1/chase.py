@@ -5,6 +5,7 @@ from shots3 import *
 from props_b import lintbit
 from light import lump as lump_,PARK,LE
 import night,human as HU,morning as MO
+from closeups import dead,offer
 BS,BY=1.15,962                                               # his size and his line, as in the morning
 _R=lambda k:House([(-90000,WARM)],[(k,-1150,690,1.),('lamp',160,690,1.1),('pot',2420,730,1.),('sofa',3150,716,1.05),('shelf',4900,700,1.)],MO.LGT,[])
 KINDS['gap2']=(lambda b,z:MO.gapdoor(b,z,.62),(-50,-1510,660,40))
@@ -79,7 +80,7 @@ def c1(t):
         a=KF(t,[(56,(-78,-226,0.)),(59,(-52,-226,.5),'out'),(61,(-58,-254,.3)),(65,(-54,-230,.5))]);cp=KF(t,[(58,0.),(61,-26.,'out'),(65,-2.)]);b.update(over='',eN=-1.1,hN=(a[0]+6,a[1]+10,'fist',a[2]),cap=(-6,cp,-.22 if cp<-6 else 0.),mouth='smile',look=(-.85,-.30),eye=(1.,1.),lid=(.12,.12),earN=(-.5,.5,1.),earF=(.4,.4,1.),bend=-.05)
     ck=(0.,0.)
     if t>=66:
-        j=1 if t%2 else -1;z=KF(t,[(68,0.),(71,1.,'out')]);b.update(mouth='scream' if t>=69 else 'flat',m=1.1,eye=(1.2,1.18),pup=.45,look=(-.9,-.3),earN=(.55+.9*z,.5,1.12),earF=(1.0+.5*z,.4,1.12),lean=.10*z,bend=.18*z,sway=2*z+.5*j,fN=(-26,0,0.),hN=(-34,-262,'open',0.),hF=(128,-258,'open',0.),eN=-.7,eF=.7,over='n',sy=1.)
+        j=1 if t%2 else -1;z=KF(t,[(68,0.),(71,1.,'out')]);b.update(mouth='scream' if t>=69 else 'flat',m=1.1,eye=(1.2,1.18),pup=.45,look=(-.9,-.3),earN=(.55+.9*z,.5,1.12),earF=(1.0+.5*z,.4,1.12),lean=.10*z,bend=.18*z,sway=2*z+.5*j,fN=(-26,0,0.),hN=(-22,-228,'open',.55),hF=(114,-224,'open',-.55),eN=-1.35,eF=1.35,over='n',sy=1.)
         if t>=78: r=runpose(t);r.update(legs=False,up=60+6*sin(t*1.45),lean=-.16,bend=-.18);b=r
     if t<82 or True:
         xx=x if t<84 else x+60*(t-84)**1.35;up=b.get('up',0.);crumbck(c,xx+8,y-up*BS-262*BS*b.get('sy',1.)-22) if t<69 else up_cookie(c,xx,y,BS,t,up)
@@ -103,7 +104,7 @@ def c2(t):
     if 34<=t<IM: hop=KF(t,[(34,0.),(40,205.,'out'),(IM,60.,'in')]);k.update(bagsway=.3,wheel=3.)                 # the big leap
     b=None
     if 25<=t<37:                                             # heels in
-        s_=ez('out',(t-25)/8.);b=dict(mouth='grit',eye=(1.15,1.12),pup=.6,look=(.9,.0) if t<31 else (-.9,0.),hN=(-34,-262,'open',0.),hF=(128,-258,'open',0.),eN=-.7,eF=.7,over='n',lean=-.34*(1-.6*max(0,(t-31)/6.)),bend=-.20,fN=(70,-8,-.45),fF=(120,-8,-.45),earN=(-.1+.9*s_,.7,1.1),earF=(.5+.7*s_,.7,1.1),sy=.92,sx=1.06)
+        s_=ez('out',(t-25)/8.);b=dict(mouth='grit',eye=(1.15,1.12),pup=.6,look=(.9,.0) if t<31 else (-.9,0.),hN=(-22,-228,'open',.55),hF=(114,-224,'open',-.55),eN=-1.35,eF=1.35,over='n',lean=-.34*(1-.6*max(0,(t-31)/6.)),bend=-.20,fN=(70,-8,-.45),fF=(120,-8,-.45),earN=(-.1+.9*s_,.7,1.1),earF=(.5+.7*s_,.7,1.1),sy=.92,sx=1.06)
     duck=37<=t<48
     t>=IM and fringe(c,cam,3150,.9*math.exp(-(t-IM)*.09)*sin((t-IM)*.8),t)
     d1=lambda:mon(c,X,VY,VS,fl,t,up=max(0,hop),**k)
@@ -133,6 +134,7 @@ CAM3=(1600,600,.88)
 ML,MX3=1440.,2210.
 def c3(t):
     """in full flight onto the plank that talks. Half a second. Then slippers"""
+    if 82<=t<120: return dead(t-82)                          # from the floor: two who aren't there
     T=20;P_=32;S0=46;cam=CAM3;dip=math.exp(-(t-T)*.22)*cos((t-T)*.9) if t>=T else 0.
     v=33.;sx_=120+v*(t-S0);st=(t-S0)*v/(HU.STRIDE*1.12)+.42;TS=S0+26;dip=dip if t<TS else math.exp(-(t-TS)*.2)*cos((t-TS)*.8);cam=shake(cam,t,10*math.exp(-(t-T)*.4) if T<=t<T+8 else 0);fr,c=dbeg(cam,max(0.,dip))
     x=2680-62*t if t<T else ML;X=x+800 if t<T else KF(t,[(T,2240.),(T+4,MX3,'out')])
@@ -182,7 +184,7 @@ def c4_(t,ho=-1):
     hop=0;Xm=X
     if t>=88: k,hop=gallop(t);Xm=X+2.2*(t-88)**2+10*(t-88)
     # he
-    d2,h2,ft,f2=tiptoe(t,N0+3,n,per);x=ML+880*d2;fb_=dict(hN=(-34,-262,'open',0.),hF=(128,-258,'open',0.),eN=-.7,eF=.7,over='n',mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
+    d2,h2,ft,f2=tiptoe(t,N0+3,n,per);x=ML+880*d2;fb_=dict(hN=(-22,-228,'open',.55),hF=(114,-224,'open',-.55),eN=-1.35,eF=1.35,over='n',mouth='flat',look=(.3,.75),eye=(1.,1.),lean=.04,bend=.06,earN=(-1.05,-.8,1.),earF=(.95,.8,1.));a=42*h2;fb_['fN']=(-26+40*(1-2*f2)*(ft==1),-a*(ft==1),-.25*h2*(ft==1));fb_['fF']=(44+40*(1-2*f2)*(ft==0)*0,-a*(ft==0)-3,-.25*h2*(ft==0));fb_['sy']=1+.10*h2;fb_['sx']=1-.06*h2;flp=1
     mb=lambda:mon(c,Xm,VY,VS,fl,t//2*2 if t<72 else t,up=hop,rotb=k.pop('rotb',0.)+ang*(-1 if fl<0 else 1)*-1,**k)
     mb()
     if t<N0-8: e=KF(t,[(3,0.),(7,1.,'back')]);lint(c,ML,BY,BS,earup=e,peek=KF(t,[(7,0.),(10,1.)]),look=(.6,-.2),t=t)
@@ -219,7 +221,7 @@ MX5,MY5=2490.,800.
 def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None):
     """him from behind, running away from us: soles, a stub of a tail, the ears. broken = the second ear hangs, as after the sneeze"""
     from fluff2 import body,arm,cap,BASE,FUZZ,LI,PKD
-    if cook: crumbck(c,x+5*sin(t*1.3)*s,y-(up+262+24)*s,78*s,.10*sin(t*1.1))
+    if cook: crumbck(c,x+7*sin(t*.9)*s,y-(up+262+18)*s,84*s,.16*sin(t*.9))
     c.save();c.translate(x,y-up*s);c.scale(s,s);W=bender(.05*sin(t*1.35),210.,0.,1-.04*sin(t*1.45),1+.05*sin(t*1.46),-.10,0.);P=Pen(c,w/s,W,seed);at=lambda X,Y:tuple(W(np.array([[X,Y]],float))[0]);a=t*1.35
     for sg,ph in((-1,0.),(1,pi)):
         q=a+ph;l=max(0.,sin(q));fx,fy=sg*(34+16*l),-4-64*l;h=at(sg*28,-26);P.warp=None;P.tube([h,((h[0]+fx)/2+sg*14,(h[1]+fy)/2+8),(fx,fy-10)],(23,20,18),FU,ends=(False,False));k=.42+.58*l
@@ -233,7 +235,7 @@ def fback(c,x,y,s,w,t,up=0.,seed=0,cook=True,capp=True,broken=False,arms=None):
         wd=[15,22,27,29.5,29,26,20,12,3];lf=[(q[0]+sin(q[2])*v,q[1]-cos(q[2])*v) for q,v in zip(S,wd)];rt=[(q[0]-sin(q[2])*v,q[1]+cos(q[2])*v) for q,v in zip(S,wd)];P.shape(lf+[(X,Y)]+rt[::-1],FU);P.line([q[:2] for q in S[1:6]],P.w*.7,(.4,.6))
     B=P.shape(body(1.2*sin(t*1.35),seed),FU);[P.line([(sg*(q[0]-4),q[1]) for q in L_[0]],P.w*.8,(.45,.55)) for L_ in FUZZ[:4] for sg in(-1,1)]
     P.shape([(-20,-40),(-27,-54),(-14,-62),(-7,-75,0),(4,-64),(20,-64),(25,-50),(18,-37),(2,-33)],LI,P.w*.9)
-    for sg in(-1,1): arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*66,-262-4*sin(t*1.46)),sg*.6)),'open',0.,sg)
+    for sg in(-1,1): arm(P,at(sg*66,-112),*(arms(sg) if arms else ((sg*62,-222-6*sin(t*1.46)),sg*1.3)),'open',0. if arms else -sg*.5,sg)
     capp and cap(P,c,{**BASE,'turn':0.,'nod':0.,'cap':(0,-2,0.)},W,at);c.restore()
 def cA(t):
     """from inside: teeth above, teeth below, and in the middle he runs. He looks round once. That was one time too many"""
@@ -269,7 +271,7 @@ def mouthrun(t,Z_=None,who=None,floor=None,lk=None,out=None,speed=1.,layer=None)
         if who: who(c,x,y,s,w,t,up,lk)
         elif lk<.5: fback(c,x,y,s,w,t,up,seed=(t//3)%4)
         else:
-            a=t*1.35;kk=.5+.5*sin(t*1.47);crumbck(c,x+5*sin(t)*s,y-(up+286)*s,78*s,.06*sin(t));fluff(c,x,y,s,w,1,seed=(t//3)%4,**{**KB,'turn':0.,'nod':.12,'stance':0.,'up':up,'mouth':'flat' if t<14 else 'scream','m':1.05+.15*sin(t),'brow':(.28,.28),'browa':(-.34,.34),'eye':(1.12,1.12) if t<15 else (1.28,1.28),'pup':.6 if t<15 else .36,'look':(0.,.05),'fN':(-34,-6-46*max(0,sin(a)),-.2),'fF':(36,-6-46*max(0,-sin(a)),.2),'hN':(-66,-258-6*kk,'open',0.),'hF':(66,-258-6*kk,'open',0.),'eN':-.6,'eF':.6,'over':'n','earN':(-.30-.2*lk,-.4+.3*sin(t*1.48),1.12),'earF':(.30+.2*lk,.4+.3*sin(t*1.44+1),1.12),'sy':1+.05*sin(t*1.45)})
+            a=t*1.35;kk=.5+.5*sin(t*1.47);crumbck(c,x+7*sin(t*.9)*s,y-(up+282)*s,84*s,.16*sin(t*.9));fluff(c,x,y,s,w,1,seed=(t//3)%4,**{**KB,'turn':0.,'nod':.12,'stance':0.,'up':up,'mouth':'flat' if t<14 else 'scream','m':1.05+.15*sin(t),'brow':(.28,.28),'browa':(-.34,.34),'eye':(1.12,1.12) if t<15 else (1.28,1.28),'pup':.6 if t<15 else .36,'look':(0.,.05),'fN':(-34,-6-46*max(0,sin(a)),-.2),'fF':(36,-6-46*max(0,-sin(a)),.2),'hN':(-62,-222-6*kk,'open',.5),'hF':(62,-222-6*kk,'open',-.5),'eN':-1.3,'eF':1.3,'over':'n','earN':(-.30-.2*lk,-.4+.3*sin(t*1.48),1.12),'earF':(.30+.2*lk,.4+.3*sin(t*1.44+1),1.12),'sy':1+.05*sin(t*1.45)})
         c.restore()
         # the pull: everything that is loose comes our way
         for i in range(16):
@@ -519,6 +521,7 @@ def c12(t):
 def ck_(c,p,q,t=0.,rot=-.05,w=LW*.9,grip=True): crumbck(c,p[0],p[1],90*q/BS,rot);grip and [Pen(c,w).shape(ellp(p[0]+sg*62*q,p[1]+46*q,17*q,15*q),FU) for sg in(-1,1)]
 def c13(t):
     """my button, there. Your cookie, here. It looks at the cookie. It has nothing against cookies"""
+    if 48<=t<88: return offer(t-48)                          # over its snout, down on him
     cam=cuts(t,[(0,(2850,640,1.10),(2850,642,1.12)),(48,(3010,590,1.46),(3014,594,1.54)),(88,(2850,650,1.12),(2850,652,1.14))]);fr,c=dbeg(cam);q=fs(FY10);y=FY10;x=KF(t,[(0,3560.),(10,FX10,'out')])
     k=dict(hd='34',hx=200,hy=-280+3*sin(t*.2),hr=.05,look=(.9,.10),lid=(.40,.40),lida=(0,0),pup=.85,jaw=.03,bag=.64+.03*sin(t*.2),pole=.05,tail=TAILR,snarl=0.,inside=(BMP,))
     if 14<=t<36: k.update(look=(.85,.25),lid=(.24,.24))

@@ -222,7 +222,10 @@ def board(bg='#4A4760',fl='#5B5468',floor=None):
     fr=Frame(bg);c=fr.c
     if floor: c.drawRect(skia.Rect(0,floor,1920,1080),fillp(fl))
     return fr,c
-def crumb(c,x,y,s=1.): Pen(c,4.4).shape([(x+s*(62+3*sin(t*5))*cos(t),y+40*s+s*(58+3*cos(t*4))*sin(t)) for t in np.linspace(0,2*pi,16,endpoint=False)],'#C08B4F',sh='#94643A');[Pen(c,3.4).shape([(x+s*(u+8*cos(t)),y+s*(40+v+7*sin(t))) for t in np.linspace(0,2*pi,7,endpoint=False)],'#5A3A2C') for u,v in((-24,-18),(18,-26),(30,12),(-8,16),(-34,22))]
+def crumb(c,x,y,s=1.):
+    """the cookie: nine chips, always the same nine. (x,y+40*s) is its middle, 62*s its radius"""
+    X0,Y0,r=x,y+40*s,62*s;w=4.4;P=Pen(c,w);X=P.pts([(X0+r*(1+.035*sin(t*5+1)+.02*sin(t*9))*cos(t),Y0+r*(1+.03*cos(t*4)+.02*sin(t*7))*sin(t)) for t in np.linspace(0,2*pi,24,endpoint=False)]);B=topath(X);c.drawPath(B,fillp('#C08B4F'));q=skia.Op(B,shift(B,-.13*r,-.13*r),skia.kDifference_PathOp);q and c.drawPath(q,fillp('#94643A'));q=skia.Op(B,shift(B,.03*r,.04*r),skia.kDifference_PathOp);q and c.drawPath(q,fillp('#DDB079',.8));P.stroke(X,None,True)
+    for i,(u,v) in enumerate(((-.42,-.50),(.10,-.62),(.55,-.34),(-.66,-.02),(-.12,-.10),(.40,.12),(-.44,.46),(.06,.42),(.56,.56))): a=i*1.3;P.shape([(X0+u*r+r*.115*cos(t+a)*(1+.15*sin(2*t)),Y0+v*r+r*.10*sin(t+a)) for t in np.linspace(0,2*pi,7,endpoint=False)],'#5A3A2C',min(3.4,max(1.6,r*.035)))
 def test(z=0):
     """everything in twenty pictures"""
     f=[]
