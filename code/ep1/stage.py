@@ -91,6 +91,16 @@ def drifts(c,cam,rows=(-160,-420,-700,-980,-1250,-1540,-1850,-2200),amp=70.,k=1.
             if ok.sum()<4: continue
             T=np.array([cam.p(x,y,z) for x,y,z in zip(X[ok],h[ok],Z[ok])]);dn=np.array([-cam.r[1],cam.u[1]]);dn=dn/np.hypot(*dn);S=topath(np.vstack([T,(T+dn*2400)[::-1]]));c.drawPath(S,fillp(mix(SNC,SNL,.10+.22*((kk*2)%3))));c.save();c.clipPath(S,doAntiAlias=True);d=13*cam.F/max(260.,q);c.drawPath(topath(np.vstack([T,(T+dn*d+np.array([-6,0]))[::-1]])),fillp(SNL));c.restore();Pen(c,3.6).stroke(T,3.8,False,col=NIGHT.line)
         return
+    if fh[2]<.3:                                                 # the same from high up: soft edges, no lines across everything
+        st=300.;o_=cam.o@fh
+        for kk in range(int(math.ceil((o_+500)/st)),int((o_+500)/st)+18):
+            q=kk*st-o_;ss=np.linspace(-q*.9-400,q*.9+400,110);b=q+90*np.sin(ss*.0026+kk*2.3)+46*np.sin(ss*.0063+kk);X=cam.o[0]+fh[0]*b+cam.rh[0]*ss;Z=cam.o[2]+fh[2]*b+cam.rh[2]*ss;ok=(Z<-14)&(X>-1490)
+            if ok.sum()<30: continue
+            T=np.array([cam.p(x,0,z) for x,z in zip(X[ok],Z[ok])]);n_=len(T);d=20*cam.F/q
+            for a,b_ in((.02+.10*hs(kk,3),.34+.10*hs(kk,4)),(.46+.06*hs(kk,5),.66+.12*hs(kk,6)),(.76,.97)):
+                S_=T[int(n_*a):int(n_*b_)]
+                if len(S_)>8: w_=np.sin(np.linspace(0,pi,len(S_)))[:,None]*np.array([[-.1,1.]])*d;c.drawPath(topath(np.vstack([S_,(S_+w_)[::-1]])),fillp(SNL,.9));c.drawPath(topath(np.vstack([S_,(S_-w_*.7)[::-1]])),fillp(SND,.30));Pen(c,3.).stroke(S_,3.,False,(.3,.3),col=SND)
+        return
     for i,Z in enumerate(rows):
         dep=(np.array([cam.o[0],0,Z])-cam.o)@cam.f
         if dep<near: continue

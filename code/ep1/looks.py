@@ -261,19 +261,19 @@ def l5_under(t):
         P.shape([(cx-176,cy+40),(cx-190,cy-80),(cx-214,cy-124,0),(cx-168,cy-150),(cx-140,cy-236),(cx-60,cy-300),(cx+30,cy-316),(cx+120,cy-270),(cx+168,cy-196),(cx+218,cy-190,0),(cx+190,cy-110),(cx+196,cy+40)],FU);[P.line([(cx+a_,cy+b_) for a_,b_ in L],5.,(.4,.5)) for L in([(-96,-190),(-76,-176),(-74,-150)],[(66,-220),(88,-206),(92,-178)],[(-10,-110),(12,-98),(16,-74)])]
         for sg in(-1,1): P.shape([(cx+sg*166,cy-70),(cx+sg*214,cy-86),(cx+sg*236,cy-46),(cx+sg*208,cy-14),(cx+sg*170,cy-26)],FU)
     falling(c,t,44,9);lens(c,fr,NIGHT,.75);return fr.arr()
-def frontface(c,lids,lk,on=True,up=0.,br=0.,heap=True,dy=0.,smile=0.):
+def frontface(c,lids,lk,on=True,up=0.,br=0.,heap=True,dy=0.,smile=0.,ridge=True,pup=1.15):
     """its face from the front, chin in the snow, and we lie there too"""
     from stage import lamp_
     with nlayer(c):
         c.save();c.translate(960,770-10*up+br+dy);c.scale(1.06,1.06);P=Pen(c,5.6,None,4)
-        for i,(ex,ey,r) in enumerate(((-196,-372,150),(182,-360,134))): e=ey-10*up;P.shape([(ex-r*.36,e+r*.8),(ex+r*.36,e+r*.8),(ex+r*.52,e+r*1.5),(ex-r*.52,e+r*1.5)],GU);lamp_(P,ex,e,r,lids[i],lk,1.15,1. if on else 0.,(-.10,.10)[i])
+        for i,(ex,ey,r) in enumerate(((-196,-372,150),(182,-360,134))): e=ey-10*up;P.shape([(ex-r*.36,e+r*.8),(ex+r*.36,e+r*.8),(ex+r*.52,e+r*1.5),(ex-r*.52,e+r*1.5)],GU);lamp_(P,ex,e,r,lids[i],lk[i] if isinstance(lk[0],tuple) else lk,pup,1. if on else 0.,(-.10,.10)[i])
         P.shape([(-600,110,0),(-590,30),(-420,-10),(0,-30),(420,-10),(590,30),(600,110,0),(600,300,0),(-600,300,0)],RU)
         for i in range(13): u=-1+i/6.;X_=u*500;hh=(46+16*(i%2))*(1-.3*u*u);P.shape([(X_-24,-6-34*(1-u*u)+40*abs(u),0),(X_+24,-6-34*(1-u*u)+40*abs(u),0),(X_+14,hh*.7-34*(1-u*u)+40*abs(u)),(X_,hh-34*(1-u*u)+40*abs(u),0),(X_-13,hh*.7-34*(1-u*u)+40*abs(u))],CREAM,4.6)
         H=P.shape([(-622,64,0),(-640,-30),(-560,-170),(-360,-262),(0,-292),(360,-262),(560,-170),(640,-30),(622,64,0),(470,26),(240,0),(0,-10),(-240,0),(-470,26)],EN);light2(c,H,END,ENL,.4,.7,(26,-18),(0,10));P.clip(H,lambda:P.fill([(-700,0),(-560,-10),(-300,-46),(0,-60),(300,-46),(560,-10),(700,0),(700,120,0),(-700,120,0)],END));P.stroke(H,None,True);P.stroke(cr([(-632,10),(-560,-10),(-300,-46),(0,-60),(300,-46),(560,-10),(632,10)],False),5.,False,(.05,.05))
         for sd in(-1,1): P.line([(sd*46,-196),(sd*78,-214),(sd*108,-196)],7.4,(.2,.2));[P.line([(sd*(210+i*62),-214+i*20),(sd*(256+i*62),-222+i*28),(sd*(296+i*62),-194+i*34)],5.2,(.4,.4)) for i in range(3)];P.shape(ell(sd*616,70,40),GUL);P.line([(sd*616-18,58),(sd*616+18,84)],6.,(0,0))
         c.restore()
     # the snow that lies before it, and on its nose
-    for k,(y,col,am) in enumerate(((905,SNC,26),(985,SNL,22))): X=np.array([(x,y-am*(sin(x*.0052+k*2)+.5*sin(x*.013+k))) for x in np.linspace(-40,1960,70)]);S=topath(np.vstack([X,[(1960,1200),(-40,1200)]]));c.drawPath(S,fillp(mix(SNC,SNL,.25+.35*k)));c.save();c.clipPath(S,doAntiAlias=True);c.drawPath(topath(np.vstack([X,(X+np.array([-8,20]))[::-1]])),fillp(SNL));c.restore();Pen(c,4.4).stroke(X,4.4,False,col=NIGHT.line)
+    for k,(y,col,am) in enumerate(((905,SNC,26),(985,SNL,22)) if ridge else ()): X=np.array([(x,y-am*(sin(x*.0052+k*2)+.5*sin(x*.013+k))) for x in np.linspace(-40,1960,70)]);S=topath(np.vstack([X,[(1960,1200),(-40,1200)]]));c.drawPath(S,fillp(mix(SNC,SNL,.25+.35*k)));c.save();c.clipPath(S,doAntiAlias=True);c.drawPath(topath(np.vstack([X,(X+np.array([-8,20]))[::-1]])),fillp(SNL));c.restore();Pen(c,4.4).stroke(X,4.4,False,col=NIGHT.line)
     heap and [None];P=Pen(c,4.4);yy=770-10*up+br+dy;heap and P.shape([(700,yy-272),(740,yy-318),(830,yy-344),(920,yy-326),(990,yy-346),(1060,yy-318),(1090,yy-282),(980,yy-290),(860,yy-296)],SNL)
 def l13_front(t):
     """t: 0..58, the whole shot. Its chin lies in the snow, and we lie there too. Dark. One lamp opens a crack; shuts; and then both look at what lies between them"""
@@ -282,6 +282,33 @@ def l13_front(t):
     with stand(c,cam,900,-560,k=.2,tint=NT): vac(c,0,0,1.9,4.6,1,nohead=True,bag=.05,pole=.0,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
     frontface(c,(a,b),lk,on,up,br)
     falling(c,t,40,13);lens(c,fr,NIGHT,.75);return fr.arr()
+def l7_door(t):
+    """t: 0..28. What somebody sees who comes in at night and turns on the light: a vacuum cleaner, and some lint. Nothing else"""
+    import light as LI_
+    cam=Cam((4460,1280,-1560),(1620,-40,-1290),1640,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,left=-1500.,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.),('sofa',3150,-280,1.05)))
+    lost(c,cam,[('domino',1500,-900,1.1,14),('coin',2300,-1580,1.,0),('die',2560,-980,1.2,-8),('coin',1650,-1400,.9,0),('coin',2050,-1720,1.,0),('domino',2700,-1700,1.,-60)])
+    MX,MZ=1500.,-1300.;blot(c,cam,MX,MZ,330,200,'#4A4460',.5);k=cam.k(MX,0,MZ)
+    with stand(c,cam,MX-260,MZ+60,k=.3,tint=NT): vac(c,0,0,1.25,4.,1,nohead=True,bag=.32,pole=0.,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
+    with stand(c,cam,MX,MZ,k=.5): c.save();c.scale(.42,.42);c.translate(-960,-1010);frontface(c,(0.,0.),(0,0),False,0.,0.,False,ridge=False);P=Pen(c,9.);P.shape([(240,1130),(300,1010),(420,960),(560,985),(720,950),(900,975),(1080,948),(1250,980),(1420,955),(1600,1000),(1700,1130),(960,1180)],SNL,line=False);P.stroke(cr([(240,1130),(300,1010),(420,960),(560,985),(720,950),(900,975),(1080,948),(1250,980),(1420,955),(1600,1000),(1700,1130)],False),9.,False,(.1,.1),col=NIGHT.line);c.restore()
+    X,Z=2130.,-1330.;blot(c,cam,X,Z,150,60,'#4A4460',.5)
+    with stand(c,cam,X,Z,k=.6,tint=NT): LI_.lump(c,0,0,1.25,4.6,1.);LI_.mheap(c,-215,8,4.4)
+    falling(c,t,26,71,.6,.8);lens(c,fr,NIGHT,.6);f=fr.arr()
+    # the light from the door, and whoever stands in it
+    G=lambda L:np.array([cam.p(max(-1490.,4440-d),6,-1500+z) for d,z in L]);D=snap(t,[(0,-1700.),(2,-900.),(8,0.)],.06)
+    wedge=G([(330,-560),(900,-660),(2400,-1080),(3900,-1500),(5900,-1950),(5900,1420),(3900,1290),(2400,1000),(900,600),(330,470)])
+    M=[(120,-260),(820,-170),(900,-330),(1420,-300),(1800,-250),(1960,-90),(2010,-150),(2140,-176),(2240,-150),(2300,-190),(2420,-250),(2560,-262),(2640,-330),(2720,-318),(2730,-240),(2660,-205),(2600,-130),(2500,20),(2360,130),(2240,160),(2120,168),(2010,140),(1960,90),(1800,250),(1420,310),(900,330),(820,190),(120,250),(120,60),(800,36),(800,-30),(120,-70)]
+    man=G([(max(120,d+D),z*1.05) for d,z in M]);return LI_.lit_(f,[wedge],[cr([tuple(q) for q in man],True,5)] if t>=2 else [],1.,[])
+def l15_nose(t):
+    """t: 0..26. It has just been patted. Now it finds two more, right in front of its nose"""
+    import chase as CH
+    cam=Cam((980,150,-2300),(980,250,0),1200,-1.5);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);on=t>=7;bl=t in(7,8) or t in(17,18)
+    lk=((.10,-.62),(.05,-.62)) if not on else ((.42,.36),(-.36,.36));dy=snap(t,[(0,0.),(8,26.)],.3)
+    with stand(c,cam,900,-560,k=.2,tint=NT): vac(c,0,0,1.9,4.6,1,nohead=True,bag=.15,pole=.0,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
+    frontface(c,(1.02,1.02) if bl else (.10,.10) if not on else (.30,.30),lk,True,1.,0.,True,dy-30,pup=1.15 if not on else 1.3)
+    j=2.*(1 if t%4<2 else -1)*(t>=9);e=snap(t,[(0,0.),(9,1.)],.4)
+    with nlayer(c):
+        CH.fback(c,1130+j,1165,1.42,5.6,0,cook=False,capp=False,broken=True,still=.10-.22*e,arms=lambda sg:((-104-30*e,-40-30*e),.2) if sg<0 else ((106,-34),0.));buttonback(Pen(c,5.),850+j*.6,1108,.62,-8*e)
+    falling(c,t,40,83);lens(c,fr,NIGHT,.72);return fr.arr()
 # ------------------------------------------------------------------ first light
 def d2_under(t):
     """t: 0..28. The picture from yesterday morning once more, from behind them. Only it isn't frightening now"""
@@ -344,4 +371,4 @@ def d6_two(t):
     with stand(c,cam,fx+10,fz,k=.3,tint=LTD): c.save();c.scale(1.,.84);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=False,broken=True,still=.04+snap(t,[(0,0.),(10,.14)],.5),arms=lambda sg:((-96,-30),0.) if sg<0 else ((98,-32),0.));c.restore()
     with stand(c,cam,fx+30,fz-190,k=.3,tint=LTD): buttonback(Pen(c,4.4),0,-8,.34,snap(t,[(0,0.),(12,10.)],.5))
     lens(c,fr,NIGHT,.6);return dw(fr.arr())
-SHOTS=[('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+SHOTS=[('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
