@@ -96,6 +96,7 @@ def walk(t,sp=.52,lift=26,st=44):
     a=t*sp;f=lambda q:(st*cos(q)+8,-3-lift*max(0,sin(q)),-.45*sin(q)-.05);return dict(fN=f(a),fF=f(a+pi),up=7*abs(sin(a)),rot=.03*sin(a),hN=(-92-20*sin(a),-52,'fist',.3),hF=(116+20*sin(a),-54,'fist',-.1),eN=.8,eF=-.8)
 def i4(t):
     if 40<=t<62: from looks_a import i4_top;return i4_top((t-40)*1.45)
+    if t>=62: from acts6 import i4_crown;return i4_crown(t-62)            # what the king sees
     cam=(118,-165,1.57) if t<84 else KF(t,[(84,(118,-165,1.57)),(92,(190,-190,1.48),'io')]);fr,c=begin(cam,t,king_=False)
     for x,r,a,f in((-420,40,.05,.40),(-352,38,-.12,.42),(-385,36,.02,.40),(620,38,-.18,.42)): coin(c,x,gy(x)-(14 if x==-385 else 0)+10,r,a,f)
     die(c,330,gy(330)-14,1.05,-.18);thing(c,'domino',-250,gy(-250)-36,.42,1.1)
@@ -251,6 +252,8 @@ def i10c(t):
     flakes(c,[(88,x+34,g-30,.35,5),(100,x-40,g-26,-.35,5.5),(116,x+50,g-18,.3,4.5)],t,life=80);return finish(fr,cam,t,14,front=False)
 # ------------------------------------------------------------------ 11: whole again
 def i11(t):
+    if 8<=t<52: from acts6 import i11_heap;return i11_heap(t-8)          # past the one who isn't there
+    if 112<=t<150: from acts6 import i11_cheek;return i11_cheek(t-112)   # his cheek, his button, his eye
     if 150<=t<170: from acts2 import i11_peek;return i11_peek(t-150)  # through his own ears
     return cold(i11_(t),KF(t,[(0,1.),(51,1.),(56,.35,'out'),(72,.45),(100,1.,'io')]))
 def i11_(t):
@@ -284,6 +287,7 @@ def behind(t):
     flakes(c,[(4,1600,G_(1600)-190,-.5,10),(18,1500,G_(1500)-160,.4,9)],t);snow(c,cam,t,30);fr.end();vigh(c,.7);return fr.arr()
 def i12(t):
     if 84<=t<108: from acts2 import i12_pov;return i12_pov(t-84)      # it wakes up
+    if t>=140: from acts6 import i12_hug;return i12_hug(t-140)           # as far round him as its arms go
     f=behind(t) if t<34 else i12_(t);return cold(f,KF(t,[(0,1.),(104,1.),(116,-.02,'out'),(300,-.02)]))
 def i12_(t):
     cam=cuts(t,[(0,(1370,-440,1.86),(1372,-438,1.92)),(34,(1300,-442,2.7),(1302,-440,2.8)),(63,(1384,-420,2.2),(1390,-416,2.3)),(88,(1424,-390,3.3),(1426,-390,3.5)),(135,(1374,-438,1.90),(1378,-430,2.10))]);w=lwz(cam);fr,c=begin(cam,t,king_=False);X=FX+KF(t,[(0,0.),(14,44.,'io'),(200,44.)]);g=gy(X)+5;mg=gy(MX2)+5;off=t>=52;kn=KF(t,[(12,0.),(24,1.,'io'),(136,1.),(148,.35,'io')])
