@@ -14,9 +14,10 @@ def fl(c,x,y,s=1.15,flip=1,w=4.8,ck=True,sh=True,far=None,**k):
     """Fluff as he is since yesterday: one ear sewn on again with yellow thread, a button made of biscuit"""
     b=dict(earN=(-.30,.45,1.),earF=(.62,.55,.97),btn=0,thread=.4,hide='',sx=1.);b.update(k);up=b.get('up',0.);sh and shadow(c,x-6*flip,y+2,128*s,14*s,'#1A1017',.45*(1-min(.6,up/300.)))
     fluff(c,x,y,s,w,flip,seed=2,**b);sy=b.get('sy',1.)
-    if not b.get('rot') and b.get('turn') is None and 'e' not in b['hide']:
-        c.save();c.translate(x,0);c.scale(flip,1);c.translate(-x,0);sewn_(c,x,y-up*s,s,w,sy,b['earF'][0]);c.restore()
-    if ck and b.get('turn') is None and not b.get('rot'): cookiebtn(c,x-34*s*flip,y-(104+up)*s*sy,20*s,.05,w*.9,0.,.25)
+    if b.get('turn') is None:
+        c.save();c.translate(x,y-up*s);c.rotate(math.degrees(b.get('rot',0.)));c.scale(flip,1);'e' in b['hide'] or sewn_(c,0,0,s,w,sy,b['earF'][0])
+        if ck: cookiebtn(c,-34*s,-104*s*sy,20*s,.05,w*.9,0.,.25)
+        c.restore()
 def sewn_(c,x,y,s,w,sy,a):
     c.save();c.translate(x,y);c.scale(s,s);P=Pen(c,w/s,None,2);bx,by=33.,-196.*sy;an=a-pi/2;ex,ey=bx+cos(an)*20,by+sin(an)*20;nx,ny=-sin(an),cos(an)
     for i in range(5):
@@ -54,17 +55,18 @@ def knock():
     fl(c,-600,G_-30,1.15,-1,w,look=(.9,-.35),mouth='smile',hN=(-96,-36,'rest',.2));return dayend(fr,cam,20)
 @pic
 def slide():
-    """3 their game: in at the front"""
-    cam=(1180,620,1.12);w=lwz(cam);fr,c=room(cam);croc(c,770,hx=250,hy=-150,hr=.10,jaw=1.0,look=(.7,.2),lid=(.20,.20),lida=(-.1,-.1),bag=.9,wheel=1.,roll=.3,pole=.1)
-    for i in range(6): dash(c,1500-20*i,640+46*i,1210,730+16*i,5,'#FFF4DC',.8)
-    fl(c,1700,850,1.12,-1,w,sh=False,rot=-.5,mouth='laugh',look=(.6,.1),eye=(1.1,1.1),hN=(-150,-150,'open',-.6),hF=(120,-190,'open',.5),eN=-.5,eF=.5,fN=(-50,30,.4),fF=(60,24,-.4),earN=(.55,.7,1.05),earF=(.95,.7,1.05));shadow(c,1690,G_+4,110,12,'#1A1017',.35)
-    mo(c,1395,830,1.24,-1,w,sh=False,rot=-.9,eye=(.1,.1),hN=(-44,-60),hF=(46,-60),tuft=(.9,.7,1.1));return rend(fr,cam)
+    """3 their game: down his nose like down a slide"""
+    cam=(1180,560,1.12);w=lwz(cam);fr,c=room(cam);croc(c,770,hx=250,hy=-215,hr=.30,jaw=.10,look=(.35,-.75),lid=(.10,.10),lida=(-.15,-.15),bag=.9,roll=.3,pole=.1)
+    for i in range(4): dash(c,1130+26*i,330-22*i,1300+26*i,430-22*i,5,'#FFF4DC',.8)
+    fl(c,1418,602,1.05,1,w,sh=False,rot=.42,mouth='laugh',look=(.6,.1),eye=(1.1,1.1),hN=(-140,-190,'open',-.5),hF=(130,-200,'open',.5),eN=-.5,eF=.5,fN=(30,6,-.3),fF=(84,2,-.3),earN=(-1.0,.6,1.05),earF=(-.45,.6,1.05))
+    mo(c,1225,425,1.24,1,w,sh=False,rot=.38,eye=(.1,.1),hN=(-38,-62),hF=(40,-62),tuft=(-.8,.7,1.15));return rend(fr,cam)
 @pic
 def slide2():
-    """4 out of the bag, hats on"""
-    cam=(520,520,1.12);w=lwz(cam);fr,c=room(cam);croc(c,900,hx=190,hy=-190,hr=-.12,jaw=.3,look=(-.9,-.5),lid=(.14,.14),lida=(-.2,-.2),bag=1.25,pole=-.1,bagsway=-.2)
-    [puff(c,700-60*i,420-40*i,46-8*i,.3,i,4.) for i in range(3)];fl(c,430,600,1.08,-1,w,sh=False,rot=-.35,mouth='laugh',eye=(.05,.05),hN=(-140,-210,'open',-.4),hF=(130,-216,'open',.4),eN=-.5,eF=.5,fN=(-60,10,.3),fF=(66,6,-.3),earN=(-.8,.5,1.05),earF=(.9,.5,1.05))
-    mo(c,190,300,1.5,-1,w,sh=False,rot=-.3,eye=(.1,.1),hN=(-36,-72),hF=(38,-72),tuft=(.5,.7,1.2));shadow(c,430,G_+2,120,12,'#1A1017',.35);return rend(fr,cam)
+    """4 and he throws them up again"""
+    cam=(1130,470,1.02);w=lwz(cam);fr,c=room(cam);croc(c,770,hx=235,hy=-290,hr=-.42,jaw=.22,look=(.45,-.9),lid=(.0,.0),lida=(0,0),low=.18,bag=1.05,pole=-.1)
+    for i in range(4): dash(c,1400+50*i,470-10*i,1420+56*i,300-10*i,6,'#FFF4DC',.8)
+    fl(c,1590,330,1.05,1,w,sh=False,rot=.30,mouth='laugh',eye=(.05,.05),hN=(-140,-210,'open',-.4),hF=(130,-216,'open',.4),eN=-.5,eF=.5,fN=(-60,10,.3),fF=(66,6,-.3),earN=(-.8,.9,1.05),earF=(.8,.9,1.05));shadow(c,1600,G_+2,110,12,'#1A1017',.32)
+    mo(c,1360,215,1.4,1,w,sh=False,rot=-.35,eye=(.1,.1),hN=(-36,-72),hF=(38,-72),tuft=(.5,.7,1.2));return rend(fr,cam)
 @pic
 def catches():
     """5 the cord catches on the door. for half a second his lamps are empty. it has seen that"""
@@ -260,7 +262,7 @@ def outline_():
     ln(ellp(-2,-280,50,52,16),True);ln(ellp(98,-270,38,40,16),True);ln([(-84,-104),(20,-112),(140,-120),(246,-124)],wd=8.);[ln([(x,-110-.06*x),(x+13,-84-.06*x,0),(x+26,-112-.06*x)],wd=7.) for x in(-40,14,68,122,176)];[ln(ellp(x,2,r,r,12),True,8.) for x,r in((-290,30),(-168,16))]
     q=T_([(236,-164)])[0];fl(c,q[0]+120,y,1.15,-1,w,look=(.85,-.4),mouth='smile',m=.5,hF=(116/1.15,(q[1]-y)/1.15,'fist',.2),eF=.4,over='F',hN=(-90,-40,'rest',0.),lean=.05);mo(c,q[0]-250,y+24,1.24,1,w,look=(-.4,-.9),tuft=(-.1,.4,1.2))
     from vrumm2 import eye as veye,VB
-    P=Pen(c,w,None,2);[veye(P,{**VB,'look':(-.85,-.1),'lid':(.06,.06),'lida':(-.2,-.2),'pup':1.2},x,y_,r_,i,i==1) for i,(x,y_,r_) in enumerate(((1566,430,64),(1590,300,48)))];fr.end();vignette(c,WARM,.5);return fr.arr()
+    P=Pen(c,w,None,2);[veye(P,{**VB,'look':(-.85,-.25),'lid':(.06,.06),'lida':(-.2,-.2),'pup':1.2},x,y_,r_,i,i==1) for i,(x,y_,r_) in enumerate(((1562,560,64),(1586,430,48)))];fr.end();vignette(c,WARM,.5);return fr.arr()
 def light_lump(c,x,y,s,w):
     from light import lump0 as L0;L0(c,x,y,s,w)
 if __name__=='__main__':
