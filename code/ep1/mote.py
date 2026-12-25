@@ -23,7 +23,17 @@ def button(P,x,y,r,a=0.,eye=None,slant=(0,0),look=(0,0),w=None,flat=1.):
     return O
 KK=5.
 T4=lambda X:np.asarray(X)*KK
+def puddle(c,x,y,s,w,flip,p):
+    """what is left of it: flat, soft, two small feet, an ear that has given up. The button lies on top, or nothing does"""
+    from special import lint;c.save();c.translate(x,y);c.scale(s*flip,s);c.scale(1.,min(1.5,1+1.3*(1-min(1.,p['heap']))));P=Pen(c,w/s*.92,None,3);b=.6*sin(p.get('sway',0.))
+    P.shape([(20,-14),(38,-24-b),(60,-20),(76,-8),(84,1,0),(64,-2),(42,-5),(24,-4)],FU);P.fill([(32,-14),(44,-18),(60,-14),(72,-5),(56,-6),(40,-8)],PK)
+    for X,m in((-26,-1),(20,1)): P.shape([(X-9,1),(X-11,-6),(X-2,-11),(X+9,-9),(X+13,-3),(X+8,2)],LI,P.w*.85)
+    B=P.shape(lint([(-52,-1),(-50,-11),(-34,-19),(-10,-24),(16,-23),(36,-17),(48,-8),(46,0),(16,-3),(-22,-3)],12,5,((3,5),(7,6)),.24),FU);formshade(c,B,flip,.9,9,7,True,2.6);P.stroke(B,None,True);[P.line(L,P.w*.75,(.45,.55)) for L in([(-38,-12),(-32,-10),(-30,-5)],[(30,-14),(36,-11),(37,-6)])]
+    if p['button']: button(P,-2,-17,17.5,p['tilt'],p['eye'],p['slant'],p['look'],w=P.w,flat=.62)
+    else: P.fill([(-2+12*cos(v),-14+5*sin(v)) for v in np.linspace(0,2*pi,12,endpoint=False)],FUD);[P.line([(-2+a_,-14+b_),(-2+a_*.3,-14+b_*.3)],P.w*.6,(.1,.5)) for a_,b_ in((-9,-3),(9,-2),(5,4),(-6,4))]
+    c.restore();return lambda X,Y:(X,Y*.35)
 def mote(c,x,y,s=1.,w=4.,flip=1,seed=0,**k):
+    if k.get('heap',0.)>.80: return puddle(c,x,y-k.get('up',0.)*s,s,w,flip,{**MB,**k})
     p={**MB,**k};c.save();c.translate(x,y-p['up']*s);c.rotate(math.degrees(p['rot']));c.scale(s*flip/KK,s/KK);B0=bender(p['bend'],74.,0.,p['sx'],p['sy'],-.06,p['lean']);hp=p['heap'];W0=B0 if hp<=0 else (lambda X:(lambda Y:np.c_[Y[:,0]*(1+hp*(.55-1.25*np.clip(-Y[:,1]/34.,0,1.05))),Y[:,1]*(1+.30*hp*np.sin(Y[:,0]*.085+1.))])(B0(X)));W=lambda X:W0(X)*KK;P=Pen(c,w/s*KK,W,seed);at=lambda X,Y:tuple(W0(np.array([[X,Y]],float))[0])
     def ft(f): P.warp=T4;P.shape([(f[0]-10,f[1]-9),(f[0]-2,f[1]-13),(f[0]+10,f[1]-9),(f[0]+15,f[1]-3),(f[0]+7,f[1]+1),(f[0]-8,f[1]+1)],LI,P.w*.9);P.warp=W
     ft(p['fF']);ft(p['fN'])
