@@ -29,10 +29,10 @@ def shoulder(t):
     c.restore()
     flakes(c,[(2,1500,420,1.6,26)],t,life=60)
     # --- his hand: an offer, low, open. It waits. Then it is all there is
-    jr=1.3*sin(t*1.9)*(1 if t<24 else 0);P=Pen(c,min(13.,6.2+1.0*s),None,1);x2,y2=hx-cos(a)*58*s,hy-sin(a)*58*s;
+    jr=1.3*sin(t*1.45)*(1 if t<24 else 0);P=Pen(c,min(13.,6.2+1.0*s),None,1);x2,y2=hx-cos(a)*58*s,hy-sin(a)*58*s;
     P.tube([EL,(EL[0]*.5+x2*.5+10,EL[1]*.55+y2*.45+34),(x2,y2)],(92+6*s,86+6*s,66*s),FU,ends=(False,False));palm(P,hx+jr,hy,a,s,fold=KF(t,[(22,0.),(33,1.,'io')]));c.restore()
     # --- the little one from behind, dark and close: ragged back, the tuft goes up, two short arms
-    up=KF(t,[(1,0.),(9,1.,'back'),(24,1.),(29,.55,'io'),(34,.35)]);br=5*sin(t*.2);sh_=6*sin(t*2.6)*max(0.,(t-23)/10.);bx=500+sh_;r=random.Random(7)
+    up=KF(t,[(1,0.),(9,1.,'back'),(24,1.),(29,.55,'io'),(34,.35)]);br=5*sin(t*.2);sh_=6*sin(t*1.46)*max(0.,(t-23)/10.);bx=500+sh_;r=random.Random(7)
     P=Pen(c,9.);P.k=t//3
     def limb(x0,x1,y1,a_):
         Q=[(x0,1010),((x0+x1)/2+(20 if x1>x0 else -20),(1010+y1)/2+24),(x1,y1)];P.tube(Q,(92,84,74),DK,ends=(False,False));T=lambda L:R_(L,a_,x1,y1,8.2);X_=P.shape(T([(-3,-4.6),(2,-6),(7,-11),(11,-8),(9,-3,0),(13,0),(11,6),(4,7),(-3,4.6)]),DK);lit(c,X_,9.)
