@@ -58,6 +58,8 @@ SH_X=1130.
 REST=((SH_X+205,FY-20,1.55,1.05),(SH_X+101,FY-24,4.45,1.0))      # where cork and thimble stay lying
 @tl(((0,0),(20,26),(30,38),(34,48),(42,58),(46,68),(54,80),(58,90),(96,140),(106,152),(112,157)))
 def a2(t):
+    if t<38: from looks_a import a2_tie;return a2_tie(t)
+    if 44<=t<70: from looks_a import a2_back;return a2_back(t-44)
     """a dam, and he has only two hands"""
     cam=cuts(t,[(0,(1150,800,3.0),(1150,798,3.1)),(44,(1130,770,2.15),(1130,768,2.3))]);fr,c,PL=home(t,cam,sl=-110.,lc='#D08048',fc=('#DE9A55','#BC7444'));w=lwz(cam)*1.04;X=SH_X;s_=1.15;b=dict(LOOSE,mouth='flat',look=(-.75,.5),eye=(1.,1.),hN=(-86,-34,'rest',.2),hF=(112,-36,'rest',-.1),eN=.8,eF=-.8,thread=t*.07);kn=None
     st=(-34,-104)
@@ -166,7 +168,7 @@ def a5(t):
 @tl(((0,6),(66,80)))
 def a6(t):
     """over there, the same place, the same picture; only now it's night and somebody is snoring"""
-    cam=(-120+.10*t,520,.98+.0006*t);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);a=.5-.5*cos((t+20)/64.*2*pi)
+    cam=(-117,520,.998);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);a=.5-.5*cos((t+20)/64.*2*pi)
     with NI.nlayer(c): shadow(c,-350,907,250,20,a=.45);vac(c,-380,905,1.18,4.8,seed=1,hd='34',hx=150,hy=-78-10*a,hr=.06-.05*a,jaw=.16+.30*a,lid=(1.,1.),lida=(0,0),bag=.55+.55*a,pole=.12-.10*a,sy=1+.03*a,sx=1-.02*a,tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)],plug=False,inside=(('btn',.72,.62,38),))
     nair(c,cam,t);fr.end();nvig(c,.6)
     for i in range(-1,14):
