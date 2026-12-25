@@ -45,6 +45,7 @@ def flat(s, step=7.0):
 def topath(cs):
     p = skia.Path()
     for q, closed in cs: p.addPoly([skia.Point(float(x), float(y)) for x, y in q], closed)
+    if len(cs) > 1: p.setFillType(skia.PathFillType.kEvenOdd)      # a second contour is a hole
     return p
 
 class Pen:

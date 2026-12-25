@@ -2,7 +2,7 @@
 Layers are drawn once (W wide) and slide at their own speed."""
 import random
 from ink import *
-W=3200; H=1080
+W=3500; H=1400
 B=dict(top='#17343c', sky='#28525a', low='#6d9c94', moon='#c9dccb', cloud='#1f444c', far='#4a7b79', far2='#3b6869', mid='#214349', mid_l='#2e585d', mid_d='#152d33',
        ground='#3b686a', ground_l='#7eaaa0', ground_d='#234a50', water='#1b3d45', water_l='#7fae9f', front='#0b1418', front_l='#16282e', win='#d9c98a')
 
@@ -39,12 +39,12 @@ def crane(p,x,y,k,c,flip=1,dash=None):
 
 def far():
     p=Pen(W,H,None)
-    p.fill("M 0,640 L 180,640 L 180,600 L 420,600 L 420,560 L 500,560 L 500,610 L 900,610 L 900,640 L 1300,640 L 1300,590 L 1500,590 L 1500,630 L 2100,630 L 2100,580 L 2360,580 L 2360,640 L 3200,640 L 3200,800 L 0,800 Z",B['far'])
+    p.fill("M 0,640 L 180,640 L 180,600 L 420,600 L 420,560 L 500,560 L 500,610 L 900,610 L 900,640 L 1300,640 L 1300,590 L 1500,590 L 1500,630 L 2100,630 L 2100,580 L 2360,580 L 2360,640 L 3500,640 L 3500,800 L 0,800 Z",B['far'])
     crane(p,360,700,.62,B['far']); crane(p,1130,700,.8,B['far'],-1); crane(p,2700,700,.7,B['far'])
     # ship
     p.fill("M 1440,700 L 1480,560 L 1620,566 L 1630,470 L 1760,476 L 1762,420 L 1800,420 L 1804,478 L 1850,480 L 1856,572 L 2240,590 L 2340,546 L 2290,700 Z",B['far2'])
     for x in (1650,1680,1710,1740,1790,1820): p.fill(R(x,500,12,10),B['win'],.8)
-    p.fill("M 0,700 L 3200,700 L 3200,800 L 0,800 Z",B['water'])
+    p.fill("M 0,700 L 3500,700 L 3500,860 L 0,860 Z",B['water'])
     r=random.Random(5)
     for i in range(130):
         x=1980+r.gauss(0,190); y=r.uniform(704,790); l=r.uniform(20,130)*(y-690)/60+10; p.fill(f"M {x-l},{y} L {x},{y-2.4} L {x+l},{y} L {x},{y+2.4} Z",B['water_l'],r.uniform(.4,.9))
@@ -62,7 +62,7 @@ def mid():
     for x,y in ((60,420),(150,420),(60,520)): p.fill(R(x,y,58,64),B['win'],.9); p.fill(R(x+26,y,5,64),B['mid_d']); p.fill(R(x,y+30,58,5),B['mid_d'])
     p.fill(R(530,560,120,240),B['mid_d']); p.fill("M 530,560 L 650,560 L 640,546 L 520,546 Z",B['mid_d'])
     # containers
-    for x,y,w,h,c in ((2280,560,420,250,'mid'),(2420,330,380,232,'mid_l'),(2700,560,520,250,'mid_d'),(2800,330,420,232,'mid')):
+    for x,y,w,h,c in ((2280,560,420,250,'mid'),(2420,330,380,232,'mid_l'),(2700,560,520,250,'mid_d'),(2800,330,420,232,'mid'),(3220,560,420,250,'mid')):
         p.fill(R(x,y,w,h),B[c]); 
         for k in range(int(w/34)): p.fill(R(x+14+k*34,y+16,10,h-32),B['mid_d'],.55)
         p.fill(R(x,y,w,8),B['low'],.5)
@@ -71,18 +71,23 @@ def mid():
 
 def ground():
     p=Pen(W,H,None)
-    g="M 0,770 L 3200,770 L 3200,1080 L 0,1080 Z"; p.fill(g,B['ground'])
-    p.fill("M 0,770 L 3200,770 L 3200,786 L 0,786 Z",B['ground_d'])
+    g="M 0,770 L 3500,770 L 3500,1400 L 0,1400 Z"; p.fill(g,B['ground'])
+    p.fill("M 0,770 L 3500,770 L 3500,786 L 0,786 Z",B['ground_d'])
     # light through the gap: one hard slanted plane
-    p.fill("M 1500,786 L 2160,786 L 1760,1080 L 640,1080 Z",B['ground_l'],.62); p.fill("M 900,786 L 1010,786 L 300,1080 L 40,1080 Z",B['ground_l'],.35); p.fill("M 2560,786 L 2700,786 L 2560,1080 L 2280,1080 Z",B['ground_l'],.3)
-    # planks run to one vanishing point
+    p.fill("M 1500,786 L 2160,786 L 1325,1400 L -295,1400 Z",B['ground_l'],.62); p.fill("M 900,786 L 1010,786 L -470,1400 L -900,1400 Z",B['ground_l'],.35); p.fill("M 2560,786 L 2700,786 L 2408,1400 L 1975,1400 Z",B['ground_l'],.3)
+    # planks run to one vanishing point, but by hand: broken, uneven, some missing
+    r=random.Random(21)
     for i in range(-14,46):
-        x=1600+(i-16)*92; X=1600+(x-1600)*2.1; p.fill(f"M {x},786 L {x+3},786 L {X+9},1080 L {X},1080 Z",B['ground_d'],.6)
-    for y,h in ((836,2.5),(906,4),(1000,6)):
-        r=random.Random(y)
-        for i in range(-2,40): 
-            x=i*90+r.uniform(0,60); p.fill(R(x,y+r.uniform(-14,14),r.uniform(40,90),h),B['ground_d'],.5)
-    dry(p,(0,790,W,1080),B['ground_d'],150,-32,(60,260),(3,14),.22,12,g); dry(p,(700,790,2100,1080),B['moon'],50,-34,(80,300),(3,10),.16,13,g)
+        x=1600+(i-16)*92+r.uniform(-14,14); X=1600+(x-1600)*2.1+r.uniform(-20,20); y=786
+        while y<1390:
+            l=r.uniform(24,120); y1=min(1400,y+l); u,v=(y-786)/294,(y1-786)/294; a,b=x+(X-x)*u,x+(X-x)*v; w0,w1=1.2+6*u,1.2+6*v+r.uniform(-1,2)
+            if r.random()<.72: p.fill(f"M {a+r.uniform(-2,2)},{y} L {a+w0},{y} L {b+w1},{y1} L {b},{y1} Z",B['ground_d'],r.uniform(.45,.85))
+            y=y1+r.uniform(0,16)
+    for y,h_ in ((836,2.5),(906,4),(1000,6),(1130,8),(1290,10)):
+        for i in range(-2,26):
+            if r.random()<.6:
+                x=i*140+r.uniform(0,90); yy=y+r.uniform(-16,16); l=r.uniform(40,120); p.fill(f"M {x},{yy} L {x+l},{yy-r.uniform(0,3)} L {x+l*.9},{yy+h_} L {x+4},{yy+h_*.6} Z",B['ground_d'],r.uniform(.3,.7))
+    dry(p,(0,790,W,1390),B['ground_d'],420,-32,(60,320),(4,24),.24,12,g); dry(p,(300,790,2100,1390),B['moon'],150,-34,(80,340),(3,16),.15,13,g)
     # bollards on the edge
     for x in (980,2330):
         p.shape(f"M {x-26},800 L {x-20},740 L {x-36},726 L {x-26},708 L {x+26},708 L {x+36},726 L {x+20},740 L {x+26},800 Z",B['mid_d'],f"M {x+4},700 L {x+44},700 L {x+44},810 L {x+10},810 Z",B['mid_l'],w=.8)
@@ -91,9 +96,9 @@ def ground():
 def front():
     """big black things right at the lens"""
     p=Pen(W,H,None); f=B['front']
-    p.fill("M -20,1100 L -20,120 L 90,60 L 150,140 L 128,560 L 190,1100 Z",f); p.fill("M 128,560 L 420,1100 L 340,1100 L 120,700 Z",f)
+    p.fill("M -20,1100 L -20,120 L 90,60 L 150,140 L 128,560 L 190,1500 Z",f); p.fill("M 128,560 L 560,1500 L 440,1500 L 120,700 Z",f)
     p.fill("M 90,60 L 150,140 L 128,560 L 116,560 L 132,150 Z",B['front_l'])
-    p.fill("M 2700,1100 L 2720,960 L 2660,920 L 2690,866 L 2890,850 L 2940,900 L 2890,950 L 2920,1100 Z",f); p.fill("M 2690,866 L 2890,850 L 2940,900 L 2926,906 L 2880,868 L 2694,882 Z",B['front_l'])
+    p.fill("M 2690,1500 L 2720,960 L 2660,920 L 2690,866 L 2890,850 L 2940,900 L 2890,950 L 2930,1500 Z",f); p.fill("M 2690,866 L 2890,850 L 2940,900 L 2926,906 L 2880,868 L 2694,882 Z",B['front_l'])
     # rope slung from bollard out of frame
     q="M 2700,980 Q 2300,1090 1900,1092"; p.line(q,8,c=f,taper=1); p.line("M 2890,940 Q 3050,1040 3260,1000",8,c=f,taper=1)
     return p

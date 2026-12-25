@@ -49,7 +49,7 @@ def grab(p, t):
     h1="M -92,-262 L -126,-360 L -104,-470 L -40,-560 L 40,-560 L 110,-470 L 110,-350 L 74,-262 Z"
     h=mix(h0,h1,t); p.shape(h, C['red']); p.fill(mix("M -70,-270 L -108,-332 L -98,-408 L -48,-450 L 16,-452 L 74,-416 L 86,-336 L 58,-270 Z","M -74,-270 L -104,-360 L -84,-456 L -30,-536 L 32,-536 L 90,-460 L 90,-350 L 60,-270 Z",t), C['inner'])
     coat(p)
-    with p.push(0,8+t*10,1,.98-.05*t): head(p, dx=3, brow=2)
+    with p.push(0,8+t*10,1,.98-.05*t): head(p, dx=3, brow=2, mood=2 if t>.5 else 1)
     # arms: up from the shoulders, sleeves slide down
     p.shape(f"M 24,-232 L 66,-196 L 128,-240 L {158},{-330+y*.5} L {112},{-352+y*.5} L 84,-286 Z", C['sail_s'])
     p.shape(f"M 158,{-330+y*.5} L 112,{-352+y*.5} L 116,{-366+y*.5} L 164,{-342+y*.5} Z", C['inner'], w=.8)
@@ -86,17 +86,19 @@ BAG=dict(
  sq  ="M 14,-300 L 80,-262 L 126,-200 L 160,-120 L 176,-46 L 80,-34 L 0,-32 L -90,-34 L -184,-46 L -164,-124 L -122,-206 L -66,-268 Z",
  pear="M 6,-450 L 84,-408 L 140,-316 L 176,-200 L 150,-96 L 74,-56 L 0,-50 L -84,-58 L -160,-102 L -182,-210 L -146,-322 L -76,-412 Z",
  rnd ="M 4,-600 L 150,-566 L 250,-460 L 286,-320 L 240,-176 L 126,-92 L 0,-66 L -136,-94 L -252,-184 L -292,-326 L -252,-466 L -140,-570 Z",
+ pr  ="M 6,-470 L 104,-436 L 330,-520 L 214,-250 L 170,-112 L 80,-62 L 0,-54 L -88,-62 L -170,-110 L -196,-222 L -160,-336 L -84,-424 Z",
+ rl  ="M 4,-590 L 146,-560 L 246,-456 L 286,-316 L 236,-170 L 122,-90 L 0,-66 L -136,-90 L -430,-90 L -300,-320 L -470,-560 L -150,-566 Z",
  sag ="M 4,-520 L 130,-500 L 236,-420 L 300,-300 L 270,-150 L 140,-70 L 0,-52 L -150,-72 L -284,-156 L -308,-306 L -238,-424 L -124,-502 Z",
  full="M 4,-690 L 196,-650 L 318,-520 L 356,-360 L 300,-200 L 150,-104 L 0,-76 L -160,-108 L -312,-208 L -362,-366 L -320,-528 L -186,-652 Z",
  star="M 10,-560 L 230,-760 L 250,-500 L 470,-420 L 260,-300 L 130,-150 L 4,-20 L -130,-150 L -260,-306 L -480,-420 L -256,-506 L -240,-770 Z")
-PATCH=dict(tri="M 34,-150 L 78,-156 L 112,-50 L 30,-46 Z", sq="M 40,-140 L 110,-150 L 164,-44 L 34,-36 Z", pear="M 30,-220 L 116,-232 L 146,-104 L 24,-70 Z", rnd="M 40,-330 L 190,-350 L 200,-160 L 30,-110 Z",
+PATCH=dict(tri="M 34,-150 L 78,-156 L 112,-50 L 30,-46 Z", sq="M 40,-140 L 110,-150 L 164,-44 L 34,-36 Z", pear="M 30,-220 L 116,-232 L 146,-104 L 24,-70 Z", pr="M 32,-240 L 150,-262 L 176,-120 L 26,-76 Z", rl="M 40,-326 L 186,-346 L 200,-156 L 30,-108 Z", rnd="M 40,-330 L 190,-350 L 200,-160 L 30,-110 Z",
            sag="M 40,-290 L 190,-310 L 220,-120 L 30,-74 Z", full="M 40,-390 L 240,-410 L 256,-190 L 30,-124 Z", star="M 30,-400 L 210,-420 L 130,-190 L 10,-110 Z")
 
-def bag(p, a, b, t, hole=0.0, bootrot=0, bootlift=0, brown=True, wrinkle=1):
+def bag(p, a, b, t, hole=0.0, bootrot=0, bootlift=0, brown=True, wrinkle=1, bootscale=1):
     """t runs from key a to key b. hole 0..1: the storm inside comes out through the knot"""
     o=mix(BAG[a],BAG[b],t); q=mix(PATCH[a],PATCH[b],t)
     P=flat(o)[0][0]; cx,cy=P.mean(0); lo=P[:,1].max()
-    with p.push(0, lo+44-bootlift): 
+    with p.push(0, lo+44*bootscale-bootlift, bootscale): 
         if brown: boots(p, 4, 0, bootrot)
         else:
             with p.push(20,0,1,rot=bootrot): boot(p)
@@ -160,11 +162,11 @@ def twister(p, a, k=1.0, eyes=True):
     def ring(u):          # u 0 (tip) .. 1 (top): half width, height, sway
         return 14+300*k*u**1.15, -50-640*u, 26*math.sin(A*1.3+u*5)*u*(1-u)*2
     for i in range(N-1,-1,-1): pass
-    cs=['storm','sail','storm_s','sail','storm','red','storm_l','sail','storm_s','storm']
+    cs=['storm','storm_l','storm_s','sail','storm','storm_s','red','storm','sail','storm_s']; U=[0,.09,.2,.28,.44,.53,.62,.76,.84,1.0]
     for i in range(N):
-        u0,u1=i/N,(i+1.25)/N; w0,y0,s0=ring(u0); w1,y1,s1=ring(min(u1,1.05)); t=8+26*u1; ph=.5+.5*math.sin(A+i*1.9)
-        q=f"M {s0-w0},{y0} L {s1-w1-14},{y1+t*.2} L {s1-w1*.3},{y1-t*.35} L {s1+w1+16},{y1-t*.2} L {s0+w0},{y0+t*.25} L {s0+w0*.1},{y0+t*.6} Z"
-        c=C[cs[i]]; p.shape(q, c, f"M {s0-w0-20},{y0+30} L {s1-w1-30},{y1-20} L {s1-w1*(.7-.5*ph)},{y1-20} L {s0-w0*(.6-.5*ph)},{y0+40} Z", {'storm':C['storm_s'],'sail':C['sail_s'],'red':C['red_s'],'storm_s':'#10161c','storm_l':C['storm']}[cs[i]])
+        u0,u1=U[i],min(U[i+1]+.05,1.03); w0,y0,s0=ring(u0); w1,y1,s1=ring(u1); t=8+34*u1; ph=.5+.5*math.sin(A+i*1.9); sl=22*math.sin(A*.7+i*1.3)*u1
+        q=f"M {s0-w0},{y0+sl*.4} L {s1-w1-10-26*ph},{y1+t*.2+sl} L {s1-w1*.3},{y1-t*.35+sl*.3} L {s1+w1+12+26*(1-ph)},{y1-t*.2-sl} L {s0+w0},{y0+t*.25-sl*.4} L {s0+w0*.1},{y0+t*.6} Z"
+        c=C[cs[i]]; p.shape(q, c, f"M {s0-w0-20},{y0+30} L {s1-w1-60},{y1-40} L {s1-w1*(.7-.5*ph)},{y1-40} L {s0-w0*(.6-.5*ph)},{y0+40} Z", {'storm':C['storm_s'],'sail':C['sail_s'],'red':C['red_s'],'storm_s':'#10161c','storm_l':C['storm']}[cs[i]], w=.85)
         x=s1+math.sin(A+i)*w1*.5; p.line(f"M {x-w1*.4},{(y0+y1)/2+6} L {x+w1*.4},{(y0+y1)/2-8}", .9, c=C['wind_l'], taper=.1)
     # the plates of the coat fly out like blades
     w,y,s=ring(1.0)
@@ -173,9 +175,7 @@ def twister(p, a, k=1.0, eyes=True):
         L=w*(1.0+.5*abs(x)); 
         p.shape(f"M {s+x*w*.5},{y+30+z*20} L {s+x*L*1.25},{y-40+z*34} L {s+x*L*1.65},{y+6+z*40} L {s+x*L*1.2},{y+44+z*40} L {s+x*w*.6},{y+86+z*20} Z", C['sail'] if z>-.2 else C['sail_s'])
     if eyes and math.cos(A)>-.2:
-        x=s+math.sin(A)*w*.45; q=y+110
-        p.shape(f"M {x-90},{q-50} L {x+90},{q-62} L {x+76},{q+34} L {x-70},{q+40} Z", C['storm_s'])
-        p.fill(f"M {x-64},{q-26} L {x-10},{q-6} L {x-20},{q+14} L {x-58},{q+12} Z", C['wind_l']); p.fill(f"M {x+20},{q-8} L {x+70},{q-34} L {x+62},{q+8} L {x+26},{q+14} Z", C['wind_l'])
+        with p.push(s+math.sin(A)*w*.55, y+170, .8*max(.35,math.cos(A)), .8): face(p, 1, 1, 2)
 
 # ------------------------------------------------------------------ what is left of the monster
 def can(p, lid=0):
