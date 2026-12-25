@@ -1,0 +1,183 @@
+# Sound credits
+
+Every sound here is a free recording that may be used commercially. These need a credit line in the film or on its page. Changes made to all of them: trimmed, short fades, level set to -1 dB peak; any other change is in index.json.
+
+## Credit needed
+
+- Ian Fairley: https://github.com/AntumMT/mod-sounds (CC BY, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: first/roar_2.
+- Alan McKinney (alanmcki): https://freesound.org/s/403025/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: bonk_coconut_01, bonk_coconut_02, bonk_coconut_04, scramble_coconut_01.
+- Alan McKinney (alanmcki): https://freesound.org/s/403026/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: bonk_coconut_03.
+- Angel_Perez_Grandi (gelo_papas): https://freesound.org/people/gelo_papas/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/riksweeney/edgar. Used in: pop_01.
+- Blender Foundation, Yo Frankie! (apricot.blender.org): https://github.com/BlenderVR/yofrankie (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/BlenderVR/yofrankie. Used in: first/pop_1, thud_06, cork_01.
+- CGEffex: https://freesound.org/people/CGEffex/sounds/102581/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: gulp_06.
+- CosmicEmbers: https://freesound.org/people/CosmicEmbers/sounds/161650/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: snap_rope_01.
+- Halleck: https://freesound.org/people/Halleck/sounds/19483/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: first/spark_2.
+- JasonElrod: https://freesound.org/people/JasonElrod/sounds/85433/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/space-wizards/space-station-14. Used in: snap_02.
+- Kevin MacLeod (incompetech.com): https://incompetech.com/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/doorlessai/stickman-video-director. Used in: rimshot_01, rimshot_02.
+- Racche (raccoonanimator): https://opengameart.org/content/scratch-speed (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/doorlessai/stickman-video-director. Used in: record_scratch_01.
+- Sirderf: https://freesound.org/s/332288/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: first/skid_2, screech_03.
+- Sirderf: https://freesound.org/s/332289/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: screech_02.
+- Sirderf: https://freesound.org/s/332290/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: screech_01.
+- THE_bizniss: https://freesound.org/people/THE_bizniss/sounds/39318/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/space-wizards/space-station-14. Used in: zip_01.
+- Taira Komori: https://freesound.org/people/Taira%20Komori/sounds/212054/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: vacuum_on_04.
+- Taira Komori: https://freesound.org/people/Taira%20Komori/sounds/212059/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: first/vac_start_3, vacuum_on_03.
+- Tom Haigh (audible-edge): https://opengameart.org/content/car-tire-squeal-skid-loop (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/esensar/bugged-racing. Used in: first/skid_1, skid_tyre_01, skid_tyre_02, skid_tyre_03.
+- ala (OpenClonk): https://github.com/openclonk/openclonk (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: first/spark_1, crash_metal_08, munch_02, spark_01, spark_02.
+- alanmcki: https://freesound.org/people/alanmcki/sounds/403025/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: first/clonk_5.
+- cfork: https://freesound.org/people/cfork/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/riksweeney/edgar. Used in: plop_01.
+- cmusounddesign: https://freesound.org/people/cmusounddesign/sounds/84536/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: crash_glass_06.
+- dobroide: https://freesound.org/people/dobroide/sounds/172734/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: first/vac_stop_2, vacuum_off_03.
+- dobroide: https://freesound.org/people/dobroide/sounds/92978/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: first/gulp_2.
+- gelo_papas: https://freesound.org/people/gelo_papas/sounds/52070/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: first/balloon_squeak.
+- joedeshon: https://freesound.org/people/joedeshon/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/riksweeney/edgar. Used in: first/slurp_2, suck_pop_01.
+- joedeshon: https://freesound.org/people/joedeshon/sounds/79236/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: vacuum_on_05.
+- jorickhoofd: https://freesound.org/people/jorickhoofd/sounds/160119/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: first/drip_2.
+- lonemonk: https://freesound.org/people/lonemonk/sounds/107228/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: first/engine_2.
+- mikaelfernstrom: https://freesound.org/people/mikaelfernstrom/sounds/68670/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: pop_can_01.
+- pwausc1: https://freesound.org/people/pwausc1/sounds/118259/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: cloth_rustle_01.
+- sinatra314: https://freesound.org/people/sinatra314/sounds/209474/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: feet_stairs_02.
+- unfa: https://freesound.org/people/unfa/sounds/221528/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/karolpiczak/ESC-50. Used in: crash_glass_04.
+- videog: https://github.com/AntumMT/mod-sounds (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/AntumMT/mod-sounds. Used in: first/roar_1.
+- xerana: https://freesound.org/people/xerana/sounds/199638/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: first/rumble_2.
+- zimbot: https://freesound.org/people/zimbot/sounds/244480/ (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). Found in https://github.com/openclonk/openclonk. Used in: first/crunch_4.
+- Angel_Perez_Grandi (gelo_papas): https://freesound.org/people/gelo_papas/sounds/52070/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: rubber_stretch_02.
+- Artninja: https://freesound.org/people/Artninja/sounds/779940/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/new-frontiers-14/frontier-station-14. Used in: first/whoosh_1, first/whoosh_4, whoosh_short_01, whoosh_short_02, whoosh_short_03, whoosh_short_04, whoosh_long_01, whoosh_long_02.
+- Halleck: https://freesound.org/people/Halleck/sounds/121621/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/Fris0uman/CDDA-Soundpacks. Used in: first/crash_1, crash_metal_01, crash_metal_02, crash_metal_03.
+- Halleck: https://freesound.org/people/Halleck/sounds/19483/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: spark_arc_01, spark_arc_02.
+- HerbertBoland: https://freesound.org/people/HerbertBoland/sounds/33206/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: snap_01.
+- InspectorJ: https://freesound.org/people/InspectorJ/sounds/411642/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/space-wizards/space-station-14. Used in: first/pop_2, pop_02.
+- InspectorJ: https://freesound.org/people/InspectorJ/sounds/484344/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/space-wizards/space-station-14. Used in: ding_01.
+- JoelAudio: https://freesound.org/people/JoelAudio/sounds/135452/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/Fris0uman/CDDA-Soundpacks. Used in: crash_metal_05.
+- JoelAudio: https://freesound.org/people/JoelAudio/sounds/135453/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/Fris0uman/CDDA-Soundpacks. Used in: first/crash_4, crash_metal_04.
+- Traveler: https://freesound.org/people/Traveler/sounds/16064/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: cork_02.
+- YleArkisto: https://freesound.org/people/YleArkisto/sounds/253159/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/luanti-org/minetest_game. Used in: wheels_rattle_03.
+- cmusounddesign: https://freesound.org/people/cmusounddesign/sounds/84708/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/Fris0uman/CDDA-Soundpacks. Used in: crash_glass_08.
+- datasoundsample: https://freesound.org/people/datasoundsample/sounds/638636/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/Fris0uman/CDDA-Soundpacks. Used in: crash_plates_01.
+- dheming: https://freesound.org/people/dheming/sounds/177783/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/Fris0uman/CDDA-Soundpacks. Used in: first/clonk_4, clang_pipe_01, clang_pipe_02, clang_pipe_03.
+- discokingmusic: https://freesound.org/people/discokingmusic/sounds/271387/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: plug_02.
+- ermfilm: https://freesound.org/people/ermfilm/sounds/130013/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/ncase/crowds. Used in: squeak_toy_05, squeak_toy_06.
+- fresco: https://freesound.org/people/fresco/sounds/48933/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: first/crunch_6, munch_01.
+- joedeshon: https://freesound.org/people/joedeshon/sounds/79671/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/doorlessai/stickman-video-director. Used in: first/slide_down_real, slide_whistle_down_01, slide_whistle_down_02, slide_whistle_down_03.
+- juskiddink: https://freesound.org/people/juskiddink/sounds/140867/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/riksweeney/edgar. Used in: first/boing_2, first/boing_3, first/boing_4, boing_02, boing_03, boing_04, boing_05.
+- ryanconway: https://freesound.org/people/ryanconway/sounds/260739/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/space-wizards/space-station-14. Used in: punch_01, punch_02.
+- tosha73: https://freesound.org/people/tosha73/sounds/540784/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/space-wizards/space-station-14. Used in: first/slurp_3, suck_plunger_01.
+- zimbot: https://freesound.org/people/zimbot/sounds/244480/ (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Found in https://github.com/openclonk/openclonk. Used in: crunch_shell_01, crunch_shell_02, crunch_shell_03.
+- Josh W. Comeau: https://buttons.joshwcomeau.com (MIT). Found in https://www.npmjs.com/package/@hugocxl/sounds. Used in: first/click_1, first/click_2, first/click_3, switch_click_01, switch_click_02, switch_click_03, switch_click_04, switch_click_05.
+
+The switch clicks are under the MIT licence: Copyright (c) 2026-present Josh Comeau. The full licence text must be kept with the files: see LICENCES/josh-comeau-MIT.txt.
+
+## No credit needed (CC0, public domain), named out of courtesy
+
+- 13gkopeckak: https://freesound.org/people/13gkopeckak/sounds/378911/ (1 file)
+- 13GPanska_Lakota_Jan: https://freesound.org/people/13GPanska_Lakota_Jan/sounds/378355/ (3 files)
+- 13GPanska_Langerova_Lucie: https://freesound.org/people/13GPanska_Langerova_Lucie/sounds/378288/ (1 file)
+- 16bitstudios: https://freesound.org/people/16bitstudios/sounds/541975/ (2 files)
+- 4Cairnz: https://freesound.org/people/4Cairnz/sounds/689640/ (3 files)
+- Adam_N: https://freesound.org/people/Adam_N/sounds/164593/ (1 file)
+- Adam_N: https://freesound.org/people/Adam_N/sounds/330247/ (1 file)
+- adcbicycle: https://freesound.org/people/adcbicycle/sounds/13936/ (1 file)
+- adeluc4: https://freesound.org/people/adeluc4/sounds/125320/ (1 file)
+- animationIsaac: https://freesound.org/people/animationIsaac/sounds/149899/ (1 file)
+- AntumDeluge: https://github.com/AntumMT/mod-sounds (2 files)
+- AntumDeluge: https://opengameart.org/node/16321 (3 files)
+- bart: https://opengameart.org/content/squeak-toy-sounds (4 files)
+- Breviceps: https://freesound.org/people/Breviceps/sounds/445118/ (1 file)
+- Breviceps: https://freesound.org/people/Breviceps/sounds/705861/ (3 files)
+- brumbar: https://freesound.org/people/brumbar/sounds/146200/ (1 file)
+- C_Rogers: https://freesound.org/people/C_Rogers/sounds/203374/ (1 file)
+- C_Rogers: https://freesound.org/people/C_Rogers/sounds/203371/ (1 file)
+- CapsLok: https://freesound.org/people/CapsLok/ (2 files)
+- Cybernetic Orchestra (David Ogborn and members): https://github.com/d0kt0r0/cybernetic-samples (20 files)
+- Dakamakat: https://freesound.org/people/Dakamakat/sounds/717370/ (1 file)
+- Danjocross: https://freesound.org/people/Danjocross/sounds/507466/ (2 files)
+- DJ Burnham: https://freesound.org/people/DJ%20Burnham/sounds/141682/ (1 file)
+- drewkelly: https://freesound.org/people/drewkelly/sounds/172000/ (2 files)
+- egomassive: https://freesound.org/people/egomassive/sounds/536777/ (1 file)
+- FiveBrosStopMosYT: https://freesound.org/people/FiveBrosStopMosYT/sounds/676613/ (2 files)
+- FrogPrince79: https://freesound.org/people/FrogPrince79/sounds/172624/ (1 file)
+- gevaroy: https://freesound.org/people/gevaroy/sounds/173618/ (1 file)
+- gevaroy: https://freesound.org/people/gevaroy/sounds/173559/ (1 file)
+- Gniffelbaf: https://freesound.org/people/Gniffelbaf/sounds/82119/ (2 files)
+- gprosser: https://freesound.org/people/gprosser/sounds/360942/ (1 file)
+- gprosser: https://freesound.org/people/gprosser/sounds/361030/ (1 file)
+- greenvwbeetle (D.S.G.): https://freesound.org/s/423332/ (4 files)
+- gynation: https://freesound.org/people/gynation/sounds/82373/ (2 files)
+- gynation: https://freesound.org/people/gynation/sounds/82376/ (1 file)
+- Herkules92: https://freesound.org/people/Herkules92/sounds/520998/ (1 file)
+- Huminaatio: https://freesound.org/people/Huminaatio/sounds/159347/ (4 files)
+- Huminaatio: https://freesound.org/people/Huminaatio/sounds/159346/ (1 file)
+- Huminaatio: https://freesound.org/people/Huminaatio/sounds/159348/ (1 file)
+- Iamgiorgio: https://freesound.org/people/Iamgiorgio/sounds/371305/ (2 files)
+- j1987: https://freesound.org/people/j1987/ (2 files)
+- JoelAudio: https://freesound.org/people/JoelAudio/ (1 file)
+- JoeNovice: https://freesound.org/people/JoeNovice/sounds/215472/ (1 file)
+- JoostDev: https://freesound.org/people/JoostDev/sounds/340293/ (1 file)
+- JuanD20: https://freesound.org/people/JuanD20/sounds/392591/ (1 file)
+- JWMalahy: https://freesound.org/people/JWMalahy/sounds/146977/ (1 file)
+- Kenney (www.kenney.nl): https://kenney.nl/assets/rpg-audio (8 files)
+- kibibu: https://freesound.org/people/kibibu/sounds/22435/ (1 file)
+- LamaMakesMusic: https://freesound.org/people/LamaMakesMusic/sounds/403507/ (3 files)
+- m1a2t3z4: https://freesound.org/people/m1a2t3z4/sounds/112213/ (1 file)
+- magnuswaker: https://freesound.org/people/magnuswaker/sounds/698544/ (4 files)
+- Matislav: https://freesound.org/s/564697/ (1 file)
+- menegass: https://freesound.org/people/menegass/sounds/100060/ (1 file)
+- MentalSanityOff: https://freesound.org/people/MentalSanityOff/sounds/188191/ (2 files)
+- MordinSolus: https://freesound.org/people/MordinSolus/sounds/632337/ (1 file)
+- MrAuralization: https://freesound.org/people/MrAuralization/sounds/231551/ (2 files)
+- mrickey13: https://freesound.org/people/mrickey13/sounds/515625/ (2 files)
+- mrmayo: https://freesound.org/people/mrmayo/sounds/77039/ (1 file)
+- MrPokephile: https://freesound.org/people/MrPokephile/sounds/155973/ (7 files)
+- NachtmahrTV: https://freesound.org/people/NachtmahrTV/sounds/571801/ (4 files)
+- Necrosensual: https://freesound.org/people/Necrosensual/sounds/33922/ (2 files)
+- Necrosensual: https://freesound.org/people/Necrosensual/sounds/33931/ (2 files)
+- Necrosensual: https://freesound.org/people/Necrosensual/sounds/33919/ (1 file)
+- Necrosensual: https://freesound.org/people/Necrosensual/sounds/33933/ (1 file)
+- nednednerb: https://freesound.org/people/nednednerb/sounds/38248/ (2 files)
+- Nox_Sound: https://freesound.org/people/Nox_Sound/sounds/554367/ (7 files)
+- Nox_Sound: https://freesound.org/people/Nox_Sound/sounds/556648/ (2 files)
+- ohrpilot: https://freesound.org/people/ohrpilot/sounds/181999/ (3 files)
+- ohrpilot: https://freesound.org/people/ohrpilot/sounds/182010/ (3 files)
+- ohrpilot: https://freesound.org/people/ohrpilot/sounds/182012/ (2 files)
+- ohrpilot: https://freesound.org/people/ohrpilot/sounds/182007/ (1 file)
+- OwlishMedia: https://opengameart.org/content/202-more-sound-effects (6 files)
+- payattention: https://freesound.org/people/payattention/sounds/82801/ (3 files)
+- pengo_au: https://freesound.org/people/pengo_au/sounds/90143/ (1 file)
+- Poligonstudio (ScreamStudio): https://freesound.org/people/ScreamStudio/sounds/392617/ (1 file)
+- PorkMuncher: https://freesound.org/people/PorkMuncher/sounds/263595/ (2 files)
+- prozaciswack: https://freesound.org/people/prozaciswack/sounds/82722/ (1 file)
+- qubodup: https://freesound.org/people/qubodup/sounds/59992/ (1 file)
+- qubodup: https://freesound.org/people/qubodup/sounds/60002/ (1 file)
+- qubodup: https://freesound.org/people/qubodup/sounds/160213/ (1 file)
+- qubodup: https://freesound.org/people/qubodup/sounds/442773/ (1 file)
+- rafael45: https://freesound.org/people/rafael45/sounds/241846/ (1 file)
+- ReadeOnly: https://freesound.org/people/ReadeOnly/sounds/186936/ (1 file)
+- reelworldstudio: https://freesound.org/people/reelworldstudio/sounds/161122/ (2 files)
+- RutgerMuller: https://freesound.org/people/RutgerMuller/sounds/103998/ (2 files)
+- RutgerMuller: https://freesound.org/people/RutgerMuller/sounds/104003/ (1 file)
+- RutgerMuller: https://freesound.org/people/RutgerMuller/sounds/51149/ (1 file)
+- SamuelGremaud: https://freesound.org/people/SamuelGremaud/sounds/517633/ (2 files)
+- ScreamStudio: https://freesound.org/people/ScreamStudio/sounds/392617/ (1 file)
+- SGAK: https://freesound.org/people/SGAK/sounds/87565/ (2 files)
+- sheepfilms: https://freesound.org/people/sheepfilms/sounds/432546/ (7 files)
+- sonicmariobrotha: https://freesound.org/s/333825/ (2 files)
+- SoundCollectah: https://freesound.org/people/SoundCollectah/sounds/109359/ (2 files)
+- SoundCollectah: https://freesound.org/people/SoundCollectah/sounds/109400/ (1 file)
+- Soundscape_Leuphana: https://freesound.org/people/Soundscape_Leuphana/sounds/207508/ (1 file)
+- sundet7: https://freesound.org/people/sundet7/sounds/194680/ (1 file)
+- survivalzombie: https://freesound.org/people/survivalzombie/sounds/240015/ (2 files)
+- TasmanianPower: https://freesound.org/people/TasmanianPower/sounds/162493/ (1 file)
+- timgormly: https://freesound.org/people/timgormly/sounds/144031/ (1 file)
+- U.S. Fish & Wildlife Service: https://github.com/AntumMT/mod-sounds (1 file)
+- Versilian Studios LLC (Sam Gossner): https://github.com/sgossner/VSCO-2-CE (6 files)
+- Versilian Studios LLC (Sam Gossner) and contributors: https://github.com/sgossner/VCSL (46 files)
+- vibe_crc: https://freesound.org/people/vibe_crc/sounds/59878/ (1 file)
+- Wizage: https://freesound.org/people/Wizage/sounds/418853/ (6 files)
+- Zott820: https://freesound.org/people/Zott820/sounds/209578/ (1 file)
+
+## How the licences were checked
+
+- 147 files: read on the page of the single sound.
+- 91 files: read in the licence file of the library they come from.
+- 142 files: taken from the credit list of the repository; the page of the sound itself was not opened. The field licence_checked in index.json says which.
+- 48 files come from the ESC-50 collection. The collection as a whole is offered for non-commercial use, but its licence file gives every clip its own licence, and only clips marked CC0 or CC BY were taken. If this matters to a broadcaster, fetch the same recordings from their own pages: the addresses are in index.json.
+- Freesound has moved most CC BY 3.0 sounds to CC BY 4.0. The credit line is the same for both.
