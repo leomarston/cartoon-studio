@@ -60,6 +60,10 @@ def f1(t):
             shadow(c,X-10,GY+3,118,13,'#0C0B14',.45);special(c,X,GY,a,1.15,LW*1.05,-1);ca,sa=cos(-a['rot']),sin(-a['rot']);qx,qy=a['aF'][-1][0]+58,a['aF'][-1][1]+4;hook(c,X-(qx*ca+qy*sa)*1.15,GY+(-qx*sa*-1+qy*ca)*1.15+20,.2,1.1)
     zz(c,t);flakes(c,[(10+i*14,X+90,GY-120,.7,8) for i in range(6)] if 0 else [(8,1990,850,.6,9),(28,1690,840,.6,9),(66,1400,700,.8,10),(80,1300,820,.7,9)],t)
     return nend(fr,cam,t)
+f1_old=f1
+def f1(t):
+    if t>=30: from acts4 import f1_plank;return f1_plank(t-30)       # one toe on the board that talks; then over it, on one foot
+    return f1_old(t)
 BX_=1100.
 @tl(((0,0),(44,61),(45,62),(94,118)))
 def f2(t):
@@ -185,13 +189,20 @@ def f5_(t):
         if 96<=t<110: b.update(hN=(-86,-14,'open',.3) if t<104 else (-74,-66,'fist',.3),eN=.6,look=(-.6,.9),lean=-.05)          # the clip goes back where it lives
         if t>=110: b.update(hide='c',look=(-.3,.8))
         if t>=114: b.update(hF=(66,-96,'fist',2.2),eF=-.8,over='F',hN=(-60,-92,'fist',-.3),hide='c')
+    out_=64<=t<70                                                # three drawings: a stripe between the teeth, flat on the floor, and not a move
+    if out_:
+        q_=(t-64)//2;X2=(985.,1052.,1036.)[q_];up=(74.,0.,0.)[q_];b.update(sy=(.92,.62,1.10)[q_],sx=(.62,.98,.52)[q_],mouth='grit',eye=((1.2,1.2),(.05,.05),(1.3,1.3))[q_],pup=.6,look=(.9,-.3) if q_<2 else (.9,-.75),lean=(.30,0.,-.06)[q_],hF=((170,-90,'open',.1),(150,-16,'flat',.1),(116,-40,'rest',-.1))[q_],hN=((120,-150,'open',.1),(-150,-16,'flat',.1),(-98,-36,'rest',.2))[q_],earN=((.9,.1,1.15),(-1.3,.9,1.),(-.12,.0,1.2))[q_],earF=((1.2,.1,1.15),(1.2,.9,1.),(.14,.0,1.2))[q_],fN=((70,-30,-.5),(-50,0,0.),(-26,0,0.))[q_],fF=((110,-46,-.7),(80,0,0.),(44,0,0.))[q_])
     with nlayer(c):
-        brushy(c,1660,GY+2,1.35,.95,w);shadow(c,1462,GY+14,96,9,'#0C0B14',.45);specs(c,1470,GY-24,0,1.,w);j=.52 if 4<=t<64 else KF(t,[(64,.66),(66,.60),(67,.02,'in'),(69,.16),(71,.02),(84,.05),(120,.10)]);sleeper(c,tt,w,j=j,hr=.06 if t<64 or t>84 else .02+.06*sin(t*1.1))
+        brushy(c,1660,GY+2,1.35,.95,w);shadow(c,1462,GY+14,96,9,'#0C0B14',.45);specs(c,1470,GY-24,0,1.,w);j=.52 if 4<=t<64 and not out_ else (.62,.03,.0)[(t-64)//2] if out_ else .52 if 4<=t<64 else KF(t,[(64,.66),(66,.60),(67,.02,'in'),(69,.16),(71,.02),(84,.05),(120,.10)]);sleeper(c,tt,w,j=j,hr=.06 if t<64 or t>84 else .02+.06*sin(t*1.1))
         if 18<=t<64: tongue_(c,(m[0]-40,m[1]+18),tip,w,.2 if t<46 else 0.);hook(c,tip[0]-4,tip[1]-14,1.7,1.1,w)
         if 20<=t<58: h,h2=pull(c,X2+20*p,t,p,k*1.15,w*1.05,sx=.80);q0=h2;up=0.
+        elif out_ and t<66:
+            from acts import smr,speed
+            smr(c,X2,GY,170,-9,.55,lambda:fbun(c,X2,t,up=up,w=w*1.05,sh=False,**b));speed(c,790,GY-250,1130,GY-196,5,9,'#CFE3EC',.75,sp=40);shadow(c,X2+20,GY+3,110,11,'#0C0B14',.3);h=wx(X2,1.15,b['hF'][:2]);h2=q0=h
         else: fbun(c,X2,t,up=up,w=w*1.05,**b);h=wx(X2,1.15,b['hF'][:2]);h2=wx(X2,1.15,b['hN'][:2]);q0=wx(X2,1.15,(-34,-104))
         if t<64: e=hk or (tip[0]+6,tip[1]-18);line_(c,[q0,h2,(h[0],h[1]-up)],3.2);line_(c,[(h[0],h[1]-up*1.15),((h[0]+e[0])/2,(h[1]+e[1])/2+(30 if t<18 else 0)),e],3.2);t<8 and hook(c,e[0],e[1]+8,.3,1.1,w)
         elif t>=114: line_(c,[h2,((h[0]+h2[0])/2,h[1]+18),h],3.2);line_(c,[h,(h[0]-12,h[1]+30),(h[0]-4,h[1]+52)],3.2)
+        if 66<=t<68: [puff(c,X2+q*150,GY-6,34,.25,i,4.2,col='#8F8CA8',sh='#6F6C8C') for i,q in enumerate((-1,1))];[dash(c,X2+q*150,GY-70-20*r,X2+q*(196+10*r),GY-90-34*r,7,'#CFE3EC',.8) for q in(-1,1) for r in(0,1)]
         if 66<=t<92: a=(t-66);x=1000+a*7.;y=min(GY-10,700+a*a*1.5);hook(c,x,y,a*.6 if y<GY-10 else 1.5,1.1,w)
         elif 92<=t<104: hook(c,1120,GY-10,1.5,1.1,w)
     return nend(fr,cam,t)
@@ -308,7 +319,7 @@ def f8_(t,T):
 @tl(((0,0),(36,38),(37,44),(62,84)))
 def f9(t):
     """gone. and the night goes on"""
-    cam=cuts(t,[(0,(820,760,1.35),(816,756,1.40)),(40,(820,640,1.02),(800,630,.96))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);tt=t+64
+    cam=cuts(t,[(0,(820,760,1.35),(816,756,1.40)),(40,(1000,560,.66),(1000,560,.66))]);w=LW*min(1.,1.95/cam[2]);fr,c=nbegin(cam);tt=t+64
     with nlayer(c):
         brushy(c,1660,GY+2,1.35,.95,w);shadow(c,1462,GY+14,96,9,'#0C0B14',.45);specs(c,1470,GY-24,0,1.,w)
         if t<40: sleeper(c,30,w,hy=-96,hr=.0+.03*sin(t*.9)*(t<16),jaw=KF(t,[(0,.02),(4,.16),(7,.02),(11,.14),(14,.02),(18,.05),(40,.05)]),bulge=1-(t-10)/18. if 10<=t<28 else None,bag=KF(t,[(0,.70),(26,.70),(30,.95,'back'),(36,.80)]))
