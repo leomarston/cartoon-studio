@@ -1,1 +1,1 @@
-Claude B: 2026-12-25 08:31 UTC. comparing The Button one to one with broadcast shows (owner's gate)
+Claude B: 2026-12-25 08:38 UTC. comparison done (work/ep1/versus.md); drawing new angles for The Button, c4 first
