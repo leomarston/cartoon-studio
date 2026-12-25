@@ -128,9 +128,10 @@ def facial(c,I,vw,q,G):
         bh,ba=q['br'][i]                                         # brows: one short thick stroke each
         if bh is not None: B_=[F(-sg*.80,1.40+bh*.6-ba*.34),F(-sg*.1,1.60+bh*.6-ba*.04),F(sg*.72,1.46+bh*.6+ba*.26)];I.stroke(cr([tuple(b) for b in B_],False),I.w*2.3,False,(.30,.45),NO)
     # ---- muzzle: two balls in front of the ball
-    pf=1+.32*q['puff'];mz=q['muz'];M=[on(sg*.27+mz[0]*.1,-.33+mz[1]*.1,1.00)+H@V(sg*4*q['puff'],0,4) for sg in(-1,1)]+[on(mz[0]*.1,-.58+mz[1]*.1,.97)];Cb=[(*vw(m)[:2],rr*pf*vw.k(m)) for m,rr in zip(M,(31,31,30))]
+    pf=1+.32*q['puff'];mz=q['muz'];sc_=q['mouth'][0]=='scream';mz=(mz[0],mz[1]+.9) if sc_ else mz;M=[on(sg*.27+mz[0]*.1,-.33+mz[1]*.1,1.00)+H@V(sg*4*q['puff'],0,4) for sg in(-1,1)]+[on(mz[0]*.1,-.58+mz[1]*.1,.97)];Cb=[(*vw(m)[:2],rr*pf*vw.k(m)) for m,rr in zip(M,(31,31,30))]
+    if sc_: nq=on(mz[0]*.1,-.17+mz[1]*.1,1.30);L_=[(nq+H@V(sg*17*q['mouth'][2],-v*q['mouth'][1],-24-.10*v),r_) for sg in(-1,1) for v,r_ in((34,26),(60,24))];Cb+=[(*vw(m)[:2],r_*vw.k(m)) for m,r_ in L_]
     X=smooth(blob(Cb,9*vw.s),1.6);kind=q['mouth'][0];K=lambda u,v:vw(on(u/r+mz[0]*.1,-.40+v/r+mz[1]*.1,1.28-.10*(abs(u)/34)**2))[:2]
-    op=kind in('open','laugh','o','scream');mw=q['mouth'][2];ma=q['mouth'][1]
+    op=kind in('open','laugh','o');mw=q['mouth'][2];ma=q['mouth'][1]
     if op:                                                       # the jaw comes down below the muzzle
         W_=dict(open=27,laugh=34,o=15,scream=36)[kind]*mw;dp=dict(open=30,laugh=36,o=20,scream=50)[kind]*ma;top=-9
         J=[K(-W_,top+(7 if kind!='scream' else -4)),K(-W_*.45,top-3),K(0,top-5),K(W_*.45,top-3),K(W_,top+(7 if kind!='scream' else -4)),K(W_*(.92 if kind!='scream' else 1.12),top-dp*.62),K(W_*(.45 if kind!='scream' else .72),top-dp),K(0,top-dp*1.06),K(-W_*(.45 if kind!='scream' else .72),top-dp),K(-W_*(.92 if kind!='scream' else 1.12),top-dp*.62)]
@@ -138,6 +139,11 @@ def facial(c,I,vw,q,G):
         if z_ok(vw,H): I.flat(lip,FU);I.go(lip,I.w*.9)
         c.save();c.clipPath(topath(Jx),doAntiAlias=True);I.flat(Jx,MO_);I.flat([K(W_*.75*cos(t),top-dp*.98+dp*.42*sin(t)) for t in np.linspace(0,2*pi,20,endpoint=False)],TO);c.restore();I.go(Jx,I.w*.8)
     I.flat(X,LI);c.save();c.clipPath(topath(X),doAntiAlias=True);I.shade(X,LID,(-7*vw.s,-8*vw.s),.8);c.restore();I.go(X,I.w*.8)
+    if sc_:
+        W_=33*mw;dp=56*ma;t0=-15;K=lambda u,v:vw(nq+H@V(u,v,-2+.10*v-.006*u*u))[:2];J=[K(-W_*.46,t0-2),K(0,t0+1),K(W_*.46,t0-2),K(W_*.86,t0-dp*.52),K(W_*1.0,t0-dp*.98),K(W_*.62,t0-dp*1.02),K(0,t0-dp*.84),K(-W_*.62,t0-dp*1.02),K(-W_*1.0,t0-dp*.98),K(-W_*.86,t0-dp*.52)];Jx=cr([tuple(j) for j in J],True,6)
+        c.save();c.clipPath(topath(X),doAntiAlias=True);I.flat(Jx,MO_);c.save();c.clipPath(topath(Jx),doAntiAlias=True);I.flat([K(W_*.62*cos(t),t0-dp*.92+dp*.40*sin(t)) for t in np.linspace(0,2*pi,20,endpoint=False)],TO);I.go(np.array([K(0,t0-dp*.62),K(0,t0-dp*.84)]),I.w*.5,False,(.1,.3));c.restore()
+        for s_ in(-1,1): I.shape([(*K(s_*.6,t0+1),0),(*K(s_*9,t0),0),(*K(s_*8.6,t0-13),),(*K(s_*1.2,t0-14),)],'#FFFDF6',I.w*.6)
+        I.go(Jx,I.w*.85);c.restore();I.go(X,I.w*.8)
     if kind in('open','laugh','smile'):                          # the two front teeth, only when he's glad
         t0=-19;tw,tl=9.5,15
         for s_ in(-1,1): I.shape([(*K(s_*.6,t0),0),(*K(s_*tw,t0),0),(*K(s_*(tw-1),t0-tl),),(*K(s_*1.2,t0-tl),)],'#FFFDF6',I.w*.6)
@@ -149,7 +155,7 @@ def facial(c,I,vw,q,G):
         WW,h_=30*mw,11*ma;Bx=[K(-WW,-15),K(0,-11),K(WW,-15),K(WW*.96,-15-h_*1.5),K(0,-15-h_*1.9),K(-WW*.96,-15-h_*1.5)];Y=cr([tuple(b) for b in Bx],True,6);I.flat(Y,'#FFFDF6');I.go(Y,I.w*.8);I.go(np.array([K(u*WW*.97,-15-h_*.75) for u in np.linspace(-1,1,9)]),I.w*.55,False);[I.go(np.array([K(u*WW,-12-abs(u)*2),K(u*WW,-15-h_*1.7)]),I.w*.5,False) for u in(-.62,-.22,.22,.62)]
     if kind=='whistle':
         Y=[K(5+7*cos(t),-24+7*sin(t)) for t in np.linspace(0,2*pi,16,endpoint=False)];I.flat(Y,MO_);I.go(cr([tuple(y) for y in Y],True,3),I.w*.8);[I.go(np.array([K(a_,b_),K(a_*1.25,b_-3)]),I.w*.6,False,(.3,.4)) for a_,b_ in((-9,-20),(-8,-28),(18,-19),(18,-28))]
-    nb=on(mz[0]*.1,-.17+mz[1]*.1,1.30);R_=lambda u,v:vw(nb+H@V(u,v,0))[:2];Nn=cr([tuple(R_(u,v)) for u,v in((-14,6),(0,9),(14,6),(9,-5),(0,-11),(-9,-5))],True,5);I.flat(Nn,NO);I.flat([R_(-5+4*cos(t),4+1.8*sin(t)) for t in np.linspace(0,2*pi,10,endpoint=False)],'#9B86B8');I.go(Nn,I.w*.6);kind not in('whistle',) and I.go(np.array([K(0,-1),K(0,-9)]) ,I.w*.7,False,(.0,.3))
+    nb=on(mz[0]*.1,-.17+mz[1]*.1,1.30);R_=lambda u,v:vw(nb+H@V(u,v,0))[:2];Nn=cr([tuple(R_(u,v)) for u,v in((-14,6),(0,9),(14,6),(9,-5),(0,-11),(-9,-5))],True,5);I.flat(Nn,NO);I.flat([R_(-5+4*cos(t),4+1.8*sin(t)) for t in np.linspace(0,2*pi,10,endpoint=False)],'#9B86B8');I.go(Nn,I.w*.6);kind not in('whistle','scream') and I.go(np.array([K(0,-1),K(0,-9)]) ,I.w*.7,False,(.0,.3))
 def z_ok(vw,H): return vw.n(H@V(0,0,1))[2]>-.1
 def tailb(c,I,vw,q,G):
     sp,f=G['at'](.02);a=sp+f@V(0,6,-84*G['rk']);k=vw.k(a);C=[(*vw(a+f@V(*v))[:2],r*k) for v,r in(((0,0,0),21),((9,8,-8),15),((-9,8,-8),15),((0,-9,-9),15))];X=smooth(blob(C,5*vw.s),1.2);I.flat(X,LI);c.save();c.clipPath(topath(X),doAntiAlias=True);I.shade(X,LID,(-6*vw.s,-7*vw.s));c.restore();I.go(X,I.w*.9)

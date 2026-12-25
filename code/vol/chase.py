@@ -31,6 +31,13 @@ def run(u,yaw,arms='pump',**k):
     if arms=='pump': s=sin(w);p.update(handL=((70,104-2*s,60-126*s),'fist',(-.1,.55-.75*s,.8-.6*abs(s)),0),handR=((-70,104+2*s,60+126*s),'fist',(.1,.55+.75*s,.8-.6*abs(s)),0),elL=(.6,-1,-.5),elR=(-.6,-1,-.5))
     if arms=='up': s=sin(w*2);p.update(handL=((104+14*s,226-10*s,20),'open',(.5+.3*s,.8,.1),0),handR=((-104+14*s,226+10*s,20),'open',(-.5+.3*s,.8,.1),0),elL=(1,-.3,0),elR=(-1,-.3,0))
     p.update(k);return full(p)
+FF=[(0,150,20,-.75),(.14,70,0,0.),(.32,-60,10,.7),(.45,-150,70,1.6),(.60,-90,110,1.7),(.74,70,120,-.2),(.88,170,96,-1.0),(1.,150,20,-.75)]
+def runf(u,yaw,arms='pump',**k):
+    ff=lambda v:[float(np.interp(v%1.,[q[0] for q in FF],[q[j] for q in FF])) for j in(1,2,3)]
+    a=ff(u);b=ff(u+.5);w=2*pi*u;s=sin(w);co=cos(w+.5);b2=cos(2*w-.5);p=run(u,yaw,arms if arms=='up' else 'none')
+    p.update(hip=(26*co,112+24*b2,-10),st=1.18-.13*b2,tw=.38*s,hr=.16*co,lb=0.,footL=((40+8*co,a[1],a[0]),.12,a[2]),footR=((-40+8*co,b[1],b[0]),-.12,b[2]),earL=E_(.30-.20*co,.35+.35*b2,.35,.15),earR=E_(.30+.20*co,.35+.35*b2,.35,.15))
+    if arms=='pump': p.update(handL=((102-26*max(0,-s),112-52*s,40-130*s),'fist',(-.25,.5,.7),0),handR=((-102+26*max(0,s),112+52*s,40+130*s),'fist',(.25,.5,.7),0),elL=(1,-.7,-.4),elR=(-1,-.7,-.4))
+    p.pop('lb');p.update(k);return p
 EM=lambda sp=0.,bk=.1,bb=.2,bo=.15,l=1.:dict(sp=sp,bk=bk,bb=bb,bo=bo,l=l)
 def rider(p,back=False,u=0.,**k):
     """where the small one sits: on the cap, a drawing late"""
@@ -45,7 +52,8 @@ def seat(c,vw,p,m,w=4.4,bis=True,rot_=-1.57):
 def dashes(c,L,w=9,col='#FFF3D6',a=.85): [Ink(c,w,None,2).stroke(np.array([(x0,y0),((x0+x1)/2,(y0+y1)/2),(x1,y1)],float),w,False,(.35,.5),col,a) for x0,y0,x1,y1 in L]
 def dust(c,x,y,u,s=1.,sd=0):
     I=Ink(c,4.,None,5+sd);r=34*s*(.55+.9*u)*(1-.8*max(0,u-.5)/.5)
-    if r>4: O=smooth(blob([(x+r*.8*cos(t+sd),y-30*u*s+r*.5*sin(t+sd),r*.62) for t in np.linspace(0,2*pi,5,endpoint=False)],6),1.2);I.flat(O,'#CFC3E2');c.save();c.clipPath(topath(O),doAntiAlias=True);I.shade(O,'#A99CC9',(-r*.2,-r*.25));c.restore();I.go(O,3.4)
+    R=random.Random(sd*7+3);nb=R.choice((4,5,5,6));fl=R.uniform(.42,.66);sp=R.uniform(-1.6,1.6)*u
+    if r>4: O=smooth(blob([(x+r*R.uniform(.62,.95)*cos(t+sd*1.7+sp),y-30*u*s+r*fl*sin(t+sd*1.7+sp),r*R.uniform(.40,.78)) for t in np.linspace(0,2*pi,nb,endpoint=False)]+[(x,y-30*u*s,r*.5)],6),1.2);I.flat(O,'#CFC3E2');c.save();c.clipPath(topath(O),doAntiAlias=True);I.shade(O,'#A99CC9',(-r*.2,-r*.25));c.restore();I.go(O,3.4)
 # ================================================================== A: past us
 AN=84
 def crocA(f):
@@ -111,7 +119,7 @@ def B(f):
     if 22<=d2<34: k=dict(mouth=('scream',1.05,1.05),pup=.36,eye=1.24,st=.94 if d2<26 else 1.22,hip=(0,70 if d2<26 else 118,10),earL=E_(.3,-.6 if d2<26 else .2,-.7 if d2<26 else .2,.2),earR=E_(.3,-.7 if d2<26 else .3,-.7 if d2<26 else .2,.2))
     elif 46<=d2<56: k=dict(mouth=('o',1.2,1.1),pup=.32,eye=1.26,look=(0,.05),st=1.26,br=((1.,-.2),(1.,-.2)),earL=E_(.12,-.1,-.1,0,1.1),earR=E_(.12,-.1,-.1,0,1.1))
     elif d2>=56: k=dict(mouth=('scream',1.1,1.),pup=.36,eye=1.2,st=.78 if d2<59 else 1.42,hip=(0,64,0) if d2<59 else (0,110,0),lf=.1,footL=((34,20,-30),.3,1.),footR=((-34,30,-40),-.3,1.1),handL=((92,280,30),'open',(.3,.9,.1),0),handR=((-92,280,30),'open',(-.3,.9,.1),0))
-    fxv=960+46*sin(2*pi*u*.5);p=run(u,.10*sin(2*pi*u),'up' if d2>=22 else 'pump',**k);p['look']=k.get('look',(0,.0));p['lf']=k.get('lf',.30);p['hp']=.28;VF=View(fxv,960-jump,sF,.16)
+    fxv=960+46*sin(2*pi*u*.5);p=runf(u,.10*sin(2*pi*u),'up' if d2>=22 else 'pump',**k);p['look']=k.get('look',(0,.0));p['lf']=k.get('lf',.30);p['hp']=.28;VF=View(fxv,960-jump,sF,.16,persp=.0011)
     fgc,fga=layer(lambda c:seat(c,VF,p,rider(p,back=12<=d2<40,u=u,hole=(1.3,1.3),ear=EM(.1*b,.2,.2,.1)),4.6)) if jump<1450 else (None,None)
     sa=cv2.GaussianBlur(layer(lambda c:(c.drawOval(skia.Rect.MakeXYWH(560,900,800,110),fillp('#000000')),c.drawOval(skia.Rect.MakeXYWH(fxv-170,935,340,56),fillp('#000000')) if jump<300 else None))[1],(0,0),6.);out=cv2.multiply(bg,cv2.merge([cv2.bitwise_not(cv2.convertScaleAbs(sa,alpha=.55))]*3),scale=1/255.)
     lp=[VK(H_+rot((1,0,0),-cp['hp'])@V(sg*46,98+26*cp['stalk'][0],18))[:2] for sg in(-1,1)];bm=soft_mask([[(x-30,y),(x+30,y),(x+(x-960)*2.2+420,1400),(x+(x-960)*2.2-420,1400)] for x,y in lp],60);out=cv2.add(out,cv2.multiply(np.full_like(out,(16,46,66)),cv2.merge([bm]*3),scale=1/255.))
@@ -166,14 +174,14 @@ DN=150;BD=cv2.GaussianBlur(cv2.resize(EN2[150:930,560:1920+0][:,:1360],(1920,110
 bust=dict(yaw=.0,look=(0,0),mouth=('smile',.9,1.),shadow=0)
 KD=play([(P(bust,st=.74,hip=(0,60,0),lu=(1,1),mouth=('grit',.9,1.),earL=E_(.7,.6,.4,.4),earR=E_(.6,.7,.5,.4),handL=((96,70,60),'flat',(.6,-.2,.6),0),handR=((-96,70,60),'flat',(-.6,-.2,.6),0)),'cut',2),
  (P(bust,st=1.16,look=(0,.3),mouth=('open',.8,.9),pup=.8,handL=((110,150,40),'open',(.6,.7,.2),0),handR=((-110,150,40),'open',(-.6,.7,.2),0)),'pop',1),
- (P(bust,yaw=2.72,tw=.0,st=1.04,lf=.06,earL=E_(.2,.0,-.1,.1),earR=E_(.3,.1,.1,.2),handL=((92,66,30),'relax',(.1,-1,.1),0),handR=((-92,66,30),'relax',(-.1,-1,.1),0)),'whip',5),
+ (P(bust,yaw=-.40,hw=(-1.08,.06,-.08),hwt=1.,tw=-.3,st=1.10,lf=.10,bf=-.05,pup=.62,eye=1.12,look=(-.75,-.05),mouth=('line',-.25,.8),br=((.7,-.3),(.7,-.3)),earL=E_(.12,-.15,-.10,.0,1.05),earR=E_(.16,-.05,-.05,.1,1.05),handL=((70,150,84),'open',(.1,.8,.6),0),handR=((-92,66,30),'relax',(-.1,-1,.1),0)),'whip',5),
  (P('proud',pos=(0,0,0),yaw=.14,shadow=0,hp=-.02,lf=-.16,bf=-.16),'whip',6),
  (P(bust,yaw=.05,look=(0,-.2),pup=1.15,mouth=('smile',.9,1.),br=((.45,-.2),(.45,-.2)),handL=((58,150,96),'open',(.3,.5,.8),0),handR=((-58,150,96),'open',(-.3,.5,.8),0),elL=(1,-.6,0),elR=(-1,-.6,0)),'snap',3),
- (P(bust,yaw=.05,hp=.34,look=(0,.95),pup=1.,mouth=('line',-.1,.7),br=((.7,-.2),(.7,-.2)),handL=((78,132,80),'open',(.4,.4,.8),0),handR=((-78,132,80),'open',(-.4,.4,.8),0),elL=(1,-.6,0),elR=(-1,-.6,0)),'drop',10),
+ (P(bust,yaw=.05,hp=.34,look=(0,.95),pup=1.,mouth=('line',-.1,.7),br=((.7,-.2),(.7,-.2)),handL=((78,132,80),'open',(.4,.4,.8),0),handR=((-78,132,80),'open',(-.4,.4,.8),0),elL=(1,-.6,0),elR=(-1,-.6,0)),'drop',4),
  (P(bust,yaw=.0,look=(0,.0),lu=(.50,.50),pup=.9,mouth=('line',-.45,1.),br=((-.05,0),(-.05,0)),earL=E_(.75,.2,.3,.9),earR=E_(.85,.3,.3,.9),handL=((92,60,30),'relax',(.1,-1,.1),0),handR=((-92,60,30),'relax',(-.1,-1,.1),0)),'soft',9),
  (P(bust,st=1.24,lu=(0,0),pup=.40,eye=1.2,look=(0,.0),mouth=('grit',.8,.9),br=((.9,-.1),(.9,-.1)),earL=E_(.06,-.05,-.05,.0,1.1),earR=E_(.06,-.05,-.05,.0,1.1),handL=((92,70,30),'fist',(.1,-1,.1),0),handR=((-92,70,30),'fist',(-.1,-1,.1),0)),'pop',2),
  (P(bust,st=1.24,lu=(0,0),pup=.40,eye=1.2,look=(-.95,.05),mouth=('grit',.8,.9),br=((.9,-.1),(.9,-.1)),earL=E_(.06,-.05,-.05,.0,1.1),earR=E_(.06,-.05,-.05,.0,1.1),handL=((92,70,30),'fist',(.1,-1,.1),0),handR=((-92,70,30),'fist',(-.1,-1,.1),0)),[.5,1.],12)])
-KD=follow(KD);D0F=20;LAMP=D0F+2*(2+7+1+5+5+5+6+5+3+4+10+6+9)-2;DN=LAMP+38
+KD=follow(KD);D0F=20;LAMP=D0F+2*(2+7+1+5+5+5+6+5+3+4+4+6+9)-2;DN=LAMP+38
 def pilebg(on):
     def g(c):
         R=random.Random(8);L=[(700+R.uniform(-1,1)*300,690-R.uniform(0,150),R.uniform(150,230),R.uniform(36,50),R.uniform(-.5,.5),i%6) for i in range(17)]
@@ -196,7 +204,7 @@ def D(f):
         R=random.Random(d2);ec,ea=layer(lambda c:dashes(c,[(960+cos(a)*r,520+sin(a)*r*.6,960+cos(a)*(r+330),520+sin(a)*(r+330)*.6) for a,r in((R.uniform(0,2*pi),R.uniform(520,900)) for _ in range(14))],9,a=.6));out=ov(out,ea,ec)
     elif d2>=D0F:
         i=min(len(KD)-1,(d2-D0F)//2);p=KD[i];rise=(330,90,-26,0)[min(3,i)];t=i*1.;eat=d2>=D0F+58;late=i<3
-        m=rider(p,back=False,u=0);my=(-520,-300,-120,0,0)[min(4,max(0,i-1))] if i<6 else 0;m['pos']=tuple(np.asarray(m['pos'])-V(0,my/2.55,0) if i>=1 else V(0,2000,0));m['ear']=EM(.12,.1,.2,.2);m['hole']=(1.,1.);m['yaw']=(p['yaw'] if p['yaw']<1.6 else 2.9) if not eat else .0
+        m=rider(p,back=False,u=0);my=(-520,-300,-120,0,0)[min(4,max(0,i-1))] if i<6 else 0;m['pos']=tuple(np.asarray(m['pos'])-V(0,my/2.55,0) if i>=1 else V(0,2000,0));m['ear']=EM(.12,.1,.2,.2);m['hole']=(1.,1.);m['yaw']=(p['hw'][0]*p['hwt']+p['yaw']*(1-p['hwt']) if p.get('hwt') and p.get('hw') else p['yaw']) if not eat else .0
         if 5<=i<8: m['sq']=(.62,1.16,.96)[i-5]
         if eat:
             q=(i//2)%2;m.update(sq=.93 if q else 1.05,ls=.07 if q else -.07,smile=1. if i%16>5 else 0.,handL=((24,40,48),'u'),handR=((-24,40,48),'u'))
