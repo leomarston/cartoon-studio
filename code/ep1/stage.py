@@ -84,7 +84,7 @@ def drifts(c,cam,rows=(-160,-420,-700,-980,-1250,-1540,-1850,-2200),amp=70.,k=1.
     """the night's snow of lint, in rows from the wall to the lens"""
     with plane(c,floorp(cam)): c.drawRect(skia.Rect(-3000,0,16000,9000),fillp(SNC))
     fh=_n(np.array([cam.f[0],0,cam.f[2]]))
-    if fh[2]<.8:                                                 # looking along the room: rows across the view, fixed to the floor
+    if fh[2]<.8 and cam.o[1]<600:                                                 # looking along the room: rows across the view, fixed to the floor
         st=430.;o_=cam.o@fh;k0=int(math.ceil((o_+170)/st))
         for kk in range(k0+9,k0-1,-1):
             q=kk*st-o_;hw=q*1.0+500;ss=np.linspace(-hw,hw,100);X=cam.o[0]+fh[0]*q+cam.rh[0]*ss;Z=cam.o[2]+fh[2]*q+cam.rh[2]*ss;h=amp*k*(.62+.38*np.sin(ss*.0031+kk*1.7)+.30*np.sin(ss*.0083+kk*2.9)+.16*np.sin(ss*.019+kk*3.3));ok=Z<-12

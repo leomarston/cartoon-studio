@@ -67,7 +67,7 @@ def n2(t):
     if t<10: d=max(0,t-5);drop(c,lx+(BX0+4-lx)*min(1,d/4.),min(ly+16+d*d*3.4,BY-228*BS),1.15*(.3+.7*min(1,q/5.)))
     if 10<=t<16: [drop(c,BX0+4+sd*(t-9)*11,BY-236*BS-26*sin((t-9)/7*pi),.35) for sd in(-1,1,.4)]
     return finish(fr,cam,t,.45)
-def front(c,x,y,s,op=1.,sw=0.,lid=.3,look=(0,.3),pup=1.,snarl=1.,roll=0.):
+def front(c,x,y,s,op=1.,sw=0.,lid=.3,look=(0,.3),pup=1.,snarl=1.,roll=0.,sl=52.):
     """the hood from the front, screaming at us"""
     c.save();c.translate(x,y);c.scale(s,s);P=Pen(c,5.4/s);h=70+250*op
     # lower jaw: bumper
@@ -87,7 +87,7 @@ def front(c,x,y,s,op=1.,sw=0.,lid=.3,look=(0,.3),pup=1.,snarl=1.,roll=0.):
     for sd in(-1,1): [P.line([(sd*(30+i*34),-128-i*5),(sd*(52+i*36),-146-i*8),(sd*(80+i*36),-140-i*2)],5.,(.4,.4)) for i in range(3)] if snarl else None;P.shape(ell(sd*300,-8,25),GUL);P.line([(sd*300-10,-18),(sd*300+10,2)],4.6,(0,0))
     for sd in(-1,1):
         X,Y,r=sd*104,-292,84;P.shape([(X-28,Y+r-8),(X+28,Y+r-8),(X+40,Y+r+40),(X-40,Y+r+40)],GU);P.shape(ell(X,Y,r+14),GUL);e=P.shape(ell(X,Y,r),LA,4.6)
-        def eye_(): px,py=X+look[0]*36,Y+look[1]*36;P.fill(ell(px,py,20*pup,27*pup),INK);P.fill(ell(px+7*pup,py-11*pup,5*pup,7*pup),'#FBF7EE');yy=Y-r+2*r*lid;P.fill([(X-150,Y-170,0),(X+150,Y-170,0),(X+150,yy-sd*52,0),(X,yy-6),(X-150,yy+sd*52,0)],END);P.line([(X-150,yy+sd*52),(X,yy-6),(X+150,yy-sd*52)],6.4,(0,0))
+        def eye_(): px,py=X+look[0]*36,Y+look[1]*36;P.fill(ell(px,py,20*pup,27*pup),INK);P.fill(ell(px+7*pup,py-11*pup,5*pup,7*pup),'#FBF7EE');yy=Y-r+2*r*lid;P.fill([(X-150,Y-170,0),(X+150,Y-170,0),(X+150,yy-sd*sl,0),(X,yy-6),(X-150,yy+sd*sl,0)],END);P.line([(X-150,yy+sd*sl),(X,yy-6),(X+150,yy-sd*sl)],6.4,(0,0))
         P.clip(e,eye_)
     c.restore()
 

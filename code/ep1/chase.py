@@ -63,6 +63,7 @@ def lint(c,x,y,s,w=LW,u=1.,cook=True,capx=-176,earup=0.,peek=0.,look=(0,0),t=0):
 def c1(t):
     """he stands with one foot in the air. The closet opens. He tips his cap"""
     if 8<=t<34: from looks import c1_door;return c1_door(t-8)
+    if 48<=t<66: from looks import c1_down;return c1_down(t-48)
     cam=cuts(t,[(0,(1040,590,.86),(1060,594,.90)),(38,(1300,660,1.40),(1310,662,1.46)),(66,(1180,600,1.00),(1200,600,1.02))]);cam=shake(cam,t,9*math.exp(-(t-66)*.12) if t>=66 else 0);CR_=48
     dip=max(0.,math.exp(-(t-CR_)*.35)*cos((t-CR_)*1.1)) if t>=CR_ else 0.;fr,c=dbeg(cam,dip,HGAP if t<6 else HGAP2 if t<9 else HD);x,y=1490.,BY
     if t<8: MO.gaplamps(c,cam,(1,1),(.85,.05),lid=(.18,.18))
@@ -437,7 +438,7 @@ def seesaw(c,cam,a):
 def rollx(t): return KF(t,[(0,2104.),(32,1534.,'lin'),(45,1446.,'out'),(47,1445.),(57,1534.,'in'),(90,2330.,'lin')])
 def c8(t):
     """through the whole room, on its edge. Up onto the plank that talks. The plank says: no"""
-    if t>=90: return watch(t-90)
+    if t>=90: from looks import c8_eyes;return c8_eyes(t-90)
     bx_=rollx(t);a=KF(t,[(33,0.),(40,1.,'back'),(56,1.),(60,0.,'in'),(63,.16,'out'),(66,0.,'in')]);cx=KF(t,[(0,2008.),(30,1500.,'lin'),(44,1448.,'out'),(54,1462.,'io'),(66,1660.,'in'),(90,2270.,'lin')]);cam=(cx,KF(t,[(0,905.),(18,905.),(32,951.,'io'),(60,951.),(76,905.,'io')]),KF(t,[(0,3.9),(18,3.9),(32,3.15,'io'),(60,3.15),(76,3.9,'io')]));cam=shake(cam,t,3*math.exp(-(t-60)*.5) if t>=60 else 0);fr,c=dbeg(cam);seesaw(c,cam,a);y=946.
     on=PLX0<bx_<PLX0+PLW;k=max(0.,min(1.,1-(bx_-PLX0)/PLW));lift=78*a*k*dk(y) if on else 0.;y_=y-lift;v=rollx(t+.5)-rollx(t-.5);sl=-.42*a if on else 0.
     bshadow(c,bx_,y_,BR_)
@@ -479,6 +480,7 @@ def inpos():
 def c10(t):
     """a very small hand, on tiptoe. A very big nose, likewise. They look at each other. Then it's gone, and everybody saw where to"""
     if 12<=t<32: from looks import c10_near;return c10_near(t-12)
+    if 47<=t<66: from looks import c10_up;return c10_up(t-47)
     OP=46;SL=57;IN=67;SH=69;cam=KF(t,[(0,(2930,712,1.38)),(28,(2926,712,1.42),'io'),(SL,(2924,712,1.45)),(90,(2926,712,1.46))]);cam=shake(cam,t,7*math.exp(-(t-SH)*.5) if t>=SH else 0);fr,c=dbeg(cam);w=LW*.92
     H=KF(t,[(0,(40,-330,-.04)),(8,(40,-330,-.04)),(20,(150,-250,.12),'io'),(32,(176,-196,.13),'io'),(OP-3,(172,-200,.10)),(OP+3,(178,-222,.04),'out'),(SL,(180,-218,.05)),(IN-2,(186,-206,.07),'io'),(SH,(190,-190,.12),'in'),(SH+4,(176,-216,.02),'out'),(99,(170,-226,.0))])
     k=dict(hd='34',hx=H[0],hy=H[1]+2*sin(t*.3),hr=H[2],look=(.72,.85),lid=(.04,.04),lida=(-.08,-.08),pup=.85,jaw=.07,bag=.62+.02*sin(t*.2),pole=.05,tail=TAILR,snarl=0.)
@@ -530,6 +532,7 @@ def c12(t):
 def ck_(c,p,q,t=0.,rot=-.05,w=LW*.9,grip=True): crumbck(c,p[0],p[1],90*q/BS,rot);grip and [Pen(c,w).shape(ellp(p[0]+sg*62*q,p[1]+46*q,17*q,15*q),FU) for sg in(-1,1)]
 def c13(t):
     """my button, there. Your cookie, here. It looks at the cookie. It has nothing against cookies"""
+    if 14<=t<36: from looks import c13_front;return c13_front(t-14)
     if 48<=t<88: return offer(t-48)                          # over its snout, down on him
     cam=cuts(t,[(0,(2850,640,1.10),(2850,642,1.12)),(48,(3010,590,1.46),(3014,594,1.54)),(88,(2850,650,1.12),(2850,652,1.14))]);fr,c=dbeg(cam);q=fs(FY10);y=FY10;x=KF(t,[(0,3560.),(10,FX10,'out')])
     k=dict(hd='34',hx=200,hy=-280+3*sin(t*.2),hr=.05,look=(.9,.10),lid=(.40,.40),lida=(0,0),pup=.85,jaw=.03,bag=.64+.03*sin(t*.2),pole=.05,tail=TAILR,snarl=0.,inside=(BMP,))
