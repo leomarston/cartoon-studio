@@ -13,11 +13,7 @@ G_=962.;DAY=lambda:None
 def fl(c,x,y,s=1.15,flip=1,w=4.8,ck=True,sh=True,far=None,**k):
     """Fluff as he is since yesterday: one ear sewn on again with yellow thread, a button made of biscuit"""
     b=dict(earN=(-.30,.45,1.),earF=(.62,.55,.97),btn=0,thread=.4,hide='',sx=1.);b.update(k);up=b.get('up',0.);sh and shadow(c,x-6*flip,y+2,128*s,14*s,'#1A1017',.45*(1-min(.6,up/300.)))
-    fluff(c,x,y,s,w,flip,seed=2,**b);sy=b.get('sy',1.)
-    if b.get('turn') is None:
-        c.save();c.translate(x,y-up*s);c.rotate(math.degrees(b.get('rot',0.)));c.scale(flip,1);'e' in b['hide'] or sewn_(c,0,0,s,w,sy,b['earF'][0])
-        if ck: cookiebtn(c,-34*s,-104*s*sy,20*s,.05,w*.9,0.,.25)
-        c.restore()
+    fluff(c,x,y,s,w,flip,seed=2,**{'bisc':20 if ck else 0,'sew':1,**b})
 def sewn_(c,x,y,s,w,sy,a):
     c.save();c.translate(x,y);c.scale(s,s);P=Pen(c,w/s,None,2);bx,by=33.,-196.*sy;an=a-pi/2;ex,ey=bx+cos(an)*20,by+sin(an)*20;nx,ny=-sin(an),cos(an)
     for i in range(5):
