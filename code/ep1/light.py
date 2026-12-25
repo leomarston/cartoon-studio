@@ -53,7 +53,7 @@ def loom(c,X,Y,k): m=skia.Matrix();m.setAll(1,0,0,0,1,0,0,k,1);a=skia.Matrix();a
 def big(c,x,y,s,t,**k): return vrm(c,x,y,s,t,sh=False,w=6.4/s*s,**{**dict(hd='34',lamp=1.,lid=(.16,.16),lida=(.22,.22),snarl=.6,bag=-.05,look=(.8,.55),pup=.75,pole=.15),**k})
 def l2(t):
     if t>=38: from looks import l2_above;return l2_above(t-38)
-    cam=(1290,560,.92+.0006*t);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);g=max(math.exp(-((t-26)/5.)**2),math.exp(-((t-50)/6.)**2));u=ez('io',t/60.)
+    cam=(1290,560,.94);fr=Frame('#000000');fr.world(cam);c=fr.c;NH.back(c,cam);snowfloor(c,cam,1.);g=max(math.exp(-((t-26)/5.)**2),math.exp(-((t-50)/6.)**2));u=ez('io',t/60.)
     with nlayer(c):
         things(c);under_(c,[(-400,820),(1500,800),(1930,990),(1500,1100),(-400,1100)],.40)
         c.save();loom(c,900,900,-.00030);j=.18+.10*u+.42*ez('io',(t-52)/14.)
