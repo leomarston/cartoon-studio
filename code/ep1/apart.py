@@ -36,8 +36,10 @@ def tl(M):
     a,b=[q for q,_ in M],[r for _,r in M]
     def deco(f): return lambda t:f(int(round(float(np.interp(t,a,b)))))
     return deco
-@tl(((0,0),(62,92),(84,118)))
 def a1(t):
+    from acts import a1;return a1(t)                          # step, stand, step, and then it sits him down
+@tl(((0,0),(62,92),(84,118)))
+def a1old(t):
     """home"""
     cam=KF(t,[(0,(1220,690,1.46)),(92,(1060,690,1.52)),(124,(1050,690,1.54))]);fr,c,PL=home(t,cam,sl=-90.,lc='#D08048',fc=('#DE9A55','#BC7444'));outline(c,'cap',*CAPX,0,1.10);bedback(c);bedfront(c,up=.1);w=lwz(cam)*1.04
     X=KF(t,[(0,1760.),(14,1660.,'lin'),(92,1130.,'lin'),(200,1130.)]);g=t<92;b=dict(LOOSE,mouth='flat',look=(.5,.5),eye=(.72,.7),hN=(-86,-30,'rest',.2),hF=(112,-32,'rest',-.1),eN=.8,eF=-.8)
@@ -101,15 +103,15 @@ def a3(t):
         if a>=OUT and a<OFF: P_=(P_[0],P_[1]+(1.5*sin(t*1.5)*(a>OFF-5)));(thing(c,'thimble',P_[0],P_[1],1.55 if a>=ON else .5,.86,w) if 0 else None);cur=(P_,)
         if a>=OFF:
             u=a-OFF
-            if not th: x=Q[0]+15.*u if u<16 else Q[0]+240;y=min(FY-20,Q[1]-9*u+1.15*u*u) if u<16 else FY-20;cur=((x,y),);r_=u*.55 if u<16 else 1.55
-            else: x=Q[0]+min(u,18)*4.2+max(0,min(20,u-8))*3;y=min(FY-24,Q[1]+1.0*u*u);cur=((x,y),);r_=1.55+.16*u if u<18 else 4.45
+            if not th: x=Q[0]+20.*min(u,12);y=min(FY-20,Q[1]-9*u+1.9*u*u) if u<8 else FY-20-(16 if u in(8,9) else 6 if u in(10,11) else 0);cur=((x,y),);r_=u*.55 if u<12 else 1.55
+            else: k_=1-(1-min(1.,u/12.))**2;x=Q[0]+136*k_;y=min(FY-24,Q[1]+1.9*u*u);cur=((x,y),);r_=1.55+2.9*k_
         else: r_=1.55 if a>=ON else .4+.9*ez('io',(a-OUT)/6.)
         if a>=OUT: item=(cur[0],r_)
         else: item=None
         if not th: cork=item
         else: thim=item;cork=((W2(ck)[0]+244,FY-20),1.55)
     else:                                                        # and this one comes by itself
-        u=t-92;cork=((W2(ck)[0]+244,FY-20),1.55);thim=((W2(ck)[0]+140,FY-24),4.45);b.update(sy=.84,nod=-.30,earN=(-1.05,1.1,1.),earF=(.90,1.05,.98),look=KF(u,[(0,(-.5,.8)),(5,(.55,.75),'io')]),turn=None,eye=(.8,.78));mx=KF(u,[(0,X-430.),(13,X-150.,'out')])
+        u=t-92;cork=((W2(ck)[0]+244,FY-20),1.55);thim=((W2(ck)[0]+140,FY-24),4.45);b.update(sy=.84,nod=-.30,earN=(-1.05,1.1,1.),earF=(.90,1.05,.98),look=KF(u,[(0,(-.5,.8)),(5,(.55,.75),'io')]),turn=None,eye=(.8,.78));mx=KF(u,[(0,X-720.),(13,X-150.,'out')])
         if u<18: mar=((mx,FY-34),mx/34.)
         h=KF(u,[(10,(104,-34)),(16,(126,-34),'io'),(26,(40,-108),'io'),(40,(40,-108))]);b.update(hF=(h[0],h[1],'fist',.3 if u<18 else 2.4),eF=-.4)
         if u>=20: b.update(over='F',turn=1.,look=(-.3,.4),bend=.04)
@@ -179,6 +181,7 @@ def a6(t):
 def a7(t):
     if t<87: return a7_(int(round(float(np.interp(t,(0,14,34,44,62,86),(4,26,50,62,82,116))))))
     if t<135: return hookshot(t-87)
+    from acts import a7_out;return a7_out(t-135)
     return a7_(int(round(float(np.interp(t,(135,181),(152,227))))))
 CLP=[(-6,14),(-8,-14),(0,-22),(9,-14),(9,18),(2,26),(-5,20),(-4,-8),(1,-12),(4,-8),(4,12)];HKP=[(1,-40),(0,-30),(-1,-20),(0,-8),(2,2),(8,10),(9,18),(2,28),(-9,26),(-13,16),(-11,8)]
 def wire(c,x,y,a,s,k,w):
@@ -214,4 +217,8 @@ def a7_(t):
     him(c,X,FY,s_,w,fl_,t,**b);t>=152 and wire(c,X+(b['hF'][0]+4)*s_,FY+(b['hF'][1]-30-b.get('up',0))*s_,-.1,1.2,1.,w*.8);held and botcap(c,*held,.1*sin(t*.2),1.10,w)
     flakes(c,[(16,X+60,FY-150,.5,9),(70,X+70,FY-160,.4,9),(126,X+50,FY-120,.4,10),(170,1010,FY-150,-.4,9),(196,1330,FY-160,-.4,9)],t,life=58)
     f=homeend(fr,cam,t,14,nk=1.);return f
+_a2=a2
+def a2(t):
+    if t>=54: from acts import a2_search;return a2_search(t-54)   # four places, four drawings, and then he knows
+    return _a2(t)
 SHOTS=[('a1',84),('a2',112),('a3',134),('a4',46),('a5',118),('a6',66),('a7',182)]
