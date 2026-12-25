@@ -6,6 +6,7 @@ NS=tuple(k for k in ALL if k!='thimble')
 EVC='#D9743F';MOC='#9DB6DE'
 def home(t,cam,things=NS,**k): fr=Frame('#000000');fr.world(cam);c=fr.c;PL=under(c,t,things=things,**k);return fr,c,PL
 def homeend(fr,cam,t,n=16,a=.6,nk=0.,ev=0.):
+    from places import denfront;denfront(fr.c,t,1.-nk)
     lint(fr.c,t,n,'#E0B98A' if nk<.5 else '#C9C4DC',seed=3);fr.end();vignette(fr.c,U_,a);f=fr.arr()
     if ev>0: f=cv2.addWeighted(cv2.transform(f,np.array([[1.02,.05,0,4],[.05,.86,.02,0],[.02,.05,.86,0]],np.float32)),ev,f,1-ev,0)
     return cv2.addWeighted(cv2.transform(f,NM),nk,f,1-nk,0) if nk>0 else f
@@ -22,6 +23,7 @@ def drop_(t,t0,x,y0,y1,d=9.,bounce=22.):
 LOOSE=dict(btn=0,hide='',sx=1.02,sy=.97,earN=(-.62,1.0,1.),earF=(.46,.95,.98))
 CKX=1436.
 from poses import P as PO,blend
+from special import special,D as DR_,mix as dmix
 def homecookie(c,x=CKX,y=None,a=.10,bite=0,sh=True,hole=False):
     """the cookie stands at the wall from now on. hole: a round piece is missing, just the size of a button"""
     from fx2 import cookie
@@ -139,13 +141,19 @@ def a4(t):
 @tl(((0,10),(70,130),(118,206)))
 def a5(t):
     """it gets dark, and he doesn't notice"""
-    n=210.;u=t/n;cam=KF(t,[(0,(1010,620,1.10)),(210,(1060,640,1.24),'io')]);ev=KF(t,[(0,.25),(60,1.,'io'),(110,.4,'io'),(200,.0)]);nk=KF(t,[(56,0.),(130,1.,'io'),(300,1.)]);lit=KF(t,[(0,.95),(50,.9),(104,.06,'io'),(120,.04),(172,.72,'io'),(300,.75)])
+    n=210.;u=t/n;cam=KF(t,[(0,(SH_X-60,742,1.85)),(34,(SH_X-60,740,1.85)),(150,(1030,640,1.16),'io'),(210,(1030,636,1.14))]);ev=KF(t,[(0,.25),(60,1.,'io'),(110,.4,'io'),(200,.0)]);nk=KF(t,[(56,0.),(130,1.,'io'),(300,1.)]);lit=KF(t,[(0,.95),(50,.9),(104,.06,'io'),(120,.04),(172,.72,'io'),(300,.75)])
     day_=t<112;sl=KF(t,[(0,-160.),(110,-420.,'lin')]) if day_ else KF(t,[(112,330.),(210,150.,'out')]);lc=mix('#C86E40','#B8402E',min(1,t/90.)) if day_ else MOC;fc=(mix(mix('#D08548','#C2503A',min(1,t/70.)),'#5A5F86',KF(t,[(70,0.),(120,1.),(300,1.)])),mix(mix('#AC653C','#8E3A34',min(1,t/70.)),'#454A70',KF(t,[(70,0.),(120,1.),(300,1.)])))
     fr,c,PL=home(t,cam,things=tuple(k for k in NS if k!='marble'),lit=lit,sl=sl,lc=lc,fc=fc);w=lwz(cam)*1.04;outline(c,'cap',*CAPX,0,1.10);bedback(c);bedfront(c,up=.1);trail(c,22,X0_:=SH_X+80,1740);trail(c,14,SH_X-190,SH_X+200,9);homecookie(c);cork_(c,*REST[0],w);thing(c,'thimble',*REST[1],w)
     sx=.88-.06*u;b=dict(LOOSE,sx=sx,sy=.88+.008*sin(t*.10),look=(.55,.6),eye=(bl(t,40,95),)*2 if t<140 else (bl(t,168),)*2,earN=(-.95,1.0,1.),earF=(.80,.95,.98),mouth='flat',hN=(-60,-34,'rest',.2),hF=(92,-40,'fist',.3),eN=.8,eF=-.6)
     if t>=140: b.update(look=KF(t,[(140,(.55,.6)),(150,(-.75,.55),'io'),(176,(-.95,.0),'io'),(300,(-.95,.0))]),earN=KF(t,[(170,(-.95,1.0,1.)),(180,(-.40,.4,1.02),'io'),(300,(-.40,.4,1.02))]),earF=KF(t,[(170,(.80,.95,.98)),(182,(.24,.35,1.0),'io'),(300,(.24,.35,1.))]),sy=KF(t,[(170,.88),(184,.97,'io'),(300,.97)]),hF=(92,-40+8*ez('io',(t-150)/20.),'fist' if t<160 else 'rest',.3))
     g_=KF(t,[(14,0.),(56,1.,'io'),(150,1.),(180,0.,'io')]);b=blend(dict(b,hF=(104,-34,'rest',-.1)),dict(PO['small'],sx=PO['small']['sx']*sx/.9,look=(0.,.85) if t<140 else b['look']),g_);b['eye']=tuple(min(q,bl(t,40,95,168)) if bl(t,40,95,168)<.4 else q for q in b['eye'])
-    him(c,SH_X,FY,1.15,w,-1,t,**b);thing(c,'marble',SH_X-168,FY-34,-4.4,1.0,w)
+    if t<22: him(c,SH_X,FY,1.15,w,-1,t,**b)
+    else:                                                        # he goes flat like something somebody has let the air out of. Then, much later, he hears it
+        z=t-22;st=math.exp(-z*.30)*cos(z*.75) if z<20 else 0.;hk=KF(t,[(168,0.),(178,1.,'back'),(300,1.)]);a=dmix(DR_['slump'],DR_['listen'],hk);br_=.014*sin(t*.10);a['sy']=1-.20*st+br_;a['sx']=1+.16*st-br_*.6
+        lk=(.35,.85) if t<62 else KF(t,[(62,(.35,.85)),(74,(.95,.55),'io'),(118,(.95,.55)),(128,(.2,.9),'io'),(166,(.2,.9)),(171,(.95,-.1),'io'),(300,(.95,-.1))]);dr=KF(t,[(22,.50),(60,.50),(120,.64,'io'),(150,.70),(166,.62),(170,.0,'out'),(300,0.)]);o=bl(t,48,95,126,190)
+        a['ey']=[(*q[:5],q[5]*o,*lk,dr,q[9]*(1-hk),0) for q in a['ey']];sg_=KF(t,[(100,0.),(106,1.,'io'),(114,0.,'io'),(300,0.)]);a['S']=[(p,q*(1+.05*sg_)) for p,q in a['S']]
+        shadow(c,SH_X+16,FY+3,150,14,'#1A1017',.5);special(c,SH_X,FY+1,a,1.15,w,-1)
+    thing(c,'marble',SH_X-KF(t,[(14,168.),(30,232.,'out'),(300,232.)]),FY-34,-4.4+KF(t,[(14,0.),(30,-1.9,'out'),(300,-1.9)]),1.0,w)
     flakes(c,[(12+i*26,SH_X+(-90 if i%2 else 80),FY-140-30*hs(i,3),.4*(1 if i%2 else -1)*-1,9) for i in range(7)],t,life=60)
     return homeend(fr,cam,t,14,nk=nk,ev=ev)
 @tl(((0,6),(66,80)))
