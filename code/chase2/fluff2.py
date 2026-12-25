@@ -47,7 +47,7 @@ def fluff(c,x,y,s=1.,w=4.6,flip=1,seed=0,**k):
     if 'n' in back: arm(P,at(-50,-92),hN[:2],p['eN'],hN[2],hN[3],-1,hN[4] if len(hN)>4 else 1.)
     'e' in p['hide'] or ear(P,-22,-198,*p['earN'])
     # the ball
-    B=P.shape(body(p['sway'],seed),FU);P.fill([(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;clip_(P,*at(-70,-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(-34,-104)
+    B=P.shape(body(p['sway'],seed),FU);P.fill([(-22,-50,0),(-16,-66),(0,-72,0),(12,-84),(34,-84,0),(50,-92),(70,-82,0),(86,-76),(90,-56,0),(92,-40),(76,-28,0),(62,-16),(38,-18,0),(18,-10),(-2,-20,0),(-20,-30)],LI,1.,B);[P.line(L[0],P.w*.8,(.45,.55)) for L in FUZZ];P.warp=None;'k' in p['hide'] or clip_(P,*at(-70,-62)[:2],-.7+.3*sin(ts),1.);bx_,by_=at(-34,-104)
     if p['btn']>0:
         r_=p['btn'];P.shape([(bx_+r_*cos(a),by_+r_*sin(a)) for a in np.linspace(0,2*pi,10 if r_<12 else 16,endpoint=False)],'#C9A24A',P.w*.7)
         if r_>=12: P.stroke(cr([(bx_+r_*.70*cos(a),by_+r_*.70*sin(a)) for a in np.linspace(0,2*pi,14,endpoint=False)],True),P.w*.45,True,col='#8E6528')
