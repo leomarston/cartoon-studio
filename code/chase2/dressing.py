@@ -43,7 +43,7 @@ def rug(c,px,z,cx,hw):
     X0,Y,rx,ry=RUG
     if abs(px(X0,Y)-cx)>hw+rx*1.1: return
     cols=['#7A3F42','#94704A','#5F6552','#A08258','#6E3A40','#8A6A48']
-    dark_=int(z.wall[1:3],16)<int(z.wall[5:7],16)                 # at night everything gets the colour of the moon
+    dark_=int(z.fl[1:3],16)<int(z.fl[5:7],16)                 # at night everything gets the colour of the moon
     if dark_: cols=['#%02X%02X%02X'%tuple(int(int(h[i:i+2],16)*m+a_) for i,m,a_ in((1,.46,10),(3,.50,10),(5,.70,24))) for h in cols]
     E=lambda k:np.array([(px(X0+rx*k*cos(t),Y+ry*k*sin(t)),Y+ry*k*sin(t)) for t in np.linspace(0,2*pi,56,endpoint=False)]);n=len(cols)
     c.drawPath(topath(E(1.03)+np.array([8,9])),fillp(z.deep,.4))

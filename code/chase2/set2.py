@@ -5,7 +5,7 @@ Y0,HZ=636.,372.                                              # wall meets floor;
 def dk(y): return (y-HZ)/(940.-HZ)                           # how fast and how large things are at ground line y (1 where the figures run)
 class Zone:
     def __init__(s,**k): s.__dict__.update(k)
-WARM=Zone(wall='#7B5240',wall2='#6A4436',lit='#D99E57',lit2='#C98B49',base='#5A3A30',basel='#C48B52',fl='#8A5638',fl2='#7C4B32',fl3='#95603F',flit='#E3AE66',flit2='#D69E58',gap='#4A2B22',line='#2C1714',dark='#331C1E',deep='#241318',motif='#8A5F49')
+WARM=Zone(wall='#5F6A76',wall2='#56616E',lit='#D8B47A',lit2='#C8A36A',base='#464F5C',basel='#C48B52',fl='#8A5638',fl2='#7C4B32',fl3='#95603F',flit='#E3AE66',flit2='#D69E58',gap='#4A2B22',line='#2C1714',dark='#331C1E',deep='#241318',motif='#737F8E')
 COOL=Zone(wall='#4F7070',wall2='#446262',lit='#A9B98A',lit2='#99AB7E',base='#36504F',basel='#8FA67C',fl='#5F6F61',fl2='#556557',fl3='#6A7A69',flit='#C6BF8A',flit2='#B8B27F',gap='#2C3E3B',line='#142422',dark='#1F3233',deep='#142325',motif='#5B7E7C')
 class Brush:
     """paints with flat colour and a loose thin line that does not quite sit on the edge"""
@@ -17,13 +17,34 @@ class Brush:
     def line(s,P,w=None,a=.8,t=(.05,.1)): s.P.stroke(cr(P,False,5),w,False,t,col=s.z.line,a=a)
 def cor(L): return [(x,y,0) for x,y in L]
 def sofa(b,z):
+    """forty years of sitting. Rolled arm at the end that looks at us, a seat that has given up in the middle, buttons, a mended place"""
+    R,RD,RL,RS,PIP='#9A413C','#7B302F','#B5554A','#8A3835','#C98A55'
     b.area([(40,-150,0),(1500,-150,0),(1500,-20,0),(40,-20,0)],z.deep,False)
-    for X in(96,1390): b.area([(X,-150,0),(X+74,-150,0),(X+52,0,0),(X+20,0,0)],'#5B3526')
-    b.area([(0,-1300,0),(1540,-1300,0),(1540,-190),(1526,-140),(20,-140),(0,-190)],'#8E3E3A');b.area([(0,-1300,0),(520,-1300,0),(330,-690),(300,-142,0),(20,-140),(0,-190)],'#A84B40',False)
-    for X in(60,790): b.area([(X,-690),(X+30,-740),(X+350,-752),(X+660,-736),(X+690,-690),(X+692,-440),(X+660,-392),(X+340,-380),(X+30,-394),(X-2,-440)],'#9B4540');b.line([(X+60,-420),(X+300,-404),(X+560,-414)],2.4,.5,(.4,.4))
-    b.line([(8,-372),(760,-362),(1534,-370)],4.)
+    for X in(96,1390): b.area([(X,-150,0),(X+74,-150,0),(X+66,-96),(X+50,-60),(X+56,-20),(X+48,0,0),(X+22,0,0),(X+16,-22),(X+24,-60),(X+8,-98)],'#5B3526');b.line([(X+16,-92),(X+36,-86),(X+60,-92)],2.4,.6,(.1,.1))
+    # the back, behind everything: soft panels that pull towards their buttons
+    b.area([(150,-1300,0),(1540,-1300,0),(1540,-400,0),(150,-400,0)],RS)
+    for i in range(5):
+        X=300+i*262;b.area([(X-128,-1300,0),(X+128,-1300,0),(X+134,-1010),(X+126,-760),(X+110,-640),(X-110,-640),(X-126,-760),(X-134,-1010)],R,False,a=.9);b.line([(X+131,-1300),(X+136,-1000),(X+128,-740),(X+120,-650)],3.,.7,(0,.2))
+        for y in(-1090,-850):
+            for q in((-86,-52),(82,-60),(-70,64),(74,58)): b.line([(X+q[0]*.16,y+q[1]*.16),(X+q[0]*.6,y+q[1]*.45),(X+q[0],y+q[1])],2.6,.5,(.1,.7))
+            b.area([(X+15*cos(t),y+14*sin(t)) for t in np.linspace(0,2*pi,10,endpoint=False)],RD,w=2.4)
+    # the seat: two cushions, both have a hollow, the left one a lot
+    for X,w,sag in((176,668,54),(842,640,30)):
+        b.area([(X+6,-566),(X+40,-604),(X+w*.28,-596+sag*.5),(X+w*.52,-590+sag),(X+w*.76,-598+sag*.4),(X+w-34,-608),(X+w-4,-570),(X+w+6,-470),(X+w-10,-392),(X+w*.7,-378),(X+w*.3,-374),(X+14,-388),(X-6,-470)],RL);b.area([(X+2,-470),(X+w*.3,-452+sag*.3),(X+w*.7,-452+sag*.3),(X+w+3,-474),(X+w-10,-392),(X+w*.7,-378),(X+w*.3,-374),(X+14,-388)],R,False)
+        b.line([(X+4,-474),(X+w*.28,-456+sag*.35),(X+w*.55,-450+sag*.45),(X+w-6,-476)],4.2,.9,(.05,.05));[b.line([(X+w*q,-586+sag*.9),(X+w*(q+.03),-548+sag*.7),(X+w*(q+.01),-514+sag*.4)],2.6,.5,(.1,.7)) for q in(.42,.50,.60)]
+    # front board under the seat
+    b.area([(170,-388),(520,-374),(980,-376),(1540,-390,0),(1540,-150,0),(170,-150,0)],R);b.area([(170,-250),(700,-226),(1540,-246,0),(1540,-150,0),(170,-150,0)],RD,False,a=.6);b.line([(176,-372),(520,-360),(980,-362),(1540,-374)],3.,.7,(.05,.05))
+    # a place that somebody has sewn up
+    b.area([(1010,-336),(1098,-344),(1108,-262),(1018,-256)],'#6E7F72',w=2.6);[b.line([(1010+i*22,-346+(i%2)*4),(1012+i*22,-326)],2.6,.9,(0,0)) for i in range(5)];[b.line([(1012+i*22,-268),(1014+i*22,-248)],2.6,.9,(0,0)) for i in range(5)]
+    # the arm: rolled outwards, worn bright on top, a rosette of folds at its end
+    b.area([(-12,-560),(-30,-640),(-6,-726),(66,-770),(150,-752),(206,-690),(212,-612),(190,-552),(184,-380),(190,-150,0),(14,-150,0),(22,-330),(24,-480)],R);b.area([(20,-150,0),(26,-400),(30,-540),(84,-520),(70,-330),(74,-150,0)],RL,False,a=.8)
+    b.area([(-22,-640),(2,-722),(66,-764),(146,-748),(200,-690),(196,-664),(140,-716),(66,-730),(14,-694),(-8,-626)],RL,False)
+    cx,cy=92,-642;b.area([(cx+92*cos(t),cy+86*sin(t)) for t in np.linspace(0,2*pi,18,endpoint=False)],RS,w=3.4)
+    for i in range(11): t=i*2*pi/11+.2;b.line([(cx+20*cos(t),cy+18*sin(t)),(cx+52*cos(t+.12),cy+48*sin(t+.12)),(cx+84*cos(t+.16),cy+78*sin(t+.16))],2.6,.6,(.05,.6))
+    b.area([(cx+19*cos(t),cy+18*sin(t)) for t in np.linspace(0,2*pi,10,endpoint=False)],RD,w=2.8);b.line([(20,-520),(100,-534),(186,-512)],3.,.7,(.1,.1))
+    for y in range(-500,-170,40): b.area([(172+6*cos(t),y+6*sin(t)) for t in np.linspace(0,2*pi,7,endpoint=False)],PIP,w=1.6)          # brass nails
     for i in range(38): X=14+i*40;b.area([(X,-168,0),(X+32,-168,0),(X+27,-100),(X+17,-62,0),(X+6,-98)],('#C9893F','#B77835')[i%2],True,w=2.)
-    b.area([(0,-196),(1540,-196),(1540,-158),(0,-158)],'#6F2D30')
+    b.area([(0,-196),(1540,-196),(1540,-158),(0,-158)],'#6F2D30');b.line([(0,-184),(700,-182),(1540,-184)],2.2,.5,(0,0))
 def shelf(b,z):
     b.area(cor([(0,-1500),(1180,-1500),(1180,0),(0,0)]),'#5A3828');b.area(cor([(60,-1500),(1120,-1500),(1120,-130),(60,-130)]),z.deep);r=random.Random(5);x=78
     while x<1040:

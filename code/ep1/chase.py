@@ -361,8 +361,8 @@ def c5(t):
 # ------------------------------------------------------------------ 6: pop
 def c6(t):
     """only one thing holds on outside"""
-    PT=46;fr=Frame('#6A4436');c=fr.c;k=shk(t,KF(t,[(0,2.),(PT-1,7.)]) if t<PT else 26*math.exp(-(t-PT)*.5));c.save();z=1+.0016*t;c.translate(960+k[0],540+k[1]);c.scale(z,z);c.translate(-960,-540)
-    for i in range(12): c.drawRect(skia.Rect(-100+i*190,-100,-10+i*190,760),fillp('#7B5240'))
+    PT=46;fr=Frame(WARM.wall2);c=fr.c;k=shk(t,KF(t,[(0,2.),(PT-1,7.)]) if t<PT else 26*math.exp(-(t-PT)*.5));c.save();z=1+.0016*t;c.translate(960+k[0],540+k[1]);c.scale(z,z);c.translate(-960,-540)
+    for i in range(12): c.drawRect(skia.Rect(-100+i*190,-100,-10+i*190,760),fillp(WARM.wall))
     c.drawPath(topath(np.array([(-100,742),(2100,742),(2100,1200),(-100,1200)])),fillp('#8A5638'));Pen(c,5.).stroke(np.array([(-100,742),(2100,742)]),5.,False,col=WARM.line)
     for i in range(16): u=((t*.10+hs(i,3))%1);y=70+960*hs(i,1);x=1250-1500*u;dash(c,x,y,x-220-120*hs(i,2),y+(560-y)*.06,8,a=.7)
     S=5.3;D=(1090.,560.);gx,gy=D[0]+34*S,D[1]+104*S;pull=KF(t,[(0,0.),(8,.4),(26,.8),(PT-1,1.),(PT,0.,'in'),(PT+3,-.25,'out'),(PT+8,0.)]);op=t>=PT
