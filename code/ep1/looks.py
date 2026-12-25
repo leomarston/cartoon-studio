@@ -5,19 +5,31 @@ from stage import _n,_LT_
 from vrumm2 import vac,VB,HEADS;import heads
 from mote import mote
 def ez_(t,a,b): return ez('io',(t-a)/float(b-a))
+def snap(t,L,over=.16,ant=.0):
+    """from pose to pose as the shows do it: stands still until the frame, is there two frames later, a little too far, back, still. L=[(frame,value),...]"""
+    v=L[0][1]
+    for i in range(1,len(L)):
+        a,b=L[i-1][1],L[i][1];d=t-L[i][0]
+        if d<-2: break
+        k=-ant if d in(-2,-1) else 0. if d<0 else (.45,1.+over,1.+over*.6,1.-over*.25)[int(d)] if d<4 else 1.
+        v=tuple(p+(q-p)*k for p,q in zip(a,b)) if isinstance(b,tuple) else a+(b-a)*k
+    return v
+def pulse(t,T,n=8):
+    """tugs: every n frames one jerk that holds, and gives way at the end. 0..1"""
+    q=(t-T)%n;return (.55,1.12,1.,1.,1.,1.,.7,.25)[int(q*8/n)] if t>=T else 0.
 def mix2(a,b,u): return tuple(p+(q-p)*u for p,q in zip(a,b))
 # ------------------------------------------------------------------ the chase, by day
 def c4_under(t):
     """t: 0..30. From the floor behind him. It has recognised him. A smile helps sometimes; the ears try it too. Then the jaw comes down"""
     import chase as CH
-    z=1+.0022*t;cam=Cam((1830,60,-2400),(1240,800-1.5*t,-560),1000*z,-6);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,rug=False,left=-1500.);op=KF(t,[(0,0.),(24,.0),(28,.95,'in'),(40,1.)]);dn=KF(t,[(0,0.),(22,0.),(24,-.3,'out'),(28,1.,'in'),(40,1.)]);v=ez_(t,9,16)
+    cam=Cam((1830,60,-2400),(1240,790,-560),1020,-6);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,rug=False,left=-1500.);op=snap(t,[(0,0.),(24,.95)],.12);dn=snap(t,[(0,0.),(21,-.45),(24,1.)],.10);v=snap(t,[(0,0.),(13,1.)],.22)
     BX,BZ=1010.,-1240.;b_=cam.p(BX+40,215,BZ);blot(c,cam,BX-20,BZ,330,120)
-    hx,hy=735+6*sin(t*.3)+50*max(0,dn),470-14*v+50*dn+5*sin(t*.2);k=.86+.12*max(0,dn)
+    sh=(4*sin(t*2.6)*(t>=25),5*cos(t*2.2)*(t>=25));hx,hy=735+50*max(0,dn)+sh[0],470-14*v+50*dn+sh[1];k=.86+.12*max(0,dn)
     hose(c,[(b_[0]-16,b_[1]+30),(b_[0]+56,b_[1]-110),(hx-10,hy+150)],[126,160,280])
-    with stand(c,cam,BX,BZ,k=.35): vac(c,0,0,1.75,4.6,1,nohead=True,bag=1.15+.05*sin(t*.5),pole=-.2,plug=False,tail=[(-380,-470),(-520,-440),(-700,-460),(-1500,-380)])
+    with stand(c,cam,BX,BZ,k=.35): vac(c,0,0,1.75,4.6,1,nohead=True,bag=1.15,pole=-.2,plug=False,tail=[(-380,-470),(-520,-440),(-700,-460),(-1500,-380)])
     monster_under(c,hx,hy,k,t,op=op,lid=(.02+.32*v,.02+.32*v),la=(.30*v-.05,-.30*v+.05),look=((.50,.12),(.42,.12)),pup=.42+.40*v,snarl=v,rot=-.05+.04*dn,w=5.6)
-    sm=.16*max(0,sin((t-7)*.95))*(7<=t<13);j=2.2*sin(t*2.1)*(t>14)
-    CH.fback(c,1395+j,1236,2.35,5.6,0,cook=True,still=-.12+sm*1.4-.30*(t>=24))
+    sm=.26*(6<=t<8 or 10<=t<12);j=2.4*(1 if t%4<2 else -1)*(t>15)
+    CH.fback(c,1395+j,1236,2.35,5.6,0,cook=True,still=-.12+sm*1.4+snap(t,[(0,0.),(24,-.36)],.3))
     lens(c,fr,WARM,.62);return fr.arr()
 def bigbutton(c,x,y,r,k,rot=0.,w=6.,sh=.5,hole=.0):
     """his button, lying flat, so near that it is a table. k: how flat (ry/rx)"""
@@ -33,13 +45,13 @@ def nearpaw(c,A,B,s,spread=1.,w=6.,col=FU,bend=(0,50),dr=pi/2):
     P.shape([U(-34,-46),U(4,-56),U(40,-40),U(52,0),U(40,40),U(4,56),U(-34,46)],col,line=False);[P.line([U(-34,q*46),U(-6,q*55),U(24,q*50)],w,(.1,.5)) for q in(-1,1)];[P.line([U(66,q-3),U(46,q)],w*.8,(.1,.5)) for q in(-20,20)]
 def c10_near(t):
     """t: 0..20. The camera lies beside the button. A hand comes; and from above, something that also wants it"""
-    z=1+.002*t;cam=Cam((2660,62,-2130),(3330,250,-1050),1150*z,3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM)
-    u=ez('io',t/16.);X,Z=3352-40*u,-1330.;blot(c,cam,X,Z,190,70)
-    with stand(c,cam,X,Z,k=.4): fluff(c,0,0,1.62,5.,-1,seed=(t//6)%3,**dict(btn=0,mouth='flat',look=(.55,.95) if t<13 else (.55,-.6),eye=(1.1,1.1),pup=.75 if t<13 else .5,sy=.70,sx=1.10,lean=.06,bend=.10,earN=(-1.15,-.2,1.),earF=(.95,-.2,1.) if t<13 else (.5,.2,1.05),hN=(-104,-34,'rest',.2),hF=(60,-70,'fist',.1),eN=.5,eF=.35,fN=(-46,0,0.),fF=(40,-3,0.),turn=.8,nod=-.1 if t<13 else .25))
-    v=KF(t,[(0,0.),(13,1.,'io'),(20,1.03)]);d=KF(t,[(0,0.),(3,0.),(18,1.,'io')]);A=cam.p(X-150,96,Z)
+    cam=Cam((2660,62,-2130),(3330,250,-1050),1160,3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM)
+    u=snap(t,[(0,0.),(1,.5),(8,1.)],.12);X,Z=3352-40*u,-1330.;blot(c,cam,X,Z,190,70)
+    with stand(c,cam,X,Z,k=.4): fluff(c,0,0,1.62,5.,-1,seed=(t//6)%3,**dict(btn=0,mouth='flat',look=(.55,.95) if t<13 else (.55,-.6),eye=(1.1,1.1),pup=.75 if t<13 else .5,sy=.70,sx=1.10,lean=.06,bend=.10,earN=(-1.15,-.2,1.),earF=snap(t,[(0,(.95,-.2,1.)),(13,(.45,.2,1.06))],.3),hN=(-104,-34,'rest',.2),hF=(60,-70,'fist',.1),eN=.5,eF=.35,fN=(-46,0,0.),fF=(40,-3,0.),turn=.8,nod=-.1 if t<13 else .25))
+    v=snap(t,[(0,0.),(2,.55),(9,1.)],.14);d=snap(t,[(0,0.),(5,.45),(12,1.)],.08);A=cam.p(X-150,96,Z)
     bigbutton(c,700,868,250,.27,.5)
     nearpaw(c,A,(A[0]-10-104*v,A[1]-46+92*v),.80+.25*v,.65+.35*v,w=6.2,bend=(6,30-60*(1-v)),dr=2.55-.15*v)
-    c.save();c.translate(-330-20*d,-330+330*d+5*sin(t*.3));c.scale(3.5,3.5);HEADS['34'](Pen(c,6.6/3.5,None,1),{**VB,'lid':(.1,.1),'lida':(0,0),'look':(.7,.85),'jaw':.10+.04*d,'snarl':0.,'roll':t*.004},0,0,.10+.12*d);c.restore()
+    c.save();c.translate(-330-20*d,-330+330*d);c.scale(3.5,3.5);HEADS['34'](Pen(c,6.6/3.5,None,1),{**VB,'lid':(.1,.1),'lida':(0,0),'look':(.7,.85),'jaw':.10+.04*d,'snarl':0.,'roll':t*.004},0,0,.10+.12*d);c.restore()
     lens(c,fr,WARM,.6);return fr.arr()
 def headbehind(c,x,y,s,w,look=0.,tilt=0.):
     """the monster's head from behind: a dome, and two lamps that look at something else"""
@@ -58,7 +70,7 @@ def undersofa(c,cam,XS,ZF,YC,part_,at_,t):
         with plane(c,M):
             P=Pen(c,3.6);n=int((L1-L0)/42)
             for i in range(n):
-                q=L0+i*42.;g=(q+20-at)/120.;f=part*(1 if g>0 else -1)*1.38*math.exp(-.5*abs(g)**3)+.05*sin(t*.3+i);ex,ey=q+20+sin(f)*142,cos(f)*142;nx,ny=cos(f),-sin(f);P.shape([(q,0,0),(q+38,0,0),(q+20+(ex-q-20)*.6+nx*14,ey*.6+ny*14),(ex,ey,0),(q+20+(ex-q-20)*.6-nx*14,ey*.6-ny*14)],('#6B4225','#5C3720')[(i+seed)%2],3.4)
+                q=L0+i*42.;g=(q+20-at)/120.;f=part*(1 if g>0 else -1)*1.38*math.exp(-.5*abs(g)**3)+.05*sin(i*1.7);ex,ey=q+20+sin(f)*142,cos(f)*142;nx,ny=cos(f),-sin(f);P.shape([(q,0,0),(q+38,0,0),(q+20+(ex-q-20)*.6+nx*14,ey*.6+ny*14),(ex,ey,0),(q+20+(ex-q-20)*.6-nx*14,ey*.6-ny*14)],('#6B4225','#5C3720')[(i+seed)%2],3.4)
     frg(cam.m((XS,YC,0),(0,0,-1),(0,-1,0)),0,-ZF,0.,999,0);frg(cam.m((XS,YC,ZF),(1,0,0),(0,-1,0)),0,1000,part_,at_,1)
 def buttonback(P,cx,cy,k=1.,j=0.,hands=True):
     """Button from behind: a ball and a tuft"""
@@ -68,16 +80,16 @@ def buttonback(P,cx,cy,k=1.,j=0.,hands=True):
 def c7_sofa(t):
     """t: 0..24. From the dark under the sofa: out there in the sun something golden rolls away, and somebody large looks after it"""
     import chase as CH
-    XS,ZF,YC=3190.,-520.,232.;cam=Cam((4230+1.2*t,84,-96),(2700,190,-1080),1500,2);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-20000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
-    MX,MZ=2330.,-1330.;blot(c,cam,MX,MZ,330,110);v=ez('io',t/20.)
-    with stand(c,cam,MX,MZ,k=.2): vac(c,0,0,.96,4.4,-1,hd='34',hx=150+40*v,hy=-66-10*v+4*sin(t*.2),hr=.10-.04*v,jaw=.10,lid=(.05,.05),lida=(-.1,-.1),look=(.55+.35*v,.75-.3*v),pup=.8,bag=.7,pole=-.1,plug=False,tail=[(-300,-420),(-520,-300),(-900,-120)],snarl=0.)
+    XS,ZF,YC=3190.,-520.,232.;cam=Cam((4240,84,-96),(2700,190,-1080),1500,2);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-20000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
+    MX,MZ=2330.,-1330.;blot(c,cam,MX,MZ,330,110);v=snap(t,[(0,0.),(11,1.)],.2)
+    with stand(c,cam,MX,MZ,k=.2): vac(c,0,0,.96,4.4,-1,hd='34',hx=150+40*v,hy=-66-10*v,hr=.10-.04*v,jaw=.10,lid=(.05,.05),lida=(-.1,-.1),look=(.55+.35*v,.75-.3*v),pup=.8,bag=.7,pole=-.1,plug=False,tail=[(-300,-420),(-520,-300),(-900,-120)],snarl=0.)
     # the button: a wheel of gold, going
     u=t/24.;bx,bz=2330-330*u,-1900-950*u;blot(c,cam,bx-20,bz,40,13)
     with stand(c,cam,bx,bz,k=.2): P=Pen(c,4.);r=36.;P.shape(ell(5,-r,r*.80,r),'#8E6528');P.shape(ell(-3,-r,r*.74,r),'#D3A94C');P.stroke(cr(ell(-3,-r,r*.5,r*.7),True),2.6,True,col='#8E6528');a=t*.75;[P.fill(ell(-3+q*r*.25*cos(a)*.74,-r+q*r*.25*sin(a),4.6,6),INK) for q in(-1,1)]
-    undersofa(c,cam,XS,ZF,YC,KF(t,[(0,.7),(5,1.,'back'),(99,1.)]),430.,t)
-    LTD=_LT_('#8C7A8A','#000000');fx,fz=3440.,-300.;pk=ez('back',t/7.)
+    undersofa(c,cam,XS,ZF,YC,snap(t,[(0,.55),(1,1.)],.2),430.,t)
+    LTD=_LT_('#8C7A8A','#000000');fx,fz=3440.,-300.;pk=snap(t,[(0,0.),(1,1.)],.25)
     with stand(c,cam,fx+60,fz+110,k=.3,tint=LTD): CH.crumbck(c,30,-92,86,-.3)
-    with stand(c,cam,fx-20*pk,fz,k=.3,tint=LTD): c.save();c.scale(1.,.80);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=True,still=.35-.30*pk+.05*sin(t*.5),arms=lambda sg:((-186,-236),.9) if sg<0 else ((96,-30),0.));c.restore()
+    with stand(c,cam,fx-20*pk,fz,k=.3,tint=LTD): c.save();c.scale(1.,.80);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=True,still=.35-.30*pk+snap(t,[(0,0.),(12,.24)],.4),arms=lambda sg:((-186,-236),.9) if sg<0 else ((96,-30),0.));c.restore()
     lens(c,fr,WARM,.7);return fr.arr()
 def monster_away(c,cam,X,Z,t,s=1.2,tint=None):
     """it goes home, seen from behind: the bag last, and in the bag something round with two holes"""
@@ -96,8 +108,8 @@ def c14_away(t):
     import chase as CH
     cam=Cam((3830,215,-1800),(2300,330,-1130),1340,-3);fr=Frame(WARM.deep);c=fr.c;room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)));X=2700-34*t
     with plane(c,floorp(cam)): Pen(c,15.).stroke(cr([(X+60,1130),(X+380,1190),(X+700,1120+20*sin(t*.2)),(X+1100,1210),(X+1700,1180),(X+2600,1300)],False,8),15.,False,col='#2A2630')
-    monster_away(c,cam,X,-1130.,t);u=ez('io',(t-8)/16.);bx,by=1330.,1190.;k=2.15
-    CH.crumbck(c,bx-372,by-500+107*u,196,-.1);CH.fback(c,bx,by+20*u,k,5.8,0,cook=False,still=.28+.42*u,arms=lambda sg:((-126,-150+50*u),.5,'fist') if sg<0 else ((104,-40+10*u),0.))
+    monster_away(c,cam,X,-1130.,t);u=snap(t,[(0,0.),(12,.5),(20,1.)],.2);ef=snap(t,[(0,0.),(14,.5),(22,1.)],.3);bx,by=1330.,1190.;k=2.15
+    CH.crumbck(c,bx-372,by-500+200*u,196,-.1);CH.fback(c,bx,by+20*u,k,5.8,0,cook=False,still=.28+.42*ef,arms=lambda sg:((-126,-150+93*u),.5,'fist') if sg<0 else ((104,-40+10*u),0.))
     lens(c,fr,WARM,.62);return fr.arr()
 def monster_front(c,cam,X,Z,t,s=1.,op=.5,lid=.2,look=(0,.2),hop=0.,tint=None,sw=0.,pup=1.,y=-250,bag=1.,snarl=1.):
     """it comes at us: the face, and behind it motor, neck and bag"""
@@ -111,11 +123,11 @@ def monster_front(c,cam,X,Z,t,s=1.,op=.5,lid=.2,look=(0,.2),hop=0.,tint=None,sw=
 def c1_door(t):
     """t: 0..26. We stand in front of him. He holds quite still. Behind him a door that never shuts, and what comes out of it"""
     import chase as CH
-    z=1+.0016*t;cam=Cam((2010,205,-1870),(-150,355,-800),1330*z,-3);fr=Frame(WARM.deep);c=fr.c;u=ez('in',t/26.);room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1150,-240,1.25)))
+    cam=Cam((2010,205,-1870),(-150,355,-800),1350,-3);fr=Frame(WARM.deep);c=fr.c;u=ez('in',t/26.);room(c,cam,WARM,left=-1500.,z0=-9000.,rug=False,things=(('lamp',160,-260,1.1),('closet',-1150,-240,1.25)))
     X=-820+1500*u;Z=-420-1010*min(1.,u*1.5);g=(t+8)/8.*pi
     if t>=6: [(lambda q:puff(c,q[0],q[1],60*cam.k(X,0,Z),((t+i*3)%9)/9.,i+t//9))(cam.p(X-190+190*i,50,Z+40)) for i in range(3)]
     if t>=2: monster_front(c,cam,X,Z,t,1.16,op=.12+.62*abs(sin(g+.6)),lid=.26,look=(.10,.15),hop=36*abs(sin(g)),sw=sin(g))
-    k=1.;sx_=1.4*sin(t*2.3)*(t>8);b=dict(turn=.12,sx=.94,mouth='grit',m=.8,look=KF(t,[(0,(.0,.0)),(5,(.0,.0)),(9,(.85,.0),'io'),(18,(.85,.0)),(23,(.0,.05),'io')]),eye=(1.12,1.12),pup=KF(t,[(0,.8),(14,.55),(26,.42)]),earN=KF(t,[(0,(-.62,.25,1.10)),(12,(-1.0,-.5,1.05),'io')]),earF=KF(t,[(0,(.66,-.2,1.10)),(12,(.95,.6,1.05),'io')]),fN=(-40,-34*(1-ez('io',(t-14)/8.)),-.2),fF=(40,0,0.),sy=1.03,btn=19.,**CH.ON(7.))
+    k=1.;sx_=1.8*(1 if t%4<2 else -1)*(t>8);b=dict(turn=.12,sx=.94,mouth='grit',m=.8,look=(.0,.0) if t<6 else (.85,.0) if t<19 else (.0,.05),eye=(1.12,1.12),pup=.8 if t<6 else .55 if t<19 else .40,earN=snap(t,[(0,(-.62,.25,1.10)),(6,(-1.0,-.5,1.05)),(19,(-1.2,-.7,1.0))],.3),earF=snap(t,[(0,(.66,-.2,1.10)),(7,(.95,.6,1.05)),(20,(1.15,.8,1.0))],.3),fN=(-40,-34*(1-ez('io',(t-14)/8.)),-.2),fF=(40,0,0.),sy=1.03,btn=19.,**CH.ON(7.))
     c.save();c.translate(1440+sx_,1210);c.scale(2.28,2.28);CH.crumbck(c,7,-300,82);fluff(c,0,0,1.,5.6/2.28,1,seed=(t//4)%3,**b);c.restore()
     for i in range(3):
         v=((t+i*7)%20)/20.;drop(c,1440+[-250,240,205][i]*1.05,640+[40,-20,150][i]+260*v*v,1.7*(1-.4*v))
@@ -129,8 +141,8 @@ def teethrow(c,y,s,n=7,x0=-60.,dx=330.,w=7.,col='#EBDDBE',up=True,seed=0):
 def night_(c,cam,**k): room(c,cam,NIGHT,**k)
 def f3_low(t):
     """t: 0..26. Something bites. From the floor of the mouth: he hangs on the line with everything he has"""
-    k=t*.86;p=ez('io',t/12.);z=1+.0018*t;cam=Cam((930,70,-2010),(1610,300,-1240),1180*z,-4);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);X,Z=1560+26*p,-1290.;blot(c,cam,X+20,Z,170,70,'#0C0B14',.5);q=.5+.5*sin(k)
-    b=dict(btn=0,hide='ck',turn=.10,sx=.80,sy=.96-.05*q,lean=.16*sin(k*.5),bend=-.10-.12*q,mouth='grit',m=.8,look=(-.05,.7),eye=(.05,.05) if q>.62 else (1.1,1.1),lid=(0,0),browa=(.4,-.4),brow=(-.05,-.05),earN=(-.55-.25*q,.9,1.02),earF=(.50+.25*q,.8,1.02),hN=(-14,-34-8*q,'fist',.2),hF=(30,-48-8*q,'fist',-.2),eN=1.1,eF=-1.1,over='F',fN=(-78,-22,.75),fF=(82,-20,-.75),thread=t*.09)
+    pl=pulse(t,1);p=snap(t,[(0,0.),(9,.5),(17,1.)],.2);cam=Cam((930,70,-2010),(1610,300,-1240),1200,-4);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);X,Z=1560+26*p,-1290.;blot(c,cam,X+20,Z,170,70,'#0C0B14',.5);q=pl
+    b=dict(btn=0,hide='ck',turn=.10,sx=.80,sy=.96-.05*q,lean=.14*(1 if (t-1)//8%2 else -1)*pl,bend=-.10-.12*q,mouth='grit',m=.8,look=(-.05,.7),eye=(.05,.05) if q>.62 else (1.1,1.1),lid=(0,0),browa=(.4,-.4),brow=(-.05,-.05),earN=(-.55-.25*q,.9,1.02),earF=(.50+.25*q,.8,1.02),hN=(-14,-34-8*q,'fist',.2),hF=(30,-48-8*q,'fist',-.2),eN=1.1,eF=-1.1,over='F',fN=(-78,-22,.75),fF=(82,-20,-.75),thread=t*.09)
     with stand(c,cam,X,Z,k=.4,tint=NT): fluff(c,0,-6*q,1.62,5.2,-1,seed=(t//2)%3,**b)
     A=cam.p(X-12,84+12*q,Z-60);j=4*sin(t*2.7);w=lambda a,b_,n: [Pen(c,a).stroke(cr([(A[0],A[1]),((A[0]*.45+700*.55),(A[1]*.45+900*.55)+j),(560,1130)],False,8),a,False,col=b_) for _ in range(n)]
     w(13.,INK,1);w(7.,'#D9AE57',1)
@@ -139,7 +151,7 @@ def f3_low(t):
 def f5_back(t):
     """t: 0..28. The same line from the other end: how small he is, and what comes with it"""
     from shots3 import front;import chase as CH
-    p=KF(t,[(0,.25),(12,.42,'io'),(16,.34),(28,1.,'io'),(60,1.)]);k=t*.8;z=1+.0016*t;cam=Cam((1720,430,-1700),(860,225,-1300),1230*z,3);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,left=-1500.);br=.5+.5*sin(t*.12);op=.40+.05*br;s_=.92;X,Z=830.,-1330.
+    p=snap(t,[(0,.2),(2,.42),(9,.36),(12,.70),(20,1.)],.14);cam=Cam((1720,430,-1700),(860,225,-1300),1250,3);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,left=-1500.);br=.5+.5*sin(t*.12);op=.40+.05*br;s_=.92;X,Z=830.,-1330.
     blot(c,cam,X-60,Z,430,190,'#0C0B14',.55)
     with stand(c,cam,X-420,Z+170,k=.3,tint=NT): vac(c,0,0,1.35,4.6,1,nohead=True,bag=.7+.4*br,pole=.1,plug=False,tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)])
     h=70+250*op;y=-(h+142)*s_
@@ -147,10 +159,10 @@ def f5_back(t):
         front(c,0,y,s_,op=op,sw=0.,lid=1.02,look=(0,0),pup=1.,snarl=0.,roll=t*.004);P=Pen(c,5.4);T=[(-96,y+h*.62),(-104,y+h+60),(-116-20*p,y+h+150+70*p),(-70,y+h+190+150*p),(0,y+h+204+170*p),(70,y+h+190+150*p),(116+20*p,y+h+150+70*p),(104,y+h+60),(96,y+h*.62)];S=P.shape(T,'#A5323F');P.clip(S,lambda:[P.stroke(np.array([(-170,y+h+i*46-30),(0,y+h+i*46+8),(170,y+h+i*46-30)]),9.,False,(.1,.1),col='#E9D7A6') for i in range(-2,9)])
         for i in range(8): X_=-175+i*50;hh=56+14*((i+1)%2);abs(X_)>110 and P.shape([(X_-22,y+h+98,0),(X_+22,y+h+98,0),(X_+14,y+h+92-hh*.7),(X_,y+h+92-hh,0),(X_-13,y+h+92-hh*.7)],CREAM)
         tip_=(0,y+h+184+165*p)
-    U=_n(.55*np.array([0,1.,0])+.45*cam.u);tp=cam.p(*(np.array([X,0,Z])-U*(tip_[1])));q=.5+.5*sin(k);bx,by=1230+20*q,1150+16*p;f=(bx-30,by-430-12*q);j=3*sin(t*2.7)
+    U=_n(.55*np.array([0,1.,0])+.45*cam.u);tp=cam.p(*(np.array([X,0,Z])-U*(tip_[1])));q=pulse(t,2);bx,by=1230+20*q,1150+16*p;f=(bx-30,by-430-12*q);j=3*sin(t*2.7)
     for a,col in((11.,INK),(5.6,'#D9AE57')): Pen(c,a).stroke(cr([tp,((tp[0]+f[0])/2,(tp[1]+f[1])/2+8+j),f],False,8),a,False,col=col)
     hk=Pen(c,5.);H=cr([(tp[0]+6,tp[1]-30),(tp[0]+20,tp[1]-10),(tp[0]+4,tp[1]+14),(tp[0]-16,tp[1]+4)],False,6);hk.stroke(H,14.,False);hk.stroke(H,7.,False,col='#D8D2C4')
-    c.saveLayer(None,skia.Paint(ColorFilter=NT));c.save();c.translate(bx,by);c.rotate(3.5*sin(k)+4*p);c.translate(-bx,-by);P=Pen(c,6.)
+    c.saveLayer(None,skia.Paint(ColorFilter=NT));c.save();c.translate(bx,by);c.rotate(4.*(1 if (t-2)//8%2 else -1)*q+4*p);c.translate(-bx,-by);P=Pen(c,6.)
     for sg in(-1,1): P.tube([(bx+sg*150,by-262),(bx+sg*246,by-330-20*q),(bx+sg*150,by-452-14*q)],(56,54,50),FU,ends=(True,True))
     CH.fback(c,bx,by,2.2,5.8,0,cook=False,capp=False,still=.62+.16*q,arms=0);c.restore();c.restore()
     lens(c,fr,NIGHT,.72);return fr.arr()
@@ -158,7 +170,7 @@ def f1_snout(t):
     """t: 0..22. Beside the sleeper's head. It fills half the room, and breathes. Far off in the moonlight somebody very small, with a hook"""
     from poses import P as PO,blend
     from fishing import hook
-    v=sin(t*.14);cam=Cam((640,95,-2360),(1760,235,-1150),1180*(1+.0012*t),2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);X=2090-8.*t;Z=-1360.;q=.5+.5*sin(t*.52+1.)
+    v=sin(t*.14);cam=Cam((640,95,-2360),(1760,235,-1150),1190,2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam);X=2090-8.*t;Z=-1360.;q=.5+.5*sin(t*.52+1.)
     b=dict(btn=0,hide='ck',mouth='flat',look=(.9,-.1),eye=(1.,1.),earN=(-.5,.4,1.),earF=(.35,.3,1.),hF=(150+44*q,-34,'fist',.3));b=blend(b,PO['creep'],1.,keep=('hF','btn','hide'));b.update(sy=.50+.16*(1-q),sx=1.04+.34*q,bend=.50+.18*(1-q),hN=(46+34*q,-4,'flat',.1),hF=(150+44*q,-40,'fist',.3),fN=(-84-40*q,-2,.5),fF=(-44-34*q,-1,.4),eye=(1.,1.),look=(.9,-.1));b.pop('up',0)
     blot(c,cam,X,Z,170,50,'#0C0B14',.5)
     with stand(c,cam,X,Z,k=.3,tint=NT): fluff(c,0,0,1.22,4.6,-1,seed=1,**b);hook(c,-(150+44*q)*1.22-8,-62,.2,1.2)
@@ -183,7 +195,7 @@ LOST=[('domino',960,-900,1.,14),('coin',1330,-1580,1.,0),('die',1960,-1050,1.1,-
 def l2_above(t):
     """t: 0..32. What it sees: two of them, not large, and its own shadow with the teeth in it"""
     from light import DR_,special,sear,hoodshade
-    z=1+.0026*t;cam=Cam((1330,1080,-1560),(1580,60,-1350),1180*z,-7);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,things=());X,Z=1610.,-1320.;lost(c,cam,LOST)
+    cam=Cam((1330,1080,-1560),(1580,60,-1350),1200,-7);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,things=());X,Z=1610.,-1320.;lost(c,cam,LOST)
     u=ez('io',(t+36)/60.);tr=2.2*sin(t*1.45)
     # its shadow lies on the snow round them
     with plane(c,floorp(cam)): c.save();c.translate(X+40,-Z);c.rotate(20);c.scale(1.7,1.6);c.translate(30,-104);S=hoodshade(0,0,1.,1.+.25*u);c.drawPath(S,fillp('#2A2748',.55));c.restore()
@@ -195,13 +207,13 @@ def l2_above(t):
     falling(c,t,30,5);lens(c,fr,NIGHT,.75);return fr.arr()
 def l5_under(t):
     """t: 0..26. What it sees from down there. One lamp says something. Then the other one"""
-    cam=Cam((1530,40,-2140),(1160,640,-700),1040,5);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,left=-1500.);hx,hy=880+5*sin(t*.2),430+6*sin(t*.13)
-    a=1. if 12<=t<16 else .10;b=1. if 17<=t<21 else .10;u=max(0,(t-21)/5.);b_=cam.p(940,210,-1150)
+    cam=Cam((1530,40,-2140),(1160,640,-700),1040,5);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,left=-1500.);hx,hy=880,430
+    a=1. if 12<=t<16 else .10;b=1. if 17<=t<21 else .10;u=snap(t,[(0,0.),(22,1.)],.15);b_=cam.p(940,210,-1150)
     with nlayer(c): hose(c,[(b_[0]-20,b_[1]+40),(b_[0]+60,b_[1]-90),(hx,hy+160)],[116,150,250])
     with stand(c,cam,900,-1150,k=.35,tint=NT): vac(c,0,0,1.6,4.6,1,nohead=True,bag=.1,pole=.0,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
     with nlayer(c):
         monster_under(c,hx-60*u,hy-14*u,.90,t,op=0.,lid=(a,b),la=(-.03,.03),look=((.40-.8*u,.16),(.34-.8*u,.16)),pup=.95,snarl=0.,rot=.03-.05*u)
-        cx,cy=1380.,1120.;P=Pen(c,5.6);j=1.6*sin(t*.3)
+        cx,cy=1380.,1120.;P=Pen(c,5.6);j=snap(t,[(0,0.),(13,9.),(18,-6.)],.4)
         # Button from behind: a ball, a tuft, two hands that it has only just learned
         S=[(cx+4,cy-330),(cx-10+j,cy-380),(cx-4+2*j,cy-440),(cx+34+3*j,cy-486)];P.shape([(cx-34,cy-300),(cx-46+j,cy-380),(cx-30+2*j,cy-452),(cx+52+3*j,cy-506,0),(cx+34+2*j,cy-440),(cx+42+j,cy-380),(cx+44,cy-300)],FU)
         P.shape([(cx-176,cy+40),(cx-190,cy-80),(cx-214,cy-124,0),(cx-168,cy-150),(cx-140,cy-236),(cx-60,cy-300),(cx+30,cy-316),(cx+120,cy-270),(cx+168,cy-196),(cx+218,cy-190,0),(cx+190,cy-110),(cx+196,cy+40)],FU);[P.line([(cx+a_,cy+b_) for a_,b_ in L],5.,(.4,.5)) for L in([(-96,-190),(-76,-176),(-74,-150)],[(66,-220),(88,-206),(92,-178)],[(-10,-110),(12,-98),(16,-74)])]
@@ -223,7 +235,7 @@ def frontface(c,lids,lk,on=True,up=0.,br=0.,heap=True,dy=0.,smile=0.):
     heap and [None];P=Pen(c,4.4);yy=770-10*up+br+dy;heap and P.shape([(700,yy-272),(740,yy-318),(830,yy-344),(920,yy-326),(990,yy-346),(1060,yy-318),(1090,yy-282),(980,yy-290),(860,yy-296)],SNL)
 def l13_front(t):
     """t: 0..58, the whole shot. Its chin lies in the snow, and we lie there too. Dark. One lamp opens a crack; shuts; and then both look at what lies between them"""
-    z=1+.0011*t;cam=Cam((980,150,-2300),(980,250,0),1180*z,1.2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True)
+    cam=Cam((980,150,-2300),(980,250,0),1200,1.2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True)
     on=t>=16;a=KF(t,[(16,1.02),(20,1.02),(27,.62,'out'),(30,.62),(31,1.02),(33,1.02),(37,.20,'out'),(200,.20)]);b=KF(t,[(16,1.02),(24,1.02),(31,.62,'out'),(32,1.02),(34,1.02),(38,.20,'out'),(200,.20)]);lk=KF(t,[(20,(.0,.35)),(36,(.0,.35)),(42,(.0,-.55),'io'),(200,(.0,-.55))]);up=KF(t,[(36,0.),(44,1.,'io'),(200,1.)]);br=3*sin(t*.12)
     with stand(c,cam,900,-560,k=.2,tint=NT): vac(c,0,0,1.9,4.6,1,nohead=True,bag=.05,pole=.0,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
     frontface(c,(a,b),lk,on,up,br)
@@ -232,26 +244,26 @@ def l13_front(t):
 def d2_under(t):
     """t: 0..28. The picture from yesterday morning once more, from behind them. Only it isn't frightening now"""
     from dawn import dw,SHUT;from light import wrong,EA,EB,EL
-    cam=Cam((1830,70,-2400),(1250,760,-560),1000*(1+.0012*t),-4);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,left=-1500.);hx,hy=770+5*sin(t*.2),440+8*sin(t*.11);sh=any(a<=t<b for a,b in SHUT);nod=max([0]+[math.exp(-((t-a-2)/3.)**2) for a,_ in SHUT]);b_=cam.p(1050,215,-1240)
+    cam=Cam((1830,70,-2400),(1250,760,-560),1010,-4);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True,left=-1500.);hx,hy=770,440;sh=any(a<=t<b for a,b in SHUT);nod=max([0]+[math.exp(-((t-a-2)/3.)**2) for a,_ in SHUT]);b_=cam.p(1050,215,-1240)
     with nlayer(c): hose(c,[(b_[0]-16,b_[1]+30),(b_[0]+56,b_[1]-110),(hx-10,hy+150)],[126,160,280])
     with stand(c,cam,1010,-1240,k=.35,tint=NT): vac(c,0,0,1.75,4.6,1,nohead=True,bag=.55,pole=-.1,plug=False,tail=[(-380,-470),(-520,-440),(-700,-460),(-1500,-380)])
     with nlayer(c):
         monster_under(c,hx,hy+22*nod,.88,t,op=.0,lid=(1.02,1.02) if sh else (.12,.12),la=(-.10,.10),look=((.46,.14),(.40,.14)),pup=1.15,snarl=0.,rot=-.04+.05*nod)
         import chase as CH
-        CH.fback(c,1440,1250,2.25,5.6,0,cook=False,capp=False,broken=True,still=.10+.05*sin(t*.2),arms=lambda sg:((sg*104,-34),0.) if sg<0 else ((sg*112,-40),0.))
-        cx,cy=1085.,1130.;P=Pen(c,5.4);j=2*sin(t*.25)
+        CH.fback(c,1440,1250,2.25,5.6,0,cook=False,capp=False,broken=True,still=.10+snap(t,[(0,0.),(18,.12)],.5),arms=lambda sg:((sg*104,-34),0.) if sg<0 else ((sg*112,-40),0.))
+        cx,cy=1085.,1130.;P=Pen(c,5.4);j=snap(t,[(0,0.),(20,8.)],.5)
         S=[(cx-22,cy-190),(cx-30+j,cy-244),(cx-20+2*j,cy-292),(cx+34+3*j,cy-330,0),(cx+22+2*j,cy-286),(cx+28+j,cy-240),(cx+28,cy-190)];P.shape(S,FU);P.shape([(cx-112,cy+40),(cx-120,cy-50),(cx-138,cy-80,0),(cx-106,cy-96),(cx-88,cy-150),(cx-36,cy-190),(cx+20,cy-200),(cx+76,cy-172),(cx+108,cy-124),(cx+140,cy-120,0),(cx+122,cy-70),(cx+126,cy+40)],FU);[P.line([(cx+a_,cy+b2) for a_,b2 in L],4.6,(.4,.5)) for L in([(-60,-120),(-48,-112),(-46,-96)],[(42,-140),(56,-130),(58,-112)])]
     falling(c,t,26,21,.6);lens(c,fr,NIGHT,.6);return dw(fr.arr())
 def d4_front(t):
     """t: 0..38. It counts, chin on the floor. One lamp looks where they've got to. Then it sees that we saw"""
     from dawn import dw
-    cam=Cam((980,150,-2300),(980,250,0),1180*(1+.0008*t),1.2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);b=KF(t,[(0,1.02),(12,1.02),(15,.40,'out'),(26,.40),(28,1.02,'in'),(60,1.02)]);lk=KF(t,[(12,(.75,-.2)),(18,(.75,-.2)),(21,(.0,.0),'io'),(30,(.0,.0))]);br=8*max([0]+[math.exp(-((t-q)/2.2)**2) for q in(3,33)])
+    cam=Cam((980,150,-2300),(980,250,0),1190,1.2);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);b=KF(t,[(0,1.02),(12,1.02),(15,.40,'out'),(26,.40),(28,1.02,'in'),(60,1.02)]);lk=KF(t,[(12,(.75,-.2)),(18,(.75,-.2)),(21,(.0,.0),'io'),(30,(.0,.0))]);br=8*max([0]+[math.exp(-((t-q)/2.2)**2) for q in(3,33)])
     with stand(c,cam,900,-560,k=.2,tint=NT): vac(c,0,0,1.9,4.6,1,nohead=True,bag=.55,pole=.0,plug=False,tail=[(-300,-420),(-460,-160),(-700,-30),(-1100,-16)])
     frontface(c,(1.02,b),lk,True,1.,br,False);falling(c,t,22,33,.6);lens(c,fr,NIGHT,.6);return dw(fr.arr())
 def l6_wind(t):
     """t: 0..20. Between the teeth we look at them, and everything flies towards us: snow, coins, an ear. They hold on"""
     from light import wrong,EA,EB,EL
-    cam=Cam((820,120,-1890),(1560,215,-1240),1230*(1+.002*t),-4+1.2*sin(t*.9));fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);X=1500-2.4*t;Z=-1290.;j=sin(t*2.3);blot(c,cam,X,Z,200,70,'#4A4460',.5)
+    cam=Cam((820,120,-1890),(1560,215,-1240),1250,-4+1.2*sin(t*.9));fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,snow=True);X=1500-2.4*t;Z=-1290.;j=sin(t*2.3);blot(c,cam,X,Z,200,70,'#4A4460',.5)
     with stand(c,cam,X,Z,k=.35,tint=NT):
         c.save();c.scale(-1,1);wrong(c,0,0,1.5,5.2,(EA+.35+.10*j,EB+.3*sin(t*1.9),EL),mouth='grit',m=.9,look=(.6,.1),eye=(1.05,1.05),lid=(.25,.25),browa=(-.4,.4),brow=(.02,.02),earF=(.85+.08*j,.5+.2*sin(t*2.1),1.05),hN=(-92,-10,'flat',.2),hF=(150,-54,'fist',-.1),eN=.7,eF=-.5,lean=-.16,bend=-.10,sy=.88+.02*j,sx=1.02,fN=(-46,-6,.3),fF=(66,-10,-.35));c.restore()
         mote(c,-268,-62-6*sin(t*2.),1.65,5.,-1,seed=2,eye=(1.25,1.25),look=(-.3,.1),tuft=(1.0+.12*j,.4,1.25),hN=(-20,-46),hF=(56,-40),rot=1.15+.10*j,up=0,fN=(-26,6),fF=(30,8))
@@ -283,11 +295,11 @@ def d5_front(t):
 def d6_two(t):
     """t: 0..30. The same darkness as yesterday, the same fringe. This time there are two of them; and it looks in, and lets it be"""
     from dawn import dw;import chase as CH
-    XS,ZF,YC=3190.,-520.,232.;cam=Cam((4230+1.*t,84,-96),(2700,190,-1080),1500,2);fr=Frame(NIGHT.deep);c=fr.c;room(c,cam,NIGHT,left=-1500.,z0=-20000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
-    bk=KF(t,[(0,0.),(13,0.),(30,1.,'in')]);ld=KF(t,[(0,.08),(3,.08),(9,.44,'io'),(99,.44)]);tl=.10*sin(pi*min(1,max(0,(t-2)/9.)))
+    XS,ZF,YC=3190.,-520.,232.;cam=Cam((4240,84,-96),(2700,190,-1080),1500,2);fr=Frame(NIGHT.deep);c=fr.c;room(c,cam,NIGHT,left=-1500.,z0=-20000.,rug=False,things=(('lamp',160,-260,1.1),('pot',2420,-340,1.)))
+    bk=KF(t,[(0,0.),(13,0.),(30,1.,'in')]);ld=1.02 if 8<=t<11 else .06;tl=.10*sin(pi*min(1,max(0,(t-2)/9.)))
     monster_front(c,cam,2420-800*bk,-1660+60*bk,t*.3,.98,op=.02,lid=ld,look=(.12,.30-.2*bk),hop=0,tint=NT,sw=tl*10,pup=1.15,y=-205-40*bk,snarl=0.,bag=.9)
     undersofa(c,cam,XS,ZF,YC,1.,440.,t);LTD=_LT_('#7A7298','#04040C');fx,fz=3440.,-300.
-    with stand(c,cam,fx+10,fz,k=.3,tint=LTD): c.save();c.scale(1.,.84);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=False,broken=True,still=.04+.05*sin(t*.3),arms=lambda sg:((-96,-30),0.) if sg<0 else ((98,-32),0.));c.restore()
-    with stand(c,cam,fx+30,fz-190,k=.3,tint=LTD): buttonback(Pen(c,4.4),0,-8,.34,3*sin(t*.4))
+    with stand(c,cam,fx+10,fz,k=.3,tint=LTD): c.save();c.scale(1.,.84);CH.fback(c,0,0,1.06,5.,0,cook=False,capp=False,broken=True,still=.04+snap(t,[(0,0.),(10,.14)],.5),arms=lambda sg:((-96,-30),0.) if sg<0 else ((98,-32),0.));c.restore()
+    with stand(c,cam,fx+30,fz-190,k=.3,tint=LTD): buttonback(Pen(c,4.4),0,-8,.34,snap(t,[(0,0.),(12,10.)],.5))
     lens(c,fr,NIGHT,.6);return dw(fr.arr())
 SHOTS=[('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
