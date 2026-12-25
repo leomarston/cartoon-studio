@@ -17,7 +17,7 @@ def stroke(t):
     if 32<=t<38: q.update(lean=-.06,tuft=(-.1,.2,1.2))
     if t>=49: q.update(hF=(28+30*up_-2*hit,-22-(64-40*hit)*up_+0),lean=.12*up_,sy=1+.05*up_*(1-hit),eye=(.08,.08) if t>=112 and t%40>2 else (bl(t,76),)*2)
     with nlayer(c):
-        things(c,False);c.save();c.translate(pur,0);parked(c,t,**k);c.restore()
+        things(c,False);c.save();c.translate(pur,0);parked(c,t,True,**k);c.restore()
         # he would rather not look
         b=dict(hN=(-98,-36,'rest',.2),hF=(122,-34,'rest',-.1),eN=.8,eF=-.8,earF=(.05,.2,1.05),mouth='o' if t<102 else 'smile',m=.45,eye=(1.12,1.12) if t<30 else (bl(t,92),)*2,look=(-.9,.1))
         if t<48: v=KF(t,[(6,0.),(13,1.,'out'),(30,1.),(40,.4,'io')]);b.update(hN=(-98-44*v,-36-60*v,'open',.2-.2*v),eN=.4,lean=-.06*v,mouth='grit' if t<34 else 'flat')      # not there!

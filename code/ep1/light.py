@@ -267,10 +267,16 @@ def l11(t):
     def him(c): c.save();c.translate(px,py);c.rotate(ROT_[0]);c.translate(-px,-py);v=max(0.,u);HU.pat(c,px+(0 if u>=0 else -u*900),py+(0 if u>=0 else u*900),1.02,v,w=4.6);c.restore()
     return over(f,cam,him).arr()
 # ------------------------------------------------------------------ 12: and dark again
-def parked(c,t,**k): shadow(c,610,962,300,20,'#4A4460',.5);return big(c,560,960,1.62,t,**{**PARK,**k})
+def dusttop(c,k):
+    """what the pat has left up there, seen from the side: a rim of dust, and gaps where the fingers were"""
+    c.save();c.translate(560,960);c.scale(1.62,1.62);c.translate(k['hx'],k['hy']);c.rotate(math.degrees(k.get('hr',0.)));P=Pen(c,3.)
+    P.shape([(8,-134),(60,-151),(118,-156),(182,-143),(238,-108),(266,-80),(246,-66),(220,-84),(196,-76),(168,-100),(140,-92),(112,-112),(84,-104),(52,-118),(24,-112)],'#F3EFF9')
+    for x,y,a,l in((92,-150,1.75,40),(124,-153,1.62,50),(156,-148,1.45,50),(186,-138,1.25,42)): P.tube([(x,y+4),(x+cos(a)*l*.5,y+sin(a)*l*.5),(x+cos(a)*l,y+sin(a)*l)],(12,13,11),EN,ends=(True,True),line=False) if 0 else c.drawPath(ribbon([(x,y+5),(x+cos(a)*l*.5,y+sin(a)*l*.5),(x+cos(a)*l,y+sin(a)*l)],[11,13,9],3),fillp('#5F9E95'))
+    c.restore()
+def parked(c,t,dust=False,**k): shadow(c,610,962,300,20,'#4A4460',.5);r=big(c,560,960,1.62,t,**{**PARK,**k});dust and dusttop(c,{**PARK,**k});return r
 def l12(t):
     cam=(1230,600,.83);fr,c=nbegin(cam,1.);w=4.8
-    with nlayer(c): things(c,False);parked(c,t);shadow(c,LX,G+2,150,12,'#4A4460',.5);lump(c,LX,G,1.12,w);mheap(c,MXL,G+8,w)
+    with nlayer(c): things(c,False);parked(c,t,True);shadow(c,LX,G+2,150,12,'#4A4460',.5);lump(c,LX,G,1.12,w);mheap(c,MXL,G+8,w)
     f=nend(fr,cam,t,1.,60)
     if t<18: o=KF(t,[(0,1.),(4,1.),(16,.0,'io'),(18,0.)]);dx=-20+70*t;f=doorc(f,cam,o,man(dx,t,-14*abs(sin(t*.25)),sin(t*.25)))
     return f
@@ -308,7 +314,7 @@ def l8b(t): from stroke import shake;return shake(t)
 def l14s(t): return l14(t)
 def l15s(t):
     if 26<=t<52: from looks import l15_nose;return l15_nose(t-26)
-    if 104<=t<142: from looks import l15_ring;return l15_ring(t-104)
+    if 98<=t<142: from looks import l15_ring;return l15_ring(max(0,t-104))
     from stroke import stroke;return stroke(t)
 def l16(t): from stroke import wag;return wag(t)
 SHOTS=[('l1',96),('l2',70),('l3',84),('l4',62),('l5',88),('l6',62),('l7',58),('l8',110),('l9',92),('l10',62),('l11',84),('l12',34),('l13',58),('l14s',22),('l15s',142),('l16',40)]

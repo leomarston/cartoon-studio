@@ -48,7 +48,7 @@ def curl(u):
         shadow(c,X2+10,G+2,120*1.12,14,'#3A3450',.5)
         # the head doesn't move from the spot. It only gets heavier
         lo=KF(u,[(0,.0),(2,.0),(13,.32,'io'),(24,.46),(34,.60,'io'),(84,.66)]);k={**VB,'hd':'34','lamp':1.,'hx':78.,'hy':-64.+5*dn+3*pt,'hr':-.02+.05*dn,'jaw':.0,'look':KF(u,[(0,(.95,.70)),(36,(.95,.70)),(44,(.6,.75),'io'),(84,(.6,.75))]),'lid':(lo,lo),'lida':(.12*hap,-.12*hap),'low':.24*hap,'pup':KF(u,[(0,.66),(10,1.34,'io'),(84,1.34)]),'lips':('sag',.55*dn)}
-        shadow(c,HX0+330,HY0+4,430,20,'#3A3450',.5);c.save();c.translate(HX0+pur,HY0);c.scale(S0,S0);HD_.HEADS['34'](Pen(c,w/S0,None,1),k,k['hx'],k['hy'],k['hr']);c.restore()
+        shadow(c,HX0+330,HY0+4,430,20,'#3A3450',.5);c.save();c.translate(HX0+pur,HY0);c.scale(S0,S0);HD_.HEADS['34'](Pen(c,w/S0,None,1),k,k['hx'],k['hy'],k['hr']);c.restore();import light;light.dusttop(c,k)
         hero(c,X2,G,1.12,w,1,(EA+.02*sin(t*.2),EB,EL),**b)
         # the little one goes on. It has found out how this one works
         X=1296.+14*nd;d_=max([0]+[1-abs(t-T)/3.2 for T in (106,118,130) if abs(t-T)<3.2]);hit=max([0]+[math.exp(-((t-T)/2.4)**2) for T in (106,118,130)]);sl=ez('io',(u-44)/10.)

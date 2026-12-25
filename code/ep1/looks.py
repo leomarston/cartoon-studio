@@ -568,7 +568,7 @@ def nesttop(t,go,ld,tw,cl=1.,er=.10,br=0.):
         X_=P.shape([(-130,-60),(-90,-106),(80,-106),(112,0),(80,106),(-90,106),(-130,60)],GU);light2(c,X_,GUD,GUL,.45,.6,(6,-20),(-2,8));P.stroke(X_,None,True);B=P.shape([(0,-50),(110,-98),(260,-78-6*br),(312,0),(260,78+6*br),(110,98),(0,50),(-30,0)],'#8F3B3F');light2(c,B,'#6C2A31','#B8615A',.5,.55,(4,-18),(-2,7));P.stroke(B,None,True);P.line([(16,-6),(130,-14),(290,-4)],4.4,(.1,.2),'#6C2A31');c.restore()
         # the two in the middle
         P=Pen(c,5.);X,Y=1130.,618.;fluff_top(c,X,Y,5.6,104,92,er,.30,True,1.26*(1+.012*br),0.);x,y=X-206,Y+34;c.save();c.translate(x,y);c.scale(1.12+.02*br,1.12+.02*br);fuzz(Pen(c,4.8),0,0,54,49,9,5,(1,4,7),FU,.24);P=Pen(c,4.8);P.shape([(-14,-40),(-26,-78),(-4,-100),(16,-122,0),(14,-84),(16,-42)],FU);P.shape(ell(4,20,31,20),'#D0A24A');P.stroke(cr(ell(4,20,23,14),True),3.,True,col='#8E6528');[P.fill(ell(4+a,20,4.2,3.4),'#4A2F1A') for a in(-8,8)];c.restore()
-        hoodtop(c,HX,HY,.08,.84*(1+.008*br),6.6,.0,max(0.,1.25*ld-.02))
+        hoodtop(c,HX,HY,.08,.84*(1+.008*br),6.6,.0,max(0.,1.25*ld-.02));dustprint(c,HX+196,HY+12,-84.,.36)
     for i in range(34): xx=2200*hs(i,11)-140+18*sin(t*.05+i);yy=1300*hs(i,12)-100+12*cos(t*.04+i);r=2.6+4*hs(i,13)**2;c.drawPath(circle(xx,yy,r,r*.8),fillp('#FFFFFF',.55))
     c.restore();nvig(c,.6);return fr.arr()
 def d1_nest(t):
