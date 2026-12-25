@@ -234,6 +234,7 @@ def front_(c,part,w,**k):
 @tl(((0,0),(62,76)))
 def f7(t):
     """he goes in"""
+    if t<32: from looks import f7_cave;return f7_cave(t)
     from vrumm2 import rot
     cam=cuts(t,[(0,(820,776,1.72),(770,772,1.98))]);w=LW*min(1.,1.95/cam[2])*1.04;fr,c=nbegin(cam);k=dict(hx=150,hy=-158+3*sin(t*.09),hr=-.04,jaw=KF(t,[(0,.74),(30,.92,'io'),(76,.94)]));v=sin(t*.16)
     with nlayer(c):

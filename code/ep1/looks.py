@@ -500,4 +500,22 @@ def c4_top(t):
     P=Pen(c,5.6);[P.shape(ell(*g(a,100),27,24),FU) for a in(0.,pi)]
     if h>0 and f>.3: [Pen(c,5.).stroke(np.array([(MX+cos(a)*r*1.4,MY+sin(a)*r) for a in np.linspace(q,q+.6,6)]),5.,False,(.4,.4),col='#FFF4DC') for r in(210,) for q in(.4,2.2)]
     c.restore();nvig(c,.55);return fr.arr()
-SHOTS=[('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
+def f7_cave(t):
+    """t: 0..32. Somebody has to fetch it. From behind him: it is asleep, it is open, and it is a cave"""
+    from shots3 import front;import chase as CH
+    cam=Cam((1420,60,-2560),(880,400,-1300),1180,-3);fr=Frame(NIGHT.deep);c=fr.c;night_(c,cam,left=-1500.);br=.5+.5*sin(t*.12);op=snap(t,[(0,.98),(26,1.16)],.10)+.03*br;s_=1.42;X,Z=850.,-1330.;h=70+250*op;y=-(h+142)*s_
+    blot(c,cam,X-40,Z,560,220,'#0C0B14',.55)
+    with stand(c,cam,X-420,Z+240,k=.3,tint=NT): vac(c,0,0,1.8,4.6,1,nohead=True,bag=.7+.4*br,pole=.1,plug=False,tail=[(-420,-420),(-560,-160),(-900,-30),(-1300,-16)])
+    with stand(c,cam,X,Z,k=.35,tint=NT):
+        front(c,0,y,s_,op=op,sw=0.,lid=1.02,look=(0,0),pup=1.,snarl=0.,roll=t*.004)
+    # his way: four steps, stop. look up. look up higher
+    w_=ez('io',t/12.);X2,Z2=1215-215*w_,-2010+330*w_;a=t*.7;walk=t<11;blot(c,cam,X2,Z2,90,36,'#0C0B14',.55);G=lambda q:cam.p(X2+q,0,Z2-10)
+    with plane(c,floorp(cam)): c.drawPath(topath(np.array([(X2-60,-Z2),(X2+60,-Z2),(X2+420,-Z2-900),(X2+150,-Z2-900)])),fillp('#0C0B14',.32))
+    gr=snap(t,[(0,0.),(22,.6),(25,1.)],.12);lk=snap(t,[(0,0.),(13,.55),(17,1.),(23,.2)],.15);s2=1.0
+    with stand(c,cam,X2,Z2,Y=(7*abs(sin(a)) if walk else 0),k=.4,tint=NT):
+        c.rotate(3*sin(a) if walk else -3*lk);P=Pen(c,5.)
+        CH.fback(c,0,0,s2,5.,0,cook=False,capp=False,still=.05+.5*lk,arms=lambda sg:((-112,-36),.0) if sg<0 else ((112+34*gr,-36-66*gr),.0,'fist' if gr>.8 else 'open') if gr>.05 else ((112,-36),0.))
+    with nlayer(c):                                              # breath, warm: it moves the lint on the floor
+        for k in range(3): u=((t*1.1+k*12)%36)/36.;Q=cam.p(X+90+380*u,24,Z-260-520*u);c.drawPath(ribbon([(Q[0]-130-60*u+30*i*(1+u),Q[1]-6*sin(i*1.1+k)) for i in range(9)],[1,3,5,6,6,6,5,3,1],3),fillp('#C9D3EA',.34*sin(pi*u)))
+    lens(c,fr,NIGHT,.75);return fr.arr()
+SHOTS=[('f7_cave',32),('c4_top',34),('f2_heap',49),('c3_run',20),('l11_front',68),('d1_tail',40),('c1_gulp',10),('l7_door',28),('l15_nose',26),('c1_down',18),('c8_eyes',40),('c10_up',20),('c13_front',24),('d6_two',30),('l6_wind',20),('d5_front',24),('c1_door',26),('f1_snout',22),('c14_away',30),('c7_sofa',24),('c4_under',30),('c10_near',20),('f3_low',26),('f5_back',28),('l2_above',32),('l5_under',26),('l13_front',58),('d2_under',28),('d4_front',38)]
