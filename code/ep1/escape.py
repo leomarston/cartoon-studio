@@ -101,6 +101,9 @@ def behindteeth(c,t,sh=0.,op=0.,bump=(0.,0.),mid=None):
     P.clip(T,lambda:(P.fill(TP+[(x_-24,y_+42) for x_,y_ in TP[::-1]],'#B4434C'),[P.stroke(cr([(-40+i*190,1130),(40+i*190,960),(60+i*196,860),(130+i*192,744+i*i*2.4)],False),9.,False,(.1,.2),col=BR_T) for i in range(9)]))
     c.restore()
 BR_T='#D9C49A'
+def tongueduck(c,x=250,w_='#CDB9CC'):
+    """has been lying there for years. Later somebody will sit on it"""
+    c.saveLayer(None,skia.Paint(ColorFilter=_LT_(w_,'#0C0508')));shadow(c,x+4,ty(x)+36,60,9,'#12060C',.5);duck(c,x,ty(x)+4,.60,0);c.restore()
 def ty(x): return float(np.interp(x,[-60,160,520,900,1240,1560],[800,752,742,764,820,930]))
 def e5(t):
     fr=Frame('#000000');c=fr.c;sq=[(54,1.),(72,1.),(80,1.),(92,1.),(99,1.),(106,1.)];s_=max([max(0,1-(t-T)/5.) for T,_ in sq if t>=T] or [0.]);jolt=14*max([max(0,1-(t-T)/7.) for T in(60,86) if t>=T] or [0.])+(16*max(0,1-(t-8)/6.) if t>=8 else 0)
@@ -214,6 +217,8 @@ def shk(t,a,seed=0): return ((hs(t,seed)-.5)*2*a,(hs(t,seed+7)-.5)*2*a)
 GR=932.
 def arc(t,t0,d,a,b,h):
     u=(t-t0)/d;u=min(1.,max(0.,u));return a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-h*4*u*(1-u),u
+GLOVE=[True]
+CY_=[-44,40,-58,24,-50,-30,62,20,-46]                          # some lie near, some far
 RINGTHERE=[True]                                             # until somebody finds it
 def things10(c,t,k):
     """where everything lands. After the flight it stays, with a cap of snow"""
@@ -222,9 +227,9 @@ def things10(c,t,k):
         if t<t0: return
         x,y,u=arc(t,t0,d,M,to,h);w=0 if u<1 else 9*math.exp(-(t-t0-d)*.25)*sin((t-t0-d)*1.1);c.save();c.translate(x,y);c.rotate(sp*(1-u)*360+w);f();c.restore()
         if cap_ and k>.5: a=min(1,(k-.5)*2.5);w_,yy=cap_;P=Pen(c,3.2);P.shape([(x-w_,yy+y+4),(x-w_*.7,yy+y-16*a),(x-w_*.1,yy+y-25*a),(x+w_*.6,yy+y-15*a),(x+w_,yy+y+4),(x,yy+y+9)],SNL)
-    it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5));it(2,24,(2440,470),420,1.3,lambda:pencil(c,0,40,.95,.16));it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05))
-    it(4,22,(1770,GR),360,2.2,lambda:knight(c,0,0,1.05,.02),(34,-205));it(8,26,(870,GR+22),500,-2.4,lambda:duck(c,0,-34,1.,0),(34,-116));it(5,28,(1050,GR+8),430,1.8,lambda:thing(c,'domino',0,-40,.46,1.1),(40,-104));it(9,24,(1930,GR+16),380,-1.9,lambda:die(c,0,-26,1.1,.1),(34,-70))
-    for i in range(9): it(4+i,20+3*(i%4),((700,960,1130,1560,1690,1880,2040,2330,2520)[i],GR+10+26*hs(i,2)),260+260*hs(i,3),2.5*(1 if i%2 else -1),lambda:coin(c,0,-10,38,.1*(i%3-1),.42))
+    it(3,26,(3420,640),330,-1.6,lambda:spoon(c,0,60,1.,.5));it(2,24,(2440,470),420,1.3,lambda:pencil(c,0,40,.95,.16));GLOVE[0] and it(6,30,(2170,GR),520,-1.1,lambda:glove(c,0,0,.85,.05))
+    it(4,22,(1770,GR),360,2.2,lambda:knight(c,0,0,1.05,.02),(34,-205));it(8,26,(838,GR+64),500,-2.4,lambda:duck(c,0,-38,1.22,0),(40,-138));it(5,28,(1064,GR-52),430,1.8,lambda:thing(c,'domino',0,-30,.52,.82),(31,-78));it(9,24,(1956,GR+58),380,-1.9,lambda:die(c,0,-30,1.42,.1),(44,-90))
+    for i in range(9): it(4+i,20+3*(i%4),((690,985,1152,1560,1676,1862,2052,2330,2540)[i],GR+CY_[i]),260+260*hs(i,3),2.5*(1 if i%2 else -1),lambda:coin(c,0,-10,38*(1+CY_[i]/260.),.1*(i%3-1),.42*(1-(i in(1,6))*.0)))
     if t>=10 and RINGTHERE[0]:                                   # the ring takes its time
         x,y,u=arc(t,10,44,M,(1600,GR+18),700)
         if u<1: ring(c,x,y,1.1,t*.5,4.6,False);ring(c,x,y,1.1,t*.5,4.6,True)
@@ -308,4 +313,8 @@ def e12(t):
         else: mote(c,mx,G+8,1.2,w,1,seed=2,rot=r,**q)
     if t>=202: puff(c,mx+50,G-4,50,(t-202)/16.,3,4.,col='#E4DEEA',sh=SNC)
     return nend(fr,cam,t,1.,70)
-SHOTS=[('e1',156),('e2',72),('e3',92),('e4',52),('e5',114),('e6',66),('e7',112),('e8',26),('e9',64),('e10',150),('e11',138),('e12',232)]
+def e5b(t): from tickle import tickle;return tickle(t)
+def e7b(t): from tickle import cling;return cling(t)
+def e7s(t): return e7(int(round(float(np.interp(t,(0,40,52,80,88),(0,46,54,88,98))))))
+def e9s(t): return e9(t+8)
+SHOTS=[('e1',156),('e2',72),('e3',92),('e4',52),('e5',92),('e6',60),('e5b',78),('e7s',88),('e7b',48),('e9s',56),('e10',150),('e11',138),('e12',232)]
