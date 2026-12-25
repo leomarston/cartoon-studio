@@ -22,6 +22,8 @@ def hoodshade(x,y,s,gap=1.):
     L=[(-300,96,0),(-246,g(150),0),(-206,g(86),0),(-150,g(188),0),(-104,g(112),0),(-46,g(214),0),(4,g(132),0),(64,g(228),0),(116,g(150),0),(172,g(226),0),(214,g(214)),(222,g(268)),(170,g(330)),(120,1400,0),(-2600,1400,0)]
     P_=topath(cr([(x+q[0]*s,y+q[1]*s,*q[2:]) for q in U+L],True,6));P_=skia.Path(P_)
     for q,r_,R in((-452,560,118),(-196,486,70)): P_=skia.Op(P_,topath(cr(ellp(x+q*s,y-r_*s,R*s,R*1.04*s,24),True)),skia.kUnion_PathOp);P_=skia.Op(P_,topath(np.array([(x+(q-R*.30)*s,y-(r_-R*.7)*s),(x+(q+R*.30)*s,y-(r_-R*.7)*s),(x+(q+R*.42)*s,y-330*s),(x+(q-R*.42)*s,y-330*s)])),skia.kUnion_PathOp)
+    for q,r_,R in((-452,560,118),(-196,486,70)):                # the lamps are glass, light falls through: two rings with a pupil. Nobody takes those for ears (B)
+        P_=skia.Op(P_,topath(cr(ellp(x+q*s,y-r_*s,R*.76*s,R*.80*s,24),True)),skia.kDifference_PathOp);P_=skia.Op(P_,topath(cr(ellp(x+(q+R*.34)*s,y-(r_-R*.24)*s,R*.24*s,R*.36*s,16),True)),skia.kUnion_PathOp)
     return skia.Simplify(P_)
 def things(c,ring_=True): RINGTHERE[0]=ring_;things10(c,400,1.);RINGTHERE[0]=True
 # lamplight: the snow turns yellow, but violet stays violet and green stays green
