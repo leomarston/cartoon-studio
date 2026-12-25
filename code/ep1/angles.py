@@ -49,9 +49,15 @@ def together(t,go=False):
     def hood(P,k=1.):
         T=lambda L:[(HX+q[0]*1.24*(1+.012*br),HY+q[1]*1.24*(1+.02*br),*q[2:]) for q in L];return T,[(-250,-96),(-210,-168),(-60,-206),(130,-196),(270,-140),(338,-50),(338,50),(270,140),(130,196),(-60,206),(-210,168),(-250,96)]
     FX_=1290.;x=FX_+(KF(t,[(0,0.),(28,0.),(36,-46.,'io'),(80,-46.)]) if not go else 40-5.6*max(0,t-3));y=606.+(5*sin(t*.9) if go else 0);lk=KF(t,[(0,0.),(8,0.),(13,-.55,'io'),(20,-.55),(25,.55,'io'),(29,.55),(33,0.,'io')]) if not go else .22*sin(t*.9)
+    up=0.;sqz=1.;sd=.25+.9*max(0,-br)*.4;RO=pi/2+lk*.5
+    if go:                                                       # courage goes away again, on two hops. And comes back
+        from jump import step as S_
+        x=S_(t,[(0,1150.),(6,1196.),(8,1240.),(12,1300.),(14,1350.),(22,1350.),(24,1290.),(26,1236.)]);y=S_(t,[(0,606.),(6,600.),(8,606.),(12,612.),(14,606.),(24,602.),(26,606.)])
+        up=S_(t,[(0,0.),(6,1.),(8,0.),(12,1.),(14,0.),(24,1.),(26,0.)]);sqz=S_(t,[(0,1.),(4,.92),(6,1.12),(8,.90),(10,1.),(12,1.12),(14,.86),(16,.95),(18,.97),(22,.92),(24,1.12),(26,.94)])
+        RO=S_(t,[(0,pi/2),(2,pi/2+.35),(4,0.),(6,-pi/2),(20,-pi/2+.5),(22,pi/2)]);sd=S_(t,[(0,.2),(2,.9),(4,.5),(6,0.),(8,1.1),(10,.4),(12,0.),(14,1.4),(16,1.2),(20,.9),(22,.0),(24,-.2),(26,.8)]);sw=0.;lk=0.
     # shadows, away from the window
     c.save();c.translate(64,86);T,H=hood(None);c.drawPath(topath(cr(T(H),True,8)),fillp(SD,.55));c.drawRect(skia.Rect(-600,HY-120,HX-250,HY+120),fillp(SD,.55));c.restore()
-    with shade_(c,x+16,y+34,-1.75,.42,SD,.60): fluff(c,0,0,1.02,5.,-1,seed=1,btn=0,hide='ck',sx=.58,turn=1.,earN=(-.55-3*sw,.6,1.),earF=(.36-3*sw,.5,1.),hN=(-76,-40,'rest',.2),hF=(90,-42,'rest',-.1),eN=.8,eF=-.8)
+    with shade_(c,x+16+26*up,y+34+44*up,-1.75,.42,SD,.60): fluff(c,0,0,1.02*(1. if not go else 2-sqz),5.,-1 if RO>0 or not go else 1,seed=1,btn=0,hide='ck',sx=.58,turn=1.,earN=(-.55-3*sw,.6,1.),earF=(.36-3*sw,.5,1.),hN=(-76,-40,'rest',.2),hF=(90,-42,'rest',-.1),eN=.8,eF=-.8)
     with nlayer(c):
         P=Pen(c,7.,None,1)
         # the hose, and a bit of what it hangs on
@@ -62,7 +68,8 @@ def together(t,go=False):
         P.shape(T([(u*1.035+4,v*1.03) for u,v in H]),GUD,6.);X=P.shape(T(H),EN);P.clip(X,lambda:P.fill(T([(-300,120),(-60,150),(150,140),(290,70),(400,40),(400,300),(-300,300)]),END))
         for sg in(-1,1): P.shape(T(ellp(60,sg*88,84 if sg<0 else 74,82 if sg<0 else 72,20)),GU);P.shape(T(ellp(60,sg*88,70 if sg<0 else 61,68 if sg<0 else 59,20)),EN);P.line(T([(88 if sg<0 else 82,sg*88-52),(108 if sg<0 else 100,sg*88),(88 if sg<0 else 82,sg*88+52)]),6.,(.3,.3))
         [P.line(T(L),6.,(.2,.4)) for L in([(188,-80),(214,-40),(216,4)],[(226,-66),(248,-30),(250,10)],[(-150,-120),(-100,-134),(-50,-128)],[(-160,110),(-108,126),(-54,122)],[(186,40),(200,72),(196,104)])]
-        fluff_top(c,x,y,5.4,64,72,.25+.9*max(0,-br)*.4,pi/2+lk*.5,s=1.02,sw=sw*1.6)
+        fluff_top(c,x,y,5.4,64*(1. if not go else 2-sqz),72*sqz,sd,RO,s=1.02*(1+.09*up),sw=sw*1.6)
+        if go and t in(8,9,14,15,26,27): [c.drawPath(circle(x+88*cos(a_),y+92*sin(a_),13,12),fillp('#A9A6BE',.8)) for a_ in np.linspace(.3,2*pi+.3,8)[:-1]]
     for i in range(30): xx=2200*hs(i,11)-140+18*sin(t*.05+i);yy=1300*hs(i,12)-100+12*cos(t*.04+i);r=2.6+4*hs(i,13)**2;c.drawPath(circle(xx,yy,r,r*.8),fillp('#C9C4DC',.5))
     for k in range(3):                                           # his breath moves the lint on the floor
         u=((t*.9-k*16)%48)/48.;xx=HX+470+190*u;c.drawPath(ribbon([(xx,HY-70+140*v+10*sin(v*9+k)) for v in np.linspace(0,1,8)],[1,3,5,6,6,5,3,1],3),fillp('#C9D3EA',.38*sin(pi*u)))
