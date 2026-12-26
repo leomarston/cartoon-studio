@@ -2,14 +2,18 @@
 import numpy as np,math,cv2,skia,random
 from model import *
 from cast import *
+from flat2d import draw
 from sets import street,FOG
-from t2 import DUSK,tint
+def tint(pal,a=(1.0,.95,.96),b=(.86,.76,.98)):
+    f=lambda c,k:'#%02x%02x%02x'%tuple(int(min(255,v*q)) for v,q in zip(col3(c),k)) if c else None
+    return {k:(f(v[0],a) if k not in(LAMP,EMB) else v[0],f(v[1],b) if k not in(LAMP,EMB) else v[1],f(v[2],a) if len(v)>2 else None) for k,v in pal.items()}
+DUSK=tint(PAL)
 def E_(k,t):
     t=min(1,max(0,t))
     if k=='lin': return t
     if k=='in': return t**2.4
     if k=='out': return 1-(1-t)**2.6
-    if k=='io': return t*t*(3-2*t)
+    if k=='io': t=min(1,max(0,(t-.16)/.60)); return t*t*(3-2*t)          # wait, go, be there: poses are held, not floated through
     if k=='snap': return 1-(1-t)**4.5
     if k=='back': return 1+2.7*(t-1)**3+1.7*(t-1)**2
     if k=='hold': return 0. if t<1 else 1.
@@ -98,7 +102,7 @@ class Puff:
         for X,Y,R_,ph,u in B: fx.blob([(X+a-R_*.14,Y+b-R_*.24) for a,b in sh(R_,ph,k=.78)],s.c[0])
         if s.line:
             for X,Y,R_,ph,u in B:
-                if R_>14: a=np.linspace(ph,ph+1.5,12); fx.ink(np.stack([X+np.cos(a)*R_*.93,Y+np.sin(a)*R_*.93],1),np.sin(np.linspace(0,math.pi,12))*1.5+.1)
+                if R_>14 and math.sin(ph*7)>.45: a=np.linspace(ph,ph+1.5,12); fx.ink(np.stack([X+np.cos(a)*R_*.93,Y+np.sin(a)*R_*.93],1),np.sin(np.linspace(0,math.pi,12))*1.5+.1)
 class Bits:
     """broken pieces that fly and fall"""
     def __init__(s,x,y,z,n=12,v=260,r=7,seed=1,cols=('#8b7690','#5a4a66','#c0a8a4'),born=0,up=1.1,dirs=(0,360),g=620,life=30):
@@ -153,8 +157,13 @@ def jet(x,y,dx,dy,L,f,n=9,r0=9,r1=58,seed=0):
     for i in range(n): u=((f*.075+i/n)%1); o.append((x+dx*(6+u*L)+math.sin(i*2.1+u*5+seed)*12*u,y+dy*(6+u*L)+math.cos(i*1.7+u*4+seed)*16*u,(r0+(r1-r0)*u**.7)*(1 if u<.6 else (1-u)/.4)))
     return sorted(o,key=lambda q:q[2])
 SUN=((-.25,.35,-.9),.62,'#ffa86a',.85)
-def look(l=(-.5,.72,.55),lw=4.4,rim=None,pal=None,**k): l=np.array(l,float); return Look(pal or DUSK,lw=lw,light=l,thr=.08,hi=l,hithr=.95,rim=rim,ground=k.pop('ground',0.),norim=(LAMP,EMB,HOLE,CHROME,255),**k)
+HISET=()
+def look(l=(-.5,.72,.55),lw=4.4,rim=None,pal=None,**k): l=np.array(l,float); return Look(pal or DUSK,lw=lw,light=l,thr=.08,hi=l,hithr=.90,rim=rim,ground=k.pop('ground',0.),norim=(LAMP,EMB,HOLE,CHROME,255),hiset=HISET,**k)
+FAST=False; LAST=[None]
 def comp(bg,m,cam,lk,shc=(.50,.44,.66)):
+    if FAST and LAST[0] is not None: return tuple(x.copy() for x in LAST[0])
+    LAST[0]=_comp(bg,m,cam,lk,shc); return tuple(x.copy() for x in LAST[0])
+def _comp(bg,m,cam,lk,shc):
     cel,T,O=draw(m,cam,lk); o=bg
     if lk.gs is not None: g=lk.gs[...,None]*(1-np.array(shc,np.float32)); o=(bg.astype(np.float32)*(1-g)).astype(np.uint8)
     return over(o,cel),cel,T
@@ -175,4 +184,15 @@ def hot(f,c=('#ffcf5a','#f0672a','#8e1e34'),n=15,cx=W/2,cy=H/2,spin=.6,ph=0):
 def sil(cel,c,edge=None):
     o=cel.copy(); a=cel[...,3:4].astype(np.uint16); o[...,:3]=(np.array(col3(c),np.uint16)*a//255); 
     if edge: k=cv2.dilate(cel[...,3],np.ones((3,3),np.uint8),iterations=edge[1]); e=np.zeros_like(cel); e[...,3]=k; e[...,:3]=np.array(col3(edge[0]),np.uint16)*k[...,None].astype(np.uint16)//255; o=np.dstack([over(e,o),k])
+    return o
+
+def place(p,x=0,z=0,yaw=0,dy=0,base=None):
+    """turn a whole pose round and put it somewhere"""
+    q=dict(D if base is None else base); q.update(p); R=rot(yaw); T=V(x,dy,z); o=dict(q)
+    for k in('root','Rh','Lh','Ra','La'):
+        if k in q: o[k]=tuple(R@V(q[k])+T)
+    for k in('Rf','Rp','Lf','Lp','tailh'):
+        if q.get(k) is not None: o[k]=tuple(R@V(q[k]))
+    for k in('pel','che','hea','Rft','Lft','rot'):
+        if k in q: a=q[k]; o[k]=(a[0]+yaw,a[1],a[2])
     return o
