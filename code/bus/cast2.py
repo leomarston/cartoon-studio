@@ -27,6 +27,7 @@ def berg(c,q,lw=6.,t=0):
     if m=='zu': G.line([(mx-22,my-2),(mx,my+6),(mx+22,my-2)],lw*.9)
     elif m=='runter': G.line([(mx-24,my+10),(mx,my),(mx+24,my+10)],lw*.9)
     elif m=='o': G.group([(ell(mx,my+8,13,16),'#5A2A4A')],lw=lw*.7)
+    elif m=='schrei': G.group([(blob([(mx-44,my-10,0),(mx,my),(mx+44,my-10,0),(mx+34,my+40),(mx,my+58),(mx-34,my+40)]),'#5A2A4A')],[(ell(mx,my+62,30,22),'#D95A62'),(R4(mx-13,my-6,12,17),'#FFFDF4'),(R4(mx+1,my-6,12,17),'#FFFDF4')],lw=lw*.8)
     elif m=='smile': G.group([(blob([(mx-34,my-8,0),(mx,my+2),(mx+34,my-8,0),(mx+20,my+18),(mx,my+24),(mx-20,my+18)]),'#5A2A4A')],[(ell(mx,my+26,18,10),'#D95A62'),(R4(mx-10,my-6,9,13),'#FFFDF4'),(R4(mx+1,my-6,9,13),'#FFFDF4')],lw=lw*.7)
     G.group([(blob([(X*1.3-26,8+Y),(X*1.3,-6+Y),(X*1.3+26,8+Y),(X*1.3+16,28+Y),(X*1.3,34+Y),(X*1.3-16,28+Y)]),'#E88FA6')],[(ell(X*1.3-14,24+Y,24,12),'#C4668A')],lw=lw*.9)
     hx,hy,hr=q['hut'];c.save();c.translate(X*.5+hx,-104+hy);c.rotate(math.degrees(hr));G.group([(blob([(-34,0,0),(-32,-30),(0,-42),(32,-30),(34,0,0)]),'#3A2F5E'),(ell(0,0,54,10),'#3A2F5E')],[(tube([(-36,-9),(36,-9)],[5,5],False),'#D9566B'),(blob([(-60,12,0),(-60,-50,0),(-14,-44),(-16,0,0)]),'#261E44')],lw=lw*.9);c.restore();c.restore();c.restore()
