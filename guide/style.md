@@ -173,3 +173,11 @@ So one scene of theirs next to one of ours, drawing by drawing: a big creature r
 Before a film: hold one shot next to theirs first.
 
 Compile once: `gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC strahl.c -o strahl.so -lm`
+
+### What gives a Claude-made cartoon away (looked at some on github and ohmyopus, 26 December)
+
+A box or an egg with stick arms, big shiny eyes and red cheeks. It stands in the middle, seen from the side, on a line, in front of nothing, and slides or bobs. Poses fade into each other instead of moving. It is small, sweet and wants something. Everything is centred, clean and the same size. Ours had most of that: the black blob with glowing eyes, the child, the side view.
+
+So, for us: people with an age, a job and a face that has seen things. Nobody cute. A lens that stands somewhere, low, tilted, behind a shoulder. Something big in front. A joke that comes from who they are, not from being sweet.
+
+**`code/hof/`** is that, with the pen from `code/act3/`: Hilde, who has run the car yard for thirty years (`leute.py`), the boar who wants his car back, a dull yard (`platz.py`), and a first scuffle in three cuts (`rauf.py`).
