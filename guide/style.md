@@ -143,3 +143,17 @@ Done: 1, 2, 3 and most of 4. What did it:
 * **A smear's a third thing**, neither pose (`streif`): the figure in stripes, in its two colours, for three or four pictures.
 
 Still short of the loops: the head doesn't change *while* he runs, clothes and ears hardly drag behind, no second tone on anybody (Ben 10), hardly ever something big and near in front.
+
+## 26 December, evening: the action look (`code/licht/`, film `licht1.py`)
+
+Regular Show is one house. Ben 10, Mystery Incorporated and the Turtles are another, and it is built differently. What the loops show, and how it is drawn here:
+
+- **Two tones, hard edge.** Every shape has a light and a dark side with a sharp border, never a soft shade. The border comes from moving the same shape towards the light and keeping the overlap (`zwei.Zt.form`), so it always follows the form.
+- **Thin line, and none where it is black.** On a dark figure the edge is a bright rim on the side away from the lamp, not an outline.
+- **Light is a thing in the picture.** Lamps, eyes and the belly glow over everything, without a line. The colour of the place goes down when a lamp goes out.
+- **Night places are flat and lean.** Houses are slabs of blue, violet and green with hard slanted shadows and a dry-brush grain, not watercolour.
+- **Black things right at the front.** Posts whip past in a chase, a doorway frames a face.
+- **Fast cuts.** 34 shots in 80 seconds. A roar gets a speed-ray background instead of the place.
+- **Nobody freezes.** A standing figure breathes, blinks, and its hem drags behind. After a hit the body swings and settles (`exp(-v*.3)*cos(v*.75)`), it does not stop on the spot.
+
+Still short of theirs: faces hold one expression through a whole run, the creature has three body poses and is bent from those, and turning a head is a cut instead of drawings in between.
