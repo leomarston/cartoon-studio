@@ -98,3 +98,20 @@ And light that tells the story: in `remote.py` one never sees the television. On
 * **Arguing without words:** hand out / point at it / point at one's own head / hand out again, each a held pose of about 16 pictures. Then all of it at once. The other one answers with nothing but the head: tilted left, tilted right. A bird has no brows; the joke is that she has only one face.
 * A trumpet cut into syllables (`capture_sound.wah`) says exactly what he's shouting.
 * Last picture first: the end (the mountain of caps) was there before anything else. Everything before it makes one believe there's only one cap.
+
+## 26 December, 13:13: the art style itself
+
+He said: "Look at the art style of theirs and art style of yours. [...] Yours are slop, theirs are Cartoon Network level." And: "I want you to one-to-one use their art style, okay? Nothing different. Use their art style 100%."
+
+So the old way of drawing is finished with: no hard shadow strip on objects, no wavy flat sky bands, no vector places. How a picture is made now follows the real show, measured on a frame of Regular Show (The Lost Tapes). The characters and places stay our own (rule 3).
+
+| | |
+|---|---|
+| Figures | flat colour, no shade at all. One black line, same width everywhere (4.4 px at 1080p), inside lines about 3 px with thin open ends. Two colours inside a figure meet without a line |
+| Eyes | plain white circles that touch, a small dot for a pupil that leans on the edge. The lid is a straight cut |
+| Bodies | one long bean. Arms are hoses of one width, open where they leave the body. Four fingers, round single teeth |
+| Things | furniture and vehicles are drawn like the figures |
+| Places | real watercolour: rough paper, blotches, blooms, dark edges, the green changes inside one tree. A thin tinted pen, paler further away. Pale and few colours, white paper for clouds |
+| Movement | they hold still. Only eyes, lids and mouths change, on twos; then one quick change to a whole new pose. Heads sway a few degrees while talking |
+
+The tools are in `code/park/`: `aquarell.py` paints places, `tusche.py` draws figures, `wer.py` has two finished figures, `ort.py` one place, `sofa1.py` a whole short film. Pictures: `work/park/`.
