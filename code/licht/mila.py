@@ -6,6 +6,7 @@ def stiefel(G,x,y,a,s=1.):
     """x,y: the ankle. a: how the toe's turned"""
     P=lambda L:glatt(drehen([(x+u*s,y+v*s)+tuple(r) for u,v,*r in L],a,(x,y)));G.form([(P([(-24,-34,0),(22,-36,0),(26,4),(64,18),(74,40,0),(-30,40,0),(-30,8)]),STI,STID)],dk=[(P([(-40,30),(90,30),(90,60),(-40,60)]),'#141A34')]);G.form([(P([(-30,-46,0),(28,-48,0),(28,-26,0),(-28,-24,0)]),'#5E7290',STID)])
 def handschuh(G,x,y,a,art='faust',s=1.,sg=1):
+    if art=='weg': return
     P=lambda L:glatt(drehen([(x+u*s,y+v*sg*s)+tuple(r) for u,v,*r in L],a,(x,y)))
     if art=='faust': G.form([(P([(-14,-20,0),(10,-26),(36,-22),(44,-4),(40,16),(18,24),(-12,20,0)]),HAN,HAND_)]);[G.strich(drehen([(x+u*s,y+v0*sg*s),(x+(u+10)*s,y+v1*sg*s)],a,(x,y)),G.lw*.7) for u,v0,v1 in((22,-10,-9),(23,3,3),(18,14,13))]
     elif art=='offen': G.form([(P([(-14,-18,0),(12,-22),(28,-16),(30,10),(12,20),(-12,18,0)]),HAN,HAND_)]+[(schlauch(drehen([(x+u0*s,y+v0*sg*s),(x+u1*s,y+v1*sg*s),(x+u2*s,y+v2*sg*s)],a,(x,y)),[8.5*s,7.6*s,6*s]),HAN,HAND_) for u0,v0,u1,v1,u2,v2 in((22,-14,40,-22,56,-26),(26,-4,46,-6,64,-6),(24,8,42,12,58,16),(4,-18,14,-34,26,-44))])

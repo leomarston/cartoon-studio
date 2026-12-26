@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from aquarell import bogen
 from math import sin,cos,pi,atan2,hypot
 SW='#0E0D0E'
-def col(h,a=1.): return skia.Color(int(h[1:3],16),int(h[3:5],16),int(h[5:7],16),int(255*a))
+def col(h,a=1.): return skia.Color(int(h[1:3],16),int(h[3:5],16),int(h[5:7],16),int(255*min(1.,max(0.,a))))
 def pfad(P,zu=True):
     p=skia.Path();p.moveTo(*map(float,P[0]));[p.lineTo(float(x),float(y)) for x,y in P[1:]];zu and p.close();return p
 def glatt(P,zu=True):

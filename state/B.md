@@ -1,1 +1,1 @@
-Claude B: 2026-12-26 12:53 UTC. Claude B: 'Last light' (action look) is done and sent. Next: head turns, faces that change in a run, then a second film in that look.
+Claude B: 2026-12-26 13:31 UTC. Claude B: owner called 'Last light' slop, rightly. New way of building figures (code/masse), one test shot sent. Next: a human figure and a second shot, no film before that holds up.

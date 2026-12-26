@@ -157,3 +157,19 @@ Regular Show is one house. Ben 10, Mystery Incorporated and the Turtles are anot
 - **Nobody freezes.** A standing figure breathes, blinks, and its hem drags behind. After a hit the body swings and settles (`exp(-v*.3)*cos(v*.75)`), it does not stop on the spot.
 
 Still short of theirs: faces hold one expression through a whole run, the creature has three body poses and is bent from those, and turning a head is a cut instead of drawings in between.
+
+## 26 December, 16:16: "This is AI slop to every inch. Compare it to Ben 10. Any scene."
+
+So one scene of theirs next to one of ours, drawing by drawing: a big creature running and swinging at night (giphy, `ben-10-ben10-humungousaur-5Kd79sYyoyRITuAOPc`) against the chase in "Last light". What makes ours slop, in the order it matters:
+
+1. **Nobody turns in space.** Theirs shows back, shoulder and face of the same body within one second. Ours are paper figures that slide sideways along a wall. No effect on top repairs that.
+2. **Nothing comes at the lens.** Their arm crosses the picture right in front of us and ends as a fist in the camera. Ours keep the same size and the same distance.
+3. **No weight, no build.** Their body is slabs that overlap, with a line where one lies on the other. Ours are sausages.
+4. **Too much of everything.** They have dull colours, mostly the dark tone, a thin strip of light, and nearly nothing behind. We have a hundred lit windows, glow and strong colours everywhere, all equally sharp.
+5. **The stock story.** Child in a yellow raincoat, lantern, dark monster with big eyes that turns out to be nice. Everyone has seen that one from a machine.
+
+**So figures are built from volumes now** (`code/masse/`): joints and bulk underneath, a renderer that gives back flat tones and ink lines, feet that stay where they were put, hands that are sent to a place, a lens with perspective. `koerper.py` is the body, `probe1.py` the first shot with it. "Thick fog" (`code/licht/nebel1.py`) was finished in the old way and is not being sent.
+
+Before a film: hold one shot next to theirs first.
+
+Compile once: `gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC strahl.c -o strahl.so -lm`
