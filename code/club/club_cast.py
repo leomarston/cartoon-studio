@@ -11,7 +11,7 @@ toon.HA.update(pinz=((.72,.10,.0),.22,(-.42,1.05)),kelle=((.30,.34,.40),.05,(-1.
 def G_(c,lw,ink=INKF): return Pic(c,lw,(0.8,1.2),ink)
 # ------------------------------------------------------------------ Bartek
 B0=dict(at=(0.,0.),face=1,yaw=.0,nod=0.,tilt=0.,pel=(0.,-118.),chest=(0.,-350.),head=(0.,-500.),sq=1.,puff=0.,
- lid=(.12,.12),low=0.,px=0.,py=0.,pr=1.,eye=1.,brow=0.,ang=0.,m=dict(w=30.,o=0.,c=.0,x=0.,tee=0.),cheek=.55,ear=0.,pom=0.,sweat=0.,
+ lid=(.12,.12),low=0.,px=0.,py=0.,pr=1.,eye=1.,brow=0.,ang=0.,m=dict(w=30.,o=0.,c=.0,x=0.,tee=0.),cheek=.55,ear=0.,pom=0.,sweat=0.,fat=0.,red=0.,
  hl=(-150.,-190.),hr=(150.,-190.),kl='ruhe',kr='ruhe',al=None,ar=None,bl=1,br=-1,lb=False,rb=False,
  fl=(-62.,0.,0.),fr=(62.,0.,0.),apron=True,hat=True)
 BA1,BA2=118.,112.
@@ -59,8 +59,12 @@ def bartek(c,q,lw=5.,lint=None,t=0,held=None,hand=None):
     # head
     c.save();c.translate(hx,hy);c.rotate(math.degrees(q['tilt']));sq=q['sq'];c.scale(1/sq**.5,sq);yw,nd=q['yaw'],q['nod'];er=q['ear'];X=yw*30;Y=nd*18
     hd=blob([(-80,-28),(-74,-72),(0,-92),(74,-72),(80,-28),(92,28),(70,68),(0,80),(-70,68),(-92,28)]);ears=[move(ell(0,0,21*(1-.35*max(0,sg*yw)),28,.12*sg),sg*(94-6*abs(yw))-yw*16,4+Y*-.5-er*7,sg*er*.35) for sg in(-1,1)]
-    G.group([(e,SKN) for e in ears]+[(hd,SKN)],[(move(ell(0,0,10*(1-.35*max(0,sg*yw)),16,.12*sg),sg*(97-6*abs(yw))-yw*16,6-Y*.5-er*7),SKND) for sg in(-1,1)]+[(blob([(58+X*.4,-90,0),(64+X*.4,-10),(66+X*.4,40),(26+X*.3,70),(-30,76),(-20,100,0),(130,100,0),(130,-90,0)]),SKND)])
+    ft=q['fat'];fatp=[(ell(sg*66*(1+.10*ft),44+Y*.3,38*(.55+.75*ft),36*(.5+.68*ft)),SKN) for sg in(-1,1)] if ft>.02 else [];G.group([(e,SKN) for e in ears]+[(hd,SKN)]+fatp,[(move(ell(0,0,10*(1-.35*max(0,sg*yw)),16,.12*sg),sg*(97-6*abs(yw))-yw*16,6-Y*.5-er*7),SKND) for sg in(-1,1)]+[(blob([(58+X*.4,-90,0),(64+X*.4,-10),(66+X*.4,40),(26+X*.3,70),(-30,76),(-20,100,0),(130,100,0),(130,-90,0)]),SKND)])
     if bk: G.group([(blob([(-84,-40,0),(-80,20),(-60,44),(-30,34),(0,48),(30,34),(60,44),(80,20),(84,-40,0)]),HAIR)],lw=lw*.8)
+    if q['red']>.02 and not bk:
+        lv_=100-190*q['red'];u_=hd
+        for z_,_ in fatp: u_=skia.Op(u_,z_,skia.PathOp.kUnion_PathOp)
+        G.clip(u_,lambda:G.fill(blob([(-130,lv_,0),(-60,lv_+6*sin(t*.5)),(0,lv_-6*sin(t*.5)),(60,lv_+6*sin(t*.5)),(130,lv_,0),(130,160,0),(-130,160,0)]),'#D8412F',.62))
     if q['cheek'] and not bk: [G.fill(ell(X*.9+sg*56,34+Y,17,11),'#EC8A78',.55*q['cheek']) for sg in(-1,1)]
     # eyes
     for i,sg in enumerate(() if bk else (-1,1)):
@@ -78,6 +82,7 @@ def bartek(c,q,lw=5.,lint=None,t=0,held=None,hand=None):
     if bk: m=dict(w=0.,o=0.,c=0.,x=0.)
     mx,my=X*1.05+m['x']*14,54+Y*.9;w,o,cv=m['w'],m['o'],m['c']
     if bk: pass
+    elif m.get('wob'): G.line([(mx-w+2*w*i_/8.,my-cv*9*abs(i_/4.-1)**2+m['wob']*(6 if i_%2 else -6)*(1 if (t//2)%2 else -1)) for i_ in range(9)],5.4,INKF,(.6,.6))
     elif o<.06: G.line([(mx-w,my-cv*9),(mx-w*.5,my+cv*3),(mx,my+cv*6),(mx+w*.5,my+cv*3),(mx+w,my-cv*9)],5.4,INKF,(.45,.45))
     else:
         h=34*o;mp=blob([(mx-w,my-cv*9),(mx,my-5-cv*2),(mx+w,my-cv*9),(mx+w*.72,my+h*.7),(mx,my+h),(mx-w*.72,my+h*.7)]);G.group([(mp,'#5B1F35')],[(ell(mx,my+h+4,w*.7,h*.42),'#E4707A')]+([(poly([(mx-60,my-24),(mx+60,my-24),(mx+60,my-2+8*m['tee']),(mx-60,my-2+8*m['tee'])]),'#FFFDF6')] if m.get('tee',0) else []),lw=lw*.7)
