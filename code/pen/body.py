@@ -69,6 +69,19 @@ def head(c,I,q,T):
     if mk=='yell':
         o=T([(742,500),(790,502),(840,482),(872,462),(880,484),(862,500+j*.8),(818,526+j*1.0),(772,530+j*.75),(744,520)]);I.fill(o,'#4A2430');I.clip(o,lambda:I.fill(T([(740,548+j*.7),(790,508+j*.72),(850,496+j*.66),(900,560+j,0),(740,600+j,0)]),'#C26A72'));I.line(o,4.,closed=True);tooth()
     if mk=='grit': o=T([(744,502),(800,504),(850,484),(876,464),(882,486),(852,512),(804,530),(752,526)]);I.fill(o,'#F4F0E3');I.line(o,3.8,closed=True);I.line(T([(748,515),(804,517),(850,498),(880,476)]),2.8);[I.line(T([(x,y-12),(x+2,y+12)]),2.6,(.6,.6)) for x,y in((776,516),(806,516),(834,506),(860,492))]
+    if mk=='talk':                                               # vis=(how open, how wide -1..1, teeth 0..1, tongue 0..1)
+        o_,wd,te,to=q['vis'];rd=max(0.,-wd);wi=max(0.,wd);ax,ay=754+48*rd-10*wi,503+2*rd-6*wi;fx,fy=874+8*rd+3*wi,466-2*rd-5*wi;J=o_*50*(1-.18*rd)
+        if o_<.09: I.line(T([(ax,ay),(ax+38,ay+4),(832,495),(fx,fy+6)]),4.8,(.4,.4));rd<.3 and I.line(T([(ax-6,ay-11),(ax-3,ay+2),(ax-8,ay+12)]),3.2,(.2,.2))
+        else:
+            O=T([(ax,ay),(ax+40,ay+1-3*rd),(836,484-4*rd),(fx,fy),(fx+4,fy+10+J*.30),(fx-14,fy+24+J*.72),(826,506+J*1.02),(790,514+J*.92),(ax+4,ay+12+J*.42)]);
+            if rd>.5: ex,ey,ra_,rb_=846,489+J*.26,30-8*rd+10*o_,9+o_*25;O=T([(ex+ra_*cos(t)*(1. if cos(t)<0 else .92)-.18*rb_*sin(t),ey+rb_*sin(t)-.42*ra_*cos(t)) for t in np.linspace(0,2*pi,14,endpoint=False)])
+            I.fill(O,'#4A2430')
+            def in_():
+                if o_>.28 or to: I.fill(T([(ax,560+J*.6),(780,512+J*(.70-.4*to)),(832,498+J*(.66-.4*to)),(fx-6,494+J*(.62-.3*to)),(900,560+J,0),(ax,590+J,0)]),'#C26A72')
+                if te>.05: I.fill(T([(ax-6,ay-12,0),(836,474,0),(fx+8,fy-10,0),(fx+8,fy+6+10*te),(836,490+12*te),(ax,ay+6+10*te)]),'#F4F0E3')
+                if te>.6: I.fill(T([(ax-6,ay+16+J,0),(800,516+J*.80),(850,498+J*.66),(fx+8,fy+16+J*.5),(fx+20,560+J,0),(ax,580+J,0)]),'#F4F0E3')
+            I.clip(O,in_);I.line(O,4.,closed=True)
+            if rd<.55 and te<.5: tooth()
     if mk=='wob': I.line(T([(756,520),(778,508),(800,518),(822,504),(844,508),(868,484)]),4.4,(.4,.4))
     if q.get('feather'): feath(I,lambda P:T(swing(P,(700,262),w2*1.3,190.)))
     if q.get('cap',True):
