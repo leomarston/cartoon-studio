@@ -23,6 +23,7 @@ SP=dict(
  tej=dict(sk='#B0703F',skd='#7F4A2F',hair='#171420',hl='#46406A',iris='#3C5A3A',hip=-153.,ch=-240.,hd=-340.,hw=14.,sw=34.,a=(56.,52.),l=(70.,68.),lr=(13.,11.,9.),ar=(10.5,9.5,8.),hs=.84,hk=.92),
  duda=dict(sk='#C47A4A',skd='#94503A',hair='#8C2F39',hl='#D65A50',iris='#2F6E6A',hip=-108.,ch=-176.,hd=-266.,hw=18.,sw=31.,a=(46.,43.),l=(50.,48.),lr=(12.,11.,9.),ar=(10.5,9.5,8.5),hs=.82,hk=.96),
  papa=dict(sk='#CC8650',skd='#9A5A3A',hair='#1F2140',hl='#4C5C9C',iris='#7A3E12',hip=-170.,ch=-318.,hd=-430.,hw=30.,sw=86.,a=(92.,86.),l=(80.,76.),lr=(27.,24.,19.),ar=(25.,27.,20.),hs=1.35,hk=1.1),
+ barb=dict(sk='#D99E70',skd='#A66A4C',hair='#2A2030',hl='#5A4A6E',iris='#4A2A20',hip=-178.,ch=-306.,hd=-420.,hw=19.,sw=46.,a=(78.,72.),l=(86.,80.),lr=(15.,13.,11.),ar=(14.,13.,11.),hs=1.02,hk=1.),
  goro=dict(sk='#E0A06C',skd='#B0704C',hair='#4A2A20',hl='#7A4A36',iris='#4A2A20',hip=-150.,ch=-330.,hd=-456.,hw=52.,sw=122.,a=(104.,96.),l=(70.,66.),lr=(36.,31.,24.),ar=(34.,35.,25.),hs=1.6,hk=1.15))
 K0=dict(at=(0.,0.),face=1,yaw=0.,nod=0.,tilt=0.,pel=None,chest=None,head=None,sq=1.,lid=(0.,0.),px=0.,py=0.,pr=1.,eye=1.,brow=0.,ang=0.,m=ME(),happy=0.,cheek=.0,hl=None,hr=None,kl='ruhe',kr='ruhe',al=None,ar=None,bl=1,br=-1,lb=False,rb=False,fl=None,fr=None,wind=0.,arms=None,sweat=0.,kn=None,s=1.,peg=1.,back=False,mp=0.)
 def rest(w): s=SP[w];return dict(pel=(0.,s['hip']),chest=(0.,s['ch']),head=(0.,s['hd']),fl=(-s['hw']*.95,0.,0.),fr=(s['hw']*.95,0.,0.),hl=(-s['sw']-14,s['ch']+sum(s['a'])*.86),hr=(s['sw']+14,s['ch']+sum(s['a'])*.86))
@@ -37,8 +38,8 @@ def person(c,who,q,lw=5.2,lint=None,t=0,held=None,hand=None):
     def C(x,y,z=None): p=add((cx,cy),rot((x,y),ax));return p if z is None else p+(0,)
     def V(x,y,z=None): p=add((px,py),rot((x,y),ax*.5));return p if z is None else p+(0,)
     B=blob;out={};wd=q['wind'];sk,skd=s['sk'],s['skd'];big=who in('papa','goro')
-    PANT=dict(oru=('#2F6F7E','#1F4C62'),tej=('#3D3560','#2A2446'),duda=('#C47A4A','#94503A'),papa=('#46507E','#323A62'),goro=('#7A8CA8','#5A6A8C'))[who]
-    SHOE=dict(oru=('#C8553D','#96382E'),tej=('#5A2E2A','#3C1C20'),duda=('#F2C14E','#C48E2E'),papa=('#5A3A2E','#3C2622'),goro=('#8A5A3C','#643E2E'))[who]
+    PANT=dict(oru=('#2F6F7E','#1F4C62'),tej=('#3D3560','#2A2446'),duda=('#C47A4A','#94503A'),papa=('#46507E','#323A62'),barb=('#3A3560','#262246'),goro=('#7A8CA8','#5A6A8C'))[who]
+    SHOE=dict(oru=('#C8553D','#96382E'),tej=('#5A2E2A','#3C1C20'),duda=('#F2C14E','#C48E2E'),papa=('#5A3A2E','#3C2622'),barb=('#1F1B30','#141024'),goro=('#8A5A3C','#643E2E'))[who]
     def leg(sg,F_):
         P=V(sg*s['hw']*.62,4);an=add((F_[0],F_[1]),rot((-2,-14*(1.5 if big else 1)),F_[2]));k,e,g=ik(P,an,*s['l'],(-sg if q['kn'] is None else q['kn']),1.5);lint and lint.bone(t,who+' leg',g,1.38);r=s['lr'];f=1.55 if big else 1.;MV=lambda L:move(B(L),F_[0],F_[1],F_[2],f)
         if who in('oru','duda'):
@@ -48,8 +49,8 @@ def person(c,who,q,lw=5.2,lint=None,t=0,held=None,hand=None):
         else:
             G.group([(MV([(-15,-20,0),(-17,-7),(-14,0,0),(32,0,0),(39,-7),(27,-17),(10,-22,0)]),SHOE[0])],[(MV([(-20,-4,0),(42,-4,0),(42,6,0),(-20,6,0)]),SHOE[1])])
             G.group([(tube([P,k,e],[r[0]+3,r[1]+3,r[2]+5]),PANT[0])],[(tube([add(P,(r[0]*.6,0)),add(k,(r[1]*.6,0)),add(e,(r[1]*.6,0))],[r[0]*.7,r[1]*.7,r[2]*.8]),PANT[1])])
-    md=q['arms'];md!='only' and (leg(-1,q['fl']),leg(1,q['fr']));S={-1:C(-s['sw']*.84,-14*(2. if big else 1)),1:C(s['sw']*.84,-14*(2. if big else 1))}
-    SL=dict(oru=('#F6BB35','#D28A24'),tej=('#F6F1E6','#B4BCD8'),duda=('#3FB08F','#287C74'),papa=('#F4EEDF','#BFC1D6'),goro=('#FBF6EA','#C6C6DA'))[who];LS=dict(oru=.62,tej=.97,duda=.5,papa=0.,goro=0.)[who]
+    md=q['arms'];md!='only' and not q.get('cape') and (leg(-1,q['fl']),leg(1,q['fr']));S={-1:C(-s['sw']*.84,-14*(2. if big else 1)),1:C(s['sw']*.84,-14*(2. if big else 1))}
+    SL=dict(oru=('#F6BB35','#D28A24'),tej=('#F6F1E6','#B4BCD8'),duda=('#3FB08F','#287C74'),papa=('#F4EEDF','#BFC1D6'),barb=('#F6F1E6','#B4BCD8'),goro=('#FBF6EA','#C6C6DA'))[who];LS=dict(oru=.62,tej=.97,duda=.5,papa=0.,barb=.97,goro=0.)[who]
     def arm(sg):
         h,kind,a,bd=(q['hl'],q['kl'],q['al'],q['bl']) if sg<0 else (q['hr'],q['kr'],q['ar'],q['br']);P=S[sg];e,w,g=ik(P,h,*s['a'],bd);lint and lint.bone(t,who+' arm',g,1.13);aa=a if a is not None else atan2(w[1]-e[1],w[0]-e[0]);out[sg]=(w,aa);r=s['ar'];d=atan2(w[1]-e[1],w[0]-e[0]);rt=[] if (q['lb'] if sg<0 else q['rb']) else [(P[0]-sg*4,P[1]-2,r[0]+5)];z=r[1]*.62
         G.group([(p,sk) for p in handp(w,aa,kind,s['hs'],-1 if sg>0 else 1)]+[(tube([P,e,w],r),sk)],[(tube([add(e,rot((0,z),d)),add(w,rot((0,z),d))],[r[1]*.55,r[2]*.5]),skd),(tube([add(P,(0,z)),add(e,(0,z))],[r[0]*.5,r[1]*.5]),skd)],root=rt)
@@ -73,6 +74,12 @@ def person(c,who,q,lw=5.2,lint=None,t=0,held=None,hand=None):
         hm=lambda x,y,z=None:((px+x+wd*(y+108)*.4,y+(py-s['hip'])*.8)+(() if z is None else (0,)))
         G.group([(B([V(-20,-14,0),V(20,-14,0),hm(38,-74,0),hm(14,-66),hm(-10,-70),hm(-38,-74,0)]),'#F28FA8')],[(B([V(8,-16,0),hm(14,-64,0),hm(70,-64,0),V(60,-16,0)]),'#C85A84')])
         G.group([(B([V(-20,-6,0),C(-24,14),C(-32,-14),C(-18,-28,0),C(18,-28,0),C(32,-14),C(24,14),V(20,-6,0),V(0,-2)]),SL[0])],[(B([C(14,-34,0),C(18,8),V(12,0,0),V(60,0,0),C(60,-34,0)]),SL[1])]);G.line([V(-19,-8),V(0,-4),V(19,-8)],8,'#F2C14E',(1,1))
+        if q.get('cape'):
+            k=q['cape'];W_=lambda x,y:(px+x*k,y);G.group([(B([C(-14,-30),C(14,-30),(px+60*k,py-34),W_(92,py+44)+(0,),W_(50,py+62),W_(0,py+52),W_(-50,py+62),W_(-92,py+44)+(0,),(px-60*k,py-34)]),'#F6F1E6')],[(B([C(12,-40,0),(px+22,py-20),W_(30,py+80)+(0,),W_(140,py+80)+(0,),C(80,-40,0)]),'#B4BCD8')]+[(tube([C(x*.2,-28),(px+x*.7*k,py-30),W_(x,py+70)],[1.6,3.4,4.4]),'#7FD0C0') for x in(-66,-34,0,34,66)]);G.group([(tube([C(-15,-26),C(0,-20),C(15,-26)],[7,7,7]),'#FFFFFF')],lw=lw*.7)
+    elif who=='barb':
+        hm=lambda x,y,z=None:((px+x+wd*(y+178)*.3,y+(py-s['hip'])*.8)+(() if z is None else (0,)))
+        G.group([(B([V(-36,-16,0),C(-36,40),C(-46,-14),C(-26,-40,0),C(26,-40,0),C(46,-14),C(36,40),V(36,-16,0),hm(50,-86,0),hm(6,-78),hm(-46,-86,0)]),SL[0])],[(B([C(18,-46,0),C(18,30),V(14,-10),hm(18,-60,0),hm(120,-60,0),C(120,-46,0)]),SL[1])]);line_(c,[C(2,-34),V(2,-10),hm(4,-82)],3.,'#8A90B4');[F(c,ell(*lerpp(C(10,-20),V(10,-6),i/3.),3.4,3.4),'#6A6E98') for i in range(4)];G.group([(poly([C(-18,-46),C(2,-30),C(20,-46),C(16,-22),C(2,-28),C(-12,-22)]),'#5FB4C8')],lw=lw*.65)
+        G.group([(poly([C(18,2),C(40,2),C(38,30),C(20,30)]),SL[0])],[(poly([C(18,2),C(40,2),C(40,8),C(18,8)]),SL[1])],lw=lw*.6);G.group([(poly([C(23,-18),C(28,-19),C(30,4),C(24,4)]),'#E8543A')],lw=lw*.55)
     elif who=='papa':
         G.group([(B([V(-58,-20,0),V(-52,30,0),V(0,34),V(52,30,0),V(58,-20,0)]),PANT[0])],[(B([V(18,-30,0),V(20,40,0),V(90,40,0),V(90,-30,0)]),PANT[1])])
         G.group([(B([V(-56,-14,0),C(-70,50),C(-88,-18),C(-52,-56,0),C(52,-56,0),C(88,-18),C(70,50),V(56,-14,0),V(0,-6)]),sk)],[(B([C(40,-70,0),C(48,20),V(34,0,0),V(120,0,0),C(120,-70,0)]),skd)])
@@ -94,14 +101,17 @@ def person(c,who,q,lw=5.2,lint=None,t=0,held=None,hand=None):
     else:
         # hair behind
         if who=='oru': G.group([(B([(-60,-30),(-66+wv(-10),10),(-70+wv(40),52,0),(-46+wv(30),44),(-30+wv(40),56,0),(0,40),(30+wv(40),56,0),(48+wv(30),42),(68+wv(40),50,0),(64+wv(-10),6),(60,-30)]),h)])
+        if q.get('wig'):
+            c.save();c.scale(q['wig'],q['wig']);sd=SP['duda'];G.group([(B([(polar((0,-26),a,(112 if i%2 else 90)+4*sin(t*.35+i*1.7)))+((0,) if i%2==0 else ()) for i,a in enumerate(np.linspace(0,2*pi,21)[:-1])]),sd['hair'])],[(B([polar((24,-16),a,102 if i%2 else 82)+((0,) if i%2==0 else ()) for i,a in enumerate(np.linspace(0,2*pi,21)[:-1])]),mixc(sd['hair'],'#2A1030',.45),.8)]);c.restore()
         if who=='duda': r=random.Random(3);G.group([(B([(polar((wv(20)*.8,-18),a,(116 if i%2 else 92)+5*sin(t*.35+i*1.7)*min(1,.3+abs(wd))))+((0,) if i%2==0 else ()) for i,a in enumerate(np.linspace(0,2*pi,21)[:-1])]),h)],[(B([polar((24+wv(20)*.8,8),a,104 if i%2 else 84)+((0,) if i%2==0 else ()) for i,a in enumerate(np.linspace(0,2*pi,21)[:-1])]),mixc(h,'#2A1030',.45),.8)])
-        J=dict(oru=(56,22,17,58),tej=(48,18,14,68),duda=(53,20,18,56),papa=(58,34,30,70),goro=(70,38,44,70))[who];jw,jy,ch,cb=J;sx=lambda x:x*(1-.10*abs(yw))+X*.35
+        J=dict(oru=(56,22,17,58),tej=(48,18,14,68),duda=(53,20,18,56),papa=(58,34,30,70),barb=(46,26,16,72),goro=(70,38,44,70))[who];jw,jy,ch,cb=J;sx=lambda x:x*(1-.10*abs(yw))+X*.35
         hd=B([(sx(-jw+2),-34),(sx(-jw-2),-8),(sx(-jw+4),jy,0),(sx(-ch-4)+X*.5,cb-6+Y*.3),(X*.75,cb+Y*.3),(sx(ch+4)+X*.5,cb-6+Y*.3),(sx(jw-4),jy,0),(sx(jw+2),-8),(sx(jw-2),-34),(0,-70)])
         for sg in(-1,1): G.group([(move(B([(-7,-14,0),(2,-19),(10,-12),(8,4),(0,14,0)]) if sg>0 else B([(7,-14,0),(-2,-19),(-10,-12),(-8,4),(0,14,0)]),sx(sg*(jw+2))-X*.55,4-Y*.5,0,1-.35*max(0,sg*yw)),sk)],[(ell(sx(sg*(jw+4))-X*.55,2-Y*.5,4.5,8),skd)])
         G.group([(hd,sk)],[(B([(sx(jw*.56)+X*.4,-90,0),(sx(jw*.66)+X*.4,-6),(sx(jw*.42)+X*.5,jy+10,0),(X*.6-4,cb+10,0),(110,cb+10,0),(110,-90,0)]),skd),lit(hd,5,2,'#FFE3B8',.5)]+([(B([(-60,cb-16+Y*.8,0),(X*.7,cb-4+Y*1.4),(60,cb-16+Y*.8,0),(60,cb+20,0),(-60,cb+20,0)]),skd,.75)] if nd<-.25 else []))
         fx=X*1.12
         if q['cheek']: [G.fill(poly([(fx+sg*38-9,18+Y),(fx+sg*38+7,16+Y),(fx+sg*38+10,22+Y),(fx+sg*38-6,24+Y)]),'#E8553F',.45*q['cheek']) for sg in(-1,1)]
-        EW=dict(oru=(16.5,20.,23.),tej=(14.,12.5,20.),duda=(15.5,17.,22.),papa=(11.,8.,22.),goro=(9.,9.,24.))[who];ew,eh,gap=EW
+        if q.get('fat'): [G.group([(ell(fx+sg*(37-6*sg*yw),32+Y,23,20),sk)],[(skia.Op(ell(fx+sg*(37-6*sg*yw),32+Y,30,28),ell(fx+sg*(37-6*sg*yw)-4,26+Y,24,21),skia.PathOp.kDifference_PathOp),skd),(ell(fx+sg*(38-6*sg*yw),33+Y,11,8),'#E8654F',.38),(ell(fx+sg*37-9,22+Y,6,4),'#FFE3B8',.8)],lw=lw*.8,root=[(fx+sg*18,20+Y,20)]) for sg in(-1,1)]
+        EW=dict(oru=(16.5,20.,23.),tej=(14.,12.5,20.),duda=(15.5,17.,22.),papa=(11.,8.,22.),barb=(13.,13.,19.),goro=(9.,9.,24.))[who];ew,eh,gap=EW
         for i,sg in enumerate((-1,1)):
             ex=fx+sg*gap*(1-.12*abs(yw)-.10*max(0,sg*yw));ey=-4+Y;a,b=ew*(1-.20*max(0,sg*yw))*q['eye'],eh*q['eye'];L=q['lid'][i];g=q['ang']*sg
             if L>=.96:
@@ -113,12 +123,15 @@ def person(c,who,q,lw=5.2,lint=None,t=0,held=None,hand=None):
             G.clip(E,in_);edge(c,E,2.4)
             yl=lambda x:max(top-g*17*(x-ex)/40.,ey-b*(.94-.55*abs((x-ex)/a)**3)-0) ;G.line([(ex-a*1.12-(sg<0)*3,yl(ex-a)+3),(ex-a*.55,yl(ex-a*.55)),(ex+a*.55,yl(ex+a*.55)),(ex+a*1.12+(sg>0)*3,yl(ex+a)+3)],7.4,INKS,(.45,.45))
         # nose, mouth
-        nx,ny=fx*1.45,22+Y*1.3;ns=dict(oru=1.,tej=1.25,duda=1.,papa=2.1,goro=2.)[who]
-        if big: G.group([(B([(nx-7*ns,ny+4*ns),(nx-2*ns,ny-9*ns),(nx+6*ns,ny-2*ns),(nx+8*ns,ny+5*ns),(nx,ny+8*ns)]),mixc(sk,'#D8553F',.2))],lw=lw*.7)
+        nx,ny=fx*1.45,22+Y*1.3;ns=dict(oru=1.,tej=1.25,duda=1.,papa=2.1,barb=2.,goro=2.)[who]
+        if big or who=='barb': G.group([(B([(nx-7*ns,ny+4*ns),(nx-2*ns,ny-9*ns),(nx+6*ns,ny-2*ns),(nx+8*ns,ny+5*ns),(nx,ny+8*ns)]),mixc(sk,'#D8553F',.2))],lw=lw*.7)
         else: G.fill(poly([(nx-1*ns,ny-8*ns),(nx+7*ns,ny+3*ns),(nx-4*ns,ny+4*ns)]),skd);G.line([(nx+(5 if yw>=0 else -5)*ns,ny-3*ns),(nx+(7 if yw>=0 else -7)*ns,ny+3*ns),(nx,ny+4.5*ns)],3.4,INKS,(.3,.4))
         m=q['m'];mx,my=fx*1.1+m['x']*9,41+Y*.95+(8 if who=='tej' else 0);w,o,cv=m['w'],m['o'],m['c']
         if who=='papa':
             G.group([(B([(mx-46,my+8-6,0),(mx-26,my-15),(mx,my-8,0),(mx+26,my-15),(mx+46,my+2,0),(mx+22,my+6+q['mp']*3),(mx,my+1,0),(mx-22,my+6+q['mp']*3)]),h)],[lit(B([(mx-46,my+2,0),(mx-26,my-15),(mx,my-8,0),(mx+26,my-15),(mx+46,my+2,0)]),3,4,hh,.9)],lw=lw*.8)
+        elif who=='barb':
+            my+=8;o>.06 and G.group([(B([(mx-w*.6,my+4,0),(mx+w*.6,my+4,0),(mx+w*.4,my+8+20*o),(mx-w*.4,my+8+20*o)]),'#5A1530')],lw=lw*.6)
+            for sg in(-1,1): u=q['mp'];G.group([(B([(mx+sg*2,my-10,0),(mx+sg*18,my-14),(mx+sg*36,my-4-u*4),(mx+sg*48,my-16-u*10),(mx+sg*44,my-28-u*12),(mx+sg*58,my-24-u*12),(mx+sg*60,my-4-u*8),(mx+sg*40,my+10-u*2),(mx+sg*16,my+6),(mx+sg*2,my+1,0)]),h)],[lit(B([(mx+sg*2,my-10,0),(mx+sg*18,my-14),(mx+sg*36,my-4-u*4),(mx+sg*30,my+20,0),(mx+sg*2,my+20,0)]),2,4,hh,.9)],lw=lw*.7)
         elif o<.06: G.line([(mx-w,my-cv*6),(mx-w*.5,my+cv*2),(mx,my+cv*4),(mx+w*.5,my+cv*2),(mx+w,my-cv*6)],5.2,INKS,(.45,.45))
         else:
             h_=23*o;mp=B([(mx-w,my-cv*6,0),(mx,my-3-cv*1.5),(mx+w,my-cv*6,0),(mx+w*.70,my+h_*.75),(mx,my+h_),(mx-w*.70,my+h_*.75)]);G.group([(mp,'#5A1530')],[(ell(mx,my+h_+4,w*.7,h_*.44),'#EE6A6F')]+([(poly([(mx-60,my-18),(mx+60,my-18),(mx+60,my-1+7*m['tee']),(mx-60,my-1+7*m['tee'])]),'#FFFFFF')] if m['tee'] else []),lw=lw*.62)
@@ -149,6 +162,16 @@ def hair(G,who,s,X,Y,wv,wd,t,q):
     elif who=='papa':
         # a flat cap, down to the eyebrows. Nobody has seen what's under it
         G.group([(B([(-60+x,8,0),(-62+x,-24),(-50+x,-34,0),(50+x,-34,0),(62+x,-24),(60+x,8,0),(50+x,-8),(-50+x,-8)]),h)]);p=B([(-70+x,-26,0),(-72+x,-52),(-40+x,-82),(10+x,-88),(58+x,-74),(74+x,-44),(66+x,-26,0),(0+x*2,-20)]);G.group([(p,'#6E7F6A')],[lit(p,6,5,'#A8B892',.9),(B([(30+x,-100,0),(40+x,-50),(20+x,-10,0),(100,-10,0),(100,-100,0)]),'#4E5E58')]);G.group([(B([(-58+x*2,-27,0),(0+x*2.4,-36),(58+x*2,-27,0),(46+x*2.6,-10),(0+x*3.,-4),(-46+x*2.6,-10)]),'#5A6A5C')],[(B([(-70+x*2,-14,0),(0+x*3,-10),(70+x*2,-14,0),(70+x*2,10,0),(-70+x*2,10,0)]),'#3E4C48')])
+    elif who=='barb':
+        # nothing on top. he knows
+        for sg in(-1,1): G.group([(B([(sg*44+x*.6,-22,0),(sg*52+x*.6,-34),(sg*66+x*.5,-30),(sg*62+x*.5,-14,0),(sg*68+x*.5,-6),(sg*58+x*.5,8,0),(sg*50+x*.6,4)]),h)],lw=G.lw*.8)
+        G.fill(ell(-14+x*1.2,-52,15,7,-.35),'#FFE9CC',.9);sl=q.get('foam',0.)
+        if sl>.01: G.group([(ell(-24+x,-66,24*sl,18*sl),'#FFFFFF'),(ell(6+x,-76,28*sl,22*sl),'#FFFFFF'),(ell(32+x,-62,20*sl,17*sl),'#FFFFFF'),(ell(40+x,-40+16*sl,10*sl,16*sl),'#FFFFFF')],[(ell(18+x,-60,30*sl,16*sl),'#C9D6EA')],lw=G.lw*.8)
+        fx=X*1.12
+        for i,sg in enumerate((-1,1)): ex=fx+sg*19*(1-.12*abs(q['yaw']));c=G.c;F(c,ell(ex,-4+Y,18*(1-.14*max(0,sg*q['yaw'])),18),'#DFF6FA',.10);edge(c,ell(ex,-4+Y,18*(1-.14*max(0,sg*q['yaw'])),18),4.2)
+        line_(G.c,[(fx-3,-6+Y),(fx+3,-6+Y)],4.2)
+        if q.get('wig'):
+            w_=q['wig'];G.c.save();G.c.translate(x*.4,-40);G.c.scale(w_,w_);G.c.translate(0,40-8);hair(G,'duda',SP['duda'],X*.7,Y,lambda y:0.,0.,t,q);G.c.restore()
     else:
         G.group([(B([(-62+x,-24,0),(-70+x,-50),(-72+x,-86),(-34+x,-118),(-6+x,-108,0),(30+x,-124),(68+x,-98),(72+x,-54),(62+x,-24,0),(0+x*2,-34)]),'#FBF6EA')],[(B([(22+x,-130,0),(34+x,-70),(26+x,-10,0),(120,-10,0),(120,-130,0)]),'#C6C6DA'),(tube([(-66+x,-44),(0+x*2,-54),(66+x,-44)],[2.4]*3),'#A9A9C6')])
 def head_back(G,who,s,wv,t):
@@ -182,18 +205,20 @@ G0=dict(at=(0.,0.),s=1.,rot=0.,sq=1.,head=(0.,0.),tilt=0.,eye=1.,px=0.,py=0.,pr=
 def gula(c,q,lw=6.5,t=0):
     """at: the middle of his chest. He never turns round"""
     q={**G0,**q};c.save();c.translate(*map(float,q['at']));c.rotate(math.degrees(q['rot']));sq=q['sq'];c.scale(q['s']/sq**.5,q['s']*sq);f=Fold(c,lw,q['stage']);ln=q['lean'];R=lambda x,y:(x+ln*(80-y)*.35,y)
+    BOD=q.get('body',1)
     # tail: a strip folded forward and back
     T=[R(70,92)]
     for i in range(5): a=-.5+q['tail']*.5+(1. if i%2 else -1.)*.75;T.append((T[-1][0]+34*cos(a)*(1-.08*i)+q['tail']*6,T[-1][1]-30*abs(sin(a))*.5-13+(14 if i%2 else -14)))
-    for i in range(5): f.part(strip(T[i],T[i+1],19-i*2.4,17-i*2.4),[(strip(T[i],T[i+1],60,60),BL if i%2 else BD,0 if i%2 else .8)],lw=lw*.85)
+    for i in range(5 if BOD else 0): f.part(strip(T[i],T[i+1],19-i*2.4,17-i*2.4),[(strip(T[i],T[i+1],60,60),BL if i%2 else BD,0 if i%2 else .8)],lw=lw*.85)
     def limb(P,h,l1,l2,bd,w,foot):
         e,g,k=ik(P,h,l1,l2,bd,1.5);A,B_=strip(P,e,w,w*.86),strip(e,g,w*.86,w*.8);d=atan2(g[1]-e[1],g[0]-e[0])
         f.part(A,[(A,BM,0),(strip(add(P,(w*.6,w*.3)),add(e,(w*.6,w*.3)),w*.55,w*.55),BD,.8)])
         if foot: pw=[add(g,rot(p,0)) for p in((-30,-16),(20,-16),(34,2),(30,18),(-34,18),(-38,4))];f.part(B_,[(B_,BM,0),(strip(add(e,(w*.6,0)),add(g,(w*.6,0)),w*.5,w*.5),BD,.8)],root=[(*e,w*.8)]);f.part(pw,[(pw,BL,0),([add(g,p) for p in((-60,6),(60,6),(60,40),(-60,40))],BD,.8)],[[add(g,(-12,8)),add(g,(-12,20))],[add(g,(8,8)),add(g,(8,20))]])
         else:
             pw=[add(g,rot(p,d)) for p in((-12,-20),(16,-24),(34,-15),(40,0),(34,15),(16,24),(-12,20))];f.part(B_,[(B_,BM,0),(strip(add(e,rot((0,w*.62),d)),add(g,rot((0,w*.62),d)),w*.45,w*.45),BD,.8)],root=[(*e,w*.8)]);f.part(pw,[(pw,BL,0),([add(g,rot(p,d)) for p in((-14,6),(50,6),(50,40),(-14,40))],BM,.6)],[[add(g,rot((22,-8),d)),add(g,rot((42,-8),d))],[add(g,rot((22,8),d)),add(g,rot((42,8),d))]])
-    limb(R(-44,84),q['fl'],50,46,1,21,1);limb(R(44,84),q['fr'],50,46,-1,21,1)
-    b=[R(-66,-66),R(66,-66),R(98,26),R(58,104),R(0,122),R(-58,104),R(-98,26)];f.part(b,[(b,BM,0),([R(-66,-66),R(0,-66),R(0,122),R(-140,130),R(-120,-66)],BL,0),([R(0,20),R(98,26),R(120,140),R(0,140)],BD,.8),([R(0,122),R(-58,104),R(-98,26),R(0,60)],BM,0)],[[R(0,-66),R(0,122)],[R(-98,26),R(0,60),R(98,26)]])
+    if BOD: limb(R(-44,84),q['fl'],50,46,1,21,1);limb(R(44,84),q['fr'],50,46,-1,21,1)
+    else: springy(f,q.get('zh',200.),q.get('zx',0.))
+    b=[R(-66,-66),R(66,-66),R(98,26),R(58,104),R(0,122),R(-58,104),R(-98,26)];BOD and f.part(b,[(b,BM,0),([R(-66,-66),R(0,-66),R(0,122),R(-140,130),R(-120,-66)],BL,0),([R(0,20),R(98,26),R(120,140),R(0,140)],BD,.8),([R(0,122),R(-58,104),R(-98,26),R(0,60)],BM,0)],[[R(0,-66),R(0,122)],[R(-98,26),R(0,60),R(98,26)]])
     if q['lump']: l=q['lump'];z=ell(*R(0,30+q['ka']*46),40*l,34*l);f.part(z,[(z,BL,0),([R(4,-40),R(90,-40),R(90,140),R(4,140)],BM,.5)],lw=lw*.7)
     up=lambda h:h[1]<-60
     if not up(q['hl']): limb(R(-72,-36),q['hl'],66,62,1,19,0)
@@ -225,6 +250,12 @@ def gula(c,q,lw=6.5,t=0):
     if up(q['hl']): limb(R(-72,-36),q['hl'],66,62,1,19,0)
     if up(q['hr']): limb(R(72,-36),q['hr'],66,62,-1,19,0)
     c.restore()
+def springy(f,h,dx=0.):
+    """what's left of him when he's been folded forward and back"""
+    n=7;P=[(dx*(i/float(n))**1.4+(38 if i%2 else -38)*(1. if 0<i<n else .4),-52+h*i/float(n)) for i in range(n+1)]
+    for sg in(-1,1): m=sg*44+dx;e=[(m-30,h-52-4),(m+24,h-52-4),(m+34,h-52+22),(m-34,h-52+22)];f.part(e,[(e,BL,0),([(m-60,h-52+10),(m+60,h-52+10),(m+60,h),(m-60,h)],BD,.8)])
+    for i in range(n-1,-1,-1):
+        a,b=P[i],P[i+1];w=52;q=[(a[0]-w*.55,a[1]-9),(a[0]+w*.55,a[1]-9),(b[0]+w*.55,b[1]+9),(b[0]-w*.55,b[1]+9)];q=[(min(a[0],b[0])-22,a[1] if a[0]<b[0] else b[1]),(max(a[0],b[0])+22,b[1] if a[0]<b[0] else a[1]),(max(a[0],b[0])+22,(b[1] if a[0]<b[0] else a[1])+15),(min(a[0],b[0])-22,(a[1] if a[0]<b[0] else b[1])+15)];f.part(q,[(q,BL if i%2 else BM,0 if i%2 else .5)])
 RD,RM,RX,CRM,CRD='#F2494F','#C8283F','#8C1838','#FFF0D2','#E2C39A'
 B0=dict(at=(0.,0.),s=1.,face=1,rot=0.,run=None,low=0.,stage=3,sq=1.,legs=None,lid=.35,jaw=0.,tie=0.,dz=0.)
 def buck(c,q,lw=6.5,t=0):
@@ -293,7 +324,9 @@ def packet(c,x,y,a=0.,s=1.,kind='gula',lw=5.,bite=0,lump=0.,sx=1.):
         if lump: z=ell(4,42,30*lump,25*lump);f.part(z,[(z,BL,0),([(8,0),(60,0),(60,90),(8,90)],BM,.5)],lw=lw*.75)
         F(c,ell(1,-18,37,37),INKS);F(c,ell(0,-20,32,32),LBL);edge(c,ell(0,-20,27,27),2,'#C9473F',.75)
     elif kind=='buck': b=[(0,-92),(66,-10),(0,76),(-66,-10)];f.part(b,[(b,RD,0),([(0,-92),(66,-10),(0,76)],RM,.6),([(-33,33),(0,-10),(33,33),(0,76)],CRM,0)],[[(0,-92),(0,76)],[(-66,-10),(66,-10)]])
-    elif kind=='liz': b=[(0,-96),(40,-20),(12,40),(16,110),(-16,110),(-12,40),(-40,-20)];f.part(b,[(b,GN,0),([(0,-96),(40,-20),(12,40),(16,110),(0,110)],GM,.6),([(-22,-54),(0,-34),(22,-54),(0,-96)],YL,0)],[[(0,-96),(0,110)]])
+    elif kind=='liz':
+        b=[(0,-96),(40,-20),(12,40),(16,110),(-16,110),(-12,40),(-40,-20)];f.part(b,[(b,GN,0),([(0,-96),(40,-20),(12,40),(16,110),(0,110)],GM,.6),([(-22,-54),(0,-34),(22,-54),(0,-96)],YL,0)],[[(0,-96),(0,110)]])
+        if lump: z=ell(0,4,30*lump,28*lump);f.part(z,[(z,GN,0),([(4,-40),(60,-40),(60,60),(4,60)],GM,.5)],lw=lw*.75)
     else: b=[(-62,-36),(0,-72),(62,-36),(62,36),(0,72),(-62,36)];f.part(b,[(b,'#8A5BC8',0),([(0,-72),(62,-36),(62,36),(0,72)],'#5C3A94',.6),([(-30,-16),(0,-34),(30,-16),(30,16),(0,34),(-30,16)],'#F4A83A',0)])
     c.restore()
 def sheet_(c,x,y,a=0.,s=1.,sx=1.,sh=0.,lw=5.,bite=0,creases=True,cl=(BL,BM,BD)):
