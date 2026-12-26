@@ -18,10 +18,14 @@ def dp(p,e):
         dist=np.abs(r[:,0]*d[1]-r[:,1]*d[0])/l if l>1e-6 else np.hypot(r[:,0],r[:,1]); i=int(dist.argmax())
         if dist[i]>e: k=a+1+i; keep[k]=True; st+=[(a,k),(k,b)]
     return np.where(keep)[0]
+ROUND=[0]
 def redraw(p,closed,e,sg=2.4,cor=40.):
     """a run of pixels -> a confident line: few points, real corners, long pulls"""
     n=len(p)
     if n<4: t_=np.linspace(0,1,3)[:,None]; return p[0]*(1-t_)+p[-1]*t_
+    if closed and ROUND[0] and 10<n<420:                      # a small round thing is simply round
+        (ex,ey),(ea,eb),et=cv2.fitEllipse(np.asarray(p,np.float32).reshape(-1,1,2)); c_,s_=math.cos(math.radians(et)),math.sin(math.radians(et)); d_=p-[ex,ey]; u_=(d_[:,0]*c_+d_[:,1]*s_)/(ea/2+1e-6); v_=(-d_[:,0]*s_+d_[:,1]*c_)/(eb/2+1e-6); r_=np.hypot(u_,v_)
+        if ea>2 and np.abs(r_-1).max()<.22+1.6/max(ea,1): t_=np.linspace(0,2*math.pi,max(16,n//4)); return np.stack([ex+np.cos(t_)*ea/2*c_-np.sin(t_)*eb/2*s_,ey+np.cos(t_)*ea/2*s_+np.sin(t_)*eb/2*c_],1)
     if closed:
         q=p[:-1] if np.allclose(p[0],p[-1]) else p; q=g1(q,sg,True); c=q.mean(0); i=int(np.hypot(*(q-c).T).argmax()); q=np.roll(q,-i,0); q=np.vstack([q,q[:1]])
     else:
@@ -103,6 +107,7 @@ def draw(m,cam,lk,cast=True,lines=True):
         if i: k=L==i; dz[i]=float(np.median(Ts[k])) if k.any() else 1e9
     for i in sorted(dz,key=lambda q:-dz[q]):
         ob,pt,mt,t_=dec[i]; pal=lk.pal.get(mt)
+        if model.UNP[0] and pal is not None: pal=('#f6f1e6','#f6f1e6',None); t_=0
         if pal is None: continue
         c=pal[1] if t_==1 else (pal[2] or pal[0]) if t_==2 else pal[0]
         if t_==3: a=np.array(col3(pal[0]),float); b=np.array(col3(lk.rim[2]),float); c='#%02x%02x%02x'%tuple(int(v) for v in a*(1-lk.rim[3])+b*lk.rim[3])
@@ -146,6 +151,7 @@ def draw(m,cam,lk,cast=True,lines=True):
             for s0,s1 in zip(np.where(dd>0)[0],np.where(dd<0)[0]):
                 if s1-s0<5: continue
                 k=np.arange(s1-s0)/(s1-s0-1.); ribbon(cv,q2[s0:s1],np.minimum(1,np.minimum(k,1-k)/.3+.15)*w*.8*lk.lw*f_/2,lk.ink)
+    if model.UNP[0]: lk.gs=None
     del cv,sf; return out,T,O
 def blob_shadow(T2,o,r,u,S,w2,h2,cam,lk):
     """a pool of shadow on the road, not a cut-out of the figure"""
