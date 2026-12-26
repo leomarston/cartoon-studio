@@ -35,3 +35,14 @@ The owner's words, in order of weight:
 * This machine has two cores and 7 GB. Stills first. Not more than one render at a time per person, `nice -n 5`. Don't kill processes you didn't start. Disk: keep only what you need.
 * Sound: `/home/claude/show/pen/snd_kit.py` (`Band` = real recorded instruments, `Kit` = recorded sounds, names as in `/home/claude/show/pen/snd_hill.py`; the CC0 package is in /home/claude/show/sfx/gse/package/public/sounds). Sound is half of a cartoon: every step, touch, look has one. Loudness -16 LUFS. We can't hear: check levels per shot, and that every sound begins on its picture.
 * Flash check: `python3 /home/claude/show/tools/flash.py film.mp4` must say OK.
+
+## Learned since (A and B)
+
+* **The place moves too** (B): something behind the windows, a strap that swings, a light that walks through. Then a figure may stand still for half a second and the picture lives.
+* **Parts arrive one after the other** (B): eyes two or three pictures early, then head, body, arms, what hangs on them last.
+* **Every film needs one good trick with bodies** (B): two of somebody, one under a coat, one inside another's mouth.
+* **A shadow stays on the floor** when somebody jumps. It never climbs up the wall with him.
+* **In the dark** the eyes are drawn again on top of the darkness, clean white, but not when they are closed, and not through somebody standing in front.
+* **Whoever vanishes under something keeps moving**: the coat falls with him in it, a lump that lands and squashes. Nobody disappears for ten pictures.
+* `lambda` in a loop remembers the last one, not this one (B).
+* Band files are 44100, the film is 48000: resample before you mix (was 9 percent too fast in all older films).
