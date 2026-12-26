@@ -35,6 +35,7 @@ class Blatt:
     def line(s,P,w=1.,c=None,ends=(.25,.25)):
         """an open line that thins out at the ends. ends: how thick it starts and stops"""
         p=seg(P,False);m=skia.PathMeasure(p,False);L=m.getLength();n=max(6,int(L/5));q=[]
+        if L<1e-3: return
         for i in range(n+1): pos,t=m.getPosTan(L*i/n);q.append((pos.x(),pos.y(),t.x(),t.y()))
         q=np.array(q);e=np.linspace(0,1,n+1);u=np.minimum(1,np.minimum(ends[0]+(1-ends[0])*e/.25,ends[1]+(1-ends[1])*(1-e)/.25))*s.lw*w/s.k/2;A=q[:,:2]+np.stack([-q[:,3],q[:,2]],1)*u[:,None];B=(q[:,:2]-np.stack([-q[:,3],q[:,2]],1)*u[:,None])[::-1];pp=skia.Path();pp.addPoly([skia.Point(float(x),float(y)) for x,y in np.vstack([A,B])],True);pp.setFillType(skia.PathFillType.kWinding);s.c.drawPath(pp,skia.Paint(Color=col(c or s.ink),AntiAlias=True))
     def oval(s,x,y,rx,ry,c,line=0,rot=0,ink=None):

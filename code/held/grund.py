@@ -5,7 +5,9 @@ from mal import rausch
 def cv(c): c=c.lstrip('#');return np.array([int(c[i:i+2],16) for i in(0,2,4)],np.float32)
 def flaeche(im,P,c0,c1,w=90,n=0.,seed=1,s=60):
     """a flat piece with a slow gradient (w: direction in degrees) and paint clouds in it"""
-    m=np.zeros((H,W),np.uint8);cv2.fillPoly(m,[np.round(np.array(P)*16).astype(np.int32)],255,cv2.LINE_AA,4);yy,xx=np.mgrid[0:H,0:W].astype(np.float32);a=math.radians(w);d=xx*math.cos(a)+yy*math.sin(a);q=d[m>0];t=np.clip((d-q.min())/(q.max()-q.min()+1),0,1)
+    m=np.zeros((H,W),np.uint8);cv2.fillPoly(m,[np.round(np.array(P)*16).astype(np.int32)],255,cv2.LINE_AA,4)
+    if not m.any(): return
+    yy,xx=np.mgrid[0:H,0:W].astype(np.float32);a=math.radians(w);d=xx*math.cos(a)+yy*math.sin(a);q=d[m>0];t=np.clip((d-q.min())/(q.max()-q.min()+1),0,1)
     if n: t=np.clip(t+rausch(s,seed)*n+rausch(max(8,s//4),seed+7)*n*.35,0,1)
     k=(m/255.)[...,None];im[:]=im*(1-k)+(cv(c0)*(1-t[...,None])+cv(c1)*t[...,None])*k
 RAMPE=('#020806','#07190f','#0f3a1b','#1f6526','#3f8f2c','#86c044')
