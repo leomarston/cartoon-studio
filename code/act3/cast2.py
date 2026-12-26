@@ -131,6 +131,7 @@ def lunchtin(m,o,R,lid=100.,items=(1,1,1,1),k=1.,obj='tin'):
     if k!=1.: rescale(m,i0,k,o)
 # --------------------------------------------------------------- on the pavement
 def mface(K,f):
+    if f.get('mouth') in('schrei','o','yell'): h_=4.6 if f['mouth']!='o' else 2.8; w_=4.0 if f['mouth']!='o' else 2.2; K.fill([(math.cos(a)*w_,-13.4+math.sin(a)*h_*.62) for a in np.linspace(0,6,14)],'#4c1020'); K.fill([(-w_*.7,-14.6-h_*.3),(0,-13.6-h_*.2),(w_*.7,-14.6-h_*.3),(0,-15.0-h_*.34)],'#d9686a'); K.line([(math.cos(a)*w_,-13.4+math.sin(a)*h_*.62) for a in np.linspace(0,6.283,18)],.5,taper=False)      # mschrei
     op=f.get('open',1.); lx,ly=f.get('look',(0,0)); bi,bo=f.get('brow',(0,0))
     for s in(-1,1): X=lambda P:[(p[0]*s,*p[1:]) for p in P]; w=X([(math.cos(a)*2.3+4.6,math.sin(a)*3.0*max(.1,op)-3.0) for a in np.linspace(0,6.283,13)[:-1]]); K.fill(w,'#f6f1ea'); K.clip(w); K.fill([(4.6*s+lx+math.cos(a)*1.0,-3.0+ly+math.sin(a)*1.3) for a in np.linspace(0,6,10)],'#241420'); K.end(); K.line(X([(2.0,-2.4),(3.4,-.2*op-.6),(5.8,-.2*op-.6),(7.4,-2.2)]),.7); K.fill(X([(1.8,1.2+bi,1),(4.8,2.6+bo*.5),(8.2,1.6+bo,1),(4.8,1.2+bo*.5)]),'#3a2430')
     K.fill([(-.6,-8.4,1),(-3.4,-8.0),(-7.4,-9.8),(-9.4,-8.4,1),(-7.6,-12.2),(-3.0,-12.0),(0,-10.6),(3.0,-12.0),(7.6,-12.2),(9.4,-8.4,1),(7.4,-9.8),(3.4,-8.0),(.6,-8.4,1)],'#3a2430')
