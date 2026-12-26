@@ -181,3 +181,16 @@ A box or an egg with stick arms, big shiny eyes and red cheeks. It stands in the
 So, for us: people with an age, a job and a face that has seen things. Nobody cute. A lens that stands somewhere, low, tilted, behind a shoulder. Something big in front. A joke that comes from who they are, not from being sweet.
 
 **`code/hof/`** is that, with the pen from `code/act3/`: Hilde, who has run the car yard for thirty years (`leute.py`), the boar who wants his car back, a dull yard (`platz.py`), and a first scuffle in three cuts (`rauf.py`).
+
+### No models. Drawings (owner, 26 December, 16:57)
+
+"The biggest problem is that yours look like 3D. Those are 2D cartoons. They are actually art, not model designs. Yours are more like 3JS designs." So the posed models (`code/act3`, `code/masse`, `code/hof`) are out. What a Ben 10 or Turtles frame really is, seen large:
+
+- a thin, even, dark line. Inside the figure only a few, and they end in the open
+- big clean areas of one colour. One shadow colour, one strip along one side, with corners. Nothing computed, no cast shadows on the body
+- signs, not anatomy: an eye is an almond with a thick upper lid and no line below, a brow is a black slab, a nose is two strokes, a mouth is one stroke
+- hair is one dark shape with one lighter band
+- straight against curve, real corners at elbows, jaw and shoulders
+- only the background is painted, and it has no lines
+
+`code/blatt/`: `stift.py` (points set by hand, fill, line), `mal.py` (painted backgrounds), `hilde1.py`, `eber1.py` (two characters), `zwei.py` (both in one picture, `work/blatt/zwei.jpg`).
