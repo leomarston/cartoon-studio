@@ -32,6 +32,13 @@ def capy(p={},m=None):
         an=V(q[S+'a']); hp=f(s*13,-26,0); gl=m.grp(); m.cone(hp,an+V(0,5,0)*k,11*k,8.6*k,DUNG,t+'l'+S,'l',gl,2); F=rot(q['R'][0]+q[S+'ft'][0],*q[S+'ft'][1:]); m.ell(an+F@V(0,-1.6,5)*k,F,(9*k,5.6*k,13.6*k),FURD,t+'l'+S,'f',None,0)
     return m,dict(f=f,h=h,head=h(0,20,0),Rh=Rh_,mouth=h(0,9,36),arm=out)
 HE0=dict(root=(0,86,0),R=(0,0,0),hd=None,hea=(0,0,0),k=1.,Rh=(-30,74,12),Lh=(30,74,12),Rel=(-1,-.5,-.5),Lel=(1,-.5,-.5),Rk='relax',Lk='relax',Rf=None,Lf=None,Rp=(0,0,-1),Lp=(0,0,-1),Ra=(-10,10,0),La=(10,10,0),Rft=(-14,0,0),Lft=(14,0,0),Rkn=(-.2,0,1),Lkn=(.2,0,1),face={},bk=0.,crest=0.,tag='he',bend=1.,twist=0.)
+def longneck(m,P,k,t):
+    """after a visit from a small black hole"""
+    E=[2*P[0]-P[1]]+P+[2*P[-1]-P[-2]]; S=[]
+    for i in range(1,len(E)-2):
+        n=max(4,int(np.linalg.norm(E[i+1]-E[i])/14)); a,b,c,d=E[i-1:i+3]
+        for u in np.linspace(0,1,n+1)[:-1]: S.append(.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u**3))
+    S.append(P[-1]); m.chain(S,[5.6*k]*len(S),FEA,t+'n','n',None,0)
 def heron(p={},m=None):
     """he has a system. it has eleven points"""
     q=dict(HE0); q.update(p); m=m or Mod(); t=q['tag']; k=q['k']; R=rot(*q['R']); o=V(q['root']); f=lambda x,y,z:o+R@(V(x,y,z)*k); fc=q['face']
@@ -39,7 +46,7 @@ def heron(p={},m=None):
     for s in(-1,1): m.cone(f(0,22,13),f(s*9,24+q.get('bow',0)*s,14),1.6*k,4.6*k,FEAD,t+'bow',s,None,0,1,.5,R[:,2],cap=1*k)
     m.ell(f(0,22,14),R,(2.6*k,2.6*k,2.4*k),FEAD,t+'bow','k',None,0); [m.ell(f(0,10-i*11,17.6-i*.6),R,(1.6*k,1.6*k,1.2*k),GLV,t+'b',('kn',i),None,0) for i in range(2)]
     base=f(0,24,3); hd=V(q['hd']) if q['hd'] is not None else f(0,84,10); Rh_=R@rot(*q['hea']); u=hd-base; L=np.linalg.norm(u); Bz=R[:,2]*(18*q['bend'])*k; Bx=R[:,0]*q['twist']*k
-    c1=base+u*.30+Bz*1.15+Bx; c2=base+u*.68-Bz*1.25-Bx; T=np.linspace(0,1,13); C_=[(1-a)**3*base+3*(1-a)**2*a*c1+3*(1-a)*a*a*c2+a**3*hd for a in T]; m.chain(C_,[(7.6-2.4*math.sin(a*2.4)*1.0)*k for a in T],FEA,t+'n','n',None,0)
+    c1=base+u*.30+Bz*1.15+Bx; c2=base+u*.68-Bz*1.25-Bx; T=np.linspace(0,1,13); C_=[(1-a)**3*base+3*(1-a)**2*a*c1+3*(1-a)*a*a*c2+a**3*hd for a in T]; (m.chain(C_,[(7.6-2.4*math.sin(a*2.4)*1.0)*k for a in T],FEA,t+'n','n',None,0) if q.get('npts') is None else longneck(m,[base]+[V(z) for z in q['npts']]+[hd],k*q.get('nr',1.),t))
     h=lambda x,y,z:hd+Rh_@(V(x,y,z)*k); g=m.grp(); hp=[m.ell(h(0,2,0),Rh_,(11*k,10.6*k,12.4*k),FEA,t+'hd','h',g,0),m.ell(h(0,-1,8),Rh_,(8*k,7*k,9*k),FEA,t+'hd','h',g,4*k)]
     A=q['bk']; up_=Rh_@rot(0,-A*18,0); lo=Rh_@rot(0,A*26,0); b0=h(0,-1,14); m.cone(b0,b0+up_@V(0,1.2,40)*k,5.6*k,.9*k,BEA,t+'bk','u',None,0,1.05,.62,up_[:,1]); m.cone(b0-Rh_@V(0,2.6,0)*k,b0+lo@V(0,-1.8,36)*k,4.6*k,.8*k,BEAD,t+'bk','l',None,0,1.05,.55,lo[:,1])
     cr=q['crest']; [m.chain([h(s*2,11,-4),h(s*3,15+cr*16,-15+cr*9),h(s*3.4,10+cr*34-i*3,-32+cr*20-i*4)],[2.6*k,2.4*k,.6*k],FEAD,t+'cr',(i,s),None,1) for i,s in enumerate((-1,1,0))]
