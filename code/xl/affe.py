@@ -31,6 +31,9 @@ def affe_kopf(c,x,y,s=1.,q=None,t=0,rand=MO,r=(6.,5.)):
     mx,my=X*1.3,98;m=q['mu'];J=q['J']
     if m=='zu': G.line([(mx-66,my+4),(mx-20,my+12),(mx+24,my+12),(mx+70,my+2)],7.)
     elif m=='traurig': G.line([(mx-56,my+20),(mx-16,my+4),(mx+20,my+4),(mx+58,my+20)],7.)
+    elif m=='gerade': G.line([(mx-50,my+8),(mx+52,my+7)],7.,sm=False)
+    elif m=='schief': G.line([(mx-60,my+14),(mx-10,my+12),(mx+66,my-10)],7.)
+    elif m=='zaehne': w=4*sin(t*2.4);G.group([(blob([(mx-84,my-16+w,0),(mx-40,my-22-w),(mx,my-16+w),(mx+40,my-22-w),(mx+84,my-16+w,0),(mx+70,my+34),(mx-70,my+34)]),'#FFFDF4')],[(tube([(mx-90,my+8+w),(mx-45,my+2-w),(mx,my+8+w),(mx+45,my+2-w),(mx+90,my+8+w)],[2.4]*5,False),TK)]+[(R4(mx+u,my-40,4.4,90),TK) for u in(-46,-14,18,48)],lw=5.,rand=False)
     elif m=='smile': G.line([(mx-76,my-8),(mx-30,my+22),(mx+34,my+22),(mx+80,my-10)],7.4);[G.line([(mx+sg*78,my-20),(mx+sg*86,my-2)],5.) for sg in(-1,1)]
     elif m=='o': G.group([(ell(mx,my+12,24*J,28*J),'#4A1530')],lw=4.6,rand=False)
     elif m=='puste': G.group([(blob([(mx-26,my+2),(mx,my-12),(mx+26,my+2),(mx+18,my+26),(mx-18,my+26)]),mixc(GE,GED,.35))],[(ell(mx,my+8,11,11),'#4A1530')],lw=4.6)
