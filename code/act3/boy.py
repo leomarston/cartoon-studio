@@ -1,6 +1,6 @@
 from model import *
 SKIN,SHIRT,JACK,TRIM,PANT,SHOE,SOLE,HAIR,SCARF,GLOVE,DARK,SCB,BUCK,EARIN=range(1,15)
-PAL={SKIN:('#c4845a','#86493f','#e2a679'),SHIRT:('#2f3557','#1b1c36',None),JACK:('#e0d8c8','#8f8799','#f8f4ea'),TRIM:('#d9812b','#8a3f2e',None),PANT:('#4b5a4c','#2a3040',None),SHOE:('#c93a2f','#701f38','#ee7a5a'),SOLE:('#efe8da','#9a90a0',None),HAIR:('#231a2b','#120c18','#55456b'),SCARF:('#1f9f97','#0e545f','#64d3c3'),GLOVE:('#3a3346','#1d1628',None),DARK:('#1a1220','#120c18',None),SCB:('#efe3c6','#94899a',None),BUCK:('#d8b04a','#7c5530',None),EARIN:('#9c5a45','#6d3535',None)}
+PAL={SKIN:('#c4845a','#86493f','#e2a679'),SHIRT:('#2f3557','#1b1c36',None),JACK:('#e0d8c8','#8f8799','#f8f4ea'),TRIM:('#d9812b','#8a3f2e',None),PANT:('#4b5a4c','#2a3040',None),SHOE:('#c93a2f','#701f38','#ee7a5a'),SOLE:('#efe8da','#9a90a0',None),HAIR:('#231a2b','#120c18','#55456b'),SCARF:('#1f9f97','#0e545f','#64d3c3'),GLOVE:('#2f7f88','#154a5c',None),DARK:('#1a1220','#120c18',None),SCB:('#efe3c6','#94899a',None),BUCK:('#d8b04a','#7c5530',None),EARIN:('#9c5a45','#6d3535',None)}
 def ik(S,Tg,l1,l2,hint):
     S=V(S);Tg=V(Tg); d=Tg-S; L=np.linalg.norm(d); m=(l1+l2)*.997
     if L>m: k=L/m; l1*=k; l2*=k
@@ -16,6 +16,8 @@ def hand(m,W_,Fd,Pn,side,kind,obj,g_mat=GLOVE,skin=SKIN,sc=1.24,nail=None):
     """W_ wrist, Fd where the fingers point, Pn where the palm faces, side +1 = right hand (thumb on local +x)"""
     R=frame(Fd,Pn); f=lambda x,y,z: V(W_)+R@(V(x*side,y,z)*sc); cur,th,spr=HANDS[kind] if isinstance(kind,str) else kind; g=m.grp()
     m.cone(f(0,-1.0,0),f(0,4,0),2.9*sc,3.4*sc,g_mat,obj,'palm',g,2,1.15,.66,R[:,2]); m.box(f(.1,5.0,.1),R,(4.35*sc,4.5*sc,1.85*sc),1.7*sc,g_mat,obj,'palm',g,1.6,tx=.12)
+    for x in(2.1,0,-2.1): m.world([f(x*(1-.12*t),8.9-t*2.9,-2.02-.12*t) for t in np.linspace(0,1,8)],.75,1.6)      # knuckles
+    m.world([f(x,1.4+.5*math.cos(x),-2.3) for x in np.linspace(-3.1,3.1,10)],.6,1.8)
     ln=[7.8,8.7,8.0,6.4]
     for i in range(4):
         x=3.15-2.12*i; a=math.radians((1.5-i)*spr); p=V(x,8.6-(.9 if i==3 else .25 if i==0 else 0),0); ang=0; pts=[p]; rs=[1.42-(.18 if i==3 else 0)]
@@ -30,6 +32,21 @@ def pepper3(m,a,d,up,L=17,bite=0,obj='chil',r=2.7):
 PINCH=(3.3,9.8,7.4)
 def wrist_for(tip,Fd,Pn,side,off=PINCH,sc=1.24):
     R=frame(Fd,Pn); return V(tip)-R@(V(off[0]*side,off[1],off[2])*sc)
+def rescale(m,i0,k,o):
+    """make everything added since i0 k times as big, seen from point o. i0 = a count of solids, or m.snap() to take faces and folds along"""
+    o=V(o); d0=mk=None
+    if isinstance(i0,tuple): i0,d0,mk=i0
+    for c in m.P[i0:]:
+        for i in range(3): c.a[i]=o[i]+(c.a[i]-o[i])*k; c.bc[i]=o[i]+(c.bc[i]-o[i])*k
+        c.br*=k; c.k*=k; c.r1*=k
+        if c.type in(0,3): c.L*=k
+        if c.type in(0,3): c.r2*=k
+        if c.type in(1,2):
+            for i in range(3): c.e[i]*=k
+        if c.type==3: c.e[1]*=k
+    if d0 is not None:
+        for d in m.decals[d0:]: d['o']=o+(V(d['o'])-o)*k; d['sc']=d.get('sc',1.)*k
+        m.marks[mk:]=[(o+(P_-o)*k,w*max(.6,k)) for P_,w in m.marks[mk:]]
 def lock(m,g,pts,r0,obj,part,lag,tip=.35,n=12,mat=HAIR):
     p0,p1,p2=[V(p) for p in pts]; t=np.linspace(0,1,n+1)[:,None]; q=(1-t)**2*p0+2*t*(1-t)*p1+t*t*p2; q=q+lag*(t**2); r=r0*np.clip(1-t[:,0]**2.1,0,1)**.8+tip; m.chain([v for v in q],list(r),mat,obj,part,g,0)
 LOCKS=[((-8,8,5),(-13,5,10),(-10.2,-2.5,10.2),3.5),((-4.5,10,6),(-8.5,9,14),(-6.4,.2,13.2),3.7),((0,11,6),(-2.5,10.5,16.5),(-1.6,.4,14.6),3.8),((4,10.5,6),(4.6,10,16),(2.6,1.4,14.6),3.7),((8,8.5,5),(11,8,13),(8.0,-.8,12.4),3.6),
@@ -39,7 +56,7 @@ def face(K,f):
     """drawn on the front of the head, x to his left, y up, centre of the skull = 0"""
     op=f.get('open',1.); lx,ly=f.get('look',(0,0)); bi,bo=f.get('brow',(0,0)); ms=f.get('mouth','flat'); mw=f.get('mw',1.); wide=f.get('wide',0.); eyec=f.get('iris',('#e8951e','#a3520e','#6d2c08'))
     for s in(-1,1):
-        X=lambda P:[(p[0]*s,*p[1:]) for p in P]
+        X=lambda P:[((5.0+(p[0]-5.0)*.90)*s,-3.6+(p[1]+3.6)*.88,*p[2:]) for p in P]
         if op>.18:
             lid=(1-op)*3.6-wide*.8; low=-(wide*.5)+max(0,(.6-op))*1.2
             top=[(1.75,-4.3+0*lid),(2.9,-1.9-lid*.75),(5.2,-1.05-lid),(7.6,-1.9-lid*.8),(8.6,-3.4-lid*.3)]; bot=[(7.6,-5.6+low),(5.0,-6.35+low),(2.9,-5.9+low)]
@@ -47,7 +64,7 @@ def face(K,f):
             ps=.55 if f.get('pin') else 1.; 
             for r,c in((2.15*ps,eyec[2]),(1.75*ps,eyec[0])): K.fill(X([(cx+math.cos(a)*r*.86,cy+math.sin(a)*r*1.06) for a in np.linspace(0,6.283,17)[:-1]]),c)
             K.fill(X([(cx-2,cy+2.4,1),(cx+2,cy+2.4,1),(cx+2,cy+.55),(cx,cy+.3),(cx-2,cy+.55)]),eyec[1]) if False else None
-            K.fill(X([(cx+math.cos(a)*.86*ps,cy+math.sin(a)*1.06*ps) for a in np.linspace(0,6.283,13)[:-1]]),'#140a10'); K.fill([(cx*s-.75+math.cos(a)*.42,cy+.95+math.sin(a)*.5) for a in np.linspace(0,6.283,11)[:-1]],'#ffffff')
+            K.fill(X([(cx+math.cos(a)*.86*ps,cy+math.sin(a)*1.06*ps) for a in np.linspace(0,6.283,13)[:-1]]),'#140a10'); K.fill([((5.0+(cx-5.0)*.9)*s-.68+math.cos(a)*.38,-3.6+(cy+3.6)*.88+.84+math.sin(a)*.44) for a in np.linspace(0,6.283,11)[:-1]],'#ffffff')
             K.fill(X([(0,1,1),(10,1,1),(10,-3.0-lid*.6),(8,-2.7-lid*.9),(5,-1.85-lid),(2.6,-2.8-lid*.7),(0,-4.6)]),'#b9a4a8',a=120); K.end()
             K.fill(X([(1.35,-4.6,1),(2.7,-1.8-lid*.75),(5.2,-.75-lid),(7.9,-1.55-lid*.8),(9.5,-2.5-lid*.25,1),(8.8,-3.6-lid*.25,1),(7.4,-2.5-lid*.8),(5.2,-1.75-lid),(3.0,-2.7-lid*.75)]),'#160d14')
             K.line(X([(7.9,-5.9+low),(6.0,-6.75+low),(3.8,-6.6+low)]),.32)
@@ -67,8 +84,8 @@ def face(K,f):
             for q in(-.6,-.28,.05,.38,.7): K.line([(w*q,y+2),(w*q,y-2)],.2,taper=False)
         K.end(); K.line([*P[:4]],.5); K.line([P[3][:2],P[4],P[5],P[6],P[0][:2]],.42)
 D=dict(root=(0,76,0),pel=(0,0,0),che=(0,0,0),hea=(0,0,0),neck=(0,0,0),Rh=(-24,72,4),Lh=(24,72,4),Rel=(-.6,-.3,-1),Lel=(.6,-.3,-1),Rf=(0,-1,.15),Rp=(1,0,.1),Lf=(0,-1,.15),Lp=(-1,0,.1),Rk='relax',Lk='relax',Ra=(-9,9,0),La=(9,9,0),Rkn=(-.15,0,1),Lkn=(.15,0,1),Rft=(-14,0,0),Lft=(14,0,0),face={},lag=(0,0,0),tail=None,legs=1)
-def boy(p={},m=None,tag=''):
-    q=dict(D); q.update(p); m=m or Mod(); ob=lambda n:tag+n
+def boy(p={},m=None,tag='',sp=None):
+    sp=sp or {}; q=dict(D); q.update(p); m=m or Mod(); i0=len(m.P); d0=len(m.decals); ob=lambda n:tag+n
     root=V(q['root']); Rp=rot(*q['pel']); Rc=rot(*q['che']); Rh=rot(*q['hea']); waist=root+Rp@V(0,9,0); cc=waist+Rc@V(0,17,1); nb=cc+Rc@V(0,12.5,-1.5); hc=nb+Rc@V(0,6,2.0)+Rh@V(0,12.5,1.5)+V(q['neck'])
     h=lambda x,y,z:hc+Rh@V(x,y,z); c=lambda x,y,z:cc+Rc@V(x,y,z); r=lambda x,y,z:root+Rp@V(x,y,z)
     # head
@@ -76,15 +93,22 @@ def boy(p={},m=None,tag=''):
     for s in(-1,1):
         E_=Rh@rot(s*24,0,s*-8); m.ell(h(s*12.0,-3.4,-.6),E_,(1.7,4.3,2.9),SKIN,ob('head'),'e%d'%s,None,0); m.ell(h(s*13.0,-3.2,.2),E_,(1.0,2.7,1.7),EARIN,ob('head'),'e%d'%s,None,0)
     m.cone(nb+Rc@V(0,-6,-1),h(0,-8,-2.5),5.0,4.7,SKIN,ob('neck'),'n',None,0)
-    m.decals.append(dict(o=hc,R=Rh,prims=hp,draw=lambda K,f=q['face']:face(K,f),obj=ob('head'),mats=[SKIN,37,255],shade=(.72,.60,.68)))
-    lag=Rh.T@V(q['lag']); gh=m.grp(); m.ell(h(0,2.2,-1.8),Rh,(12.7,12.2,12.8),HAIR,ob('hair'),'cap',gh,0)
-    m.box(h(0,-9.8,9.5),Rh,(13,13.3,11.5),5,-1,ob('hair'),'cap',gh,2.0,op=1); 
-    for i,(a,b,t,r0) in enumerate(LOCKS): lock(m,m.grp(),[h(*a),h(*b),h(*t)],r0,ob('hair'),i,Rh@lag*(1.0 if i>11 else .45))
+    m.decals.append(dict(o=hc,R=Rh,prims=hp,draw=lambda K,f=q['face']:(sp.get('facefn') or face)(K,f),obj=ob('head'),mats=[SKIN,37,255],shade=(.72,.60,.68)))
+    lag=Rh.T@V(q['lag']); gh=m.grp()
+    if sp.get('hair'): sp['hair'](m,h,Rh,lag,ob)
+    else: m.ell(h(0,2.2,-1.8),Rh,(12.7,12.2,12.8),HAIR,ob('hair'),'cap',gh,0)
+    if not sp.get('hair'): m.box(h(0,-9.8,9.5),Rh,(13,13.3,11.5),5,-1,ob('hair'),'cap',gh,2.0,op=1)
+    if sp.get('hs'):
+        for c_ in m.P[i0:]: pass
+        rescale(m,i0,sp['hs'],nb); hc=nb+(hc-nb)*sp['hs']; m.decals[-1]['o']=hc; m.decals[-1]['sc']=sp['hs']
+    for i,(a,b,t,r0) in enumerate(LOCKS if not sp.get('hair') else ()): lock(m,m.grp(),[h(*a),h(*b),h(*t)],r0,ob('hair'),i,Rh@lag*(1.0 if i>11 else .45))
+    if not sp.get('hair'): m.band=getattr(m,'band',[])+[(ob('hair'),hc+Rh@V(0,1,-1),Rh)]
     # jacket
     g=m.grp(); jb=[m.box(c(0,0,0),Rc,(13.2,12.6,8.6),7.8,JACK,ob('jack'),'t',g,0,tx=.12,tz=-.06), m.cone(c(0,-5,0),r(0,9.5,.3),11.2,10.6,JACK,ob('jack'),'t',g,5,1,.76,Rc[:,2],cap=1.5)]
     jb.append(m.cone(r(0,7.2,.2),r(0,2.2,.4),12.2,11.6,TRIM,ob('jack'),'hem',None,0,1,.80,Rp[:,2],cap=1.0,mat2=DARK))
     P_=[]
     for s,S in((-1,'R'),(1,'L')):
+        if S in q.get('noarm',''): P_.append((c(s*13.2,7.4,-.6),)*3); continue
         sh=c(s*13.2,7.4,-.6); wr=V(q[S+'h']); wr=wr if q.get('world',1) else c(*wr); el=ik(sh,wr,23,22,Rc@V(q[S+'el'])); hi=Rc[:,2]; u=nz(wr-el); so=m.cone(sh,el,7.0,5.6,JACK,ob('jack'),'u'+S,g,3.2); g2=m.grp(); mid=el+(wr-el)*.50; i1=m.cone(el-u*0,mid,5.6,6.5,JACK,ob('jack'),'l'+S,g2,0,1,1,hi,cap=1.2,mat2=DARK); m.ell(el,np.eye(3),(5.7,5.7,5.7),JACK,ob('jack'),'l'+S,g2,.6); m.cone(mid-u*1.6,mid+u*1.6,5.2,4.9,TRIM,ob('jack'),'c'+S,None,0,1,1,hi,cap=.8,mat2=DARK)
         ga=m.grp(); m.cone(el,wr-u*2.6,4.3,2.85,SKIN,ob('arm'+S),'f',ga,0,1.0,.9,hi); m.ell(el+(wr-el)*.42,frame(wr-el,hi),(4.6,8.5,4.1),SKIN,ob('arm'+S),'f',ga,2)
         # creases where cloth gathers
@@ -95,9 +119,9 @@ def boy(p={},m=None,tag=''):
         K.fill([(-4.6,14,1),(4.6,14,1),(5.2,6),(3.4,-4),(2.6,-20,1),(-2.0,-20,1),(-3.0,-4),(-5.2,6)],'#2f3557'); 
         for s in(-1,1): K.fill([(s*4.4,14,1),(s*8.4,12),(s*9.0,6.6),(s*5.6,1.6,1),(s*5.0,7)],'#d9812b'); K.line([(s*4.4,14),(s*8.4,12),(s*9.0,6.6),(s*5.6,1.6)],.42); K.line([(s*4.4,13),(s*5.2,6),(s*3.4,-4),(s*2.4,-20)],.5,taper=False)
         K.line([(7.2,-6.4),(10.6,-3.0)],.5); K.line([(-7.2,-6.4),(-10.6,-3.0)],.5); K.line([(-9.5,-14),(-6,-15.4),(-3.6,-14.6)],.36); K.line([(10,-13),(6.6,-15),(4,-14.4)],.36); K.line([(-11,3),(-9.4,-1),(-10.4,-5)],.34)
-    m.decals.append(dict(o=cc,R=Rc,prims=jb,draw=front,obj=ob('jack'),mats=[JACK],shade=(.62,.60,.72)))
+    m.decals.append(dict(o=cc,R=Rc,prims=jb,draw=sp.get('front') or front,obj=ob('jack'),mats=[JACK],shade=(.62,.60,.72)))
     # scarf: two turns and a tail
-    for j,(y0,R0,R1,tu,tl,ph) in enumerate(((11.2,9.6,8.8,3.7,(10,4),.4),(15.0,8.2,7.6,3.5,(-6,-6),1.7))):
+    for j,(y0,R0,R1,tu,tl,ph) in enumerate(((11.2,9.6,8.8,3.7,(10,4),.4),(15.0,8.2,7.6,3.5,(-6,-6),1.7)) if not sp.get('noscarf') else ()):
         A=np.linspace(0,2*math.pi,19)+ph; T_=Rc@rot(0,tl[0],tl[1]); pts=[c(0,y0,.3)+T_@V(math.sin(a)*R0,math.sin(3*a+j)*.35,math.cos(a)*R1) for a in A]; m.chain(pts,[tu*(1+.10*math.sin(2*a+j*2)) for a in A],SCARF,ob('scarf'),'r%d'%j,None,0)
         for a0,da,b0,b1 in((.2,.5,-1.0,.6),(1.3,.45,-.7,1.0),(-.9,.5,.9,-.8),(2.6,.5,-.9,.7),(-2.2,.5,-.8,.9),(3.6,.4,.8,-.8)):
             pp=[]
@@ -106,8 +130,8 @@ def boy(p={},m=None,tag=''):
             m.world(pp,.8)
     tail=q['tail'] if q['tail'] is not None else [c(-7,13,-8),c(-11,8,-14),c(-15,0,-17),c(-18,-10,-18),c(-20,-20,-18)]
     n=len(tail); gt=m.grp(); tq=curve([tuple(v) for v in [np.r_[t[:2]] for t in tail]],False,1.0) if False else None; tt=np.linspace(0,n-1,(n-1)*3+1); TT=np.array(tail,float); C_=[np.interp(tt,range(n),TT[:,k]) for k in range(3)]; C_=np.stack([g1(c_,1.2,False) for c_ in C_],1); N_=len(C_)
-    for i in range(N_-1):
-        u=i/(N_-1); w0=2.9+1.5*u; w1=2.9+1.5*(i+1)/(N_-1); mt=SCB if i in(N_-4,N_-6) else SCARF; m.cone(C_[i],C_[i+1]+(C_[i+1]-C_[i])*(0 if i==N_-2 else .12),w0,w1,mt,ob('scarf'),'tail',gt,0,1.35,.34,q.get('tailh',(0,.2,1)),cap=.35 if i>=N_-2 else None)
+    for i in range(N_-1 if not sp.get('noscarf') else 0):
+        u=i/(N_-1); w0=2.9+1.5*u; w1=2.9+1.5*(i+1)/(N_-1); mt=SCB if N_-7<=i<=N_-5 else SCARF; m.cone(C_[i],C_[i+1]+(C_[i+1]-C_[i])*(0 if i==N_-2 else .12),w0,w1,mt,ob('scarf'),'tail',gt,0,1.35,.34,q.get('tailh',(0,.2,1)),cap=.35 if i>=N_-2 else None)
     # trousers and shoes
     if q['legs']:
         g=m.grp(); m.ell(r(0,-1.0,0),Rp,(10.9,8.6,8.6),PANT,ob('pant'),'p',g,0)
@@ -119,4 +143,13 @@ def boy(p={},m=None,tag=''):
             m.box(f(0,-6.7,4.0),F,(5.9,1.9,13.4),1.8,SOLE,o,'s',None,0); m.cone(f(0,-3.0,-2.6),f(0,-3.4,10.6),5.3,4.7,SHOE,o,'u',g3,0,1.06,1,F[:,1]); m.cone(f(0,-2,-3.0),f(0,4.4,-2.6),4.7,5.0,SHOE,o,'u',g3,1.5,cap=1.2,mat2=DARK); m.cone(f(0,-1.6,1.4),f(0,4.8,.2),3.2,3.0,SHOE,o,'u',g3,1.6)
             m.ell(f(0,-4.2,12.0),F,(5.7,3.4,4.9),SOLE,o,'toe',None,0)
             for z,y in((3.4,1.5),(5.6,.5),(7.8,-.2)): m.world([f(x,y-abs(x)**2*.16+.35,z+abs(x)*.12) for x in np.linspace(-2.9,2.9,12)],1.1,2)
-    return m,dict(head=hc,Rh=Rh,chest=cc,Rc=Rc,arm=P_,root=root)
+    if q.get('tin',0 if sp else 1):                          # her lunch tin on a strap, on his right hip
+        T_=Rp@rot(-84,4,6); o_=r(-15.5,1.5,1.5); i1=len(m.P); g=m.grp(); m.box(o_,T_,(10.4,6.6,3.9),2.0,74 if 0 else 71,ob('tin'),'b',g,0); m.box(o_+T_@V(0,1.4,0),T_,(10.9,.7,4.4),.5,BUCK,ob('tin'),'rim',None,0); m.box(o_+T_@V(0,2.4,4.2),T_,(1.9,1.9,.7),.4,SOLE,ob('tin'),'cl',None,0)
+        for pts in([c(9.5,12.5,3.5),c(4.5,6,10.2),c(-3,-4,10.6),c(-9.5,-12.5,8.8),r(-13.6,8,5.4),o_+T_@V(5,6,0)],[c(9.5,12.5,3.5),c(8.5,8,-8.6),c(-1,-3,-9.8),c(-9,-12,-8.8),r(-13.8,7.5,-4.5),o_+T_@V(-5,6,0)]):
+            P0=curve([tuple(v[:2]) for v in pts],False,1.)[0] if 0 else None; tt=np.linspace(0,len(pts)-1,16); PP=np.stack([g1(np.interp(tt,range(len(pts)),[v[k] for v in pts]),1.,False) for k in range(3)],1); [m.cone(PP[i],PP[i+1],1.7,1.7,13 if 0 else 11,ob('strap'),0,gg_,0,1,.5,PP[i]-cc) for gg_ in (m.grp(),) for i in range(15)]
+    if sp.get('extra'): sp['extra'](m,dict(c=c,r=r,h=h,Rc=Rc,Rp=Rp,Rh=Rh,arm=P_,ob=ob,q=q))
+    mp=sp.get('mats')
+    if mp:
+        for c_ in m.P[i0:]: c_.mat=mp.get(c_.mat,c_.mat); c_.mat2=mp.get(c_.mat2,c_.mat2)
+        for d_ in m.decals[d0:]: d_['mats']=[mp.get(x,x) for x in d_['mats']]
+    return m,dict(head=hc,Rh=Rh,chest=cc,Rc=Rc,arm=P_,root=root,wrist={('R','L')[i]:P_[i][2] for i in(0,1)})
