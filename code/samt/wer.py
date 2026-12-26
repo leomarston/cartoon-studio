@@ -28,32 +28,35 @@ def krall(G,w,a,kind,s=1.,fl=1):
     for i in range(4):
         k=i-1.5;b=polar(w,a+k*.30*fl,44*s);e=polar(b,a+k*.42*fl,22*s);n=(-sin(a)*5*s,cos(a)*5*s);G.group([(poly([add(b,n),e,(b[0]-n[0],b[1]-n[1])]),'#FFFFFF')],lw=2.2,rand=False)
 def katze(c,q,t=0,rand=MO,r=(5.,4.),lw=4.6,vor=None,hinter=None):
-    q={**Q0,**q};KB,KD,KL,WB,WD=q.get('fell') or FELL;pul=q.get('pul',0);PU,PUD=q.get('puf') or (ROT,ROTD);G=Pn(c,lw,rand,r);c.save();c.rotate(math.degrees(q['rot']));c.scale(1/max(.3,q['sq'])**.5,q['sq']);S=q['sp'];R=q['sr'];H,B,C,N=S;ac=atan2(C[1]-B[1],C[0]-B[0])+pi/2;ah=atan2(B[1]-H[1],B[0]-H[0])+pi/2;out=dict(q);fp=q['flip']
+    q={**Q0,**q};KB,KD,KL,WB,WD=q.get('fell') or FELL;pul=q.get('pul',0);rs=q.get('rest',1.);PU,PUD=q.get('puf') or (ROT,ROTD);G=Pn(c,lw,rand,r);c.save();c.rotate(math.degrees(q['rot']));c.scale(1/max(.3,q['sq'])**.5,q['sq']);S=q['sp'];R=q['sr'];H,B,C,N=S;ac=atan2(C[1]-B[1],C[0]-B[0])+pi/2;ah=atan2(B[1]-H[1],B[0]-H[0])+pi/2;out=dict(q);fp=q['flip']
     def bein(k,near):
         K,F,Z=q[k][:3];f=q['f'+k[1]];s=q['sl' if k=='ll' else 'sr_'];h=add(H,rot((13*fp if near else -13*fp,8),ah));cl,cd=(KB,KD) if near else (mixc(KB,KD,.75),KD)
         P=[h,K,F,Z];d=atan2(Z[1]-F[1],Z[0]-F[0]);G.group([(tube(P,[34,30*(.6+.4*s),14*s,13*s]),cl)],[(tube([add(p,(-13,7)) for p in P],[27,20,9,8]),cd)]+([(tube([add(h,(14,-14)),add(K,(9,-10))],[7,3]),KL)] if near else []),root=[(h[0],h[1],34)] if near else None)
         w0=lin2(F,Z,.35);G.group([(tube([w0,Z],[15.5*s,15*s]),WB if near else mixc(WB,WD,.5))]+[(p,WB if near else mixc(WB,WD,.5)) for p in pf(Z[0],Z[1],f,s,1 if cos(f)>=0 else -1)],[(move(R4(-40*s,(5 if cos(f)>=0 else -26)*s,120*s,21*s),Z[0],Z[1],f),WD)],lw=lw*.9);G.line([polar(polar(Z,f,34*s),f+pi/2*(1 if cos(f)>=0 else -1),2*s),polar(polar(Z,f,50*s),f+pi/2*(1 if cos(f)>=0 else -1),4*s)],lw*.6,'#5A6096',sm=False)
     def arm(k,near):
         E,W_=q[k][:2];s=q['gl' if k=='al' else 'gr'];wi=q['wl' if k=='al' else 'wr'];kind=q['pl' if k=='al' else 'pr'];b=q['bl' if k=='al' else 'br'];o=add(C,rot((26*fp if near else -24*fp,2),ac));cl,cd=(KB,KD) if near else (mixc(KB,KD,.75),KD);m=lin2(E,W_,.48)
-        if pul:                                                  # he's got sleeves now
+        fs=1. if rs>=1. else max(0.,(rs-.62)/.38)                 # rest: how much of it is still there. first the sleeves go
+        if pul and fs>=.97:                                      # he's got sleeves now
             cl,cd=(PU,PUD) if near else (mixc(PU,PUD,.6),PUD);L=spline([o,E,W_],5.);n=len(L);aa=[atan2(*(L[min(n-1,i+1)]-L[max(0,i-1)])[::-1]) for i in range(n)];st=[(tube([polar(L[i],aa[i]-pi/2,40),polar(L[i],aa[i]+pi/2,40)],[6,6],False),'#F6EBD2') for i in (int(n*.45),int(n*.66))]
             G.group([(tube([o,E,W_],[29,27,24]),cl)],st+[(tube([add(o,(-10,11)),add(E,(-8,11)),add(W_,(-5,9))],[17,14,11]),cd,.75)],root=[(o[0],o[1],29)] if near else None);w1=polar(W_,wi,20*s);G.group([(ell(w1[0],w1[1],27*s,22*s,wi),cl),(ell(*add(polar(W_,wi,8*s),rot((0,-20*s*b),wi)),9*s,13*s,wi-.5*b),cl)],[(ell(w1[0]-6*s,w1[1]+12*s,24*s,12*s),cd,.75)]);G.group([(tube([polar(W_,wi-pi/2,20*s),polar(W_,wi+pi/2,20*s)],[9*s,9*s],False),'#F6EBD2')]);out['w'+k[1]]=W_;return
         G.group([(tube([o,E,W_],[24,18*(.7+.3*s),11*s]),cl)],[(tube([add(o,(-9,8)),add(E,(-7,7)),add(W_,(-4,5))],[16,11,6]),cd)]+([(tube([add(o,(8,-10)),add(E,(6,-8))],[5,2]),KL)] if near else []),root=[(o[0],o[1],25)] if near else None)
         wc=WB if near else mixc(WB,WD,.5);G.group([(tube([m,W_],[(15.5+3*(s-1))*min(s,1.6),14*s]),wc)]+[(p,wc) for p in handp(W_,wi,kind,1.02*s,b)],[(ell(W_[0]-6*s,W_[1]+15*s,20*s,12*s),WD)],lw=lw*.9)
         if q['kr']>0: krall(G,W_,wi,kind,s*q['kr'],b)
+        if pul and fs>.05:
+            L=spline([o,E,lin2(E,W_,.6)],5.);L=L[:max(3,int(len(L)*fs))];n=len(L);cl_,cd_=(PU,PUD) if near else (mixc(PU,PUD,.6),PUD);aa=[atan2(*(L[min(n-1,i+1)]-L[max(0,i-1)])[::-1]) for i in range(n)];G.group([(tube(L,list(np.linspace(29,25,n)),False),cl_),(ell(o[0],o[1],29,29),cl_)],[(tube([polar(L[i],aa[i]-pi/2,40),polar(L[i],aa[i]+pi/2,40)],[6,6],False),'#F6EBD2') for i in(int(n*.45),int(n*.8))]+[(tube([add(L[0],(-10,11)),add(L[n//2],(-9,11)),add(L[-1],(-7,10))],[16,15,14]),cd_,.75)],root=[(o[0],o[1],29)] if near else None);out['e'+k[1]]=tuple(L[-1])
         out['w'+k[1]]=W_
     def schwanz():
-        L=[add(H,rot((-18*fp,-4),ah)),*q['sw']];Q_=spline(L,7.);n=len(Q_);Q_=Q_+np.stack([np.zeros(n),np.linspace(0,1,n)**1.4*9*np.sin(t*.22-np.linspace(0,3.4,n))],1);i=int(n*.80);G.group([(tube(Q_,[12,13,13,12],False),KB),(tube(Q_[i:],[13.5,15,12,4],False),WB)]+([(tube(Q_[int(n*.38):int(n*.80)],[17,17],False),PU)] if pul else []),[(tube(Q_+np.array([-3.,6.]),[7,7,7,6],False),KD),(tube(Q_[i+1:]+np.array([-3.,7.]),[8,8,6,2],False),WD)]);out['tip']=tuple(Q_[-1])
+        L=[add(H,rot((-18*fp,-4),ah)),*q['sw']];Q_=spline(L,7.);n=len(Q_);Q_=Q_+np.stack([np.zeros(n),np.linspace(0,1,n)**1.4*9*np.sin(t*.22-np.linspace(0,3.4,n))],1);i=int(n*.80);G.group([(tube(Q_,[12,13,13,12],False),KB),(tube(Q_[i:],[13.5,15,12,4],False),WB)]+([(tube(Q_[int(n*.38):int(n*.80)],[17,17],False),PU)] if pul and rs>.9 else []),[(tube(Q_+np.array([-3.,6.]),[7,7,7,6],False),KD),(tube(Q_[i+1:]+np.array([-3.,7.]),[8,8,6,2],False),WD)]);out['tip']=tuple(Q_[-1])
     q.get('sv') or schwanz();hinter and hinter(G,q,out)
     not q['vl'] and arm('al',False);bein('ll',False)
     # the body: one brush stroke, thick at the chest, thin at the waist
     nf=lambda p,a,x:add(p,rot((x*fp,0),a));G.group([(tube([H,B,C,N],[R[0],R[1],R[2],R[3]]),KB)],[(tube([nf(H,ah,-20),nf(B,ah,-18),nf(C,ac,-24),nf(N,ac,-9)],[30,22,31,13]),KD),(tube([nf(B,ah,22),nf(C,ac,20),nf(N,ac,8)],[7,24,17]),WB),(tube([nf(B,ah,28),nf(C,ac,5),nf(N,ac,-6)],[3,10,9]),WD)])
     if pul:                                                      # it fits. that's the worst of it
-        L=spline([lin2(H,B,.1),B,C,lin2(C,N,.75)],5.);n=len(L);W2=np.interp(np.linspace(0,1,n),[0,.3,.62,1],[R[0]+9,R[1]+11,R[2]+7,R[3]+9]);aa=[atan2(*(L[min(n-1,i+1)]-L[max(0,i-1)])[::-1]) for i in range(n)]
-        st=[(tube([polar(L[i],aa[i]-pi/2,70),add(L[i],rot((0,7),ah)),polar(L[i],aa[i]+pi/2,70)],[6.5,6.5,6.5]),'#F6EBD2') for i in (int(n*.24),int(n*.42),int(n*.60))]+[(tube([polar(L[i],aa[i]-pi/2,70),polar(L[i],aa[i]+pi/2,70)],[1.3,1.3],False),PUD) for i in range(3,n,3)]
-        G.group([(tube(L,list(W2),False),PU)],st+[(tube([add(p,rot((-30*fp,0),a+pi/2)) for p,a in zip(L[::4],aa[::4])],[20]*2),PUD,.55)]);G.group([(tube([polar(L[0],aa[0]-pi/2,R[0]),polar(L[0],aa[0]+pi/2,R[0])],[11,11],False),'#F6EBD2')]);e=lin2(C,N,.95);G.group([(tube([polar(e,ac+pi,21),polar(e,ac,21)],[13,13],False),'#F6EBD2')])
+        L=spline([lin2(H,B,.1),B,C,lin2(C,N,.75)],5.);n=len(L);W2=np.interp(np.linspace(0,1,n),[0,.3,.62,1],[R[0]+9,R[1]+11,R[2]+7,R[3]+9]);k0=0 if rs>=.62 else min(n-4,int(n*(1-rs/.62)));L=L[k0:];W2=W2[k0:];n=len(L);aa=[atan2(*(L[min(n-1,i+1)]-L[max(0,i-1)])[::-1]) for i in range(n)]
+        st=[(tube([polar(L[i],aa[i]-pi/2,70),add(L[i],rot((0,7),ah)),polar(L[i],aa[i]+pi/2,70)],[6.5,6.5,6.5]),'#F6EBD2') for i in ((int(n*.24),int(n*.42),int(n*.60)) if k0==0 else (int(n*.5),))]+[(tube([polar(L[i],aa[i]-pi/2,70),polar(L[i],aa[i]+pi/2,70)],[1.3,1.3],False),PUD) for i in range(3,n,3)]
+        G.group([(tube(L,list(W2),False),PU)],st+[(tube([add(L[i],rot((-30*fp,0),aa[i]+pi/2)) for i in(0,n//3,2*n//3,n-1)],[20]*4),PUD,.55)]);G.group([(tube([polar(L[0],aa[0]-pi/2,W2[0]-9),polar(L[0],aa[0]+pi/2,W2[0]-9)],[11,11] if k0==0 else [5,5],False),'#F6EBD2' if k0==0 else PU)]);out['saum']=tuple(L[0]);e=lin2(C,N,.95);G.group([(tube([polar(e,ac+pi,21),polar(e,ac,21)],[13,13],False),'#F6EBD2')])
     # a belt, a strap, a bag
-    if q.get('gurt',1) and not pul:
+    if q.get('gurt',1) and (not pul or rs<.62):
         z=add(lin2(H,B,.55),(0,0));zz=[nf(z,ah,-36),add(nf(z,ah,0),rot((0,7),ah)),nf(z,ah,36)];sh=add(C,rot((-26*fp,-26),ac));cc=Pn(c,3.,None);cc.group([(tube([sh,lin2(sh,z,.5),nf(z,ah,22)],[5,5,5]),GU)],[(tube([add(sh,(-3,5)),add(nf(z,ah,22),(-3,5))],[4,4]),GUD)]);cc.group([(tube(zz,[6,6,6]),GU)]);bg=nf(z,ah,-14);cc.group([(move(rrect(-17,-6,34,34,8),bg[0],bg[1],ah),GU)],[(move(R4(-30,14,60,30),bg[0],bg[1],ah),GUD),(move(R4(-30,-10,60,17),bg[0],bg[1],ah),mixc(GU,'#FFFFFF',.25))]);out['bag']=bg
     bein('lr',True);q['vl']==0 and q['vr']==0 and arm('ar',True)
     if q['kopfvor']: q['vr'] and arm('ar',True);q['vl'] and arm('al',True);kopf(G,q,t,lw)
