@@ -115,3 +115,20 @@ So the old way of drawing is finished with: no hard shadow strip on objects, no 
 | Movement | they hold still. Only eyes, lids and mouths change, on twos; then one quick change to a whole new pose. Heads sway a few degrees while talking |
 
 The tools are in `code/park/`: `aquarell.py` paints places, `tusche.py` draws figures, `wer.py` has two finished figures, `ort.py` one place, `sofa1.py` a whole short film. Pictures: `work/park/`.
+
+## 26 December, 15:00: next to moving clips, at last
+
+The owner asked whether we've compared the *animation* with Scooby-Doo, Ben 10 and Regular Show. We hadn't, not the new films: the new look was measured on one still. So B looked at short loops of Scooby-Doo (Where Are You and newer ones), Regular Show and Ben 10, several pictures each, beside "Tickets, please". No Mystery Incorporated among the loops, only its title pictures.
+
+| | theirs | ours |
+|---|---|---|
+| Line, flat colour, eyes, painted places | Regular Show | near it, on a still |
+| A run | the whole body is redrawn: back bends and stretches, one leg right out in front, the other right behind, head pushed forward, tail and hair arrive later | the legs change, the body is the same bean. The toad runs looking straight at us |
+| Before a run | legs spin on the spot, then he's gone and a ring of dust stays | they're just gone, white lines |
+| Two together | one carries the other in his arms, or sits on his shoulders, for a whole chase | they stand side by side |
+| Camera | tilted ground, somebody runs at us until his beak is cut off, a trunk or a shoulder in front | a wall, straight on, everybody the same size, small |
+| Light | dark place, bright figures, a shadow under everybody | same brightness everywhere, nobody has a shadow |
+| Faces (Scooby) | brow, eyes, ears, mouth and cheeks all go to a new drawing | pupils and lids move, the head stays |
+| Ben 10 | a second, darker tone on every figure, hands in front of the face, fast swaps from very near to far | nothing like it yet |
+
+Order of work: 1. a run and a walk with a new body in every drawing. 2. carrying, holding, climbing on somebody. 3. heads for feelings. 4. camera with something in front and a tilted ground, figures at least half the height of the picture, shadows under feet. The next film doesn't go out before 1 to 4 have been held next to these loops.
