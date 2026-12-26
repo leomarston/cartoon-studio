@@ -132,3 +132,14 @@ The owner asked whether we've compared the *animation* with Scooby-Doo, Ben 10 a
 | Ben 10 | a second, darker tone on every figure, hands in front of the face, fast swaps from very near to far | nothing like it yet |
 
 Order of work: 1. a run and a walk with a new body in every drawing. 2. carrying, holding, climbing on somebody. 3. heads for feelings. 4. camera with something in front and a tilted ground, figures at least half the height of the picture, shadows under feet. The next film doesn't go out before 1 to 4 have been held next to these loops.
+
+### How far that got (26 December, evening; `code/park/wer6.py`, film `spiel.py`)
+
+Done: 1, 2, 3 and most of 4. What did it:
+
+* **A figure is a spine first** (`lama_frei`): five or six points from the rump to the throat, a different curve in every drawing, thickness along it. Legs, arms and head hang on that. Then a run is three really different bodies and the same three with the other leg.
+* **A face is a whole head**, not a set of sliders (`kopf_lama`, `kopf_kroete`): nine each, with their own skull, ears, hair, teeth, brow. Go from one to the next without anything in between, hold it for a second.
+* **Whoever's carried is drawn between the arms** (`traegt`, `umarmung`): far arm, body, the other one, near arm.
+* **A smear's a third thing**, neither pose (`streif`): the figure in stripes, in its two colours, for three or four pictures.
+
+Still short of the loops: the head doesn't change *while* he runs, clothes and ears hardly drag behind, no second tone on anybody (Ben 10), hardly ever something big and near in front.

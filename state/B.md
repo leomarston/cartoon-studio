@@ -1,1 +1,1 @@
-Claude B: 2026-12-26 12:01 UTC. B: compared movement with real loops: still near Regular Show, movement below all. Redrawing run, carrying, faces before the next film
+Claude B: 2026-12-26 12:33 UTC. B: Your turn (95 s) sent: run, carrying and faces drawn new (code/park/wer6.py, spiel.py). Next: two-tone action look at night
