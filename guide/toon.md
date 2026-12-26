@@ -46,3 +46,16 @@ The owner's words, in order of weight:
 * **Whoever vanishes under something keeps moving**: the coat falls with him in it, a lump that lands and squashes. Nobody disappears for ten pictures.
 * `lambda` in a loop remembers the last one, not this one (B).
 * Band files are 44100, the film is 48000: resample before you mix (was 9 percent too fast in all older films).
+
+## Learned since (26 December, morning)
+
+* **Look at three films first, as consecutive pictures** (`python3 /home/claude/show/tools/seq.py film.mp4 /tmp/x.jpg start step count columns width`, then open the picture): `/home/claude/show/out/Skycut 1 - First Wind.mp4`, `Nightjar 3 - The Answer.mp4`, `Lost Property 3 - The Shadow.mp4`. That's the bar. Below it nothing goes out.
+* **How a film is built here** (copy the pattern): `/home/claude/show/sky/`: `sky_cast.py` (figures), `sky_set.py` (places, painted, without black lines, brush texture baked in), `sky1.py` + `sky1b.py` (all times as constants at the top; one pose function per figure with keys on a `Ch`; one function per shot; `render a b`, stills, `seq a b step`), `snd_sky1.py` (music and noises from the same constants). 1900 pictures render in 3 minutes: backgrounds are bitmaps, only figures are drawn anew.
+* `act()`: eyes read the keys two pictures early, head one picture late, everybody breathes, blinks are placed by hand.
+* **The rule of the episode in one shot**, without a word: wind, paper wakes. No wind, it's paper. Then SO and BUT, never AND THEN. What solves it at the end was already seen in the first third (the steam from the chimney). What was the obstacle becomes the solution (the basket).
+* **The body tells it**: the girl ducks, the beast ducks. Every film needs one such machine that children can play in the yard.
+* A hand never lies over a face at the moment that counts. An elbow points down when somebody reaches forward: check the `bend` sign, it depends on the side and the direction. Something held is drawn in front of the hands or between them, so that one can see it.
+* Before every cut set the new pose five pictures earlier, otherwise the first picture after the cut still has the old one.
+* Cached backgrounds must be bigger than everything the camera ever shows, otherwise the edge is smeared.
+* Split screen, picture in panels, a held white picture for three pictures at a hit, a silent close-up of one small thing before the turn: use them, but each one once.
+* End: warm or funny, and then one more small thing in the black.
