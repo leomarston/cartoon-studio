@@ -12,8 +12,14 @@ L1,L2,A1,A2=22.,22.,29.,29.
 def tabi(x,y,a,fl=1,s=1.,toe=0.):
     """a boot with a toe of its own; flat on the ground at angle 0. (x,y): under the heel's middle"""
     P=[(-14,-18,0),(-17,-6),(-14,0),(6,1),(26,0),(36,-6),(33,-16),(20,-21),(12,-25,0)];return move(blob([(p[0]*fl*s,p[1]*s)+tuple(p[2:]) for p in P]),x,y,a)
+class Dim(Pic):
+    """in the dark one sees only eyes: mute draws nothing until somebody looks"""
+    mute=False
+    def group(s,*a,**k): s.mute or Pic.group(s,*a,**k)
+    def fill(s,*a,**k): s.mute or Pic.fill(s,*a,**k)
+    def line(s,*a,**k): s.mute or Pic.line(s,*a,**k)
 def ninja(c,q,lw=6.,lint=None,t=0,scarf=None):
-    q={**N0,**q};G=Pic(c,lw);f=q['face'];x0,y0=q['at'];c.save();c.translate(x0,y0);c.scale(f,1.);sc=lambda p:p
+    q={**N0,**q};G=Dim(c,lw);G.mute=bool(q.get('only'));LD=q.get('only') or SK;f=q['face'];x0,y0=q['at'];c.save();c.translate(x0,y0);c.scale(f,1.);sc=lambda p:p
     px,py=q['pel'];cx,cy=q['chest'];hx,hy=q['head'];ax=atan2(cy-py,cx-px)+pi/2;S1=add((cx,cy+4),rot((-17,2),ax));S2=add((cx,cy+4),rot((17,2),ax));P1=add((px,py),rot((-11,2),ax));P2=add((px,py),rot((11,2),ax))
     def leg(P,F,near,who):
         an=(F[0]-3*cos(F[2]),F[1]-15);an=add((F[0],F[1]),rot((-2,-17),F[2]));k,e,g=ik(P,an,L1,L2,-1 if q.get('kn',1)>0 else 1,1.35);lint and lint.bone(t,who+' leg',g,1.30);b=mixc(SU,SUD,0. if near else .55);G.group([(tube([P,k,e],[14,12.5,10.5]),b),(tabi(F[0],F[1],F[2]),BT if near else BTD)],[(move(rrect(-24,-22,48,6,3),*add((F[0],F[1]),rot((-1,-4),F[2])),F[2]),SUL if near else SU)],root=[(P[0],P[1],17)])
@@ -38,15 +44,18 @@ def ninja(c,q,lw=6.,lint=None,t=0,scarf=None):
     # the slit: what one sees of him
     X=yw*22;Y=nd*16;wd=54*(1-.16*abs(yw));op=blob([(X-wd,-4+Y),(X-wd*.86,-26+Y),(X-wd*.3,-30+Y),(X+wd*.3,-30+Y),(X+wd*.86,-26+Y),(X+wd,-4+Y),(X+wd*.84,19+Y),(X+wd*.3,23+Y),(X-wd*.3,23+Y),(X-wd*.84,19+Y)]);G.group([(op,SK)],[(blob([(X-wd-8,8+Y),(X-wd*.4,17+Y),(X+wd*.5,16+Y),(X+wd+8,6+Y),(X+wd+9,40+Y,0),(X-wd-9,40+Y,0)]),SKD)],lw=lw*.8)
     def eyes():
+        G.mute=False
         for i,sg in enumerate((-1,1)):
-            ex=X+sg*23*(1-.10*abs(yw))+yw*4;sx=(1-.16*max(0,sg*yw))*q['eye'];ey=-4+Y;a,b=19*sx,23*q['eye'];E=ell(ex,ey,a,b);G.fill(E,'#FFFFFF');L=q['lid'][i];g=q['ang']*sg
+            ex=X+sg*23*(1-.10*abs(yw))+yw*4;sx=(1-.16*max(0,sg*yw))*q['eye'];ey=-4+Y;a,b=19*sx,23*q['eye'];L=q['lid'][i];g=q['ang']*sg;E=ell(ex,ey,a,b)
+            if L>=.95 and q.get('only'): continue
+            G.fill(E,'#FFFFFF')
             def in_():
-                r=9.5*q['pr'];u,v=ex+q['px']*(a-r*.8),ey+q['py']*(b-r*.8);G.fill(ell(u,v,r,r*1.12),INK);G.fill(ell(u+r*.3,v-r*.45,r*.32,r*.32),'#FFFFFF')
-                if L>-.9: yy=ey-b+L*2*b;G.fill(poly([(ex-40,ey-60),(ex+40,ey-60),(ex+40,yy-g*22),(ex-40,yy+g*22)]),SK);G.line([(ex-a-6,yy+g*22*(a+6)/40),(ex+a+6,yy-g*22*(a+6)/40)],5.5,taper=(1,1))
-                lo=q['low'];lo>0 and (G.fill(blob([(ex-40,ey+b-lo*2*b,0),(ex,ey+b-lo*2*b-7),(ex+40,ey+b-lo*2*b,0),(ex+40,ey+60,0),(ex-40,ey+60,0)]),SK),G.line([(ex-a,ey+b-lo*2*b),(ex,ey+b-lo*2*b-6),(ex+a,ey+b-lo*2*b)],4.,taper=(1,1)))
-            if L>=.95: G.fill(E,SK);G.line([(ex-a,ey+2-g*8),(ex,ey+(11 if q.get('happy') is None else -11)),(ex+a,ey+2+g*8)],6.,taper=(.6,.6));continue
+                r=9.5*q['pr'];u,v=ex+(q['px']-sg*q.get('cross',0.))*(a-r*.8),ey+q['py']*(b-r*.8);G.fill(ell(u,v,r,r*1.12),INK);G.fill(ell(u+r*.3,v-r*.45,r*.32,r*.32),'#FFFFFF')
+                if L>-.9: yy=ey-b+L*2*b;G.fill(poly([(ex-40,ey-60),(ex+40,ey-60),(ex+40,yy-g*22),(ex-40,yy+g*22)]),LD);G.line([(ex-a-6,yy+g*22*(a+6)/40),(ex+a+6,yy-g*22*(a+6)/40)],5.5,taper=(1,1))
+                lo=q['low'];lo>0 and (G.fill(blob([(ex-40,ey+b-lo*2*b,0),(ex,ey+b-lo*2*b-7),(ex+40,ey+b-lo*2*b,0),(ex+40,ey+60,0),(ex-40,ey+60,0)]),LD),G.line([(ex-a,ey+b-lo*2*b),(ex,ey+b-lo*2*b-6),(ex+a,ey+b-lo*2*b)],4.,taper=(1,1)))
+            if L>=.95: G.fill(E,LD);G.line([(ex-a,ey+2-g*8),(ex,ey+(11 if q.get('happy') is None else -11)),(ex+a,ey+2+g*8)],6.,taper=(.6,.6));continue
             G.clip(E,in_);k=skia.Paint(AntiAlias=True,Color=col(INK),Style=skia.Paint.kStroke_Style,StrokeWidth=lw*.62);c.drawPath(E,k)
-    G.clip(op,eyes);b=q.get('brow',0.);Yb=-27+Y
+    G.clip(op,eyes);G.mute=bool(q.get('only'));b=q.get('brow',0.);Yb=-27+Y
     for sg in(-1,1): ex=X+sg*23*(1-.10*abs(yw))+yw*4;g=q['ang']*sg;q['ang']>-.9 and G.line([(ex-17,Yb+g*13+4-b),(ex,Yb-3-b),(ex+17,Yb-g*13+4-b)],8.,HR,(.5,.5))
     if q.get('sweat'): u=q['sweat'];G.group([(blob([(56,-34+u*30,0),(66,-16+u*30),(56,-8+u*30),(46,-16+u*30)]),'#A9E0F2')],lw=lw*.6)
     c.restore()
@@ -58,7 +67,7 @@ def web(x,y,fl=1,s=1.,a=0.):
     return move(blob([(p[0]*fl*s,p[1]*s)+tuple(p[2:]) for p in[(-26,-22,0),(-32,-6),(-24,0),(10,1),(52,2),(66,-7),(56,-15),(46,-13,0),(62,-22),(54,-31),(38,-24,0),(44,-36),(32,-42),(18,-30),(8,-28,0)]]),x,y,a)
 def frog(c,q,lw=6.5,lint=None,t=0,inside=None):
     """she sits, she breathes, she has time. sq: how tall she is just now; lift: how far the belly is off the ground"""
-    q={**F0,**q};G=Pic(c,lw);x0,y0=q['at'];c.save();c.translate(x0,y0);c.scale(q['face'],1.);sq=q['sq'];w=1/sq**.62;yw=q['yaw'];li=q['lift'];le=q['legs'];X=lambda x,y:(x*w+q['lean']*(-y)*.4,y*sq-li)
+    q={**F0,**q};G=Dim(c,lw);G.mute=bool(q.get('only'));LD=q.get('only');x0,y0=q['at'];c.save();c.translate(x0,y0);c.scale(q['face'],1.);sq=q['sq'];w=1/sq**.62;yw=q['yaw'];li=q['lift'];le=q['legs'];X=lambda x,y:(x*w+q['lean']*(-y)*.4,y*sq-li)
     B=lambda L:blob([X(*p[:2])+tuple(p[2:]) for p in L]);ey=lambda sg:(sg*92+yw*30,-262-6*sg*yw)
     # hind legs: thighs left and right, folded; they unfold when she jumps
     def hind(sg):
@@ -76,16 +85,16 @@ def frog(c,q,lw=6.5,lint=None,t=0,inside=None):
     if jw<.04: G.line([X(*L),X((L[0]+md[0])/2,my+17),X(*md),X((R_[0]+md[0])/2,my+17),X(*R_)],lw*1.15,taper=(.5,.5));[G.line([X(p[0]+s_*4,p[1]-12),X(p[0]-s_*3,p[1]),X(p[0]+s_*5,p[1]+10)],lw*.8,taper=(.3,.3)) for p,s_ in((L,1),(R_,-1))]
     else:
         D=jw*150;o=B([(L[0],L[1]),((L[0]+md[0])/2,my-6-10*jw),(tx,my-10-14*jw),((R_[0]+md[0])/2,my-6-10*jw),(R_[0],R_[1]),((R_[0]*.8+md[0]*.2),my+20+D*.62),(tx,my+30+D),((L[0]*.8+md[0]*.2),my+20+D*.62)]);G.group([(o,'#5A1F33')],[(B([(L[0],my+60+D),(tx-60,my+20+D*.62),(tx,my+30+D*.55),(tx+60,my+20+D*.62),(R_[0],my+60+D)]),'#E06A7B')])
-        if inside: G.clip(o,lambda:inside(c,X))
+        if inside and not LD: G.clip(o,lambda:inside(c,X))
     [G.fill(ell(*X(tx*1.05+k*13,-226),3.4,4.6),INK) for k in(-1,1)]
     if q['cheek']: [G.fill(ell(*X(tx*.8+k*150,-168),20,11),'#E58B6A',.6*q['cheek']) for k in(-1,1)]
     for i,sg in enumerate((-1,1)):
-        x,y=X(*ey(sg));x+=yw*9;a,b=38*(1-.10*max(0,sg*yw)),37;e=ell(x,y,a,b);G.fill(e,'#FBF3C8')
+        x,y=X(*ey(sg));x+=yw*9;a,b=38*(1-.10*max(0,sg*yw)),37;e=ell(x,y,a,b);G.mute=False;G.fill(e,'#FBF3C8')
         def in_():
             u,v=x+q['px']*18,y+q['py']*15;G.fill(rrect(u-19,v-9,38,18,9),INK);G.fill(ell(u+8,v-4,4,3.4),'#FFFFFF');Lk=max(q['lid'][i],q['blink'] if not isinstance(q['blink'],tuple) else q['blink'][i]);yy=y-b+Lk*2*b
-            G.fill(poly([(x-60,y-70),(x+60,y-70),(x+60,yy),(x-60,yy)]),mixc(FG,FGD,.25));Lk<.97 and G.line([(x-a-4,yy),(x+a+4,yy)],lw*.9,taper=(1,1));lo=q['low'];lo>0 and G.fill(blob([(x-60,y+b-lo*2*b,0),(x,y+b-lo*2*b-8),(x+60,y+b-lo*2*b,0),(x+60,y+80,0),(x-60,y+80,0)]),FG)
+            G.fill(poly([(x-60,y-70),(x+60,y-70),(x+60,yy),(x-60,yy)]),LD or mixc(FG,FGD,.25));Lk<.97 and G.line([(x-a-4,yy),(x+a+4,yy)],lw*.9,taper=(1,1));lo=q['low'];lo>0 and G.fill(blob([(x-60,y+b-lo*2*b,0),(x,y+b-lo*2*b-8),(x+60,y+b-lo*2*b,0),(x+60,y+80,0),(x-60,y+80,0)]),LD or FG)
             if Lk>=.97: G.line([(x-a,y+4),(x,y+15),(x+a,y+4)],lw*.9,taper=(.6,.6))
-        G.clip(e,in_);c.drawPath(e,skia.Paint(AntiAlias=True,Color=col(INK),Style=skia.Paint.kStroke_Style,StrokeWidth=lw*.9))
+        G.clip(e,in_);c.drawPath(e,skia.Paint(AntiAlias=True,Color=col(INK),Style=skia.Paint.kStroke_Style,StrokeWidth=lw*.9));G.mute=bool(LD)
     # arms: short, in front of the belly
     for sg in(-1,1):
         far=sg<0;s=X(sg*112+tx*.5,-104);f=(sg*78+tx*.9,0. if li<1 else -li+min(60.,li)+26);f=(f[0],min(0.,f[1]));up=q['armup'] if sg>0 else q.get('armup2',0.);f=(f[0]+up*40,f[1]-up*70);k,e,g=ik(s,(f[0]-6*sg,f[1]-16),62,50,sg,1.2);f=(e[0]+6*sg,e[1]+16);lint and lint.bone(t,'frog arm',g,1.2);cl=FG;G.group([(tube([s,k,e],[34,25,17]),cl),(web(f[0],f[1],1 if yw>0 else -1,.82,-up*.8),cl)],[(tube([(s[0]-26,s[1]),(k[0]-22,k[1]),(e[0]-16,e[1])],[14,12,8]),FGD)],root=[(s[0],s[1]-4,37)])
