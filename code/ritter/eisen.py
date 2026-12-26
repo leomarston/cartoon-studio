@@ -57,11 +57,17 @@ def helm(G,q,t=0,lw=4.6):
     def in_():
         for i,sg in enumerate((-1,1)):
             kx=1-.2*max(0,sg*y_);x,y=mx+sg*17*(1-.1*abs(y_))+q['px']*4,my-5+q['py']*4;l=q['lid'][i];pu=q['pu'];a,b=lerp(8,13,pu)*kx,lerp(9,15,pu);an=q['an']
-            if l>.9: G.line([(x-11,y+1),(x,y+6),(x+11,y+1)],5.,AG)
+            ae=q.get('ae','')
+            if ae=='froh': G.line([(x-13,y+6),(x-1,y-9),(x+13,y+6)],6.,AG)
+            elif ae=='drehen': G.line([polar((x,y),k*.7+t*.5*sg,1.2+k*.75) for k in range(18)],3.4,AG,(.8,.8))
+            elif ae=='zu': G.line([(x-12,y-7*sg),(x+12,y+7*sg)],5.,AG,(1,1),sm=False);G.line([(x-12,y+7*sg),(x+12,y-7*sg)],5.,AG,(1,1),sm=False)
+            elif ae=='stern': G.fill(poly([polar((x,y),i*pi/5-pi/2+t*.04,(15 if i%2==0 else 6.5)) for i in range(10)]),AG)
+            elif l>.9: G.line([(x-11,y+1),(x,y+6),(x+11,y+1)],5.,AG)
             else:
                 E=ell(x,y,a,b);G.fill(ell(x,y,a*1.7,b*1.6),AG,.16)
                 def au(): G.fill(R4(x-40,y-40,80,80),AG);G.fill(ell(x+q['px']*4,y+q['py']*4+1,a*.42,b*.5),DU) if pu>.25 else None;G.fill(ell(x-2,y-b*.4,3,3),'#FFFFFF');yy=y-b+l*2*b;G.fill(poly([(x-40,y-60),(x+40,y-60),(x+40,yy-sg*an*13),(x-40,yy+sg*an*13)]),DU)
                 G.clip(E,au)
+            if q.get('nass',0.)>.02: k_=q['nass'];G.fill(blob([(x-10,y+4),(x,y+1),(x+10,y+4),(x+7,y+4+10*k_),(x-7,y+4+10*k_)]),'#9FE4FF',.95);u_=((t*.9+i*7)%16)/16.;k_>.5 and G.fill(ell(x+sg*3,y+10+30*u_,4.5,6.5),'#9FE4FF',1-u_*.5)
             # eyebrows that belong to nobody
             yb=my-25-q['br_'];G.fill(blob([(x-sg*15,yb+3+an*13),(x-sg*4,yb-6+an*4),(x+sg*13,yb-4-an*9),(x+sg*21,yb+5-an*8,0),(x+sg*8,yb+6),(x-sg*8,yb+9+an*10)]),BART)
     G.clip(F,in_)
