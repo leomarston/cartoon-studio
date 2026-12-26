@@ -1,4 +1,4 @@
-"""python3 licht_sound.py <folder with the sounds> <silent film> <film with sound>
+"""python3 licht_sound.py <folder with the sounds> <silent film> <film with sound> [music.wav out of noten_a.py; without it a small band of pops and plucks plays]
 In the light things only fall, and a clock ticks. The chase only plays in the dark. In the end they play her tune, in three-four time"""
 import sys,os,math;sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../pen'))
 from foley import *
@@ -42,6 +42,8 @@ def jagd(a,b,db=-2.,st=4.4,t0=0,o=0,blech=()):
 IHR=((79,0),(83,1),(86,2),(84,3),(83,4),(79,5),(81,6),(79,8),(83,9),(86,10),(88,11),(86,12),(83,14))
 def lied(f0,st,db=-9.,o=0,n=13,b=True,db2=-7.):
     for k,i in IHR[:n]: vi(k+o,f0+i*st,db,.1);b and i%2==0 and ba((43,50,48,50,43,50,45,50)[(i//2)%8]+o,f0+i*st,db2)
+MU=sys.argv[4] if len(sys.argv)>4 else None
+if MU: ba=vi=be=ton=lied=jagd=tick=lambda *a,**k:None                 # Claude A's score plays all that
 # 1  rain
 lauf(S1,S2+10,G+'rain-2',-23,1.,fo=.3);lauf(S1,S2,G+'wind-1',-24,.8);lauf(S1,S1+34,F+'generator-1',-15,(1.5,1.1),fo=.3);p(F+'tire_skid-2',S1+24,-17,1.2);p(G+'splash-3',S1+20,-13,.8,-.2);p(U+'drop_003',S1+44,-15,1.2);p(Q+'cloth4',S1+44,-15,1.2)
 for i,(n,f) in enumerate(((40,50),(43,62),(46,74),(45,88))): ba(n,S1+f,-6);ton(n+12,S1+f,11,-15,.1)
@@ -77,7 +79,7 @@ aus(S8,4);p(Q+'cloth3',S8+4,-8,1.1);[(p(U+'click_002',S8+f,-2,.7),p(I+'impactWoo
 [auge(S8+44+f,n,x) for f,n,x in((10,40,-.5),(14,43,-.3),(17,46,-.6),(20,45,-.4),(24,51,-.2))];p(G+'spring-3',S8+60,-10,1.5);ton(39,S8+58,16,-11);p(F+'trumpet-1',S8+75,-7,1.25,0,cut=8,fade=.08,tv=True);hui(S8+76,-4,1.2)
 # 9  round and round
 jagd(S9,S9+84,0,4.2,0,2,blech=((S9+8,66,6),(S9+25,67,6),(S9+42,70,6),(S9+58,73,8),(S9+70,78,16)));[schritt(S9+i*4.,-8,.4*math.sin(i*.8),1.2) for i in range(21)];[p(I+'footstep_wood_00%d'%(i%5),S9+2+i*3.1,-9,.5,-.4*math.sin(i*.6)) for i in range(26)]
-for i in range(9): p(Q+'cloth%d'%(1+i%4),S9+24+i*6.6,-13+1.3*i,.6,0);hui(S9+25+i*6.6,-15+1.3*i,.6)
+for i in range(9): p(Q+'cloth%d'%(1+i%4),S9+24+i*6.6,-17+1.1*i,.6,0);hui(S9+25+i*6.6,-20+1.2*i,.6)
 knurr(S9+60,2,.55,0,34);p(G+'roar-1',S9+66,-2,.6,0,cut=24,fade=.2)
 # 10  no further
 [schritt(S10+i*5,-6,.4-.1*i) for i in range(5)];quietsch(S10+20,-13,1.6,-.2,1)
@@ -95,6 +97,7 @@ for i,(k,b) in enumerate(((79,0),(83,1),(86,2),(84,3),(83,4),(79,5),(81,6))): to
 [p(I+'impactSoft_medium_00%d'%(i%4),S11+154+i*6,-10,.7,.3-.05*i) for i in range(8)];rad(S11+170,S11+200,-15,.3,6);p(I+'impactWood_light_002',S11+190,-14,1.6);schritt(S11+194,-10);schritt(S11+201,-10,-.1);vi(86,S11+178,-14);vi(91,S11+184,-14)
 # 12  dinner: her tune, in three-four time
 def walzer(f0,n,st=8.,db=-9.,o=0,start=0):
+    if MU: return
     M=(83,None,86, 91,None,88, 86,None,83, 79,None,None, 81,None,84, 88,None,86, 84,None,81, 78,None,None, 83,None,86, 91,None,93, 95,None,91, 88,None,None);B_=(43,38,43,40,45,38,42,38,43,38,43,40)
     for i in range(n):
         j=i+start;k=M[j%36];k and vi(k+o,f0+i*st,db,.1)
@@ -113,4 +116,9 @@ for f in(162,186): p(U+'switch_003',S13+f,-13,.8)
 for f in(176,192): p(U+'switch_003',S13+f,-13,.55)
 for n in(67,71,74,79,83): vi(n,S13+196,-11)
 ba(43,S13+196,-4)
+# never quite nothing: the house breathes, the lamp hums
+lauf(S10+90,S12,G+'wind-4',-24,.55,fi=.5,fo=.4);lauf(S13+15,S13+118,F+'fridge-1',-23,1.5,fi=.05,fo=.05);lauf(S6,S6+126,F+'fridge-1',-27,1.5,fi=.05,fo=.05)
+p(G+'breath-2',S11+58,-5,.6,-.2);p(G+'breath-2',S11+65,-4,.65,-.2);p(U+'drop_003',S11+84,-12,1.7);p(U+'drop_002',S11+94,-9,1.1);p(Q+'creak2',S11+96,-13,.5,-.2,cut=10)
+p(G+'squish-2',S13+59,-15,.9,.2);p(Q+'cloth4',S13+86,-16,1.3)
+MU and m.musik(MU,-4.,((0,0),(700,0),(718,3),(752,3),(756,0),(782,0),(786,3),(814,3),(818,0),(966,0),(974,4),(1060,4),(1068,0),(1396,0),(1406,2),(1540,2),(1546,0),(1644,0),(1650,3),(1740,3)))
 lu,lv=m.out(sys.argv[2],sys.argv[3],-16.,.09,.18,.4);print('loudness',lu);print(lv)

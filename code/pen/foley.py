@@ -30,6 +30,12 @@ class Mix:
         for i in range(400):
             if d[i]>=k: u=t[i];s.p(I+'impactGlass_light_00%d'%s.R.randrange(5),a+(b-a)*u,db-5*u+s.R.uniform(-2,1),rate*s.R.uniform(.92,1.08),p0+(p1-p0)*u);k+=every
     def slam(s,f,db=0.,pan=0.): s.p(G+'whoosh-4',f-4,db-5,.8,pan);s.p(G+'ground_slam-1',f-.6,db+4,.86,pan);s.p(I+'impactSoft_heavy_000',f,db+2,.85,pan);s.p(I+'impactPlank_medium_001',f,db,.9,pan);s.p(G+'drum-5',f,db,1.,pan,cut=14);s.p(I+'impactPlank_medium_003',f+4,db-12,1.,pan)
+    def musik(s,wav,db=-5.,kurve=((0,0.),),weg=5.,ab=0.):
+        """a finished piece of music under the noises. db: how far its loud places lie under theirs. weg: how far it steps back when there's a noise. kurve: [(picture, dB)]"""
+        x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',wav,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(np.float64)[int(ab*SR):][:s.L];x=np.pad(x,((0,s.L-len(x)),(0,0)))
+        w=int(.05*SR);bl=lambda y:np.sqrt((y[:len(y)//w*w]**2).mean(1).reshape(-1,w).mean(1)+1e-12);laut=lambda e:np.sqrt((np.sort(e)[int(len(e)*.75):]**2).mean());ed=bl(s.dry);x*=laut(ed)/laut(bl(x))*10**(db/20)
+        k=np.exp(-np.arange(12)/4.);e=np.array([max(ed[max(0,i-j)]*k[j] for j in range(12)) for i in range(len(ed))]);g=-weg*np.clip((20*np.log10(e/laut(ed)+1e-6)+14)/14,0,1);g=np.convolve(np.pad(g,(1,1),'edge'),np.ones(3)/3,'valid')
+        t=(np.arange(s.L));g=np.interp(t,(np.arange(len(g))+.5)*w,g)+np.interp(t/SR*FPS,[a for a,_ in kurve],[b for _,b in kurve]);s.bed+=x*(10**(g/20))[:,None]
     def out(s,film,to,lufs=-16.,room=.075,wet=.16,ride=0.):
         w_=np.zeros_like(s.dry);rr=np.random.RandomState(1);n=int(4*room*SR);t=np.arange(n)/SR
         def conv(x,h): m=len(x)+len(h);m2=1<<(m-1).bit_length();return np.fft.irfft(np.fft.rfft(x,m2)*np.fft.rfft(h,m2),m2)[:len(x)]
