@@ -15,12 +15,13 @@ def frame(y,zhint):
 class CP(ctypes.Structure): _fields_=[(n,ctypes.c_int32) for n in('type','mat','mat2','obj','part','grp','op','pad')]+[('k',ctypes.c_float),('L',ctypes.c_float),('r1',ctypes.c_float),('r2',ctypes.c_float),('a',ctypes.c_float*3),('R',ctypes.c_float*9),('e',ctypes.c_float*3),('bc',ctypes.c_float*3),('br',ctypes.c_float)]
 E=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'eng2.so')); assert E.psize()==ctypes.sizeof(CP)
 class Mod:
-    def __init__(s): s.P=[]; s.names={}; s.marks=[]; s.decals=[]; s.g=0
-    def id(s,n): return s.names.setdefault(n,len(s.names)+1)
+    def __init__(s): s.P=[]; s.names={}; s.pn={}; s.marks=[]; s.decals=[]; s.g=0
+    def id(s,n): return s.names.setdefault(n,len(s.names)+1)          # things: at most 255 in a picture
+    def pid(s,n): return s.pn.setdefault(n,len(s.pn)+1)                # their parts: as many as it takes
     def grp(s): s.g+=1; return s.g
     def snap(s): return (len(s.P),len(s.decals),len(s.marks))
     def _add(s,t,a,R,e,L,r1,r2,mat,obj,part,g,k,op,mat2,bc,br):
-        c=CP(); c.type=t; c.mat=mat; c.mat2=mat2; c.obj=s.id(obj); c.part=s.id((obj,part)); c.grp=g if g is not None else s.grp(); c.op=op; c.k=k; c.L=L; c.r1=r1; c.r2=r2; c.a[:]=[float(v) for v in a]; c.R[:]=[float(v) for v in np.asarray(R).T.ravel()]; c.e[:]=[float(v) for v in e]; c.bc[:]=[float(v) for v in bc]; c.br=br+k*.5+.5; s.P.append(c); return len(s.P)-1
+        c=CP(); c.type=t; c.mat=mat; c.mat2=mat2; c.obj=s.id(obj); c.part=s.pid((obj,part)); c.grp=g if g is not None else s.grp(); c.op=op; c.k=k; c.L=L; c.r1=r1; c.r2=r2; c.a[:]=[float(v) for v in a]; c.R[:]=[float(v) for v in np.asarray(R).T.ravel()]; c.e[:]=[float(v) for v in e]; c.bc[:]=[float(v) for v in bc]; c.br=br+k*.5+.5; s.P.append(c); return len(s.P)-1
     def cone(s,a,b,r1,r2,mat,obj,part=0,g=None,k=0,ex=1,ez=1,hint=(0,0,1),op=0,cap=None,mat2=0):
         a=np.asarray(a,float); b=np.asarray(b,float); L=np.linalg.norm(b-a)+1e-5; F=frame(b-a,hint); m=max(ex,ez,1); rr=max(r1,r2)*m
         return s._add(3 if cap is not None else 0,a,F,(ex,cap or 0,ez),L,r1,r2,mat,obj,part,g,k,op,mat2,(a+b)/2,math.hypot(L/2,rr) if cap is not None else L/2+rr)
