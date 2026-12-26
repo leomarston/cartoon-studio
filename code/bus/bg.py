@@ -1,13 +1,13 @@
 """bg.py: the bus from inside and from outside, the city it drives through, the stop. Flat colour, hard light, one thick line. python3 bg.py -> /home/claude/test/bus_*.png"""
 from cast import *
-OUT='/home/claude/test/';IK='#17142A'
+OUT='/home/claude/test/';IK='#17142A';IT='#1C3B4C'
 def surf(w,h,f,bg=None): S=skia.Surface(w,h);c=S.getCanvas();c.clear(col(bg) if bg else 0);f(c);return S.makeImageSnapshot().toarray(colorType=skia.kBGRA_8888_ColorType)
 R4=lambda x,y,w,h:poly([(x,y),(x+w,y),(x+w,y+h),(x,y+h)])
 WL=3600;FLO=930                                                # the floor people stand on
 FEN=[(x,232,440,318) for x in range(130,3000,510)]              # the windows
 SITZ=[620,1130,1640,2150]                                      # seats: x of the place one sits on, y 742
 def innen(c):
-    G=Pic(c,6.,ink=IK)
+    G=Pic(c,4.2,ink=IT)
     G.fill(R4(0,0,WL,1080),'#2F6F78')
     G.fill(R4(0,0,WL,150),'#E8D9A8');G.fill(R4(0,112,WL,38),'#C9A96E');G.fill(R4(0,150,WL,60),'#24555F')             # ceiling, shade under it
     G.fill(R4(0,592,WL,26),'#F2C14E');G.fill(R4(0,618,WL,16),'#A9702F');G.fill(R4(0,634,WL,260),'#3B8A8C');G.fill(R4(0,634,WL,34),'#2A6670')
@@ -16,42 +16,42 @@ def innen(c):
     G.fill(R4(0,860,WL,220),'#7A4A3E');G.fill(R4(0,860,WL,20),'#4B2C35')
     for i,y in enumerate((880,908,944,990,1046)): G.fill(R4(0,y,WL,(908,944,990,1046,1090)[i]-y-(3+i)),('#96604A','#8B5745')[i%2])
     for x in range(300,WL,510): G.fill(poly([(x-150,880),(x+190,880),(x+290,1080),(x-290,1080)]),'#C98F5C',.45)
-    G.line([(0,860),(WL,860)],6.,IK,(1,1),sm=False);G.line([(0,592),(WL,592)],5.,IK,(1,1),sm=False);G.line([(0,634),(WL,634)],4.,IK,(1,1),sm=False);G.line([(0,150),(WL,150)],5.,IK,(1,1),sm=False)
+    G.line([(0,860),(WL,860)],6.,IT,(1,1),sm=False);G.line([(0,592),(WL,592)],5.,IT,(1,1),sm=False);G.line([(0,634),(WL,634)],4.,IT,(1,1),sm=False);G.line([(0,150),(WL,150)],5.,IT,(1,1),sm=False)
     # lamps
     for x in range(300,WL,510): G.group([(rrect(x-105,104,210,34,14),'#FFF3C2')],[(rrect(x-105,124,210,20,4),'#F0C878')]);G.fill(poly([(x-96,146),(x+96,146),(x+150,210),(x-150,210)]),'#3F838A')
     # window frames; the glass is a hole
     for x,y,w,h in FEN:
-        G.group([(rrect(x-20,y-20,w+40,h+40,34),'#E8D9A8')],[(rrect(x-20,y+h-4,w+40,40,2),'#B98B55'),(rrect(x-30,y-30,26,h+60,2),'#C9A96E')]);p=rrect(x,y,w,h,22);c.drawPath(p,skia.Paint(AntiAlias=True,Color=col(IK),Style=skia.Paint.kStroke_Style,StrokeWidth=10));c.drawPath(p,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kClear))
-        G.line([(x,y+92),(x+w,y+92)],7.,IK,(1,1),sm=False);G.line([(x,y+88),(x+w,y+88)],3.,'#E8D9A8',(1,1),sm=False)
+        G.group([(rrect(x-20,y-20,w+40,h+40,34),'#E8D9A8')],[(rrect(x-20,y+h-4,w+40,40,2),'#B98B55'),(rrect(x-30,y-30,26,h+60,2),'#C9A96E')]);p=rrect(x,y,w,h,22);c.drawPath(p,skia.Paint(AntiAlias=True,Color=col(IT),Style=skia.Paint.kStroke_Style,StrokeWidth=7));c.drawPath(p,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kClear))
+        G.line([(x,y+92),(x+w,y+92)],7.,IT,(1,1),sm=False);G.line([(x,y+88),(x+w,y+88)],3.,'#E8D9A8',(1,1),sm=False)
     # little pictures between the windows, crooked
     # the rack for bags
-    G.line([(80,214),(2960,214)],12.,IK,(1,1),sm=False);G.line([(80,212),(2960,212)],6.,'#F2C14E',(1,1),sm=False)
-    for x in range(120,2960,170): G.line([(x,212),(x-6,170),(x,150)],5.,IK,(1,1))
+    G.line([(80,214),(2960,214)],12.,IT,(1,1),sm=False);G.line([(80,212),(2960,212)],6.,'#F2C14E',(1,1),sm=False)
+    for x in range(120,2960,170): G.line([(x,212),(x-6,170),(x,150)],5.,IT,(1,1))
     # the driver's place
-    G.group([(R4(3020,150,44,712),'#E8D9A8')],[(R4(3020,150,14,712),'#B98B55')]);p=rrect(3130,250,420,300,26);G.group([(rrect(3108,228,520,344,34),'#E8D9A8')],[(rrect(3108,540,520,40,2),'#B98B55')]);c.drawPath(p,skia.Paint(AntiAlias=True,Color=col(IK),Style=skia.Paint.kStroke_Style,StrokeWidth=10));c.drawPath(p,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kClear))
+    G.group([(R4(3020,150,44,712),'#E8D9A8')],[(R4(3020,150,14,712),'#B98B55')]);p=rrect(3130,250,420,300,26);G.group([(rrect(3108,228,520,344,34),'#E8D9A8')],[(rrect(3108,540,520,40,2),'#B98B55')]);c.drawPath(p,skia.Paint(AntiAlias=True,Color=col(IT),Style=skia.Paint.kStroke_Style,StrokeWidth=7));c.drawPath(p,skia.Paint(AntiAlias=True,BlendMode=skia.BlendMode.kClear))
 def sitz(c,x,far=False):
     """a seat, facing right. somebody sits on it at (x,742)"""
-    G=Pic(c,6.,ink=IK);a,b,l=('#C8463F','#8C2A3E','#E8705A') if not far else ('#8C2A3E','#6A1F38','#8C2A3E')
+    G=Pic(c,4.8,ink='#2A1C36');a,b,l=('#C8463F','#8C2A3E','#E8705A') if not far else ('#8C2A3E','#6A1F38','#8C2A3E')
     G.group([(tube([(x-70,800),(x-70,900)],[10,10],False),'#8894B0'),(tube([(x+80,800),(x+80,900)],[10,10],False),'#8894B0'),(rrect(x-96,890,54,16,6),'#5E6A8E'),(rrect(x+54,890,54,16,6),'#5E6A8E')],[(R4(x-60,790,6,120),'#5E6A8E'),(R4(x+90,790,6,120),'#5E6A8E')])
     bk=blob([(x-92,800,0),(x-134,640),(x-140,560),(x-120,528),(x-84,540),(x-76,640),(x-58,752,0)]);se=blob([(x-100,752),(x-60,738),(x+90,738),(x+126,756),(x+124,796),(x+90,808),(x-90,808),(x-108,790)])
     G.group([(bk,a),(se,a)],[(blob([(x-150,520,0),(x-124,560),(x-112,660),(x-80,800,0),(x-160,820,0)]),b),(rrect(x-120,784,260,40,2),b),(tube([(x-50,750),(x+96,750)],[4,4]),l)]);G.group([(tube([(x-134,532),(x-118,516),(x-88,524)],[9,9,9]),'#F2C14E')])
 def stange(c,x,w=15.):
-    G=Pic(c,6.,ink=IK);G.group([(R4(x-w/2,120,w,790),'#F2C14E')],[(R4(x-w/2,100,w*.36,830),'#B9803A')]);G.group([(ell(x,906,22,8),'#B9803A')])
+    G=Pic(c,4.8,ink='#2A1C36');G.group([(R4(x-w/2,120,w,790),'#F2C14E')],[(R4(x-w/2,100,w*.36,830),'#B9803A')]);G.group([(ell(x,906,22,8),'#B9803A')])
 def griff(c,x,a,l=96.):
     """a strap. it swings when the bus does"""
-    G=Pic(c,5.,ink=IK);p=polar((x,132),a+pi/2,l);G.group([(tube([(x,128),p],[6,6],False),'#8A5638')]);q=ell(*polar((x,132),a+pi/2,l+22),23,26,a);k=skia.Paint(AntiAlias=True,Color=col(IK),Style=skia.Paint.kStroke_Style,StrokeWidth=17);c.drawPath(q,k);k.setColor(col('#F6F1E6'));k.setStrokeWidth(8.);c.drawPath(q,k)
+    G=Pic(c,3.8,ink='#2A1C36');p=polar((x,132),a+pi/2,l);G.group([(tube([(x,128),p],[6,6],False),'#8A5638')]);q=ell(*polar((x,132),a+pi/2,l+22),23,26,a);k=skia.Paint(AntiAlias=True,Color=col('#2A1C36'),Style=skia.Paint.kStroke_Style,StrokeWidth=15);c.drawPath(q,k);k.setColor(col('#E9E2D6'));k.setStrokeWidth(8.);c.drawPath(q,k)
 # ------------------------------------------------------------------ the city, in strips that go round
 SW=4800
 def stadt(c,seed,far):
-    G=Pic(c,5.,ink=IK);R=random.Random(seed);x=0
+    G=Pic(c,3.4,ink='#241B52');R=random.Random(seed);x=0
     while x<SW-60:
-        w=min(SW-x,R.randrange(180,420));h=R.randrange(150,330) if far else R.randrange(330,640);y=(560 if far else 760)-h;cl=R.choice(('#3A2F74','#43358A','#352A68') if far else ('#5A2F7E','#3E3490','#6E3585','#2F3F8E'));G.group([(R4(x,y,w,900),cl)],[(R4(x,y,w*.3,900),mixc(cl,'#1C1546',.45))],lw=0 if far else 5.)
+        w=min(SW-x,R.randrange(180,420));h=R.randrange(150,330) if far else R.randrange(330,640);y=(560 if far else 760)-h;cl=R.choice(('#3A2F74','#43358A','#352A68') if far else ('#5A2F7E','#3E3490','#6E3585','#2F3F8E'));G.group([(R4(x,y,w,900),cl)],[(R4(x,y,w*.3,900),mixc(cl,'#1C1546',.45))],lw=0 if far else 3.4)
         if not far and R.random()<.5: G.group([(poly([(x-8,y),(x+w+8,y),(x+w+8,y-22),(x-8,y-22)]),mixc(cl,'#FFFFFF',.14))])
         for i in range(int((w-30)//(46 if far else 74))):
             for j in range(int(h//(52 if far else 92))):
-                if R.random()<(.45 if far else .5): G.fill(R4(x+24+i*(46 if far else 74),y+22+j*(52 if far else 92),20 if far else 38,26 if far else 50),R.choice(('#F7C65B','#F7C65B','#F09A5E','#7ED6E8','#FBE6A8')),.75 if far else 1.)
+                if R.random()<(.45 if far else .5): G.fill(R4(x+24+i*(46 if far else 74),y+22+j*(52 if far else 92),20 if far else 38,26 if far else 50),R.choice(('#DDA954','#DDA954','#C9805C','#6FB4CC','#DCC88E')),.75 if far else 1.)
         if not far and R.random()<.62:                         # neon. shapes, no letters
-            nx,ny=x+w*.5,y+h*.40;k=R.randrange(5);cl=R.choice(('#FF5FA2','#5FF0E0','#FFD84A','#FF7A4A'));q=skia.Paint(AntiAlias=True,Color=col(cl),Style=skia.Paint.kStroke_Style,StrokeWidth=11,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join);G.group([(rrect(nx-78,ny-74,156,148,18),'#1D1746')])
+            nx,ny=x+w*.5,y+h*.40;k=R.randrange(5);cl=R.choice(('#E0588F','#56CFC6','#E0BE4A','#E07048'));q=skia.Paint(AntiAlias=True,Color=col(cl),Style=skia.Paint.kStroke_Style,StrokeWidth=11,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join);G.group([(rrect(nx-78,ny-74,156,148,18),'#1D1746')])
             pa=[lambda:ell(nx,ny,46,46),lambda:poly([(nx,ny-52),(nx+14,ny-14),(nx+52,ny-12),(nx+22,ny+12),(nx+32,ny+50),(nx,ny+26),(nx-32,ny+50),(nx-22,ny+12),(nx-52,ny-12),(nx-14,ny-14)]),lambda:poly([(nx-48,ny-22),(nx+20,ny-22),(nx+20,ny-50),(nx+54,ny),(nx+20,ny+50),(nx+20,ny+22),(nx-48,ny+22)]),lambda:blob([(nx-44,ny-30,0),(nx+44,ny-30,0),(nx+36,ny+30),(nx,ny+44),(nx-36,ny+30)]),lambda:blob([(nx+20,ny-50,0),(nx-36,ny-30),(nx-40,ny+24),(nx+20,ny+50,0),(nx-8,ny+20),(nx-8,ny-22)])][k]();c.drawPath(pa,q)
         x+=w
 def laternen(c):
@@ -114,6 +114,8 @@ def scheibe(c,t,v=1.,hell=0.,kurve=0.):
             x=hx+sg*(150+90*((i*7+sg)%3))*z*4.2-kurve*420*min(1.,z)*1.;w=(150+40*((i*5)%3))*z*4.2;h=(190+90*((i*11+sg)%4))*z*3.2;y=hy+z*150;cl=('#5A2F7E','#3E3490','#6E3585','#2F3F8E')[(i*3+(sg>0))%4];cl=mixc('#352A68',cl,min(1.,z*1.5));x0=x if sg>0 else x-w
             G.group([(R4(x0,y-h,w,h+40*z),cl)],lw=min(7.,8*z+1.5));[G.fill(R4(x0+w*(.14+.28*a),y-h+w*(.14+.30*b_),w*.16,w*.2),('#F7C65B','#7ED6E8','#FBE6A8')[(i+a+b_)%3]) for a in range(3) for b_ in range(max(1,int(h/w/.32))) if (i*13+a*5+b_*7+(sg>0))%5<3 and w>26]
     for i in range(9): d=((i-t*.115*v)%9)*.9+.34;z=.42/d;y=hy+z*560;w=13*z*2.4;h=70*z*z*1.5+3;x=hx+(960-hx)*min(1.,z*1.0);G.fill(poly([(x-w*.6,y),(x+w*.6,y),(x+w,y+h),(x-w,y+h)]),'#F6EBC4',.85)
+def lehne(c):
+    G=Pic(c,8.);G.group([(blob([(560,1120,0),(570,1000),(640,962),(960,950),(1280,962),(1350,1000),(1360,1120,0)]),'#C8463F')],[(blob([(500,1130,0),(500,940,0),(700,950),(680,1130,0)]),'#8C2A3E'),(tube([(660,984),(1260,984)],[7,7]),'#E8705A')])
 def vorn(c,q=None):
     """he from behind: a wardrobe with a cap. q: lean, haende (angle of the wheel), brems"""
     q={**dict(a=0.,lean=0.,ducken=0.,hebel=0.),**(q or {})};G=Pic(c,8.);le,du=q['lean'],q['ducken']
@@ -127,7 +129,7 @@ def vorn(c,q=None):
     hy=y0-240+du*20;G.group([(tube([(x0,hy+40),(x0,y0-190)],[128,132]),'#F0BC93'),(ell(x0-150,hy-14,30,42),'#F0BC93'),(ell(x0+150,hy-14,30,42),'#F0BC93'),(blob([(x0-146,hy+60),(x0-150,hy-60),(x0-110,hy-150),(x0,hy-176),(x0+110,hy-150),(x0+150,hy-60),(x0+146,hy+60),(x0,hy+110)]),'#F0BC93')],[(blob([(x0-220,hy-220,0),(x0-70,hy-150),(x0-92,hy),(x0-60,y0,0),(x0-260,y0,0)]),'#C98A72'),(tube([(x0-90,y0-160),(x0,y0-146),(x0+92,y0-162)],[7,7,7]),'#C98A72'),(tube([(x0-96,y0-128),(x0,y0-112),(x0+98,y0-130)],[7,7,7]),'#C98A72')])
     G.group([(blob([(x0-140,hy-40,0),(x0-122,hy-128),(x0,hy-150),(x0+122,hy-128),(x0+140,hy-40,0),(x0+104,hy-22),(x0+60,hy+2),(x0,hy+8),(x0-60,hy+2),(x0-104,hy-22)]),'#4A3040')],[(blob([(x0-170,hy-10,0),(x0-150,hy-160,0),(x0-70,hy-160),(x0-84,hy+20,0)]),'#33202E')]);G.group([(blob([(x0-190,y0-118,0),(x0-120,y0-92),(x0,y0-82),(x0+120,y0-92),(x0+190,y0-118,0),(x0+216,y0-54),(x0+110,y0-26),(x0,y0-18),(x0-110,y0-26),(x0-216,y0-54)]),'#3A979A')],[(blob([(x0-240,y0-130,0),(x0-120,y0-92),(x0-126,y0-20,0),(x0-240,y0-20,0)]),'#1C5B6A')])
     G.group([(blob([(x0-104,hy-120,0),(x0-108,hy-168),(x0-120,hy-206),(x0,hy-232),(x0+120,hy-206),(x0+108,hy-168),(x0+104,hy-120,0),(x0,hy-108)]),'#2E7F86')],[(blob([(x0-140,hy-100,0),(x0-140,hy-250,0),(x0-50,hy-226),(x0-60,hy-110,0)]),'#1C5B6A'),(tube([(x0-120,hy-136),(x0,hy-122),(x0+120,hy-136)],[15,15,15]),'#1E1B33')])
-    G.group([(blob([(560,1120,0),(570,1000),(640,962),(960,950),(1280,962),(1350,1000),(1360,1120,0)]),'#C8463F')],[(blob([(500,1130,0),(500,940,0),(700,950),(680,1130,0)]),'#8C2A3E'),(tube([(660,984),(1260,984)],[7,7]),'#E8705A')])
+    q.get('lehne',True) and lehne(c)
 def cockpit(c):
     G=Pic(c,8.,ink=IK);G.group([(R4(-20,770,1960,330),'#24555F')],[(R4(-20,770,1960,26),'#3B8A8C')]);[G.group([(ell(x,850,34,34),'#F6F1E6')],[(ell(x-6,860,34,34),'#C9D3E4')],lw=6.) for x in(250,345,1600)];G.group([(R4(-20,-20,90,820),'#E8D9A8'),(R4(1850,-20,90,820),'#E8D9A8'),(R4(-20,-20,1960,66),'#E8D9A8')],[(R4(48,40,30,760),'#B98B55'),(R4(-20,30,1960,22),'#B98B55')])
     G.group([(R4(1540,610,22,190),'#8894B0'),(ell(1551,600,34,34),'#F2C14E')])
