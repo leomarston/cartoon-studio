@@ -2,7 +2,7 @@
 (0,0) is the ground between the feet, up is minus. python3 kids.py -> /tmp/kids.jpg"""
 from club_cast import *
 ME=lambda w=16.,o=0.,c=0.,x=0.,tee=0.:dict(w=float(w),o=float(o),c=float(c),x=float(x),tee=float(tee))
-K0=dict(at=(0.,0.),face=1,yaw=0.,nod=0.,tilt=0.,pel=None,chest=None,head=None,sq=1.,lid=(.12,.12),low=0.,px=0.,py=0.,pr=1.,eye=1.,brow=0.,ang=0.,m=ME(),happy=0.,cheek=.5,hl=None,hr=None,kl='ruhe',kr='ruhe',al=None,ar=None,bl=1,br=-1,lb=False,rb=False,fl=None,fr=None,wind=0.,hat=0.,sleeve=0.,arms=None,wet=0.,sweat=0.)
+K0=dict(at=(0.,0.),face=1,yaw=0.,nod=0.,tilt=0.,pel=None,chest=None,head=None,sq=1.,lid=(.12,.12),low=0.,px=0.,py=0.,pr=1.,eye=1.,brow=0.,ang=0.,m=ME(),happy=0.,cheek=.5,hl=None,hr=None,kl='ruhe',kr='ruhe',al=None,ar=None,bl=1,br=-1,lb=False,rb=False,fl=None,fr=None,wind=0.,hat=0.,sleeve=0.,arms=None,wet=0.,sweat=0.,fat=0.,red=0.)
 # skin, shade, hair; body colours; measures: hip y, chest y, head y, hip half width, shoulder half width, arm bones, leg bones, hand size, sleeve radius
 SPEC=dict(
  esi=dict(sk='#9A5F43',skd='#77432F',nose='#A96A4B',nosd='#77432F',hair='#2B1B2E',hip=-92.,ch=-190.,hd=-292.,hw=38.,sw=66.,a=(60.,56.),l=(37.,35.),hs=1.05,ar=(26.,21.,18.),leg='#3E6E8A',legd='#2C5069',shoe='#A8433C',shod='#7C2C34'),
@@ -36,7 +36,7 @@ def kid(c,who,q,lw=4.6,lint=None,t=0,held=None,hand=None):
         G.group([(B([V(-46,26),V(-50,-22),C(-64,24),C(-66,-18),C(-46,-40),C(46,-40),C(66,-18),C(64,24),V(50,-22),V(46,26),V(0,34)]),SHI)],[(tube([C(-90,y),C(0,y+7),C(90,y)],[6,6,6]),'#C65A48') for y in(-28,-6,16)]+[(B([C(30,-60,)+(0,),C(42,0),V(34,0),V(30,50)+(0,),V(120,50)+(0,),C(120,-60)+(0,)]),SHID,.6)])
         G.group([(B([C(-38,4)+(0,),C(38,4)+(0,),C(42,40),V(56,-10),V(52,34),V(26,44)+(0,),V(0,30)+(0,),V(-26,44)+(0,),V(-52,34),V(-56,-10),C(-42,40)]),DG)],[(B([C(20,-4)+(0,),C(30,40),V(30,10),V(20,60)+(0,),V(110,60)+(0,),C(110,-4)+(0,)]),DGD),(rrect(*C(-20,24),40,30,6),DGD,.55)]);[G.line([C(sg*30,8),C(sg*36,-20),C(sg*30,-42)],12,INKF,(1,1)) or G.line([C(sg*30,8),C(sg*36,-20),C(sg*30,-42)],6,DG,(1,1)) or G.fill(ell(*C(sg*30,12),5,5),'#F7E2A6') for sg in(-1,1)]
     elif who=='ketut':
-        hm=lambda x,y:(px+x+wd*(y+150)*.55+ax*0,y+min(0,py-s['hip'])*.6);G.group([(B([hm(-54,-34),hm(-50,-90),V(-42,-10),C(-52,30),C(-54,-18),C(-34,-40),C(34,-40),C(54,-18),C(52,30),V(42,-10),hm(52,-90),hm(58,-34)+(0,),hm(20,-26),hm(0,-34),hm(-24,-26),hm(-54,-34)+(0,)]),CO)],[(B([C(22,-60)+(0,),C(30,10),V(24,20),hm(26,-20)+(0,),hm(140,-20)+(0,),C(140,-60)+(0,)]),COD),(tube([C(-2,-34),C(0,30),V(0,10),hm(2,-30)],[2.2,2.2,2.2,2.2]),COD)]+[(ell(*lerpp(C(-12,-14),hm(-10,-60),k),5.5,5.5),'#F0D9A0') for k in(.05,.35,.65)]+[(tube([V(-40,-6),V(-18,-4)],[4,4]),COD),(tube([V(18,-4),V(40,-6)],[4,4]),'#4A5C2C')]);G.group([(B([C(-36,-34),C(-20,-46),C(0,-40),C(20,-46),C(36,-34),C(16,-22),C(0,-10)+(0,),C(-16,-22)]),COL)],[(B([C(6,-60)+(0,),C(10,0)+(0,),C(60,0)+(0,),C(60,-60)+(0,)]),CO)],lw=lw*.9)
+        hm=lambda x,y:(px+x+wd*(y+150)*.55+ax*0,y+min(0,py-s['hip'])*.6-q.get('hem',0.));G.group([(B([hm(-54,-34),hm(-50,-90),V(-42,-10),C(-52,30),C(-54,-18),C(-34,-40),C(34,-40),C(54,-18),C(52,30),V(42,-10),hm(52,-90),hm(58,-34)+(0,),hm(20,-26),hm(0,-34),hm(-24,-26),hm(-54,-34)+(0,)]),CO)],[(B([C(22,-60)+(0,),C(30,10),V(24,20),hm(26,-20)+(0,),hm(140,-20)+(0,),C(140,-60)+(0,)]),COD),(tube([C(-2,-34),C(0,30),V(0,10),hm(2,-30)],[2.2,2.2,2.2,2.2]),COD)]+[(ell(*lerpp(C(-12,-14),hm(-10,-60),k),5.5,5.5),'#F0D9A0') for k in(.05,.35,.65)]+[(tube([V(-40,-6),V(-18,-4)],[4,4]),COD),(tube([V(18,-4),V(40,-6)],[4,4]),'#4A5C2C')]);G.group([(B([C(-36,-34),C(-20,-46),C(0,-40),C(20,-46),C(36,-34),C(16,-22),C(0,-10)+(0,),C(-16,-22)]),COL)],[(B([C(6,-60)+(0,),C(10,0)+(0,),C(60,0)+(0,),C(60,-60)+(0,)]),CO)],lw=lw*.9)
     else:
         hm=lambda x,y:(px+x+wd*(y+190)*.4,y+min(0,py-s['hip'])*.7)
         if q.get('sit'):
@@ -48,16 +48,21 @@ def kid(c,who,q,lw=4.6,lint=None,t=0,held=None,hand=None):
     # head
     def head():
         c.save();c.translate(hx,hy);c.rotate(math.degrees(q['tilt']));sq=q['sq'];c.scale(1/sq**.5,sq);yw,nd=q['yaw'],q['nod'];X=yw*22;Y=nd*13;sk,skd=s['sk'],s['skd']
+        ft=q['fat'];fatp=lambda x_,y_,r_:[(ell(sg*x_*(1+.10*ft),y_-10+Y*.3,r_*(.55+.75*ft),r_*(.5+.68*ft)),sk) for sg in(-1,1)] if ft>.02 else []
         ears=lambda ex,ey,a,b:[(move(ell(0,0,a*(1-.4*max(0,sg*yw)),b,.12*sg),sg*ex-yw*11,ey-Y*.4),sk) for sg in(-1,1)]
         if who=='esi':
             hd=B([(-54,-10),(-50,-44),(0,-54),(50,-44),(54,-10),(58,20),(42,44),(0,51),(-42,44),(-58,20)]);puff=lambda sg:[(ell(sg*(54-yw*sg*6)-yw*8+u,v,r,r),s['hair']) for u,v,r in((0,-6,20),(sg*10,12,17),(-sg*2,28,15))]
-            G.group(puff(-1)+puff(1));G.group([(hd,sk)],[(B([(34+X*.4,-70,0),(40+X*.4,0),(24,40),(-10,60,0),(90,60,0),(90,-70,0)]),skd)])
+            G.group(puff(-1)+puff(1));G.group([(hd,sk)]+fatp(50,50,24),[(B([(34+X*.4,-70,0),(40+X*.4,0),(24,40),(-10,60,0),(90,60,0),(90,-70,0)]),skd)])
         elif who=='ketut':
-            hd=B([(-46,-12),(-42,-52),(0,-64),(42,-52),(46,-12),(44,22),(24,54),(0,60),(-24,54),(-44,22)]);G.group(ears(47,4,13,17)+[(hd,sk)],[(B([(28+X*.4,-80,0),(33+X*.4,0),(18,50),(-6,70,0),(90,70,0),(90,-80,0)]),skd)])
+            hd=B([(-46,-12),(-42,-52),(0,-64),(42,-52),(46,-12),(44,22),(24,54),(0,60),(-24,54),(-44,22)]);G.group(ears(47,4,13,17)+[(hd,sk)]+fatp(39,40,27),[(B([(28+X*.4,-80,0),(33+X*.4,0),(18,50),(-6,70,0),(90,70,0),(90,-80,0)]),skd)])
         else:
             hd=B([(-42,-10),(-38,-54),(0,-66),(38,-54),(42,-10),(38,28),(18,56),(0,60),(-18,56),(-38,28)]);tip=(yw*-10+wd*26,-196+abs(wd)*18);G.group([(B([(-64,40),(-68,-8),(-50,-74),(-18,-140),(tip[0]-6,tip[1],0),(tip[0]+7,tip[1]+2,0),(24,-138),(52,-74),(70,-8),(66,42),(34,66),(0,72),(-34,66)]),RC)],[(B([(tip[0]+4,tip[1]-20,0),(30,-90),(44,0),(30,80,0),(120,80,0),(120,-220,0)]),RCD)]);inn=B([(X*.6-50,20),(X*.6-50,-20),(X*.6-34,-64),(X*.6,-84),(X*.6+34,-64),(X*.6+50,-20),(X*.6+50,20),(X*.6+28,58),(X*.6,66),(X*.6-28,58)]);G.group([(inn,'#3D6F7C')],lw=lw*.8)
-            c.save();c.translate(X*.5,0);G.group([(hd,sk)],[(B([(24,-80,0),(30,0),(16,50),(-6,70,0),(90,70,0),(90,-80,0)]),skd,.8)],lw=lw*.7);c.restore()
+            c.save();c.translate(X*.5,0);G.group([(hd,sk)]+fatp(35,37,25),[(B([(24,-80,0),(30,0),(16,50),(-6,70,0),(90,70,0),(90,-80,0)]),skd,.8)],lw=lw*.7);c.restore()
         fx=X*(1.5 if who=='tove' else 1.);k=1. if who!='tove' else .94
+        if q['red']>.02:
+            hc=hd if who!='tove' else move(hd,X*.5,0);lv_=76-150*q['red'];Lv=B([(-90,lv_,0),(-45,lv_+5*sin(t*.5)),(0,lv_-5*sin(t*.5)),(45,lv_+5*sin(t*.5)),(90,lv_,0),(90,120,0),(-90,120,0)]);u_=hc
+            for z_,_ in fatp(*((50,50,24) if who=='esi' else (39,40,27) if who=='ketut' else (35,37,25))): u_=skia.Op(u_,z_ if who!='tove' else move(z_,X*.5,0),skia.PathOp.kUnion_PathOp)
+            G.clip(u_,lambda:G.fill(Lv,'#D8412F' if who!='esi' else '#B5302A',.62))
         if q['cheek']: [G.fill(ell(fx+sg*(34 if who!='tove' else 25),22+Y,10,7),'#E07A68' if who!='esi' else '#B5583F',.5*q['cheek']) for sg in(-1,1)]
         for i,sg in enumerate((-1,1)):
             ex=fx+sg*17.5*(1-.10*abs(yw));ey=-2+Y;a,b=15.5*(1-.12*max(0,sg*yw))*q['eye'],19*q['eye'];E=ell(ex,ey,a,b);L=q['lid'][i];g=q['ang']*sg
@@ -69,7 +74,8 @@ def kid(c,who,q,lw=4.6,lint=None,t=0,held=None,hand=None):
                 lo=q['low'];lo>0 and (G.fill(B([(ex-30,ey+b-lo*2*b,0),(ex,ey+b-lo*2*b-5),(ex+30,ey+b-lo*2*b,0),(ex+30,ey+50,0),(ex-30,ey+50,0)]),sk),G.line([(ex-a,ey+b-lo*2*b),(ex,ey+b-lo*2*b-4),(ex+a,ey+b-lo*2*b)],3,taper=(1,1)))
             G.clip(E,in_);c.drawPath(E,skia.Paint(AntiAlias=True,Color=col(INKF),Style=skia.Paint.kStroke_Style,StrokeWidth=lw*.68))
         m=q['m'];mx,my=fx*1.05+m['x']*9,36+Y*.9;w,o,cv=m['w'],m['o'],m['c']
-        if o<.06: G.line([(mx-w,my-cv*6),(mx-w*.5,my+cv*2),(mx,my+cv*4),(mx+w*.5,my+cv*2),(mx+w,my-cv*6)],4.4,INKF,(.45,.45))
+        if m.get('wob'): G.line([(mx-w+2*w*i_/8.,my+(-cv*6*abs(i_/4.-1)**2)+m['wob']*(4.4 if i_%2 else -4.4)*(1 if (t//2)%2 else -1)) for i_ in range(9)],4.4,INKF,(.6,.6))
+        elif o<.06: G.line([(mx-w,my-cv*6),(mx-w*.5,my+cv*2),(mx,my+cv*4),(mx+w*.5,my+cv*2),(mx+w,my-cv*6)],4.4,INKF,(.45,.45))
         else:
             h=22*o;mp=B([(mx-w,my-cv*6),(mx,my-3-cv*1.5),(mx+w,my-cv*6),(mx+w*.72,my+h*.7),(mx,my+h),(mx-w*.72,my+h*.7)]);G.group([(mp,'#5B1F35')],[(ell(mx,my+h+3,w*.7,h*.42),'#E4707A')]+([(poly([(mx-40,my-16),(mx+40,my-16),(mx+40,my-1+6*m['tee']),(mx-40,my-1+6*m['tee'])]),'#FFFDF6')] if m['tee'] else []),lw=lw*.62)
             if who=='ketut' and m['tee']: G.line([(mx+2,my-8),(mx+2,my+4*m['tee'])],3.4,'#5B1F35',(1,1))
