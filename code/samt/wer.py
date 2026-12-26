@@ -79,7 +79,7 @@ def kopf(G,q,t=0,lw=4.6):
             if l>-.7: yy=-20*gr+l*38*gr;G.fill(poly([(-60,-90),(60,-90),(60,yy-an*30),(-60,yy+an*30)]),KD);G.line([(-60,yy+an*30),(60,yy-an*30)],4.,TK,(1,1),sm=False)
             if q['un']>0: G.fill(blob([(-60,60,0),(60,60,0),(60,17-q['un']*24,0),(0,13-q['un']*24),(-60,17-q['un']*24,0)]),KD)
         G.clip(E,in_);c.restore()
-        yb=y-31-q['br_'];c.save();c.translate(x,yb);c.scale(sg*k,1);G.fill(blob([(-14,8+an*14,0),(0,-3+an*4),(20,-3-an*12,0),(6,6)]),'#8F88E0');c.restore()
+        yb=y-31-q['br_'];c.save();c.translate(x,yb);c.scale(sg*k,1);G.fill(blob([(-14,8+an*14,0),(0,-3+an*4),(20,-3-an*12,0),(6,6)]),q.get('braue','#8F88E0'));c.restore()
     # muzzle
     m=q['mu'];J=q['J'];op=m in('schrei','selig','fauch');dn=(22*J if op else 0)
     if op:
