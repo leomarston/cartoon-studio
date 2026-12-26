@@ -87,3 +87,14 @@ Looked at three quiet moments in the real shows, one picture after the other.
 `code/pen/couch.py` has what was missing: him from the front, sitting; `AL`, seven poses for the arms (lap, crossed, chin on hand, hips, shrug, press, point); fourteen mouths; `face` from -1 to 1, a head that really turns (`tw` in `turn.front`: what's near the nose goes further than what's near the ears; from .5 on it's the side drawing).
 
 And light that tells the story: in `remote.py` one never sees the television. One sees what colour they are.
+
+## Day (26 December, night)
+
+`balcony_bg.py`, `capture.py`: the first place outside.
+
+* **The sun makes the picture:** every bar of the rail lies on the floor once more. One low light, shadows with an edge, all in one direction (`capture.shadow`), and a thin warm line on the side of a figure the sun comes from (`capture.put`).
+* Three layers: something big, dark and blurred in front of the lens (leaves), the figures, the pale street a long way down.
+* **Somebody very big next to somebody small.** First one sees her feet only.
+* **Arguing without words:** hand out / point at it / point at one's own head / hand out again, each a held pose of about 16 pictures. Then all of it at once. The other one answers with nothing but the head: tilted left, tilted right. A bird has no brows; the joke is that she has only one face.
+* A trumpet cut into syllables (`capture_sound.wah`) says exactly what he's shouting.
+* Last picture first: the end (the mountain of caps) was there before anything else. Everything before it makes one believe there's only one cap.
