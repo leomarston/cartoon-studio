@@ -130,6 +130,10 @@ def ink(m,cam,lk,cv,T,N,M,O,Q):
         q,d,z=cam.pr(P); t,ok=smp(T,q[:,0],q[:,1],0.); vis=ok&(np.abs(t-d)<1.5)&(z>1); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]
         if L[-1]<8: continue
         x=np.arange(0,L[-1],2.0); q2=np.stack([np.interp(x,L,q[:,i]) for i in(0,1)],1); v=np.interp(x,L,vis.astype(float)); runs(q2,(v>.6)*w*.8*min(1,max(.38,(cam.F/max(1.,float(np.median(d)))/2.)**.6)),False,30)
+UNP=[0]
+def unpaint(c):
+    """what is left of a colour in a drawing nobody has coloured in: black stays, the rest is paper"""
+    r,g,b=col3(c) if isinstance(c,str) else c; return '#231c2a' if .3*r+.59*g+.11*b<52 else '#f6f1e6'
 def decal(m,arr,n,cam,lk,cv,dc,T,O,M,sh,out,N):
     """dc: dict(o,R,prims,draw(sheetlike),obj,mats). points are given on the front plane of the part and pressed on to it"""
     o,R=np.asarray(dc['o'],float),dc['R']; PR=(CP*len(dc['prims']))(*sorted([m.P[i] for i in dc['prims']],key=lambda c:c.grp)); far=dc.get('far',30.); ax=dc.get('axis',(0,0,1))
@@ -141,7 +145,7 @@ def decal(m,arr,n,cam,lk,cv,dc,T,O,M,sh,out,N):
     lay=np.zeros((H,W,4),np.uint8); info=skia.ImageInfo.Make(W,H,skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType); sf=skia.Surface.MakeRasterDirect(info,lay,W*4); c2=sf.getCanvas(); sc=dc.get('sc',1.)*cam.F/max(1e-3,float((o-cam.p)@cam.f))
     class K:
         def fill(s,pts,c,shade=None,a=255):
-            q=curve(pts,True,.35)[0]; s_,d=press(q); c2.drawPath(path(s_),skia.Paint(Color=col(c,a),AntiAlias=True))
+            q=curve(pts,True,.35)[0]; s_,d=press(q); c=unpaint(c) if dc.get('blank') or UNP[0] else c; c2.drawPath(path(s_),skia.Paint(Color=col(c,a),AntiAlias=True))
         def clip(s,pts): c2.save(); c2.clipPath(path(press(curve(pts,True,.35)[0])[0]),skia.ClipOp.kIntersect,True)
         def end(s): c2.restore()
         def line(s,pts,w,c=None,taper=True):
@@ -154,7 +158,7 @@ def decal(m,arr,n,cam,lk,cv,dc,T,O,M,sh,out,N):
     ms=np.isin(M,dc['mats'])&(O==m.id(dc['obj']))&((N@np.asarray(R)[:,2].astype(np.float32))>.04); 
     if not ms.any(): return
     ys,xs=np.where(ms); s=(slice(ys.min(),ys.max()+1),slice(xs.min(),xs.max()+1)); mf=cv2.GaussianBlur(ms[s].astype(np.float32),(0,0),.7)[...,None]; l=lay[s].astype(np.float32)*mf
-    if dc.get('shade'): k=1-(1-np.array(dc['shade'],np.float32))*(1-sh[s])[...,None]; l[...,:3]*=k
+    if dc.get('shade') and not (dc.get('blank') or UNP[0]): k=1-(1-np.array(dc['shade'],np.float32))*(1-sh[s])[...,None]; l[...,:3]*=k
     b=out[s].astype(np.float32); out[s]=np.clip(b*(1-l[...,3:4]/255)+l,0,255).astype(np.uint8)
 def over(bg,cel):
     a=cel[...,3:4].astype(np.uint16); return np.minimum(255,cel[...,:3].astype(np.uint16)+(bg[...,:3].astype(np.uint16)*(255-a)+127)//255).astype(np.uint8)
