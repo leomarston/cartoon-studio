@@ -328,6 +328,8 @@ def s11(t):
     MZ=[(118,0),(124,1),(130,2),(139,3)]
     def go(c):
         cam=(lerp(1.62,1.42,sm(70,110,t)),lerp(530,600+60*sm(140,170,t),sm(20,100,t)),lerp(FY-330,FY-315,sm(10,40,t)))
+        if 54<=t<72: cam=(2.75+.12*sm(54,72,t),462,FY-452+10*sm(54,72,t))      # he smells it
+        if 72<=t<102: cam=(3.3+.25*sm(72,102,t),528-16*sm(88,98,t),FY-338-34*sm(88,98,t))   # one eye
         if 113<=t<143: cam=(3.7+.2*sm(113,143,t),648,FY-232)
         def drin5(c):                                            # who comes out of there
             o_=230*.82*of;c.save();c.clipRect(skia.Rect.MakeLTRB(GT[0]-o_ if t<24 else -300,FY-GT[2]-(0 if t<24 else 90),GT[0]+o_ if t<24 else 1400,FY+200));s=.93;yy=lerp(8,16,vor)
@@ -389,9 +391,12 @@ def faeden(c,a,b,n=4):
     for i in range(n): x0,x1=a[0]-16+i*11,b[0]-26+i*17;m=((x0+x1)/2,max(a[1],b[1])+20+10*(i%2) if abs(a[1]-b[1])<80 else (a[1]+b[1])/2+18);G.line([(x0,a[1]),m,(x1,b[1])],5.,'#FFC93A',(1,1))
 IS=dict(pel=(0.,-150.),chest=(0.,-262.),head=(0.,-344.),fl=(-40.,40.,0.),fr=(40.,40.,0.))
 def s12(t):
-    A=Spiel([(0,dict(IS,yaw=.3,px=.3,lid=(.1,.1),mouth='o',brow=8.,hr=(90.,-240.),kr='griff',hl=(-60.,-190.))),(14,dict(IS,yaw=.1,px=0.,py=.6,lid=(.4,.4),mouth='zu',hr=(60.,-300.),kr='griff',ar=-2.2,br=1),7,'soft'),(28,dict(IS,yaw=.1,px=0.,py=0.,lid=(-.4,-.4),mouth='voll',hr=(90.,-240.),kr='griff',ar=-1.6,br=1,brow=10.),5,'snap'),(44,dict(IS,yaw=-.5,px=-.7,lid=(.35,.35),mouth='voll',hr=(90.,-240.),kr='griff',ar=-1.6,br=1),7,'soft'),(62,lambda t:dict(IS,yaw=.5,px=.6,lid=(1.,1.),mouth='schrei',J=.7+.3*sin(t*.9),head=(-14.,-348.+5*abs(sin(t*.45))),chest=(-8.,-264.),tilt=-.16,hr=(70.,-200.),kr='flach',ar=.2,br=1,brow=6.),7,'soft'),(100,dict(IS,yaw=0.,px=.3,lid=(.3,.3),mouth='smile',hr=(80.,-250.),kr='griff',ar=-1.6,br=1),8,'soft')],x=690,y=1050,sc=1.55)
+    A=Spiel([(0,dict(IS,yaw=.3,px=.3,lid=(.1,.1),mouth='o',brow=8.,hr=(90.,-240.),kr='griff',hl=(-60.,-190.))),(14,dict(IS,yaw=.1,px=0.,py=.6,lid=(.4,.4),mouth='zu',hr=(60.,-300.),kr='griff',ar=-2.2,br=1),7,'soft'),(28,lambda t:dict(IS,yaw=.1,px=.25*(t>36),py=-.3*(t>36),lid=(-.4+.6*(t>36),)*2,mouth='voll',head=(5*sin(t*.8),-344.+7*abs(sin(t*.8))),hr=(90.,-240.+8*sin(t*.4)),kr='griff',ar=-1.6,br=1,brow=10.),5,'snap'),(44,dict(IS,yaw=-.5,px=-.7,lid=(.35,.35),mouth='voll',hr=(90.,-240.),kr='griff',ar=-1.6,br=1),7,'soft'),(62,lambda t:dict(IS,yaw=.5,px=.6,lid=(1.,1.),mouth='schrei',J=.7+.3*sin(t*.9),head=(-14.,-348.+5*abs(sin(t*.45))),chest=(-8.,-264.),tilt=-.16,hr=(70.,-200.),kr='flach',ar=.2,br=1,brow=6.),7,'soft'),(100,dict(IS,yaw=0.,px=.3,lid=(.3,.3),mouth='smile',hr=(80.,-250.),kr='griff',ar=-1.6,br=1),8,'soft')],x=690,y=1050,sc=1.55)
     def go(c):
-        z=1.04+.06*sm(0,126,t);c.translate(960,640);c.scale(z,z);c.translate(-960,-640);zimmer(c,0.);essen(c,t,0.)
+        z=1.04+.06*sm(0,126,t);x_,y_=960,640-100/z
+        if 28<=t<46: z,x_,y_=2.15+.08*sm(28,46,t),815,520                  # cheeks full
+        if 46<=t<62: z,x_,y_=1.76+.06*sm(46,62,t),1370,600                 # the others have manners, up to a point
+        c.translate(960,540);c.scale(z,z);c.translate(-x_,-y_);zimmer(c,0.);essen(c,t,0.)
         ka=abs(sin(t*pi/8.));c.save();c.translate(1190,1040);c.scale(1.35,1.35);regen(c,dict(m=1.,mund='o',px=-.4,py=.4*ka,hl=(-34.,-170.-12*ka),hr=(34.,-170.-12*ka),lid=0. if t%47>3 else 1.),4.8,t,0.,WARM,(0.,-7.));c.restore();G=Pik(c,4.6,.35);stueck(G,1190,832-16*ka,0.,1.1)
         A.draw(c,t,0.,WARM,(-3.,-6.))
         q=A.at(t);h=(690+q['hr'][0]*1.55,1050+q['hr'][1]*1.55);sy=h[1]-34;t<60 and (faeden(c,(960,888),(h[0]+4,sy+44)) if t<22 else None,stueck(G,h[0]+6,sy,-.2,1.15))
@@ -405,7 +410,10 @@ def s13(t):
         L=1. if 14<=t<118 else 0.;ls=U('soft',2,12,t);pl=lambda t0:min(1.,max(0.,(t-14-t0)/8.))**2
         A=Spiel([(0,lambda t:dict(IS,yaw=.5,px=.6,lid=(1.,1.),mouth='schrei',J=.7+.3*sin(t*.9),head=(-14.,-348.),chest=(-8.,-264.),tilt=-.16,hr=(70.,-200.),kr='flach',ar=.2,br=1)),(15,dict(IS,yaw=.4,px=.5,lid=(-.5,-.5),pr=.7,mouth='o',brow=10.,hr=(70.,-200.),kr='flach',ar=.2,br=1),3,'snap'),(38,dict(IS,yaw=-.7,px=-.8,lid=(.1,.1),mouth='zu',hr=(70.,-190.),kr='flach',ar=.2,br=1),7,'soft'),(56,dict(IS,yaw=.7,px=.8,lid=(.1,.1),mouth='zu',hr=(70.,-190.),kr='flach',ar=.2,br=1),7,'soft'),(72,dict(IS,yaw=.7,px=.9,py=-.2,lid=(-.2,-.2),mouth='schief',brow=8.,hr=(70.,-190.),kr='flach',ar=.2,br=1),5,'soft'),(84,dict(IS,yaw=.1,px=0.,py=0.,lid=(.45,.45),mouth='smile',brow=6.,hr=(70.,-190.),kr='flach',ar=.2,br=1),7,'soft'),(100,dict(IS,yaw=-.5,px=-.9,lid=(.4,.4),mouth='smile',brow=6.,hl=(-150.,-330.),kl='zeig',al=pi+.1,bl=1,chest=(-14.,-262.),head=(-18.,-344.),hr=(70.,-190.),kr='flach',ar=.2,br=1),9,'soft'),(128,dict(IS,yaw=.1,px=.2,lid=(.4,.4),mouth='voll',hr=(84.,-250.),kr='griff',ar=-1.6,br=1),7,'soft')],x=690,y=1050,sc=1.55)
         def go(c):
-            z=1.10;c.translate(960,640);c.scale(z,z);c.translate(-960,-640);zimmer(c,L);knopf(c,430,560,L,0.,1.5,1. if 12<=t<18 or 116<=t<121 else 0.)
+            z=1.10;x_,y_=960,640-100/z
+            if 58<=t<73: z,x_,y_=2.3+.1*sm(58,73,t),1430,690                   # sauce on the collar
+            if 73<=t<100: z,x_,y_=2.5+.12*sm(73,100,t),690,505                 # she likes that
+            c.translate(960,540);c.scale(z,z);c.translate(-x_,-y_);zimmer(c,L);knopf(c,430,560,L,0.,1.5,1. if 12<=t<18 or 116<=t<121 else 0.)
             if t<14:                                             # somebody reaches for the salt
                 G=Pik(c,4.6,0.,WARM,(0.,-6.));tip=(lerp(700,452,ls),lerp(300,566,ls)-60*sin(pi*ls));G.group([(tube([(620,430),(560,400),tip],[7,6,5]),'#8A5638')])
             essen(c,t if L<.5 else 0,L);x_,y_=1190,1040;c.save();c.translate(x_,y_);c.scale(1.35,1.35);regen(c,dict(m=1. if L<.5 else 0.,mund='o',px=-.4,lid=0. if t%47>3 else 1.) if L<.5 else dict(m=0.),4.8,t,L,WARM if L<.5 else None,(0.,-7.));c.restore()
