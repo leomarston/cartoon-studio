@@ -132,9 +132,10 @@ def schirm5(c,q,lw=4.4,t=0,L=1.,rand=None,r=(6.,4.)):
     G.group([(poly([(-46,y-64),(46,y-64),(54,y+52),(-54,y+52)]),'#C9963A')],[(poly([(-90,y-80),(-10,y-80),(-6,y+70),(-90,y+70)]),'#8A5A2A'),(poly([(-90,y+22),(90,y+22),(90,y+32),(-90,y+32)]),'#8A5A2A')]);G.group([(ell(4,y-10,33,31),'#1A1530')],rand=False);aug(G,4,y-10,29,25,.0,q['px'],q['py'],q['lid'],pr=1.)
 def sessel5(c,q,lw=5.,t=0,L=1.,rand=None,r=(6.,4.)):
     """an armchair with wings. steh: 0 it's furniture .. 1 it has got up"""
-    q=V(q,m=0.,steh=0.,hl=None,hr=None,maul=0.,lid=0.,px=0.,py=0.,brille=1,kl=None,kr=None,tuch=0.,dy=0.,al=None,ar=None);G=Pik(c,lw,L,rand,r);m,st=q['m'],q['steh'];A=lambda a,b:a+(b-a)*m;B,BD='#8A4A96','#522A66';Y=lambda y:y-150*st+q['dy']
+    q=V(q,m=0.,steh=0.,hl=None,hr=None,maul=0.,lid=0.,px=0.,py=0.,brille=1,kl=None,kr=None,tuch=0.,dy=0.,al=None,ar=None,gang=None);G=Pik(c,lw,L,rand,r);m,st=q['m'],q['steh'];A=lambda a,b:a+(b-a)*m;B,BD='#8A4A96','#522A66';Y=lambda y:y-150*st+q['dy']
     for sg in(-1,1):
-        if st>.05: G.group([(tube([(sg*84,Y(-44)),(sg*92,-70*st-10),(sg*90,-22)],[34,30,26]),B)],[(poly([(sg*84-60,Y(-60)),(sg*84-8,Y(-60)),(sg*90-6,0),(sg*90-60,0)]),BD)]);G.group([(blob([(sg*90-44,-2,0),(sg*90-46,-32),(sg*90,-44),(sg*90+44,-32),(sg*90+60,-10),(sg*90+58,-2,0)]),'#4FA0A8')],[(poly([(sg*90-70,-14),(sg*90+80,-14),(sg*90+80,4),(sg*90-70,4)]),'#2A6070'),(ell(sg*90+16,-34,11,10),'#F1EAD8')])
+        fx,fy=(0.,0.) if q['gang'] is None else (46*cos(q['gang']+(pi if sg>0 else 0)),-max(0.,30*sin(q['gang']+(pi if sg>0 else 0))))
+        if st>.05: G.c.save();G.group([(tube([(sg*84,Y(-44)),(sg*92+fx*.6,-70*st-10+fy*.6),(sg*90+fx,-22+fy)],[34,30,26]),B)],[(poly([(sg*84-60,Y(-60)),(sg*84-8,Y(-60)),(sg*90-6+fx,fy),(sg*90-60+fx,fy)]),BD)]);G.c.translate(fx,fy);G.group([(blob([(sg*90-44,-2,0),(sg*90-46,-32),(sg*90,-44),(sg*90+44,-32),(sg*90+60,-10),(sg*90+58,-2,0)]),'#4FA0A8')],[(poly([(sg*90-70,-14),(sg*90+80,-14),(sg*90+80,4),(sg*90-70,4)]),'#2A6070'),(ell(sg*90+16,-34,11,10),'#F1EAD8')]);G.c.restore()
         else: G.group([(poly([(sg*120-12,-40),(sg*120+12,-40),(sg*120+7,0),(sg*120-7,0)]),'#5E3632')])
     G.group([(blob([(-150,Y(-160),0),(-172,Y(-330)),(-150,Y(-452)),(-70,Y(-488)),(0,Y(-478)),(70,Y(-488)),(150,Y(-452)),(172,Y(-330)),(150,Y(-160),0)]),B)],[(poly([(-240,Y(-100)),(-240,Y(-520)),(-70,Y(-520)),(-96,Y(-380)),(-50,Y(-240)),(-70,Y(-100))]),BD)]+([(ell(x,Y(y),7,7),BD) for x,y in((-56,-400),(56,-400),(0,-350),(-56,-300),(56,-300))] if m<.5 else []))
     if m>.3:

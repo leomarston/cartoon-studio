@@ -64,7 +64,7 @@ lauf(S5+98,S6,Y+'spaceEngineLow_002',-15,(.5,.9),fi=1.);knurr(S5+122,-12,.42,-.2
 # 6  one has a coat round one's neck
 an(S6-1,3);p(Q+'cloth1',S6+2,0,.8);plumps(S6+6,-3,-.1,1.1);p(I+'impactSoft_medium_001',S6+7,-6,1.5);plumps(S6+7,-3,-.4,.8);[p(Q+'creak2',S6+8+i*4,-14-i*2,1.6,-.4,cut=4) for i in range(3)];p(I+'impactSoft_medium_002',S6+6,-8,1.2,.3)
 p(U+'tick_002',S6+17,-14,1.);p(U+'drop_003',S6+27,-9,1.4);p(Q+'cloth4',S6+50,-7,1.2);p(U+'drop_003',S6+38,-13,1.2);hui(S6+63,-9,1.);p(Q+'cloth2',S6+62,-6,.8);p(I+'impactMetal_light_003',S6+71,-9,1.2,-.2)
-tick(S6+20,S6+112,lambda f:12. if f<S6+88 else 6.,-13);[vi(n,S6+f,-11) for n,f in((79,74),(83,80),(86,86))];p(G+'spring-3',S6+98,-9,1.4);p(F+'gasp-2',S6+98,-60,1.);ba(39,S6+98,-3);hui(S6+108,-5,1.2);[schritt(S6+114+i*5.5,-5,.2) for i in range(3)]
+tick(S6+20,S6+112,lambda f:12. if f<S6+88 else 6.,-13);[vi(n,S6+f,-11) for n,f in((79,74),(83,80),(86,86))];p(G+'spring-3',S6+98,-9,1.4);ba(39,S6+98,-3);hui(S6+108,-5,1.2);[schritt(S6+114+i*5.5,-5,.2) for i in range(3)]
 # 7  from button to button
 [schritt(S7+i*5,-6,-.4+.06*i) for i in range(4)];tick(S7,S7+18,5.,-11);aus(S7+18,3);quietsch(S7+18,-10,1.5,0,1);jagd(S7+22,S7+56,-1,t0=0,blech=((S7+24,64,6),(S7+38,65,6),(S7+46,68,9)))
 knurr(S7+26,-2,.8,-.5,26);[schritt(S7+24+i*5,-7,.1) for i in range(5)];rad(S7+28,S7+54,-8,-.3,4);[p(I+'footstep_wood_00%d'%(i%5),S7+26+i*3,-6,.5,-.5) for i in range(10)];hui(S7+45,-3,1.1)
@@ -105,9 +105,9 @@ def walzer(f0,n,st=8.,db=-9.,o=0,start=0):
         else: p(U+'pluck_001',f0+i*st,db-7,hz((59,62)[j%2])/440.,.2);p(F+'tambourine-1',f0+i*st,db-14,1.2,.3,cut=3)
 walzer(S12+2,18);lauf(S12,S13+14,G+'campfire-1',-30,1.)
 for i in range(13): p(G+'eat-%d'%(1+i%5),S12+4+i*10,-5,.6+.12*(i%4),(-.5,.4,.1,.6)[i%4])
-p(Q+'cloth4',S12+14,-13,1.5);p(G+'eat-1',S12+24,-4,1.2,-.2);p(G+'laugh-2',S12+62,-6,1.3,-.2,cut=34,fade=.2);p(G+'zombie-4',S12+70,-13,1.3,.4);p(F+'burp-2',S12+104,-8,.7,.3)
+p(Q+'cloth4',S12+14,-13,1.5);p(G+'eat-1',S12+24,-4,1.2,-.2);[wah(S12+62+i*5,-9,1.5-.06*i,3) for i in range(6)];p(G+'zombie-4',S12+70,-13,1.3,.4);p(F+'burp-2',S12+104,-8,.7,.3)
 # 13  and once more, light
-walzer(S13,2,8.,-9.,0,18);p(G+'laugh-2',S13,-8,1.3,-.2,cut=13,fade=.1,frm=.8);p(G+'leaves-3',S13+4,-13,1.4,-.4);an(S13+14,3);plumps(S13+16,-5,.4,1.2);p(I+'impactSoft_medium_003',S13+15,-7,.9,.2)
+walzer(S13,2,8.,-9.,0,18);[wah(S13+i*5,-10,1.4-.06*i,3) for i in range(3)];p(G+'leaves-3',S13+4,-13,1.4,-.4);an(S13+14,3);plumps(S13+16,-5,.4,1.2);p(I+'impactSoft_medium_003',S13+15,-7,.9,.2)
 for f,x in((22,-.1),(23.5,.3),(24.5,.2)): p(G+'squish-%d'%(1+int(f)%5),S13+f,-3,1.2,x);p(I+'impactSoft_medium_00%d'%(int(f)%4),S13+f,-7,1.6,x)
 tick(S13+30,S13+114,12.,-13);p(U+'tick_002',S13+40,-14,1.);p(U+'tick_002',S13+57,-14,1.1);p(U+'drop_003',S13+73,-12,1.3);[vi(n,S13+f,-11) for n,f in((79,84),(83,92),(86,100))];p(Q+'cloth4',S13+101,-11,1.2)
 aus(S13+118,1);walzer(S13+122,3,8.,-9.,0,18);[p(G+'eat-%d'%(1+i%5),S13+121+i*6,-6,.7+.12*(i%4),(-.5,.4,.1,.6)[i%4]) for i in range(4)]
