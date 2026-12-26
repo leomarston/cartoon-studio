@@ -34,7 +34,9 @@ class Kit:
         np,sf,SR,L=s.np,s.sf,s.SR,s.L
         from synth import IR;from scipy.signal import fftconvolve
         t=np.arange(L)/SR;R=np.random.RandomState(3);w=np.convolve(R.randn(L),np.ones(90)/90,'same');a=(w*.009+.002*np.sin(2*np.pi*50*t)+.001*np.sin(2*np.pi*100*t))*air;ir=IR[:int(.7*SR)]*np.linspace(1,0,int(.7*SR))[:,None];S=s.fx+np.stack([fftconvolve(s.room[:,k],ir[:,k])[:len(s.fx)] for k in(0,1)],1)*.5;S=S[:L] if len(S)>=L else np.vstack([S,np.zeros((L-len(S),2))]);S=S+a[:,None]
-        m,_=sf.read(E+s.name+'_music.wav',always_2d=True);m=m[:L] if len(m)>=L else np.vstack([m,np.zeros((L-len(m),m.shape[1]))]);rm=lambda v:20*np.log10(np.sqrt((v**2).mean())+1e-9);K=[];o=0
+        m,mr=sf.read(E+s.name+'_music.wav',always_2d=True)
+        if mr!=SR: import librosa;m=librosa.resample(m.T,orig_sr=mr,target_sr=SR,res_type='soxr_hq').T   # the band is written at 44100, the film runs at 48000
+        m=m[:L] if len(m)>=L else np.vstack([m,np.zeros((L-len(m),m.shape[1]))]);rm=lambda v:20*np.log10(np.sqrt((v**2).mean())+1e-9);K=[];o=0
         for nm,q_,tg in SH: q=slice(int(o/24*SR),int((o+q_)/24*SR));v=min(26.,tg-rm(m[q]));K+=[(o+.5,v),(o+q_-.5,v)];o+=q_
         X=t*24;pk=np.convolve(np.abs(S).max(1),np.ones(240)/240,'same');S=S/np.maximum(1,pk/.42)[:,None];e=np.sqrt(np.convolve((S**2).mean(1),np.ones(2400)/2400,'same'));duck=1-.36*np.clip(e/.22,0,1);duck=np.convolve(duck,np.ones(1600)/1600,'same');M=m*(10**(np.interp(X,[k for k,_ in K],[v for _,v in K])/20)*duck)[:,None];x=S+M
         sf.write(E+s.name+'_raw.wav',x,SR,subtype='FLOAT');o_=subprocess.run(['ffmpeg','-hide_banner','-i',E+s.name+'_raw.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;lu=float(o_.split('I:')[-1].split('LUFS')[0]);o=0
