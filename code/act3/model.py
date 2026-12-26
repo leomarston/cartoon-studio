@@ -13,11 +13,12 @@ def frame(y,zhint):
     if np.linalg.norm(z)<1e-4: z=np.cross(y,[1,0,0.3]); 
     z=nz(z); return np.stack([np.cross(y,z),y,z],1)
 class CP(ctypes.Structure): _fields_=[(n,ctypes.c_int32) for n in('type','mat','mat2','obj','part','grp','op','pad')]+[('k',ctypes.c_float),('L',ctypes.c_float),('r1',ctypes.c_float),('r2',ctypes.c_float),('a',ctypes.c_float*3),('R',ctypes.c_float*9),('e',ctypes.c_float*3),('bc',ctypes.c_float*3),('br',ctypes.c_float)]
-E=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'eng.so')); assert E.psize()==ctypes.sizeof(CP)
+E=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'eng2.so')); assert E.psize()==ctypes.sizeof(CP)
 class Mod:
     def __init__(s): s.P=[]; s.names={}; s.marks=[]; s.decals=[]; s.g=0
     def id(s,n): return s.names.setdefault(n,len(s.names)+1)
     def grp(s): s.g+=1; return s.g
+    def snap(s): return (len(s.P),len(s.decals),len(s.marks))
     def _add(s,t,a,R,e,L,r1,r2,mat,obj,part,g,k,op,mat2,bc,br):
         c=CP(); c.type=t; c.mat=mat; c.mat2=mat2; c.obj=s.id(obj); c.part=s.id((obj,part)); c.grp=g if g is not None else s.grp(); c.op=op; c.k=k; c.L=L; c.r1=r1; c.r2=r2; c.a[:]=[float(v) for v in a]; c.R[:]=[float(v) for v in np.asarray(R).T.ravel()]; c.e[:]=[float(v) for v in e]; c.bc[:]=[float(v) for v in bc]; c.br=br+k*.5+.5; s.P.append(c); return len(s.P)-1
     def cone(s,a,b,r1,r2,mat,obj,part=0,g=None,k=0,ex=1,ez=1,hint=(0,0,1),op=0,cap=None,mat2=0):
@@ -57,7 +58,7 @@ def ribbon(cv,q,ww,c=INK,a=255):
     for i in(0,-1): cv.drawCircle(float(q[i][0]),float(q[i][1]),float(ww[i]),pt)
 class Look:
     """pal: mat -> (light, shade, highlight or None)"""
-    def __init__(s,pal,lw=4.6,light=(-.5,.8,.6),thr=.12,hi=None,hithr=.9,g0=5.0,ink=INK,rim=None,wipe=None,ground=None,norim=()): s.wipe=wipe; s.ground=ground; s.norim=norim; s.pal=pal; s.lw=lw; s.l=nz(light); s.thr=thr; s.hi=nz(hi) if hi is not None else None; s.hithr=hithr; s.g0=g0; s.ink=ink; s.rim=rim
+    def __init__(s,pal,lw=4.6,light=(-.5,.8,.6),thr=.12,hi=None,hithr=.9,g0=5.0,ink=INK,rim=None,wipe=None,ground=None,norim=(),eps=.74,hiset=(),nosh=()): s.eps=eps; s.hiset=hiset; s.nosh=nosh; s.wipe=wipe; s.ground=ground; s.norim=norim; s.pal=pal; s.lw=lw; s.l=nz(light); s.thr=thr; s.hi=nz(hi) if hi is not None else None; s.hithr=hithr; s.g0=g0; s.ink=ink; s.rim=rim
 def draw(m,cam,lk,cast=True,lines=True,ss=None):
     """-> RGBA cel, distances, objects. lk.gs = shadow on the road (0..1) when lk.ground is set"""
     lk.gs=None
@@ -66,7 +67,7 @@ def draw(m,cam,lk,cast=True,lines=True,ss=None):
     ys,xs=np.where(hit); y0,y1,x0,x1=max(0,ys.min()-6),min(H,ys.max()+7),max(0,xs.min()-6),min(W,xs.max()+7); sl=(slice(y0,y1),slice(x0,x1))
     ndl=(N@lk.l.astype(np.float32)); sh=np.clip((ndl-lk.thr)*14+.5,0,1)
     if cast:
-        bc=np.array([p.bc[:] for p in m.P]); br=np.array([p.br for p in m.P]); X=np.stack([bc@v for v in(nz(np.cross(-lk.l,[.02,1,.01])),)],1); r=nz(np.cross(-lk.l,[.02,1,.01])); u=np.cross(r,-lk.l); a=bc@r; b=bc@u; f=bc@(-lk.l); ax,bx=(a-br).min(),(a+br).max(); ay,by=(b-br).min(),(b+br).max(); S=min(900/max(bx-ax,by-ay),9.0); w2,h2=int((bx-ax)*S)+4,int((by-ay)*S)+4; o=r*(ax+bx)/2+u*(ay+by)/2-lk.l*((f-br).min()-3); c=np.array([*o,*r,*u,*(-lk.l),0,S,w2/2,h2/2,0,1e5],np.float32); T2=run(arr,n,c,w2,h2)[0]
+        bc=np.array([p.bc[:] for p in m.P]); br=np.array([p.br for p in m.P]); X=np.stack([bc@v for v in(nz(np.cross(-lk.l,[.02,1,.01])),)],1); r=nz(np.cross(-lk.l,[.02,1,.01])); u=np.cross(r,-lk.l); a=bc@r; b=bc@u; f=bc@(-lk.l); ax,bx=(a-br).min(),(a+br).max(); ay,by=(b-br).min(),(b+br).max(); S=min(1150/max(bx-ax,by-ay),12.0); w2,h2=int((bx-ax)*S)+4,int((by-ay)*S)+4; o=r*(ax+bx)/2+u*(ay+by)/2-lk.l*((f-br).min()-3); c=np.array([*o,*r,*u,*(-lk.l),0,S,w2/2,h2/2,0,1e5],np.float32); T2=run(arr,n,c,w2,h2)[0]
         yy,xx=np.mgrid[y0:y1,x0:x1]; d=(cam.r[None,None]*(xx+.5-cam.cx)[...,None]-cam.u[None,None]*(yy+.5-cam.cy)[...,None]+cam.f*cam.F); d/=np.linalg.norm(d,axis=-1)[...,None]; P=cam.p+d*np.where(hit[sl],T[sl],0)[...,None]; q=P-o; lk.P=P; lk.sl=sl; px=(q@r)*S+w2/2; py=h2/2-(q@u)*S; dp=q@(-lk.l); Z=cv2.remap(T2,px.astype(np.float32),py.astype(np.float32),cv2.INTER_NEAREST,borderValue=1e9); lit=((dp-Z)<1.6).astype(np.float32); lit[~hit[sl]]=1; k=cv2.GaussianBlur(hit[sl].astype(np.float32),(0,0),2.6); lit=cv2.GaussianBlur(lit*hit[sl],(0,0),2.6)/(k+1e-3); lit=np.clip((lit-.5)*3+.5,0,1); t=np.ones((H,W),np.float32); t[sl]=lit; sh=np.minimum(sh,t)
         if lk.ground is not None:
             k=4; yy,xx=np.mgrid[k//2:H:k,k//2:W:k]; d=(cam.r[None,None]*(xx-cam.cx)[...,None]-cam.u[None,None]*(yy-cam.cy)[...,None]+cam.f*cam.F); den=np.where(np.abs(d[...,1])<1e-6,1e-6,d[...,1]); tt=(lk.ground-cam.p[1])/den; q=cam.p+d*np.clip(tt,0,1e4)[...,None]-o; px=(q@r)*S+w2/2; py=h2/2-(q@u)*S; dp=q@(-lk.l); Z=cv2.remap(T2,px.astype(np.float32),py.astype(np.float32),cv2.INTER_NEAREST,borderValue=1e9); g=((dp-Z>1)&(tt>0)&(tt*cam.F>4)).astype(np.float32); lk.gs=np.clip((cv2.GaussianBlur(cv2.resize(cv2.GaussianBlur(g,(0,0),.8),(W,H),interpolation=cv2.INTER_CUBIC),(0,0),2.0)-.5)*5+.5,0,1)
@@ -112,7 +113,7 @@ def ink(m,cam,lk,cv,T,N,M,O,Q):
             tst=smp(mask.astype(np.uint8),q[:,0]+nn[:,0]*3,q[:,1]+nn[:,1]*3,0)[0]
             if tst.mean()>.5: nn=-nn
             ti,_=smp(T,p[:,0],p[:,1],1e9); oi,_=smp(O,p[:,0],p[:,1],0); mi,_=smp(M,p[:,0],p[:,1],0); X,Y=q[:,0]+nn[:,0]*3,q[:,1]+nn[:,1]*3; to,ok=smp(T,X,Y,1e9); oo,_=smp(O,X,Y,0); po,_=smp(Q,X,Y,0); mo,_=smp(M,X,Y,0); inn=(p[:,0]>1)&(p[:,1]>1)&(p[:,0]<W-2)&(p[:,1]<H-2); gap=np.where(to>1e8,99,to-ti); tw=1+.34*np.clip(-(nn@l2),-1,1)
-            if level=='obj': w=np.where(gap>-.35,np.clip(gap/lk.g0,0,1)**.5*.42+.58,0); w=np.where((np.abs(gap)<=.35)&(oo>oi),0,w); w=np.where((oo==oi)&(gap<.5),0,w)
+            if level=='obj': C_=1.1; w=np.where(gap>C_,np.clip(gap/lk.g0,0,1)**.5*.42+.58,0); w=np.where((np.abs(gap)<=C_)&(oi>oo),.62,w); w=np.where((oo==oi)&(gap<.5),0,w)
             else: w=np.where((oo==oi)&(po!=idv),np.clip((gap-.55)/(lk.g0*.8),0,1)**.6*.85,0); w=np.where((oo==oi)&(mo!=mi)&(po!=idv)&(np.abs(gap)<=.9)&(idv>po),.5,w)
             w=np.where(ok&inn,w*tw*np.clip((cam.F/np.maximum(ti,1.)/2.)**.6,.38,1),0); w=g1(np.where(w>0,w,0),3.5 if level=='obj' else 5,True); runs(q,w,True,0 if level=='obj' else 26)
     for o in np.unique(O[O>0]): trace(O==o,'obj',o)
@@ -132,11 +133,11 @@ def decal(m,arr,n,cam,lk,cv,dc,T,O,M,sh,out,N):
     """dc: dict(o,R,prims,draw(sheetlike),obj,mats). points are given on the front plane of the part and pressed on to it"""
     o,R=np.asarray(dc['o'],float),dc['R']; PR=(CP*len(dc['prims']))(*sorted([m.P[i] for i in dc['prims']],key=lambda c:c.grp)); far=dc.get('far',30.); ax=dc.get('axis',(0,0,1))
     def press(q):
-        q=np.asarray(q,float); w=dc.get('wrap'); 
+        q=np.asarray(q,float)*dc.get('sc',1.); w=dc.get('wrap'); 
         if w: a=q[:,0]/w; O_=np.stack([np.sin(a)*far,q[:,1],np.cos(a)*far-w*0],1); D_=np.stack([-np.sin(a),a*0,-np.cos(a)],1)
         else: O_=np.stack([q[:,0],q[:,1],np.full(len(q),far)],1); D_=np.tile([0,0,-1.],(len(q),1))
         O3=(o+(R@O_.T).T).astype(np.float32).copy(); D3=(R@D_.T).T.astype(np.float32).copy(); t=np.empty(len(q),np.float32); E.cast(PR,len(PR),fp(np.ascontiguousarray(O3)),fp(np.ascontiguousarray(D3)),len(q),ctypes.c_float(far*2),fp(t)); t=np.where(t<0,far,t); P=O3+D3*(t-.12)[:,None]; s,d,z=cam.pr(P); return s,d
-    lay=np.zeros((H,W,4),np.uint8); info=skia.ImageInfo.Make(W,H,skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType); sf=skia.Surface.MakeRasterDirect(info,lay,W*4); c2=sf.getCanvas(); sc=cam.F/max(1e-3,float((o-cam.p)@cam.f))
+    lay=np.zeros((H,W,4),np.uint8); info=skia.ImageInfo.Make(W,H,skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType); sf=skia.Surface.MakeRasterDirect(info,lay,W*4); c2=sf.getCanvas(); sc=dc.get('sc',1.)*cam.F/max(1e-3,float((o-cam.p)@cam.f))
     class K:
         def fill(s,pts,c,shade=None,a=255):
             q=curve(pts,True,.35)[0]; s_,d=press(q); c2.drawPath(path(s_),skia.Paint(Color=col(c,a),AntiAlias=True))
