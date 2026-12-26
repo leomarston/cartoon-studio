@@ -45,13 +45,20 @@ def redraw(p,closed,e,sg=2.4,cor=40.):
             if l>e*10 and dv<l*.045: t0=V_[i]+w*.30; t1=V_[i]+w*.70; j=(i+1)%N_; mid=k[i]+(k[i+1]-k[i])//2 if (i+1<len(k)) else None; bow=(q[mid]-(V_[i]+V_[j])/2)*.75 if mid is not None else 0; pts+= [tuple(t0+bow*.84),tuple(t1+bow*.84)]
     return curve(pts,closed,2.0)[0]
 def clean(m,a,r=0):
-    """no crumbs, no pinholes"""
-    m=m.astype(np.uint8)
+    """no crumbs, no pinholes. only looks where there is something"""
+    ys_=np.flatnonzero(m.any(1)); out_=np.zeros(m.shape,bool)
+    if not len(ys_): return out_
+    xs_=np.flatnonzero(m[ys_[0]:ys_[-1]+1].any(0)); p_=2*r+3; h_,w_=m.shape; ya,yb,xa,xb=max(0,ys_[0]-p_),min(h_,ys_[-1]+1+p_),max(0,xs_[0]-p_),min(w_,xs_[-1]+1+p_)
+    m=m[ya:yb,xa:xb].astype(np.uint8)
     if r: k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1)); m=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_OPEN,k),cv2.MORPH_CLOSE,k)
     for v in(1,0):
-        n,lb,st,_=cv2.connectedComponentsWithStats((m==v).astype(np.uint8),connectivity=4); bad=np.where(st[:,4]<a)[0]; bad=bad[bad>0]
-        if len(bad): m[np.isin(lb,bad)]=1-v
-    return m>0
+        n,lb,st,_=cv2.connectedComponentsWithStats((m==v).astype(np.uint8),connectivity=4); sm=st[:,4]<a; sm[0]=False
+        if v==0:                                             # what reaches out of this window goes on outside it
+            for edge,cut in((lb[0],ya>0),(lb[-1],yb<h_),(lb[:,0],xa>0),(lb[:,-1],xb<w_)):
+                if cut: sm[np.unique(edge)]=False
+        if sm.any(): m[sm[lb]]=1-v
+    out_[ya:yb,xa:xb]=m>0
+    return out_
 def draw(m,cam,lk,cast=True,lines=True):
     lk.gs=None; arr=m.arr(); n=len(m.P); T,N,M,O,Q=run(arr,n,cam.c(),W,H); hit=O>0; out=np.zeros((H,W,4),np.uint8)
     if not hit.any(): return out,T,O
