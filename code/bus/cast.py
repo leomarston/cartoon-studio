@@ -22,7 +22,7 @@ def schaffner(c,q,lw=6.5,lint=None,t=0,over=None):
         G.group([(shoe(F[0],F[1],F[2],d),S['k'])],[(move(rrect(-60,-9,140,12,2),F[0],F[1],F[2]),'#0E0C1C'),(move(ell(34*d,-20,14,4),F[0],F[1],F[2]),'#5A5688')])
         G.group([(tube([H_,k,e],[23,17,14]),cl)],[(tube([add(H_,(-11*d,0)),add(k,(-10*d,0)),add(e,(-9*d,2))],[12,8,7]),S['td'])],root=[(H_[0],H_[1],26)])
     def arm(S_,h,kind,a,bend,near,who,left):
-        e,w,g=ik(S_,h,A1,A2,bend,1.15);lint and lint.bone(t,who+' arm',g,1.12);aa=atan2(w[1]-e[1],w[0]-e[0]) if a is None else a;cl=S['j'] if near else mixc(S['j'],S['jd'],.75)
+        e,w,g=ik(S_,h,A1*q.get('lang',1.),A2*q.get('lang',1.),bend,1.15);lint and lint.bone(t,who+' arm',g,1.12);aa=atan2(w[1]-e[1],w[0]-e[0]) if a is None else a;cl=S['j'] if near else mixc(S['j'],S['jd'],.75)
         if q['punch']==(1 if left else 2): zange(G,polar(w,aa,14),aa,S,q.get('po',.35),lw)
         cf=polar(w,atan2(w[1]-e[1],w[0]-e[0])+pi,9);G.group([(p,S['h'] if near else S['hd']) for p in handp(w,aa,kind,.98,-1 if left else 1)]+[(tube([cf,w],[17,16],False),S['h'] if near else S['hd'])],lw=lw*.92)
         cf=polar(w,atan2(w[1]-e[1],w[0]-e[0])+pi,17);dn=(lambda v:(v[0]*8,v[1]*8))(rot((0,1),0));G.group([(tube([S_,e,cf],[21,17,16],cap=(1,0)),cl)],[(tube([add(S_,(-5,12)),add(e,(-3,11)),add(cf,(-2,9))],[12,9,8]),S['jd']),(tube([polar(cf,atan2(cf[1]-e[1],cf[0]-e[0])+pi,8+0)]+[polar(cf,atan2(cf[1]-e[1],cf[0]-e[0])+pi/2*0,0)],[17,17],False,(0,0)),S['g'])],root=[(S_[0]+(9 if left else -9),S_[1]+9,25)] if near else None)

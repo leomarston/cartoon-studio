@@ -85,19 +85,25 @@ def stopp(c,tag=False):
     for x in(470,770): G.group([(R4(x,820,15,146),m)],[(R4(x,820,5,146),md)])
     G.group([(rrect(420,812,410,26,8),'#C8463F')]);G.group([(rrect(420,772-0,410,24,8),'#C8463F')]) if 0 else None;G.group([(rrect(410,872,430,30,9),'#D9564A')],[(R4(400,890,460,20),'#8C2A3E')])
 BW,BH=2000,820
-def bus(c,tuer=0.,an=True,rad=0.,drin_=()):
+PAL=dict(a='#F0DFB4',b='#C8333F',bd='#8C2440',st='#F2C14E',sh='#7A2A48',li='#FFE9A0',lid='#E8A85A',di='#FFF8E0',tb='#5E1F3A',ti='#FFE9A0',tf='#C98F5C',sg='#FFD84A',la='#FFF3C2',lad='#F0C878')
+NACHT={**PAL,'a':'#3A3158','b':'#241C40','bd':'#17122C','st':'#6E3585','sh':'#120E26','li':'#1B1636','lid':'#120E26','di':'#5A4E84','tb':'#0E0A1E','ti':'#0E0A1E','tf':'#17122C','sg':'#FF4A5A','la':'#FF5A5A','lad':'#B8283E'}
+NEU={**PAL,'b':'#3E9AD0','bd':'#25689E','sh':'#2A4E7E','tb':'#1E4468'}
+def bus(c,tuer=0.,an=True,rad=0.,drin_=(),P=PAL,tuer_da=True):
     """2000 x 820, stands on y=790, drives to the right. tuer: how far the door is open. The windows are lit"""
     G=Pic(c,7.,ink=IK);bd=blob([(60,700,0),(48,300),(60,150),(130,92),(600,78),(1500,78),(1790,96),(1874,190),(1916,420),(1930,560),(1930,700,0)])
-    G.group([(bd,'#F0DFB4')],[(poly([(0,430),(2000,430),(2000,800),(0,800)]),'#C8333F'),(poly([(0,640),(2000,640),(2000,800),(0,800)]),'#8C2440'),(poly([(0,424),(2000,424),(2000,444),(0,444)]),'#F2C14E'),(blob([(0,60,0),(110,60,0),(100,300),(116,800,0),(0,800,0)]),'#7A2A48',.55),(tube([(120,112),(1780,108)],[9,9],False),'#FFF8E0')])
-    li='#FFE9A0' if an else '#8FB8C8';W_=[(130+i*232,160,196,210) for i in range(6)]
-    for x,y,w,h in W_: G.group([(rrect(x,y,w,h,20),li)],[(poly([(x-20,y+h-46),(x+w+20,y+h-46),(x+w+20,y+h+20),(x-20,y+h+20)]),'#E8A85A' if an else '#6E94AE'),(poly([(x+20,y-10),(x+70,y-10),(x+10,y+h),(x-40,y+h)]),'#FFFFFF',.35)])
+    G.group([(bd,P['a'])],[(poly([(0,430),(2000,430),(2000,800),(0,800)]),P['b']),(poly([(0,640),(2000,640),(2000,800),(0,800)]),P['bd']),(poly([(0,424),(2000,424),(2000,444),(0,444)]),P['st']),(blob([(0,60,0),(110,60,0),(100,300),(116,800,0),(0,800,0)]),P['sh'],.55),(tube([(120,112),(1780,108)],[9,9],False),P['di'])])
+    li=P['li'] if an else '#8FB8C8';W_=[(130+i*232,160,196,210) for i in range(6)]
+    for x,y,w,h in W_: G.group([(rrect(x,y,w,h,20),li)],[(poly([(x-20,y+h-46),(x+w+20,y+h-46),(x+w+20,y+h+20),(x-20,y+h+20)]),P['lid'] if an else '#6E94AE'),(poly([(x+20,y-10),(x+70,y-10),(x+10,y+h),(x-40,y+h)]),'#FFFFFF',.35 if P is not NACHT else .10)])
     # the door: two wings that fold away
-    dx,dy,dw,dh=1530,150,190,548;G.group([(R4(dx-10,dy-10,dw+20,dh+10),'#5E1F3A')]);G.fill(R4(dx,dy,dw,dh),'#FFE9A0' if an else '#5E7A96');G.fill(poly([(dx,dy+dh-60),(dx+dw,dy+dh-60),(dx+dw,dy+dh),(dx,dy+dh)]),'#C98F5C');G.line([(dx,dy+dh-60),(dx+dw,dy+dh-60)],5.,IK,(1,1),sm=False)
-    c.save();c.clipRect(skia.Rect.MakeLTRB(dx,dy,dx+dw,dy+dh+30));[f(c) for f in drin_];c.restore();ww=dw/2*(1-.80*tuer)
-    for x in(dx,dx+dw-ww): G.group([(R4(x,dy,ww,dh),'#C8333F')],[(R4(x,dy,ww*.3,dh),'#8C2440')],lw=5.);ww>30 and G.group([(rrect(x+ww*.18,dy+24,ww*.64,300,10),li)],lw=4.5)
+    dx,dy,dw,dh=1530,150,190,548
+    if tuer_da:
+        G.group([(R4(dx-10,dy-10,dw+20,dh+10),P['tb'])]);G.fill(R4(dx,dy,dw,dh),P['ti'] if an else '#5E7A96');G.fill(poly([(dx,dy+dh-60),(dx+dw,dy+dh-60),(dx+dw,dy+dh),(dx,dy+dh)]),P['tf']);G.line([(dx,dy+dh-60),(dx+dw,dy+dh-60)],5.,IK,(1,1),sm=False)
+        c.save();c.clipRect(skia.Rect.MakeLTRB(dx,dy,dx+dw,dy+dh+30));[f(c) for f in drin_];c.restore();ww=dw/2*(1-.80*tuer)
+        for x in(dx,dx+dw-ww): G.group([(R4(x,dy,ww,dh),P['b'])],[(R4(x,dy,ww*.3,dh),P['bd'])],lw=5.);ww>30 and G.group([(rrect(x+ww*.18,dy+24,ww*.64,300,10),li)],lw=4.5)
+    else: G.group([(rrect(1530,160,196,210,20),li)],[(poly([(1510,324),(1746,324),(1746,390),(1510,390)]),P['lid'] if an else '#6E94AE')])
     G.group([(rrect(1766,176,96,214,18),li)],[(poly([(1740,350),(1900,350),(1900,420),(1740,420)]),'#E8A85A')])
-    G.group([(rrect(1620,30,250,64,16),'#1D1746')]);[c.drawPath(p,skia.Paint(AntiAlias=True,Color=col('#FFD84A'))) for p in(ell(1700,62,19,19),)];G.fill(ell(1709,56,16,16),'#1D1746');[G.fill(ell(x,62,5,5),'#FFD84A') for x in(1750,1780,1810)]
-    G.group([(ell(1896,560,26,34),'#FFF3C2')],[(ell(1886,568,26,34),'#F0C878')]);G.group([(rrect(1850,668,106,40,12),'#8894B0'),(rrect(36,668,110,40,12),'#8894B0')],[(R4(20,690,1950,30),'#5E6A8E')]);G.group([(ell(70,560,14,26),'#FF5F5F')])
+    G.group([(rrect(1620,30,250,64,16),'#1D1746')]);[c.drawPath(p,skia.Paint(AntiAlias=True,Color=col(P['sg']))) for p in(ell(1700,62,19,19),)];G.fill(ell(1709,56,16,16),'#1D1746');[G.fill(ell(x,62,5,5),P['sg']) for x in(1750,1780,1810)]
+    G.group([(ell(1896,560,26,34),P['la'])],[(ell(1886,568,26,34),P['lad'])]);G.group([(rrect(1850,668,106,40,12),'#8894B0'),(rrect(36,668,110,40,12),'#8894B0')],[(R4(20,690,1950,30),'#5E6A8E')]);G.group([(ell(70,560,14,26),'#FF5F5F')])
     for x in(400,1360):
         G.group([(ell(x,700,112,108),'#1D1746')],lw=6.);c.save();c.clipRect(skia.Rect.MakeLTRB(x-200,560,x+200,900));G.group([(ell(x,706,86,86),'#2B2350')]);G.group([(ell(x,706,50,50),'#C9D3E4')],[(ell(x-12,718,50,50),'#8894B0')],lw=5.);[G.fill(ell(*polar((x,706),rad+k*2*pi/5,30),7,7),IK) for k in range(5)];c.restore()
 # ------------------------------------------------------------------ in front, where he sits

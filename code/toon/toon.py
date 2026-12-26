@@ -8,7 +8,7 @@ from math import sin,cos,pi,hypot,atan2
 W,H=1920,1080;INK='#14121C'
 def col(h,a=1.):
     if not isinstance(h,str): return skia.Color(int(h[0]),int(h[1]),int(h[2]),int(255*a*(h[3] if len(h)>3 else 1)))
-    h=h.lstrip('#');return skia.Color(int(h[0:2],16),int(h[2:4],16),int(h[4:6],16),int(255*a))
+    h=h.lstrip('#');return skia.Color(int(h[0:2],16),int(h[2:4],16),int(h[4:6],16),int(255*max(0.,min(1.,a))))
 def mixc(a,b,u): A=[int(a.lstrip('#')[i:i+2],16) for i in(0,2,4)];B=[int(b.lstrip('#')[i:i+2],16) for i in(0,2,4)];return '#%02x%02x%02x'%tuple(int(round(p+(q-p)*u)) for p,q in zip(A,B))
 lerp=lambda a,b,u:a+(b-a)*u
 def add(p,q): return (p[0]+q[0],p[1]+q[1])
