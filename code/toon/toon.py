@@ -68,7 +68,9 @@ class Pic:
             for p,_ in parts: c.drawPath(p,k)
             if s.off!=(0,0): c.translate(s.off[0]*lw/5.,s.off[1]*lw/5.);[c.drawPath(p,k) for p,_ in parts]
             c.restore()
-        c.saveLayer(None,None)
+        B=skia.Rect.MakeEmpty()
+        for p,_ in parts: B.join(p.getBounds())
+        c.saveLayer(B.makeOutset(3,3),None)                        # only as big as it has to be: 3 to 5 times faster
         for p,cl in parts: c.drawPath(p,skia.Paint(AntiAlias=True,Color=col(cl)))
         for q in shade: c.drawPath(q[0],skia.Paint(AntiAlias=True,Color=col(q[1],q[2] if len(q)>2 else 1.),BlendMode=skia.BlendMode.kSrcATop))
         c.restore()
