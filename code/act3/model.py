@@ -13,7 +13,7 @@ def frame(y,zhint):
     if np.linalg.norm(z)<1e-4: z=np.cross(y,[1,0,0.3]); 
     z=nz(z); return np.stack([np.cross(y,z),y,z],1)
 class CP(ctypes.Structure): _fields_=[(n,ctypes.c_int32) for n in('type','mat','mat2','obj','part','grp','op','pad')]+[('k',ctypes.c_float),('L',ctypes.c_float),('r1',ctypes.c_float),('r2',ctypes.c_float),('a',ctypes.c_float*3),('R',ctypes.c_float*9),('e',ctypes.c_float*3),('bc',ctypes.c_float*3),('br',ctypes.c_float)]
-E=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'eng2.so')); assert E.psize()==ctypes.sizeof(CP)
+E=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'eng3.so')); assert E.psize()==ctypes.sizeof(CP)
 class Mod:
     def __init__(s): s.P=[]; s.names={}; s.pn={}; s.marks=[]; s.decals=[]; s.g=0
     def id(s,n): return s.names.setdefault(n,len(s.names)+1)          # things: at most 255 in a picture
