@@ -17,12 +17,12 @@ def ninja(c,q,lw=6.,lint=None,t=0,scarf=None):
     px,py=q['pel'];cx,cy=q['chest'];hx,hy=q['head'];ax=atan2(cy-py,cx-px)+pi/2;S1=add((cx,cy+4),rot((-17,2),ax));S2=add((cx,cy+4),rot((17,2),ax));P1=add((px,py),rot((-11,2),ax));P2=add((px,py),rot((11,2),ax))
     def leg(P,F,near,who):
         an=(F[0]-3*cos(F[2]),F[1]-15);an=add((F[0],F[1]),rot((-2,-17),F[2]));k,e,g=ik(P,an,L1,L2,-1 if q.get('kn',1)>0 else 1,1.35);lint and lint.bone(t,who+' leg',g,1.30);b=mixc(SU,SUD,0. if near else .55);G.group([(tube([P,k,e],[14,12.5,10.5]),b),(tabi(F[0],F[1],F[2]),BT if near else BTD)],[(move(rrect(-24,-22,48,6,3),*add((F[0],F[1]),rot((-1,-4),F[2])),F[2]),SUL if near else SU)],root=[(P[0],P[1],17)])
-    def arm(S,h,kind,a,bend,near,who):
-        e,w,g=ik(S,h,A1,A2,bend);lint and lint.bone(t,who+' arm',g,1.13);aa=atan2(w[1]-e[1],w[0]-e[0])+(a if a is not None else 0.);b=mixc(SU,SUD,0. if near else .5);T=tube([S,e,w],[12,10.5,9]);m=[(lerp(e[0],w[0],u),lerp(e[1],w[1],u)) for u in(.25,.95)]
+    def arm(S,h,kind,a,bend,near,who,ab=None):
+        e,w,g=ik(S,h,A1,A2,bend);lint and lint.bone(t,who+' arm',g,1.13);aa=ab if ab is not None else atan2(w[1]-e[1],w[0]-e[0])+(a if a is not None else 0.);b=mixc(SU,SUD,0. if near else .5);T=tube([S,e,w],[12,10.5,9]);m=[(lerp(e[0],w[0],u),lerp(e[1],w[1],u)) for u in(.25,.95)]
         G.group([(p,SK if near else mixc(SK,SKD,.6)) for p in handp(w,aa,kind,.62,1 if near else -1)]+[(T,b)],[(tube(m,[12.5,11.5],False,(0,0)),WR if near else WRD)]+[(tube([add(rot((-13,0),aa+pi/2),(lerp(e[0],w[0],u),lerp(e[1],w[1],u))),add(rot((13,4),aa+pi/2),(lerp(e[0],w[0],u),lerp(e[1],w[1],u)))],[1.1,1.1],False),WRD) for u in(.45,.7)],root=[(S[0],S[1],16)]);return w,aa
     if scarf: scarf(G)
     # what's behind: far arm, far leg
-    arm(S2 if q.get('swap') else S1,q['hl'],q['kl'],q['al']*0,q['bl'],False,'far') if not q.get('lfront') else None
+    arm(S1,q['hl'],q['kl'],0,q['bl'],False,'far') if not q.get('lfront') and not q.get('back') else None
     if q['spoon'] is True:
         a=ax+.62;o=add((cx,cy),rot((-6,14),ax));tp=polar(o,a-pi/2,78);G.group([(tube([polar(o,a+pi/2,34),tp],[4.2,4.2],False),'#C98B4E'),(ell(*polar(o,a-pi/2,90),14,19,a),'#C98B4E')],[(ell(*polar(o,a-pi/2,92),8,12,a),'#9A6233')])
     leg(P1,q['fl'],False,'far')
@@ -34,6 +34,7 @@ def ninja(c,q,lw=6.,lint=None,t=0,scarf=None):
     yw,nd=q['yaw'],q['nod'];c.save();c.translate(hx,hy);c.rotate(math.degrees(q['tilt']));sq=q['sq'];c.scale(2-sq if sq<1 else 1/sq**.5,sq)
     tu=q['tuft'];tf=blob([(-10,-56,0),(-22-tu*10,-84),(-34-tu*22,-104,0),(-10-tu*12,-92),(2-tu*20,-116,0),(10-tu*8,-90),(32-tu*14,-100,0),(18-tu*4,-78),(11,-56,0)]);G.group([(tf,HR)])
     hd=blob([(-72,-6),(-68,-42),(-38,-62),(0,-66),(38,-62),(68,-42),(72,-6),(62,34),(30,52),(0,55),(-30,52),(-62,34)]);G.group([(hd,SU)],[(blob([(-90,-40,0),(-58,-30),(-52,10),(-34,40),(10,62),(60,80,0),(-90,90,0)]),SUD),(blob([(10,-64),(44,-56),(62,-36),(50,-44),(28,-54)]),SUL)])
+    if q.get('back'): G.group([(tube([(-4,8),(-20,30),(-14,50)],[7,8,3]),RD),(tube([(4,8),(16,34),(28,46)],[7,8,3]),RD),(ell(0,6,13,10),RD)],lw=lw*.8);c.restore();arm(S1,q['hl'],q['kl'],0,q['bl'],True,'far');arm(S2,q['hr'],q['kr'],0,q['br'],True,'near');c.restore();return dict(hand=(x0,y0),ang=0.)
     # the slit: what one sees of him
     X=yw*22;Y=nd*16;wd=54*(1-.16*abs(yw));op=blob([(X-wd,-4+Y),(X-wd*.86,-26+Y),(X-wd*.3,-30+Y),(X+wd*.3,-30+Y),(X+wd*.86,-26+Y),(X+wd,-4+Y),(X+wd*.84,19+Y),(X+wd*.3,23+Y),(X-wd*.3,23+Y),(X-wd*.84,19+Y)]);G.group([(op,SK)],[(blob([(X-wd-8,8+Y),(X-wd*.4,17+Y),(X+wd*.5,16+Y),(X+wd+8,6+Y),(X+wd+9,40+Y,0),(X-wd-9,40+Y,0)]),SKD)],lw=lw*.8)
     def eyes():
@@ -43,13 +44,14 @@ def ninja(c,q,lw=6.,lint=None,t=0,scarf=None):
                 r=9.5*q['pr'];u,v=ex+q['px']*(a-r*.8),ey+q['py']*(b-r*.8);G.fill(ell(u,v,r,r*1.12),INK);G.fill(ell(u+r*.3,v-r*.45,r*.32,r*.32),'#FFFFFF')
                 if L>-.9: yy=ey-b+L*2*b;G.fill(poly([(ex-40,ey-60),(ex+40,ey-60),(ex+40,yy-g*22),(ex-40,yy+g*22)]),SK);G.line([(ex-a-6,yy+g*22*(a+6)/40),(ex+a+6,yy-g*22*(a+6)/40)],5.5,taper=(1,1))
                 lo=q['low'];lo>0 and (G.fill(blob([(ex-40,ey+b-lo*2*b,0),(ex,ey+b-lo*2*b-7),(ex+40,ey+b-lo*2*b,0),(ex+40,ey+60,0),(ex-40,ey+60,0)]),SK),G.line([(ex-a,ey+b-lo*2*b),(ex,ey+b-lo*2*b-6),(ex+a,ey+b-lo*2*b)],4.,taper=(1,1)))
+            if L>=.95: G.fill(E,SK);G.line([(ex-a,ey+2-g*8),(ex,ey+(11 if q.get('happy') is None else -11)),(ex+a,ey+2+g*8)],6.,taper=(.6,.6));continue
             G.clip(E,in_);k=skia.Paint(AntiAlias=True,Color=col(INK),Style=skia.Paint.kStroke_Style,StrokeWidth=lw*.62);c.drawPath(E,k)
     G.clip(op,eyes);b=q.get('brow',0.);Yb=-27+Y
     for sg in(-1,1): ex=X+sg*23*(1-.10*abs(yw))+yw*4;g=q['ang']*sg;q['ang']>-.9 and G.line([(ex-17,Yb+g*13+4-b),(ex,Yb-3-b),(ex+17,Yb-g*13+4-b)],8.,HR,(.5,.5))
     if q.get('sweat'): u=q['sweat'];G.group([(blob([(56,-34+u*30,0),(66,-16+u*30),(56,-8+u*30),(46,-16+u*30)]),'#A9E0F2')],lw=lw*.6)
     c.restore()
     if q.get('lfront'): arm(S1,q['hl'],q['kl'],0,q['bl'],True,'far')
-    r=arm(S2,q['hr'],q['kr'],0,q['br'],True,'near');c.restore();return dict(hand=(x0+f*r[0][0],y0+r[0][1]),ang=r[1])
+    r=arm(S2,q['hr'],q['kr'],0,q['br'],True,'near',q.get('angr'));c.restore();return dict(hand=(x0+f*r[0][0],y0+r[0][1]),ang=r[1])
 # ------------------------------------------------------------------ the frog
 F0=dict(at=(0.,0.),face=1,yaw=.35,sq=1.,lean=0.,lid=(.45,.45),low=0.,px=.3,py=0.,jaw=0.,corner=.15,throat=0.,tongue=None,armup=0.,cheek=0.,lift=0.,legs=0.,blink=0.)
 def web(x,y,fl=1,s=1.,a=0.):
@@ -68,7 +70,7 @@ def frog(c,q,lw=6.5,lint=None,t=0,inside=None):
     sh+=[(ell(*X(a+yw*18,b),r,r*.8),FGD) for a,b,r in((-150,-196,11),(-168,-160,8),(150,-190,9),(-20,-240,9),(16,-246,6),(166,-150,12))]
     if q.get('scarf',True): pass
     G.group(P,sh)
-    if th>.02: G.group([(ell(*X(tx,-150+18*th),104+50*th,46+58*th),FGL)],[(ell(*X(tx-14,-120+18*th),110+50*th,40+40*th),FGX,.7)],lw=lw*.8)
+    if th>.07: v=th**.6;G.group([(ell(*X(tx,-174+lerp(14,100,v)-26*max(0,v-.55)),lerp(74,152,v),lerp(14,86,v)),FGL)],[(ell(*X(tx-14,-150+lerp(14,100,v)+16*v),lerp(80,158,v),lerp(14,84,v)),FGX,.7)],lw=lw*.8)
     # mouth: from ear to ear
     my=-196;mw=138*(1-.10*abs(yw));cr=q['corner'];L=(tx*.9-mw*(1+.12*yw),my-26*cr);R_=(tx*.9+mw*(1-.12*yw),my-26*cr);md=(tx,my+24)
     if jw<.04: G.line([X(*L),X((L[0]+md[0])/2,my+17),X(*md),X((R_[0]+md[0])/2,my+17),X(*R_)],lw*1.15,taper=(.5,.5));[G.line([X(p[0]+s_*4,p[1]-12),X(p[0]-s_*3,p[1]),X(p[0]+s_*5,p[1]+10)],lw*.8,taper=(.3,.3)) for p,s_ in((L,1),(R_,-1))]
