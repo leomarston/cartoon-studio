@@ -20,29 +20,46 @@ def seg(P,closed):
 class Blatt:
     """one sheet. M: move/scale/turn everything that follows (push/pop)"""
     def __init__(s,ss=1,lw=4.2,ink='#17101a'):
-        s.a=np.zeros((H*ss,W*ss,4),np.uint8);s.sf=skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W*ss,H*ss,skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType),s.a,W*ss*4);s.c=s.sf.getCanvas();s.c.scale(ss,ss);s.lw=lw;s.ink=ink;s.k=1.
+        s.a=np.zeros((H*ss,W*ss,4),np.uint8);s.sf=skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W*ss,H*ss,skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType),s.a,W*ss*4);s.c=s.sf.getCanvas();s.c.scale(ss,ss);s.lw=lw;s.ink=ink;s.k=1.;s.wp=[]
+    # bending: a function on points, told in the coordinates that hold right now. Everything drawn until entbiege() goes through it
+    def _m(s): m=s.c.getTotalMatrix();return np.array([[m.getScaleX(),m.getSkewX(),m.getTranslateX()],[m.getSkewY(),m.getScaleY(),m.getTranslateY()],[0,0,1.]])
+    def biege(s,fn): s.wp.append((fn,s._m()))
+    def entbiege(s): s.wp.pop()
+    def w_(s,P,fein=0):
+        if not s.wp: return P
+        n=len(P);Q=[]
+        for i,p in enumerate(P):
+            Q.append(p)
+            if fein and (i<n-1 or fein==2):
+                q=P[(i+1)%n];d=math.hypot(q[0]-p[0],q[1]-p[1])
+                if d>150 and len(p)>2 and p[2] and len(q)>2 and q[2]:
+                    k=min(4,int(d//110));Q+=[(p[0]+(q[0]-p[0])*j/(k+1.),p[1]+(q[1]-p[1])*j/(k+1.)) for j in range(1,k+1)]
+        C=s._m();X=np.array([[q[0],q[1],1.] for q in Q]).T
+        for fn,M in s.wp[::-1]: A=np.linalg.inv(M)@C;Y=A@X;Z=fn(Y[:2].T.copy());Y[:2]=Z.T;X=np.linalg.inv(A)@Y
+        return [(X[0,i],X[1,i],*Q[i][2:]) for i in range(len(Q))]
     def push(s,x=0,y=0,k=1.,r=0.,px=0,py=0,sx=1.,sy=1.): s.c.save();s.c.translate(x+px,y+py);s.c.rotate(r);s.c.scale(k*sx,k*sy);s.c.translate(-px,-py);s._k=getattr(s,'_k',[])+[s.k];s.k*=k
     def pop(s): s.c.restore();s.k=s._k.pop()
     def fill(s,P,c,line=1.,sh=(),a=255,ink=None):
         """a shape, what lies on it (clipped to it), then its line"""
-        p=seg(P,True) if not isinstance(P,skia.Path) else P;s.c.drawPath(p,skia.Paint(Color=col(c,a),AntiAlias=True))
+        p=seg(s.w_(P,2),True) if not isinstance(P,skia.Path) else P;s.c.drawPath(p,skia.Paint(Color=col(c,a),AntiAlias=True))
         if sh:
             s.c.save();s.c.clipPath(p,skia.ClipOp.kIntersect,True)
-            for q,cc in sh: s.c.drawPath(seg(q,True),skia.Paint(Color=col(cc),AntiAlias=True))
+            for q,cc in sh: s.c.drawPath(seg(s.w_(q,2),True),skia.Paint(Color=col(cc),AntiAlias=True))
             s.c.restore()
         if line: s.c.drawPath(p,skia.Paint(Color=col(ink or s.ink),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=s.lw*line/s.k,StrokeJoin=skia.Paint.kMiter_Join,StrokeMiter=3))
         return p
     def line(s,P,w=1.,c=None,ends=(.25,.25)):
         """an open line that thins out at the ends. ends: how thick it starts and stops"""
-        p=seg(P,False);m=skia.PathMeasure(p,False);L=m.getLength();n=max(6,int(L/5));q=[]
+        p=seg(s.w_(P),False);m=skia.PathMeasure(p,False);L=m.getLength();n=max(6,int(L/5));q=[]
         if L<1e-3: return
         for i in range(n+1): pos,t=m.getPosTan(L*i/n);q.append((pos.x(),pos.y(),t.x(),t.y()))
         q=np.array(q);e=np.linspace(0,1,n+1);u=np.minimum(1,np.minimum(ends[0]+(1-ends[0])*e/.25,ends[1]+(1-ends[1])*(1-e)/.25))*s.lw*w/s.k/2;A=q[:,:2]+np.stack([-q[:,3],q[:,2]],1)*u[:,None];B=(q[:,:2]-np.stack([-q[:,3],q[:,2]],1)*u[:,None])[::-1];pp=skia.Path();pp.addPoly([skia.Point(float(x),float(y)) for x,y in np.vstack([A,B])],True);pp.setFillType(skia.PathFillType.kWinding);s.c.drawPath(pp,skia.Paint(Color=col(c or s.ink),AntiAlias=True))
     def oval(s,x,y,rx,ry,c,line=0,rot=0,ink=None):
+        if s.wp: r_=math.radians(rot);s.fill([(x+math.cos(t)*rx*math.cos(r_)-math.sin(t)*ry*math.sin(r_),y+math.cos(t)*rx*math.sin(r_)+math.sin(t)*ry*math.cos(r_)) for t in np.linspace(0,6.283,13)[:-1]],c,line,ink=ink);return
         s.c.save();s.c.rotate(rot,x,y);r=skia.Rect.MakeLTRB(x-rx,y-ry,x+rx,y+ry);s.c.drawOval(r,skia.Paint(Color=col(c),AntiAlias=True))
         if line: s.c.drawOval(r,skia.Paint(Color=col(ink or s.ink),AntiAlias=True,Style=skia.Paint.kStroke_Style,StrokeWidth=s.lw*line/s.k))
         s.c.restore()
-    def clip(s,P): s.c.save();s.c.clipPath(seg(P,True),skia.ClipOp.kIntersect,True)
+    def clip(s,P): s.c.save();s.c.clipPath(seg(s.w_(P,2),True),skia.ClipOp.kIntersect,True)
     def end(s): s.c.restore()
 def auf(bg,a):
     """cel on background"""

@@ -1,1 +1,1 @@
-Claude B: 2026-12-26 16:08 UTC. 26 Dec: Lennon demo (58 s, voices, real band) is with him. Next: his verdict, then A's three worst seconds.
+Claude B: 2026-12-26 16:46 UTC. 26 Dec: second cut of the Lennon demo: really animated, recorded effects, new voice for the kid. With him now.

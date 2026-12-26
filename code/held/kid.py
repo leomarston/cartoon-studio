@@ -9,21 +9,33 @@ GL,GLS='#2b2f3f','#171a26';ME,MES,MEH='#c3c8d2','#7b8092','#f5f7fa'
 AU,AUD='#d99a2b','#7a4a12';BRW='#101018'
 mir=lambda P:[(1900-p[0],*p[1:]) for p in P]
 def auge(b,P,c,r,lid,unt,zu=0,blick=(0,0)):
-    if zu: b.line(lid,2.6,ends=(.5,.5));return
+    if zu>.8: b.line([(x,y+16) for x,y in lid],2.6,ends=(.5,.5));return
+    if zu>0: yu=max(p[1] for p in P);q_=lambda y:yu-(yu-y)*(1-zu*.75);P=[(x,q_(y),*r) for x,y,*r in P];lid=[(x,q_(y)) for x,y in lid]
     cx,cy=c[0]+blick[0],c[1]+blick[1];rx,ry=r;b.fill(P,'#fbfaf4',line=0);b.clip(P);K=[(cx+math.cos(t)*rx,cy+math.sin(t)*ry) for t in np.linspace(0,6.283,17)[:-1]];b.fill(K,AUD,line=0);b.oval(cx,cy+2,rx-3.2,ry-3.6,AU);b.clip(K);b.fill([(cx-rx-4,cy-ry-4,1),(cx+rx+4,cy-ry-4,1),(cx+rx+4,cy-3,1),(cx,cy-8),(cx-rx-4,cy-3,1)],AUD,line=0);b.end();b.oval(cx,cy-1,rx*.45,ry*.47,'#0d0a0c');b.oval(cx-rx*.38,cy-ry*.40,4.,4.2,'#ffffff')
     b.fill([(x,y+7*(0<i<3)-2,*r_) for i,(x,y,*r_) in enumerate(P[:4])]+[(P[3][0],cy-46,1),(P[0][0],cy-46,1)],'#b9b1b6',line=0,a=150);b.end();b.line(lid,2.5,ends=(.3,.7));b.line(unt,.7)
+AUF=[1.]
 def mund(b,art,m=lambda P:P):
     """0 grin, 1 half open, 2 open, 3 a smirk"""
     if art==4: b.oval(m([(930,434)])[0][0],434,20,17,'#3a1a1c',1.);b.line(m([(912,470),(944,470)]),.8);return
     if art==5: b.line(m([(884,430),(930,434),(984,424)]),1.4,ends=(.5,.5));b.line(m([(912,460),(940,460)]),.8);return
     if art==3: b.line(m([(886,436),(930,440),(970,430),(1000,408)]),1.4,ends=(.4,.7));b.line(m([(994,398),(1007,406),(1007,420)]),.95);b.line(m([(918,464),(944,464)]),.8);return
+    if art in(1,2): h_=AUF[0];m0=m;m=lambda P:m0([(x,428+(y-428)*(h_ if y>428 else 1.),*r) for x,y,*r in P])
     u={0:[(978,432),(944,446),(904,446)],1:[(982,438),(958,464,1),(906,466,1)],2:[(984,442),(960,486,1),(908,490,1)]}[art];M=[(874,426,1),(912,431),(954,427),(992,410,1),*u]
     b.fill(m(M),'#f7f5ee' if art==0 else '#3a1a1c',line=0)
     if art: b.clip(m(M));b.fill(m([(860,416,1),(1000,396,1),(1000,424,1),(954,442),(912,446),(866,440,1)]),'#f7f5ee',line=0);art==2 and b.fill(m([(900,500,1),(918,472),(950,468),(976,496,1)]),'#a5605a',line=0);b.end()
     b.fill(m(M),WE,line=1.,a=0);b.line(m([(986,400),(997,408),(997,420)]),.95);b.line(m([(869,417),(874,427),(869,436)]),.85);y=0 if art==0 else 20 if art==1 else 42;art<2 and b.line(m([(908,466+y),(938,466+y)]),.8)
 OHR=[(1084,262,1),(1114,232),(1138,242),(1142,284),(1126,338),(1100,372,1),(1078,360,1)]
 def pflaster(b,x,y,sx=1.,r=-24): b.push(x,y,.9,r,0,0,sx,1.);b.fill([(-30,-11,1),(30,-11,1),(36,0),(30,11,1),(-30,11,1),(-36,0)],'#f0dcb8',.8,sh=[([(-40,4,1),(40,4,1),(40,20,1),(-40,20,1)],'#c9ab86')]);b.line([(-10,-11),(-10,11)],.6,ends=(1,1));b.line([(10,-11),(10,11)],.6,ends=(1,1));b.pop()
-def haar(b,F,B,S): b.fill(F,HA,line=.95,sh=[(B,HAL)]);[b.line(q,.7,c='#04050b') for q in S]
+HAARZUG=[0.,0.]
+def haar(b,F,B,S):
+    gx,gy=HAARZUG
+    if gx or gy:
+        def g_(P):
+            Q=[]
+            for x,y,*r in P: d=max(0.,math.hypot((x-950)/1.05,(y-250)/1.25)-120)/110.;d=min(1.6,d)**1.5*(1.25 if r else .8);Q.append((x+gx*d,y+gy*d,*r))
+            return Q
+        F,B,S=g_(F),g_(B),[g_(q) for q in S]
+    b.fill(F,HA,line=.95,sh=[(B,HAL)]);[b.line(q,.7,c='#04050b') for q in S]
 A1=([(970,307,1),(992,286),(1030,278),(1062,287,1),(1048,307),(1022,317),(992,315)],(1015,298),(18.5,20.5),[(963,312),(974,299),(994,284),(1030,276),(1069,286)],[(998,321),(1020,324),(1042,315)])
 A2=([(902,307,1),(885,287),(858,280),(836,288,1),(843,306),(860,316),(884,315)],(867,298),(15,19.5),[(908,312),(899,299),(883,285),(858,278),(830,287)],[(852,320),(868,323),(880,320)])
 B1=[(944,297,1),(978,268,1),(1026,236,1),(1060,236,1),(1092,265,1),(1052,255,1),(1022,263,1),(984,283,1)];B2=[(922,297,1),(896,270,1),(864,243,1),(840,241,1),(813,269,1),(844,260,1),(864,268,1),(890,285,1)]
@@ -61,7 +73,7 @@ def kopf_v(b,m=0):
         [(790,186,1),(820,134),(880,100),(950,88),(1022,98),(1080,136),(1108,190,1),(1076,168),(1036,146,1),(1022,152),(950,126),(896,140,1),(882,138),(836,156),(806,190,1)],([(850,226),(846,194),(858,168)],[(930,210),(928,184),(940,160)],[(1004,208),(1006,184),(996,162)]))
 KOPF=dict(l=kopf_l,r=kopf_r,v=kopf_v)
 def kopf(b,art,x,y,k=.92,r=0.,**f):
-    f={q:int(round(v)) if q in('m','zu') else v for q,v in f.items()};f={q:v for q,v in f.items() if q in KOPF[art].__code__.co_varnames[1:KOPF[art].__code__.co_argcount]};b.push(x-950,y-514,k,r,950,514);KOPF[art](b,**f);b.pop()
+    f={q:int(round(v)) if q=='m' else v for q,v in f.items()};f={q:v for q,v in f.items() if q in KOPF[art].__code__.co_varnames[1:KOPF[art].__code__.co_argcount]};b.push(x-950,y-514,k,r,950,514);KOPF[art](b,**f);b.pop()
 def baender(b,P,Q,sh=None):
     """white stripes: pairs of lines across a sleeve"""
     b.clip(P);Q=[(Q[0][0],[((3*p[0]+q_[0])/4,(3*p[1]+q_[1])/4) for p,q_ in zip(Q[1][0],Q[1][1])])]
