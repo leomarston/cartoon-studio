@@ -4,6 +4,8 @@ import model
 from model import *
 TR=ctypes.CDLL(os.path.join(os.path.dirname(os.path.abspath(__file__)),'trace.so'))
 _P=np.empty((1200000,2),np.int16); _A=np.empty((9000,7),np.int32)
+def wob(p,a=1.):
+    x,y=p[:,0],p[:,1]; return np.stack([x+a*(2.6*np.sin(y/61.+x/173.+.7)+1.5*np.sin(y/27.-x/88.+2.1)),y+a*(2.6*np.sin(x/67.-y/151.+1.9)+1.5*np.sin(x/29.+y/97.+.4))],1)
 def arcs(L):
     h,w=L.shape; L=np.ascontiguousarray(L.astype(np.uint16)); n=TR.trace(L.ctypes.data_as(ctypes.c_void_p),w,h,_P.ctypes.data_as(ctypes.c_void_p),len(_P),_A.ctypes.data_as(ctypes.c_void_p),len(_A)); return _P,_A[:n]
 def dp(p,e):
@@ -87,7 +89,7 @@ def draw(m,cam,lk,cast=True,lines=True):
     PT,AR=arcs(L); info=skia.ImageInfo.Make(W,H,skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType); sf=skia.Surface.MakeRasterDirect(info,out,W*4); cv=sf.getCanvas(); Tp=np.full((hs.shape[0]+6,hs.shape[1]+6),1e9,np.float32); Tp[3:-3,3:-3]=np.where(hs,Ts,1e9); by_={}; ink_=[]
     for i,(st,ln,l,r,n0,n1,cl) in enumerate(AR.copy()):
         p=PT[st:st+ln].astype(np.float64); A_,B_=dec[l],dec[r]; same=A_[0]==B_[0]; kind='sil' if not same else 'part' if A_[1]!=B_[1] else 'mat' if A_[2]!=B_[2] else 'tone'
-        k=len(p)//2; pm=p[k].astype(int); lt=Tp[max(0,pm[1]-1):pm[1]+7,max(0,pm[0]-1):pm[0]+7].min(); s_=F/lt if lt<1e8 else sc; e=float(np.clip(s_*lk.eps,1.1,6.5))*(1.0 if kind!='tone' else 1.7); c=redraw(p+[x0-.0,y0-.0],bool(cl),e,sg=2.2 if kind!='tone' else 3.6); by_.setdefault(l,[]).append((n0,n1,c,cl)); by_.setdefault(r,[]).append((n1,n0,c[::-1],cl))
+        k=len(p)//2; pm=p[k].astype(int); lt=Tp[max(0,pm[1]-1):pm[1]+7,max(0,pm[0]-1):pm[0]+7].min(); s_=F/lt if lt<1e8 else sc; e=float(np.clip(s_*lk.eps,1.1,6.5))*(1.0 if kind!='tone' else 1.7); c=wob(redraw(p+[x0-.0,y0-.0],bool(cl),e,sg=2.2 if kind!='tone' else 3.6),float(np.clip(s_*.3,.35,1.))); by_.setdefault(l,[]).append((n0,n1,c,cl)); by_.setdefault(r,[]).append((n1,n0,c[::-1],cl))
         if lines and kind!='tone': ink_.append((kind,p,c,A_,B_,s_,cl))
     dz={}
     for i in by_:
