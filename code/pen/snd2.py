@@ -1,6 +1,6 @@
 """snd2.py: score and sounds for the first act of "One Biscuit". Frames, 24 a second. python3 snd2.py mx
 The race's own sounds are the ones in chase_sound.py, moved to where the race is now."""
-import sys,os,subprocess,glob,re;sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))]
+import sys,os,subprocess,glob,re;sys.path[:0]=['/home/claude/show/pen','/home/claude/show/flat','/home/claude/show/audio']
 E='/home/claude/test/'
 SH=[('a',92),('b',126),('s1',150),('d',46),('g',284),('s3',96),('s4',46),('s5',238)]
 O={};o=0
@@ -110,7 +110,9 @@ def mix():
     # the room
     from synth import IR;from scipy.signal import fftconvolve
     t=np.arange(L)/SR;R=np.random.RandomState(3);w=np.convolve(R.randn(L),np.ones(90)/90,'same');air=w*.009+.002*np.sin(2*np.pi*50*t)+.001*np.sin(2*np.pi*100*t);ir=IR[:int(.7*SR)]*np.linspace(1,0,int(.7*SR))[:,None];S=fx+np.stack([fftconvolve(room[:,k],ir[:,k])[:len(fx)] for k in(0,1)],1)*.5;S=S[:L] if len(S)>=L else np.vstack([S,np.zeros((L-len(S),2))]);S=S+air[:,None]
-    m,_=sf.read(E+'act1_music.wav',always_2d=True);m=m[:L] if len(m)>=L else np.vstack([m,np.zeros((L-len(m),m.shape[1]))])
+    m,mr=sf.read(E+'act1_music.wav',always_2d=True)
+    if mr!=SR: import librosa;m=librosa.resample(m.T,orig_sr=mr,target_sr=SR,res_type='soxr_hq').T
+    m=m[:L] if len(m)>=L else np.vstack([m,np.zeros((L-len(m),m.shape[1]))])
     rm=lambda v:20*np.log10(np.sqrt((v**2).mean())+1e-9);TG=dict(a=-32,b=-27,s1=-29,d=-25,g=-20,s3=-20,s4=-20,s5=-27);K=[]
     for nm,q_ in SH: q=slice(int(O[nm]/24*SR),int((O[nm]+q_)/24*SR));v=min(26.,TG[nm]-rm(m[q]));K+=[(O[nm]+.5,v),(O[nm]+q_-.5,v)]
     X=t*24;pk=np.convolve(np.abs(S).max(1),np.ones(240)/240,'same');S=S/np.maximum(1,pk/.42)[:,None];e=np.sqrt(np.convolve((S**2).mean(1),np.ones(2400)/2400,'same'));duck=1-.36*np.clip(e/.22,0,1);duck=np.convolve(duck,np.ones(1600)/1600,'same');M=m*(10**(np.interp(X,[k for k,_ in K],[v for _,v in K])/20)*duck)[:,None];x=S+M
