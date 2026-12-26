@@ -7,7 +7,7 @@ SETS=dict(rot=dict(j='#B8324A',jd='#7D1E3D',jl='#DB5561',t='#33375F',td='#22244A
 GL,GLD='#F6F1E6','#B9B6CE'
 C0=dict(at=(0.,0.),face=1,set='rot',pel=(0.,-236.),chest=(0.,-392.),head=(6.,-476.),tilt=0.,yaw=.6,nod=0.,bow=0.,
  hl=(-96.,-250.),hr=(104.,-250.),kl='faust',kr='faust',al=None,ar=None,bl=1,br=-1,fl=(-30.,0.,0.),fr=(34.,0.,0.),kn=1,dl=-1,dr=1,
- lid=(.18,.18),low=0.,px=.4,py=0.,pr=1.,eye=1.,brow=(0.,0.),ang=.3,mouth='zu',cap=(0.,0.,0.),punch=0,bag=True,near='r',coat=0.,sq=1.,stache=0.,spook=0.,backe=0.,rot=0.)
+ lid=(.18,.18),low=0.,px=.4,py=0.,pr=1.,eye=1.,brow=(0.,0.),ang=.3,mouth='zu',cap=(0.,0.,0.),punch=0,bag=True,near='r',coat=0.,sq=1.,stache=0.,spook=0.,backe=0.,rot=0.,bart=0.,grau=0.)
 A1,A2,B1,B2=98.,92.,104.,104.
 def shoe(x,y,a,d=1,s=1.): return move(blob([(p[0]*d*s,p[1]*s)+tuple(p[2:]) for p in[(-22,-30,0),(-26,-10),(-24,0,0),(-6,0,0),(-2,-5),(10,-3,0),(54,0),(74,-6),(66,-17),(38,-25),(14,-36,0)]]),x,y,a)
 def zange(G,w,a,cl,o=.3,lw=5.):
@@ -65,6 +65,8 @@ def kopf(G,q,S,lw):
     elif m in('schrei','zaehne'):
         J=q.get('jaw',1.);o=blob([(mx-22,my-8,0),(mx,my-11),(mx+23,my-9,0),(mx+20,my+14*J),(mx,my+24*J),(mx-19,my+14*J)]);G.group([(o,'#4A1730' if m=='schrei' else '#FFFDF4')],[(ell(mx,my+26*J,15,11),'#D95A62')] if m=='schrei' else [(tube([(mx-26,my+3),(mx+26,my+3)],[1.6,1.6],False),INK)]+[(tube([(mx+u,my-14),(mx+u,my+30)],[1.4,1.4],False),INK) for u in(-12,-2,8,17)],lw=lw*.6)
     # nose: goes ahead of him wherever he goes
+    if q['bart']>.02:
+        b_=q['bart'];L_=min(60+330*b_,max(40.,-q['head'][1]/1.16-76)) if q['head'][1]<-120 else 60+330*b_;bc,bd_=mixc(S['k'],'#DAD6E8',q['grau']),mixc('#120F22','#A8A2C4',q['grau']);sw=q.get('bsw',0.);w0=24+16*min(1,b_*2);G.group([(blob([(X-38*min(1,.5+b_),14+Y,0),(X-w0-8,60),(X-w0-10*b_+sw*.4,60+L_*.45),(X-20*b_+sw*.8,60+L_*.8),(X+4+sw,64+L_,0),(X+22*b_+sw*.8,60+L_*.78),(X+w0+10*b_+sw*.4,60+L_*.42),(X+w0+8,56),(X+38*min(1,.5+b_),14+Y,0),(X+14,40+Y),(X-14,40+Y)]),bc)],[(blob([(X-70,0,0),(X-20,60),(X-16+sw*.5,60+L_*.5),(X+sw,80+L_,0),(X-120,80+L_,0)]),bd_)]);[G.line([(X+k*9,70),(X+k*10+sw*.5,60+L_*.4),(X+k*5+sw*.8,60+L_*.7)],lw*.5,bd_,(.2,.2)) for k in(-1,0,1)]
     if abs(yw)<.22: G.group([(blob([(X*1.25-8,0+Y,0),(X*1.6-14,26+Y),(X*1.8-11,42+Y),(X*1.8,47+Y),(X*1.8+11,42+Y),(X*1.6+14,26+Y),(X*1.25+8,0+Y,0)]),mixc(S['s'],'#E77A66',.32 if not q['spook'] else 0.))],[(ell(X*1.8-7,42+Y,13,9),S['sd'])],root=[(X*1.25,0+Y,11)],lw=lw*.85)
     else:
         n=1-abs(yw);tip=(X+yw*58,16+Y*1.5+n*16);G.group([(blob([(X*1.25-9*d-1*n,2+Y,0),(X*1.25-11*d-4*n,14+Y),(X*1.25-3*d,25+Y+n*8),((X*1.2+tip[0])/2,tip[1]+13),(tip[0]+4*d,tip[1]+8),(tip[0]+7*d,tip[1]-3),(tip[0]-6*d,tip[1]-10-4*n),(X*1.25+9*d+1*n,0+Y,0)]),mixc(S['s'],'#E77A66',.32 if not q['spook'] else 0.))],[(ell(tip[0]-10*d,tip[1]+12,26,8),S['sd'])],root=[(X*1.25,0+Y,11)],lw=lw*.85)
