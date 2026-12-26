@@ -57,7 +57,7 @@ def haende(W,a,art='offen',s=1.,sg=1):
     return P,L
 def arm(G,P,r,cl,hand='offen',ha=None,hs=1.,sg=1,offen=26.,mal=(),lw=None):
     """a hose with a hand on it. offen: how far in there's no line"""
-    e=P[-1];q=P[-2];a=ha if ha is not None else atan2(e[1]-q[1],e[0]-q[0]);H,L=haende(e[:2],a,hand,hs,sg);G.form([(schlauch(P,r),cl)]+[(h,cl) for h in H],mal,lw,offen=[(P[0][0],P[0][1],offen)] if offen else None);[G.strich(l,G.lw*.62) for l in L]
+    e=P[-1];q=P[-2];a=ha if ha is not None else atan2(e[1]-q[1],e[0]-q[0]);H,L=haende(e[:2],a,hand,hs,sg);G.form([(schlauch(P,r),cl)]+[(h,cl) for h in H],mal,lw,offen=[(P[0][0],P[0][1],max(offen,r*1.05+G.lw*1.3))] if offen else None);[G.strich(l,G.lw*.62) for l in L]
 def auge(G,x,y,r,px=0.,py=0.,lid=0.,unten=0.,cl='#8A6A4A',zu='',pu=.17,lw=None):
     """a circle, and a dot that leans against the edge"""
     lw=lw or G.lw*.92;E=ell(x,y,r)
