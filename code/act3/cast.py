@@ -70,18 +70,19 @@ def car(c0,R,m=None,crush=0,obj='car',body=CAR):
     for s in(-1,1): m.world([f(s*78.4,72-0,z) for z in np.linspace(-120,120,20)],1,3); m.world([f(s*78.6,y,14) for y in np.linspace(26,71,10)],.9,3); m.world([f(s*78.6,y,-76) for y in np.linspace(26,71,10)],.9,3)
     return m
 def chface(K,f):
-    op=f.get('open',1.); lx,ly=f.get('look',(0,0)); ms=f.get('mouth','grin'); bi=f.get('brow',(0,0))[0]
+    op=f.get('open',1.); lx,ly=f.get('look',(0,0)); ms=f.get('mouth','grin'); bi=f.get('brow',(0,0))[0]; hot_=f.get('hot',1)
     for s in(-1,1):
-        X=lambda P:[(p[0]*s,*p[1:]) for p in P]
-        K.fill(X([(.6,-1.6,1),(3.0,3.4),(8.0,5.6),(13.6,6.2,1),(12.2,1.0),(8.2,-2.6),(3.4,-3.2)]),'#3d0f22'); w=X([(1.9,-1.5+bi*.3,1),(4.4,1.0-(1-op)*3),(8.0,3.2-(1-op)*4.4),(11.6,4.0-(1-op)*4,1),(10.2,.4),(7.4,-1.7),(4.2,-2.2)]); K.fill(w,'#ffe98a'); K.clip(w); K.fill(X([(6.6+lx*s+math.cos(a)*1.7,.8+ly+math.sin(a)*2.1) for a in np.linspace(0,6,11)]),'#d8481e'); K.end()
-        K.fill(X([(.4,-.4+bi,1),(3.6,3.2+bi*.4),(8.0,6.2),(14.6,8.6,1),(8.6,9.4),(3.4,6.6),(.3,3.0+bi,1)]),'#3d0f22')
-    K.line([(-1.4,-6.2),(-.6,-7.2),(.8,-7.0)],.5)
-    y=-12.2
+        X=lambda P:[(p[0]*s,*p[1:]) for p in P]; d=(1-op)*4.2
+        K.fill(X([(.5,-2.6,1),(2.2,2.6),(6.6,6.2),(12.0,8.6),(16.4,10.6,1),(14.4,4.0),(11.0,-1.6),(6.6,-4.6),(2.8,-4.6)]),'#4a1026'); w=X([(1.7,-2.2+bi*.3,1),(4.2,1.2-d*.7),(8.2,4.0-d),(13.0,6.2-d,1),(12.0,2.0),(9.0,-1.6),(5.0,-3.2)]); K.fill(w,'#ff9a2e'); K.clip(w); K.fill(X([(2.9,-1.7+bi*.3,1),(5.0,.9-d*.7),(8.4,3.1-d),(11.8,4.8-d,1),(10.8,1.8),(8.4,-.8),(5.2,-2.2)]),'#fff3b4'); 
+        if not hot_ or f.get('pupil'): K.fill(X([(7.4+lx*s+math.cos(a)*1.3,.9+ly+math.sin(a)*1.7) for a in np.linspace(0,6,11)]),'#8e1a22')
+        K.end(); K.fill(X([(.3,-1.0+bi,1),(3.4,2.6+bi*.4),(8.0,6.2),(13.2,8.9),(18.0,12.4,1),(12.0,11.4),(6.6,8.4),(2.2,4.6),(.2,2.2+bi,1)]),'#33091c')
+    K.line([(-.9,-3.0),(-.4,-5.4)],.4); K.line([(-1.7,-7.0),(-.7,-8.0),(.9,-7.8)],.55)
+    y=-13.0
     if ms=='grin':
-        P=[(-6.6,y+2.6,1),(-3,y+1.2),(3,y+1.2),(6.8,y+3.0,1),(4.6,y-1.7),(0,y-2.6),(-4.4,y-1.6)]; K.fill(P,'#fff0c8'); K.clip(P); K.line([(-7,y+.5),(0,y-.7),(7,y+.8)],.4,taper=False); [K.line([(x,y+4),(x*.94,y-4)],.28,taper=False) for x in(-4.6,-2.6,-.6,1.4,3.4,5.0)]; K.end(); K.line(P[:4],.7); K.line([P[3][:2],P[4],P[5],P[6],P[0][:2]],.55)
+        P=[(-7.8,y+4.0,1),(-3.4,y+1.4),(2.6,y+1.0),(8.4,y+4.6,1),(6.2,y-1.6),(.6,y-3.4),(-5.0,y-1.9)]; K.fill(P,'#fff0c8'); K.clip(P); K.line([(-8,y+1.6),(-3,y-.7),(3,y-1.0),(8.6,y+2.0)],.42,taper=False); [K.line([(x,y+5),(x*.92,y-4)],.3,taper=False) for x in(-5.6,-3.4,-1.2,1.0,3.2,5.2,6.8)]; K.end(); K.line(P[:4],.8); K.line([P[3][:2],P[4],P[5],P[6],P[0][:2]],.6); K.line([(8.0,y+5.6),(9.0,y+4.7),(8.9,y+3.8)],.45)
     if ms=='yell':
-        P=[(-5.8,y+3.4,1),(-2,y+2.8),(2,y+2.8),(5.8,y+3.6,1),(5.0,y-3.4),(0,y-5.8),(-5.0,y-3.4)]; K.fill(P,'#7a1420'); K.clip(P); K.fill([(-5,y-6,1),(-3.6,y-1.6),(0,y+.4),(3.6,y-1.6),(5,y-6,1)],'#ff8a2a'); K.fill([(-3.4,y-6,1),(-2,y-3),(0,y-1.8),(2,y-3),(3.4,y-6,1)],'#ffe07a'); K.fill([(-7,y+5,1),(7,y+5,1),(5,y+1.6),(0,y+1.1),(-5,y+1.6)],'#fff0c8'); K.end(); K.line(P[:4],.7); K.line([P[3][:2],P[4],P[5],P[6],P[0][:2]],.55)
-    if ms=='flat': K.line([(-4.6,y+.4),(0,y-.4),(5,y+1.4)],.7)
+        P=[(-6.8,y+4.4,1),(-2.4,y+3.2),(2.4,y+3.2),(6.8,y+4.6,1),(6.0,y-3.4),(0,y-6.6),(-6.0,y-3.4)]; K.fill(P,'#7a1420'); K.clip(P); K.fill([(-6,y-7,1),(-4,y-2),(0,y+.8),(4,y-2),(6,y-7,1)],'#ff8a2a'); K.fill([(-4,y-7,1),(-2.4,y-3.4),(0,y-1.6),(2.4,y-3.4),(4,y-7,1)],'#ffe07a'); K.fill([(-8,y+6,1),(8,y+6,1),(5.6,y+1.8),(3.8,y+3.0),(1.8,y+1.4),(-.2,y+2.9),(-2.2,y+1.4),(-4,y+3.0),(-5.8,y+1.8)],'#fff0c8'); K.end(); K.line(P[:4],.8); K.line([P[3][:2],P[4],P[5],P[6],P[0][:2]],.6)
+    if ms=='flat': K.line([(-5.0,y+1.0),(-1,y-.4),(3.0,y),(6.4,y+2.2)],.8); K.line([(6.0,y+3.0),(6.9,y+2.3),(6.8,y+1.4)],.45)
 HD=dict(root=(0,98,0),pel=(0,0,0),che=(0,0,0),hea=(0,0,0),neck=(0,0,0),Rh=(-40,96,10),Lh=(40,96,10),Rel=(-1,-.2,-.8),Lel=(1,-.2,-.8),Rf=(0,-1,.2),Rp=(1,0,.2),Lf=(0,-1,.2),Lp=(-1,0,.2),Rk='fist',Lk='fist',Ra=(-22,8,0),La=(22,8,0),Rkn=(-.3,0,1),Lkn=(.3,0,1),Rft=(-20,0,0),Lft=(20,0,0),face={},lag=(0,0,0),tail=None,tag='h')
 def chilli(p={},m=None):
     q=dict(HD); q.update(p); m=m or Mod(); t=q['tag']; ob=lambda n:t+n; root=V(q['root']); Rp=rot(*q['pel']); Rc=rot(*q['che']); Rh=rot(*q['hea']); waist=root+Rp@V(0,13,0); cc=waist+Rc@V(0,27,1); nb=cc+Rc@V(0,18,-2); hc=nb+Rc@V(0,7,4)+Rh@V(0,17,3)+V(q['neck'])
@@ -102,6 +103,9 @@ def chilli(p={},m=None):
     out={}
     for s,S in((-1,'R'),(1,'L')):
         sh=c(s*24,9,-2); wr=V(q[S+'h']); el=ik(sh,wr,31,29,Rc@V(q[S+'el'])); hi=Rc[:,2]; m.ell(sh+Rc@V(s*1.5,1.5,0),frame(el-sh,hi),(10.4,13,10.4),CHI,B,'d'+S,g,3); a=el-sh; g2=m.grp(); A_=ob('arm'+S); m.cone(sh,el,7.6,6.2,CHI,A_,'u',g2,0); m.ell(sh+a*.52+Rc@V(0,0,2.4),frame(a,hi),(7.6,12,7.8),CHI,A_,'u',g2,2); b=wr-el; g3=m.grp(); m.cone(el,wr,6.6,4.6,CHI,A_,'f',g3,0); m.ell(el+b*.36,frame(b,hi),(9.2,13.5,8.4),CHI,A_,'f',g3,3)
+        for i in range(6):                                   # a calyx for each shoulder
+            F_=frame(sh-el,hi); an=i/6*6.283+.3; d=F_@V(math.sin(an),0,math.cos(an)); u_=nz(sh-el); p0=sh+u_*7.5; tt=np.linspace(0,1,7)[:,None]; Q_=(1-tt)**2*(p0+d*3)+2*tt*(1-tt)*(p0+d*14+u_*1.5)+tt*tt*(p0+d*17-u_*(15 if i%2 else 11)); m.chain(list(Q_),list(5.0*np.clip(1-tt[:,0]**1.7,0,1)+.45),GREEN,ob('pad'+S),i,None,0,1.25,.6,u_)
+        m.ell(sh+nz(sh-el)*7,frame(sh-el,hi),(8.2,4.0,8.2),GREEN,ob('pad'+S),'top',None,0)
         w=nz(b); m.cone(wr-w*7,wr-w*1.5,6.2,6.6,GREEN,A_,'w',None,0,cap=1.4)
         for i in range(6):
             F_=frame(-w,hi); an=i/6*6.283; d=F_@V(math.sin(an),0,math.cos(an)); p0=wr-w*6; m.cone(p0+d*5.2,p0-w*9+d*10.6,3.0,.4,GREEN,A_,('wl',i),None,0)
@@ -122,4 +126,4 @@ def chilli(p={},m=None):
     return m,dict(head=hc,Rh=Rh,chest=cc,Rc=Rc,arm=out,root=root,stem=e1)
 def tail_ribbon(m,tail,o,hint,sc=1.0):
     n=len(tail); gt=m.grp(); tt=np.linspace(0,n-1,(n-1)*3+1); TT=np.array(tail,float); C_=np.stack([g1(np.interp(tt,range(n),TT[:,k]),1.2,False) for k in range(3)],1); N_=len(C_)
-    for i in range(N_-1): u=i/(N_-1); w0=(2.9+1.5*u)*sc; w1=(2.9+1.5*(i+1)/(N_-1))*sc; m.cone(C_[i],C_[i+1]+(C_[i+1]-C_[i])*(0 if i==N_-2 else .12),w0,w1,SCB if i in(N_-4,N_-6) else SCARF,o,'tail',gt,0,1.35,.34,hint,cap=.35 if i>=N_-2 else None)
+    for i in range(N_-1): u=i/(N_-1); w0=(2.9+1.5*u)*sc; w1=(2.9+1.5*(i+1)/(N_-1))*sc; m.cone(C_[i],C_[i+1]+(C_[i+1]-C_[i])*(0 if i==N_-2 else .12),w0,w1,SCB if N_-7<=i<=N_-5 else SCARF,o,'tail',gt,0,1.35,.34,hint,cap=.35 if i>=N_-2 else None)
