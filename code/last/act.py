@@ -98,6 +98,7 @@ def draw_snail(s,p,part='all'):
     if part in('all','head'):
         h=p['head']
         with s.at(h['x'],h['y'],h['r'],h['sx'],h['sy']):
+            s.flat([(-60,20),(62,16),(66,60),(62,104),(-54,104),(-62,60)],N['skin'])          # neck patch
             snailhead34(s,p['eyes'],p['L'],p['R'],p['mouth'],0,p['el'],p['er'])
             for (x,y,k) in p['sweat']: s.shape([(x,y-26*k,1),(x+12*k,y),(x,y+13*k),(x-12*k,y)],'#a9dcec',6)
     if part in('all','arms'):
