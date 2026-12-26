@@ -17,7 +17,10 @@ def look2(cam,f,shake=(0,0),near=None):
     def g(c): c.translate(tx,ty);c.scale(k,k);f(c)
     return over(b,g)
 # ------------------------------------------------------------------ she
-def br(t): return 2.6*(sin(2*pi*t/62.)) if t<470 else 1.2*sin(2*pi*t/62.)
+BN=[None]                                                     # her breath may have its own clock
+def br(t):
+    if BN[0] is not None: return 2.4*sin(2*pi*BN[0]/64.)
+    return 2.6*(sin(2*pi*t/62.)) if t<470 else 1.2*sin(2*pi*t/62.)
 CON=[(1190,-50),(1090,-110),(1020,-210),(950,-344),(860,-424),(790,-440),(600,-430),(420,-372),(330,-372),(250,-392)]
 def hillpath(t):
     b=br(t);k={-350:2,-440:4,-430:6,-372:14,-392:12};P=[(CX-x*S_,CY+(y-k.get(y,0)*b)*S_) for x,y in CON];P=[(200,CY),(900,CY),(1250,CY),(CX-1290*S_,CY)]+P+[(CX-140*S_,CY-396*S_-6*b),(CX-40*S_,CY-398*S_-2*b)];Q,L=even(spl(P),4.);d=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))];return Q,d
@@ -123,10 +126,10 @@ def camh(t):
     if t<664: return (2.05+.30*sm(524,560,t)-.29*sm(612,636,t),2420+80*sm(612,636,t),740)
     return (2.06-.92*sm(668,690,t),2500+20*sm(668,690,t)+60*lin(690,800,t),740-70*sm(664,671,t)-80*sm(670,690,t))
 NH=800
-def hug(c,t):
-    """her arm round him, like somebody with a hot water bottle"""
+def hug(c,t,pd=0.):
+    """her arm round him, like somebody with a hot water bottle. pd: her paw lower (+) or higher (-)"""
     u=EASE['pop'](lin(536,550,t));b_=2.*sin(2*pi*t/62.);sq=0. if t<676 else EASE['pop'](lin(676,688,t));I=Pen(c,5.,8);L=lambda p,r:(p[0]+(r[0]-p[0])*u,p[1]+(r[1]-p[1])*u)
-    P=[(2135,CY-44),(2222,CY-20),L((2300,CY-26),(2400,CY-28)),L((2340,CY-32),(2520,CY-30)),L((2352,CY-34),(2588-16*sq,CY-60)),L((2362,CY-36),(2560-14*sq,CY-86+b_)),L((2372,CY-38),(2500-12*sq,CY-92+b_))]
+    P=[(2135,CY-44),(2222,CY-20),L((2300,CY-26),(2400,CY-28)),L((2340,CY-32),(2520,CY-30)),L((2352,CY-34),(2588-16*sq,CY-60)),L((2362,CY-36),(2560-14*sq,CY-86+b_+pd*.6)),L((2372,CY-38),(2500-12*sq,CY-92+b_+pd))]
     q0=P[0];I.fill([(q0[0]+46*cos(k),q0[1]+46*sin(k)) for k in np.linspace(0,2*pi,14,endpoint=False)],KA.CA);I.line([(q0[0]+46*cos(k),q0[1]+46*sin(k)) for k in np.linspace(pi*.62,pi*1.42,9)],4.6,(.2,.9));limb(I,P,(94,90,86,84,80,74,68),KA.CA,(KA.CS,-1));p,x=P[-2],P[-1];a=math.atan2(x[1]-p[1],x[0]-p[0]) if u>.35 else 0.;x,y=x
     Z=lambda L_:place(L_,x,y,a,.92);z=Z([(-10,-38),(30,-46),(74,-34),(90,2),(72,36),(26,44),(-10,36)]);dn=-1 if abs(a)>1.6 else 1
     I.fill(z,KA.WH);I.clip(z,lambda:I.fill(Z([(-30,60*dn,0),(110,60*dn,0),(110,18*dn),(30,22*dn),(-30,14*dn)]),KA.WS));I.line(z,5.);[I.line(Z([(88,k),(64,k*.9)]),4.,(.9,.2)) for k in(-14,14)]
