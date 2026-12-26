@@ -55,11 +55,12 @@ for _z in range(6):
     _n=9-_z
     for _j in range(_n): _w=_R.uniform(130,210);KL_.append((_z,1120+(_j-(_n-1)/2)*178+_R.uniform(-24,24)+_z*26,_w,_R.uniform(120,230),_R.randrange(6),_R.random()))
 TU=(1330,330)                                                    # the top of the tower
-def stadt(c,t=0,h=0.,tint=None,tk=0.,schnee=0.,nacht=0.,ohneturm=False,hinten=None,glocke=0.):
+def stadt(c,t=0,h=0.,tint=None,tk=0.,schnee=0.,nacht=0.,ohneturm=False,hinten=None,glocke=0.,leer=0):
     G=Fl(c,1.,tint,tk);himmel(G,h,-900,2900)
     if nacht>0: c.drawRect(skia.Rect.MakeLTRB(-900,-900,2900,1400),G.pt('#1A2A78',nacht));R=random.Random(6);[Pic(c).fill(ell(R.uniform(-200,2100),R.uniform(-200,560),z,z),'#FFFFFF',nacht*(.5+.5*sin(t*.15+i))) for i in range(60) for z in(R.choice((2.4,3.2,4.4)),)]
     hinten and hinten(c)
-    G.fill(R4(-900,600,3800,800),mixc('#1F9AD0','#2598A6',h));G.fill(R4(-900,600,3800,8),'#BFEFFA');R=random.Random(2);[G.fill(R4(R.uniform(-600,2300)+6*sin(t*.06+i),620+i*8.5,R.uniform(50,190),5),mixc('#7FD6F0','#FFD98A',h*.7)) for i in range(46)]
+    if leer: G.fill(R4(-900,600,3800,800),'#D9AE7A');[G.fill(ell(x,y,a,a*.16),'#C2905E') for x,y,a in((100,700,120),(300,820,150),(-60,900,130),(560,660,90),(200,980,170),(1860,680,110))];[G.fill(ell(x,y,a,a*.2),'#7FD4F2') for x,y,a in((210,740,50),(60,840,70),(420,930,60))]
+    else: G.fill(R4(-900,600,3800,800),mixc('#1F9AD0','#2598A6',h));G.fill(R4(-900,600,3800,8),'#BFEFFA');R=random.Random(2);[G.fill(R4(R.uniform(-600,2300)+6*sin(t*.06+i),620+i*8.5,R.uniform(50,190),5),mixc('#7FD6F0','#FFD98A',h*.7)) for i in range(46)]
     G.fill(blob([(380,1200,0),(470,900),(640,760),(860,620),(1120,520),(1420,500),(1720,620),(2100,760),(2500,900),(2600,1200,0)]),mixc('#8FC46A','#FFFFFF',schnee))
     gebaut=0
     for z,x,w,hh,ci,r_ in sorted(KL_,key=lambda k:-k[0]):
