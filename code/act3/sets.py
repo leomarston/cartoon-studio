@@ -126,8 +126,19 @@ def pyr(name,im):
         while min(p[-1].shape[:2])>24 and len(p)<7: p.append(cv2.pyrDown(p[-1]))
         PYR[name]=p
     return PYR[name]
+BLANK=[0]; UNC={}
+def uncolour(name,im):
+    """the painting before anybody painted it: paper and a pencil line"""
+    if name in UNC: return UNC[name]
+    a=im[...,3] if im.shape[2]==4 else np.full(im.shape[:2],255,np.uint8); c=im[...,:3]; L=cv2.cvtColor(c,cv2.COLOR_RGB2GRAY); q=cv2.bilateralFilter(cv2.medianBlur(c,5),7,38,5); e=np.zeros(L.shape,np.uint8)
+    for i in range(3): e|=cv2.Canny(cv2.GaussianBlur(q[...,i],(0,0),1.6),26,66)
+    n,lab,st,_=cv2.connectedComponentsWithStats(e,connectivity=8); keep=np.maximum(st[:,2],st[:,3])>26; keep[0]=False; e=(keep[lab]*255).astype(np.uint8)
+    if a.min()<255: e|=cv2.morphologyEx((a>128).astype(np.uint8)*255,cv2.MORPH_GRADIENT,np.ones((3,3),np.uint8))
+    k=np.clip(cv2.GaussianBlur(cv2.dilate(e,np.ones((2,2),np.uint8)).astype(np.float32)/255,(0,0),.9)*1.35,0,1); Lf=L.astype(np.float32); d=np.clip((cv2.GaussianBlur(Lf,(0,0),5)-Lf-9)/26,0,1)*np.clip((120-Lf)/50,0,1); k=np.maximum(k*.74,d)[...,None]
+    o=np.array((246,241,230),np.float32)*(1-k)+np.array((74,60,82),np.float32)*k; UNC[name]=np.dstack([o.astype(np.uint8),a]) if im.shape[2]==4 else o.astype(np.uint8); return UNC[name]
 def hang(dst,cam,name,im,P0,U,Vv,near=12,fog=None,dark=1.0):
     """picture `im` with its top-left at P0, U along its width and Vv down its height (world vectors of the full sides)"""
+    if BLANK[0]: im=uncolour(name,im); name=name+'_u'; fog=None; dark=1.
     P0,U,Vv=V(P0),V(U),V(Vv); h,w=im.shape[:2]; C=[P0,P0+U,P0+U+Vv,P0+Vv]; z=[(c-cam.p)@cam.f for c in C]; Q=[]
     for i in range(4):
         a,b=C[i],C[(i+1)%4]; za,zb=z[i],z[(i+1)%4]
