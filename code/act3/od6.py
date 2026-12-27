@@ -94,19 +94,19 @@ def q3(f):
     """one runs, one walks on his hands, one has wheels"""
     g=float(f); im=hallw('oq3',CQ3).copy(); m=Mod(); zf=lambda t:-860+1290*(max(0,t)/80.)**1.12
     zl=zf(g); 
-    if zl<330:                                                  # every fourth step is a leap
+    if zl<250:                                                  # every fourth step is a leap
         cyc=22.; u=(g%cyc)/cyc; n=int(g/cyc); jp=bl((u-.45)/.5); 
         if u<.45: q=step9(g,.9,44,26,94,0,8); q['pel']=(6*math.sin(g*.9),10,0)
         else: h=58*4*jp*(1-jp); sp=math.sin(jp*math.pi); q=dict(root=(0,96+h,0),pel=(0,6-18*sp,0),Ra=(-18,17+h+34*sp,-62*sp),La=(14,11+h+44*sp,74*sp),Rft=(-10,54*sp,0),Lft=(8,44*sp,0),Rkn=(-.3,-.2,.6),Lkn=(.3,.6,.6))
         FL(m,34+18*math.sin(g*.07),zl,0,'fl',g=g,**q)
     zt=zf(g-15)
-    if g>15 and zt<330: q=knuck(g,.62,52,50,34,44,16); q['che']=(q['che'][0],26,q['che'][2]); q['hea']=(0,-24,q['hea'][2]); FT(m,-30,zt,4,'ft',g=g,hw=.8+.2*math.sin(g*.6),face=dict(mouth='schrei',mw=.8,brow=(2.,.8),look=(.4,0)),**q)
+    if g>15 and zt<262: q=knuck(g,.62,52,50,34,44,16); q['che']=(q['che'][0],26,q['che'][2]); q['hea']=(0,-24,q['hea'][2]); FT(m,-30,zt,4,'ft',g=g,hw=.8+.2*math.sin(g*.6),face=dict(mouth='schrei',mw=.8,brow=(2.,.8),look=(.4,0)),**q)
     zg=zf(g-28)
-    if g>28 and zg<340: q=pushpose(g,16,22,1.2); q.update(Rh=(-34+0*g,112,26-18*math.sin(g*.39)),Lh=(34,104,22+18*math.sin(g*.39)),Rk='fist',Lk='fist',face=dict(mouth='grit',brow=(-1.,.8),look=(0,0))); G(m,64,zg,0,**q)
+    if g>28 and zg<256: q=pushpose(g,16,22,1.2); q.update(Rh=(-34+0*g,112,26-18*math.sin(g*.39)),Lh=(34,104,22+18*math.sin(g*.39)),Rk='fist',Lk='fist',face=dict(mouth='grit',brow=(-1.,.8),look=(0,0))); G(m,64,zg,0,**q)
     im=show(im,m,CQ3,LK(pal=PALD,lw=4.6 if g<60 else 5.4)); fx=Fx()
     for t0,x,z_ in((0,34,zl),(15,-30,zt),(28,64,zg)):
         if g>t0+4 and z_<250: [dusty(fx,CQ3,(x+(14 if q%2 else -14),5,z_-60*w-20),w,.42*bl((z_+1150)/900.)**1.5+.05,4,int(g*.11+q/3.)*3+q+t0) for q in range(2) for w in((g*.11+q/3.)%1.,)]
-    im=lay(im,fx); a=5*bl((zt+600)/800.)*(zt<330); return gr(im,(a*math.sin(g*2.2),a*abs(math.cos(g*.62))*1.4))
+    im=lay(im,fx); a=5*bl((zt+600)/800.)*(zt<262); return gr(im,(a*math.sin(g*2.2),a*abs(math.cos(g*.62))*1.4))
 # ------------------------------------------------------------------ what they would rather be doing
 CQ4=Cam((0,104,-655),(0,122,-1200),50); BT=11.
 def sitt(**k):
